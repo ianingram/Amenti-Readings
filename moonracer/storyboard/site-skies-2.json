@@ -1,0 +1,190 @@
+{
+ "book": "moonracer",
+ "note": "Moon Racer tour (moon-racer/cockpit.html), 30 Nov 2026: painted skies, second batch: the ten remaining sites. Three wide takes per sky round the compass; Claude joins each into sites/<id>/sky.jpg (src/joinsky.py, src/skyclean.py). Sky only: the real scanned ground is drawn below the horizon.",
+ "style": "A wide panorama of sky only, seen from an airship 1,500 metres above the land. The horizon is perfectly level and sits very low, one tenth of the way up from the bottom of the picture; below it only a thin strip of soft, distant blue-grey haze, with no buildings, no detail, no water. Everything above the horizon is sky, up to high overhead at the top edge. One single continuous canvas filling the whole frame edge to edge: not a triptych, not panels, no gaps, no white margins, no letterbox bars, no photograph of a canvas, no vignette. The left and right edges continue naturally into more of the same sky, so the pictures can be joined side by side into a full circle. No aircraft, no birds, no people, no buildings, no ships, no text, no signature, no frame, no border, no moon.",
+ "size": "2K",
+ "people": {},
+ "refs": {},
+ "beats": [
+  {
+   "tag": "gobekli-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Edwin Lord Weeks’ luminous paintings of the Near East: warm, radiant, finely painted, of a late-afternoon sky over the uplands of south-east Anatolia: warm dusty gold low down over the Harran plain, a soft clear blue above, a few long thin clouds lit gold. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "gobekli-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Edwin Lord Weeks’ luminous paintings of the Near East: warm, radiant, finely painted, of a late-afternoon sky over the uplands of south-east Anatolia: warm dusty gold low down over the Harran plain, a soft clear blue above, a few long thin clouds lit gold. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "gobekli-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Edwin Lord Weeks’ luminous paintings of the Near East: warm, radiant, finely painted, of a late-afternoon sky over the uplands of south-east Anatolia: warm dusty gold low down over the Harran plain, a soft clear blue above, a few long thin clouds lit gold. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "baalbek-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of David Roberts’ paintings of Baalbek and the Levant: warm, luminous, a little hazy, of a golden evening sky over the Beqaa Valley: soft amber light low down, the haze of the Lebanon mountains on the horizon, small clouds glowing warm, clear blue above. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "baalbek-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of David Roberts’ paintings of Baalbek and the Levant: warm, luminous, a little hazy, of a golden evening sky over the Beqaa Valley: soft amber light low down, the haze of the Lebanon mountains on the horizon, small clouds glowing warm, clear blue above. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "baalbek-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of David Roberts’ paintings of Baalbek and the Levant: warm, luminous, a little hazy, of a golden evening sky over the Beqaa Valley: soft amber light low down, the haze of the Lebanon mountains on the horizon, small clouds glowing warm, clear blue above. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "aksum-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s radiant tropical skies: crisp, luminous, full of air, of a bright afternoon sky over the Ethiopian highlands: towering white cumulus with sunlit tops and soft grey bases, deep clear blue between, the air clean and high. Looking toward the sun. The sun is high and out of the picture behind the viewer’s left shoulder: the clouds in the centre are brightly lit."
+  },
+  {
+   "tag": "aksum-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s radiant tropical skies: crisp, luminous, full of air, of a bright afternoon sky over the Ethiopian highlands: towering white cumulus with sunlit tops and soft grey bases, deep clear blue between, the air clean and high. Looking a third of the way round to the right of the sun. The sun is high, out of the picture to the left: the clouds are lit from the left."
+  },
+  {
+   "tag": "aksum-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s radiant tropical skies: crisp, luminous, full of air, of a bright afternoon sky over the Ethiopian highlands: towering white cumulus with sunlit tops and soft grey bases, deep clear blue between, the air clean and high. Looking a third of the way round to the left of the sun. The sun is high, out of the picture to the right: the clouds are lit from the right."
+  },
+  {
+   "tag": "zimbabwe-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Baines’ paintings of southern Africa: clear, open, honest light, of a hot afternoon sky over the southern African savanna: a wide pale-blue sky, rows of fair-weather cumulus drifting, a warm haze low down. Looking toward the sun. The sun is high and out of the picture behind the viewer’s left shoulder: the clouds in the centre are brightly lit."
+  },
+  {
+   "tag": "zimbabwe-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Baines’ paintings of southern Africa: clear, open, honest light, of a hot afternoon sky over the southern African savanna: a wide pale-blue sky, rows of fair-weather cumulus drifting, a warm haze low down. Looking a third of the way round to the right of the sun. The sun is high, out of the picture to the left: the clouds are lit from the left."
+  },
+  {
+   "tag": "zimbabwe-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Baines’ paintings of southern Africa: clear, open, honest light, of a hot afternoon sky over the southern African savanna: a wide pale-blue sky, rows of fair-weather cumulus drifting, a warm haze low down. Looking a third of the way round to the left of the sun. The sun is high, out of the picture to the right: the clouds are lit from the right."
+  },
+  {
+   "tag": "xian-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Moran’s luminous atmospheric paintings: soft, glowing, a veil of haze, of a late-afternoon sky over the plain of the Wei River: a soft golden haze from fine loess dust low down, the sun glowing through it, a calm pale blue above. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "xian-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Moran’s luminous atmospheric paintings: soft, glowing, a veil of haze, of a late-afternoon sky over the plain of the Wei River: a soft golden haze from fine loess dust low down, the sun glowing through it, a calm pale blue above. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "xian-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Moran’s luminous atmospheric paintings: soft, glowing, a veil of haze, of a late-afternoon sky over the plain of the Wei River: a soft golden haze from fine loess dust low down, the sun glowing through it, a calm pale blue above. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "teotihuacan-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of José María Velasco’s paintings of the Valley of Mexico: vast, clear, luminous high-altitude light, of a bright afternoon sky over the Valley of Mexico: brilliant white cumulus building over distant mountains, a deep clear blue overhead, the air thin and transparent. Looking toward the sun. The sun is high and out of the picture behind the viewer’s left shoulder: the clouds in the centre are brightly lit."
+  },
+  {
+   "tag": "teotihuacan-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of José María Velasco’s paintings of the Valley of Mexico: vast, clear, luminous high-altitude light, of a bright afternoon sky over the Valley of Mexico: brilliant white cumulus building over distant mountains, a deep clear blue overhead, the air thin and transparent. Looking a third of the way round to the right of the sun. The sun is high, out of the picture to the left: the clouds are lit from the left."
+  },
+  {
+   "tag": "teotihuacan-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of José María Velasco’s paintings of the Valley of Mexico: vast, clear, luminous high-altitude light, of a bright afternoon sky over the Valley of Mexico: brilliant white cumulus building over distant mountains, a deep clear blue overhead, the air thin and transparent. Looking a third of the way round to the left of the sun. The sun is high, out of the picture to the right: the clouds are lit from the right."
+  },
+  {
+   "tag": "cahokia-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Karl Bodmer’s watercolours of the American interior: delicate, calm, finely observed, of a summer evening sky over the Mississippi floodplain: warm gold and rose low down, soft high clouds catching the last light, a hazy blue above. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "cahokia-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Karl Bodmer’s watercolours of the American interior: delicate, calm, finely observed, of a summer evening sky over the Mississippi floodplain: warm gold and rose low down, soft high clouds catching the last light, a hazy blue above. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "cahokia-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Karl Bodmer’s watercolours of the American interior: delicate, calm, finely observed, of a summer evening sky over the Mississippi floodplain: warm gold and rose low down, soft high clouds catching the last light, a hazy blue above. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "hells-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Moran’s paintings of the American West: grand, dramatic, luminous, of an afternoon sky over the canyon country of Idaho and Oregon: great sunlit cumulus with dark shadowed bases, deep blue between, shafts of light. Looking toward the sun. The sun is high and out of the picture behind the viewer’s left shoulder: the clouds in the centre are brightly lit."
+  },
+  {
+   "tag": "hells-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Moran’s paintings of the American West: grand, dramatic, luminous, of an afternoon sky over the canyon country of Idaho and Oregon: great sunlit cumulus with dark shadowed bases, deep blue between, shafts of light. Looking a third of the way round to the right of the sun. The sun is high, out of the picture to the left: the clouds are lit from the left."
+  },
+  {
+   "tag": "hells-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Thomas Moran’s paintings of the American West: grand, dramatic, luminous, of an afternoon sky over the canyon country of Idaho and Oregon: great sunlit cumulus with dark shadowed bases, deep blue between, shafts of light. Looking a third of the way round to the left of the sun. The sun is high, out of the picture to the right: the clouds are lit from the right."
+  },
+  {
+   "tag": "sacsayhuaman-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s paintings of the Andes: radiant, vast, deep clear air, of a clear afternoon sky over the high Andes above Cusco: an intense deep blue overhead, bright white clouds gathered along distant snowy peaks, crisp thin air. Looking toward the sun. The sun is high and out of the picture behind the viewer’s left shoulder: the clouds in the centre are brightly lit."
+  },
+  {
+   "tag": "sacsayhuaman-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s paintings of the Andes: radiant, vast, deep clear air, of a clear afternoon sky over the high Andes above Cusco: an intense deep blue overhead, bright white clouds gathered along distant snowy peaks, crisp thin air. Looking a third of the way round to the right of the sun. The sun is high, out of the picture to the left: the clouds are lit from the left."
+  },
+  {
+   "tag": "sacsayhuaman-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s paintings of the Andes: radiant, vast, deep clear air, of a clear afternoon sky over the high Andes above Cusco: an intense deep blue overhead, bright white clouds gathered along distant snowy peaks, crisp thin air. Looking a third of the way round to the left of the sun. The sun is high, out of the picture to the right: the clouds are lit from the right."
+  },
+  {
+   "tag": "tiwanaku-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Albert Bierstadt’s glowing skies: dramatic, golden, sublime, of a sunset sky over the Bolivian Altiplano: an immense sky glowing gold and rose near the horizon, long bands of cloud lit from below, deepening to violet-blue overhead. Looking toward the sun. The setting sun itself is in the exact centre of the picture, a blazing disc just above the horizon, the clouds around it rimmed with fire. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "tiwanaku-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Albert Bierstadt’s glowing skies: dramatic, golden, sublime, of a sunset sky over the Bolivian Altiplano: an immense sky glowing gold and rose near the horizon, long bands of cloud lit from below, deepening to violet-blue overhead. Looking a third of the way round to the right of the sun. The setting sun is out of the picture to the left: the clouds are lit orange and pink from the left, the sky to the right deepening to violet-blue. No sun in this picture."
+  },
+  {
+   "tag": "tiwanaku-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Albert Bierstadt’s glowing skies: dramatic, golden, sublime, of a sunset sky over the Bolivian Altiplano: an immense sky glowing gold and rose near the horizon, long bands of cloud lit from below, deepening to violet-blue overhead. Looking a third of the way round to the left of the sun. The setting sun is out of the picture to the right: the clouds are lit orange and pink from the right, the sky to the left deepening to violet-blue. No sun in this picture."
+  }
+ ]
+}

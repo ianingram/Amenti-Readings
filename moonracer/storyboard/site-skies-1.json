@@ -1,0 +1,136 @@
+{
+ "book": "moonracer",
+ "note": "Moon Racer tour (moon-racer/cockpit.html), 30 Nov 2026: a painted sky for each site, first batch (the six sites with 3D structures), plus a photographic Giza to compare with the painted one. Three wide takes per sky round the compass (toward the sun, a third right, a third left); Claude joins each set into sites/<id>/sky.jpg with src/joinsky.py. Sky only: the real scanned ground is drawn below the horizon.",
+ "style": "A wide panorama of sky only, seen from an airship 1,500 metres above the land. The horizon is perfectly level and sits very low, one tenth of the way up from the bottom of the picture; below it only a thin strip of soft, distant blue-grey haze, with no buildings, no detail, no water. Everything above the horizon is sky, up to high overhead at the top edge. One single continuous canvas filling the whole frame edge to edge: not a triptych, not panels, no gaps, no white margins, no letterbox bars, no photograph of a canvas, no vignette. The left and right edges continue naturally into more of the same sky, so the pictures can be joined side by side into a full circle. No aircraft, no birds, no people, no buildings, no ships, no text, no signature, no frame, no border, no moon.",
+ "size": "2K",
+ "people": {},
+ "refs": {},
+ "beats": [
+  {
+   "tag": "giza-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of David Roberts’ paintings of Egypt: warm, luminous, a little hazy, of a late-afternoon sky over the Egyptian desert: warm gold and apricot low down where fine desert dust hangs in the air, rising to a soft clear blue overhead, a few long thin wisps of high cloud catching the light. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "giza-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of David Roberts’ paintings of Egypt: warm, luminous, a little hazy, of a late-afternoon sky over the Egyptian desert: warm gold and apricot low down where fine desert dust hangs in the air, rising to a soft clear blue overhead, a few long thin wisps of high cloud catching the light. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "giza-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of David Roberts’ paintings of Egypt: warm, luminous, a little hazy, of a late-afternoon sky over the Egyptian desert: warm gold and apricot low down where fine desert dust hangs in the air, rising to a soft clear blue overhead, a few long thin wisps of high cloud catching the light. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "giza-photo-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A photograph, completely realistic, of a late-afternoon sky over the Egyptian desert west of Cairo: a pale, dusty gold haze along the horizon from fine sand in the air, clear soft blue overhead, a few thin streaks of high cirrus. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "giza-photo-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A photograph, completely realistic, of a late-afternoon sky over the Egyptian desert west of Cairo: a pale, dusty gold haze along the horizon from fine sand in the air, clear soft blue overhead, a few thin streaks of high cirrus. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "giza-photo-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A photograph, completely realistic, of a late-afternoon sky over the Egyptian desert west of Cairo: a pale, dusty gold haze along the horizon from fine sand in the air, clear soft blue overhead, a few thin streaks of high cirrus. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "stonehenge-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of John Constable’s cloud studies and his watercolour of Stonehenge: fresh, vigorous brushwork, real English weather, of a breezy English summer afternoon over Salisbury Plain: great heaped cumulus clouds with bright sunlit tops and grey rain-heavy bases, patches of clear blue between them, a distant shower trailing from one cloud. Looking toward the sun. The sun is high and out of the picture behind the viewer’s left shoulder: the clouds in the centre are brightly lit."
+  },
+  {
+   "tag": "stonehenge-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of John Constable’s cloud studies and his watercolour of Stonehenge: fresh, vigorous brushwork, real English weather, of a breezy English summer afternoon over Salisbury Plain: great heaped cumulus clouds with bright sunlit tops and grey rain-heavy bases, patches of clear blue between them, a distant shower trailing from one cloud. Looking a third of the way round to the right of the sun. The sun is high, out of the picture to the left: the clouds are lit from the left."
+  },
+  {
+   "tag": "stonehenge-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of John Constable’s cloud studies and his watercolour of Stonehenge: fresh, vigorous brushwork, real English weather, of a breezy English summer afternoon over Salisbury Plain: great heaped cumulus clouds with bright sunlit tops and grey rain-heavy bases, patches of clear blue between them, a distant shower trailing from one cloud. Looking a third of the way round to the left of the sun. The sun is high, out of the picture to the right: the clouds are lit from the right."
+  },
+  {
+   "tag": "athens-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Carl Rottmann’s luminous paintings of Greece: clear, radiant Aegean light, simple broad forms, of a clear late-afternoon sky over Attica: deep pure blue overhead, warming to a pale luminous gold toward the horizon, a few small white clouds drifting, the air very clear. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "athens-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Carl Rottmann’s luminous paintings of Greece: clear, radiant Aegean light, simple broad forms, of a clear late-afternoon sky over Attica: deep pure blue overhead, warming to a pale luminous gold toward the horizon, a few small white clouds drifting, the air very clear. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "athens-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Carl Rottmann’s luminous paintings of Greece: clear, radiant Aegean light, simple broad forms, of a clear late-afternoon sky over Attica: deep pure blue overhead, warming to a pale luminous gold toward the horizon, a few small white clouds drifting, the air very clear. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "rome-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Claude Lorrain’s Roman landscapes: a golden, glowing, serene evening light, of a golden early-evening sky over the Roman Campagna: soft gold and amber light low down, delicate pale clouds glowing warm, the upper sky a calm clear blue. Looking toward the sun. The low sun itself is in the centre of the picture, a soft bright disc a little above the horizon, the sky around it glowing. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "rome-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Claude Lorrain’s Roman landscapes: a golden, glowing, serene evening light, of a golden early-evening sky over the Roman Campagna: soft gold and amber light low down, delicate pale clouds glowing warm, the upper sky a calm clear blue. Looking a third of the way round to the right of the sun. The low sun is out of the picture to the left: the light comes from the left, the sky to the right a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "rome-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Claude Lorrain’s Roman landscapes: a golden, glowing, serene evening light, of a golden early-evening sky over the Roman Campagna: soft gold and amber light low down, delicate pale clouds glowing warm, the upper sky a calm clear blue. Looking a third of the way round to the left of the sun. The low sun is out of the picture to the right: the light comes from the right, the sky to the left a little cooler and bluer. No sun in this picture."
+  },
+  {
+   "tag": "constantinople-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Ivan Aivazovsky’s luminous paintings of the Bosporus: glowing light, translucent air, dramatic but serene, of a sunset sky over the Bosporus: the sky glowing orange and rose near the horizon, long luminous bands of cloud lit from below in gold and pink, grading to deep violet-blue overhead. Looking toward the sun. The setting sun itself is in the exact centre of the picture, a blazing disc just above the horizon, the clouds around it rimmed with fire. This is the only painting with the sun in it."
+  },
+  {
+   "tag": "constantinople-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Ivan Aivazovsky’s luminous paintings of the Bosporus: glowing light, translucent air, dramatic but serene, of a sunset sky over the Bosporus: the sky glowing orange and rose near the horizon, long luminous bands of cloud lit from below in gold and pink, grading to deep violet-blue overhead. Looking a third of the way round to the right of the sun. The setting sun is out of the picture to the left: the clouds are lit orange and pink from the left, the sky to the right deepening to violet-blue. No sun in this picture."
+  },
+  {
+   "tag": "constantinople-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Ivan Aivazovsky’s luminous paintings of the Bosporus: glowing light, translucent air, dramatic but serene, of a sunset sky over the Bosporus: the sky glowing orange and rose near the horizon, long luminous bands of cloud lit from below in gold and pink, grading to deep violet-blue overhead. Looking a third of the way round to the left of the sun. The setting sun is out of the picture to the right: the clouds are lit orange and pink from the right, the sky to the left deepening to violet-blue. No sun in this picture."
+  },
+  {
+   "tag": "jerusalem-sun",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s painting of Jerusalem from the Mount of Olives: crisp, clear, radiant Holy Land light, of a bright clear afternoon sky over the Judean hills: luminous pale blue, a few high thin clouds, warm clear light, the air dry and transparent. Looking toward the sun. The sun is high and out of the picture behind the viewer’s left shoulder: the clouds in the centre are brightly lit."
+  },
+  {
+   "tag": "jerusalem-right",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s painting of Jerusalem from the Mount of Olives: crisp, clear, radiant Holy Land light, of a bright clear afternoon sky over the Judean hills: luminous pale blue, a few high thin clouds, warm clear light, the air dry and transparent. Looking a third of the way round to the right of the sun. The sun is high, out of the picture to the left: the clouds are lit from the left."
+  },
+  {
+   "tag": "jerusalem-left",
+   "who": [],
+   "aspect": "21:9",
+   "text": "A painting in the manner of Frederic Edwin Church’s painting of Jerusalem from the Mount of Olives: crisp, clear, radiant Holy Land light, of a bright clear afternoon sky over the Judean hills: luminous pale blue, a few high thin clouds, warm clear light, the air dry and transparent. Looking a third of the way round to the left of the sun. The sun is high, out of the picture to the right: the clouds are lit from the right."
+  }
+ ]
+}

@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<!--
+   REPO: moon-racer/briefing.html
+   ==========================================================================
+   MOON RACER — the briefing room: the pilots' lounge aboard the Amenti
+   Studios airship
+   ==========================================================================
+   One deck up from the hangar. A long vaulted lounge in the airship's hull,
+   windows down the port side onto the clouds, oak underfoot. Stations:
+     ◉ MAP TABLE   a holographic globe; pick a mission and the table turns to
+                   it, the instructor briefs its parameters, and LAUNCH goes
+                   down to the hangar and out through the bay.
+     ◈ THE FLEET   a glass display case: the fleet's five as models, White above, Black below;
+                   click one for its card, and SEE HER IN THE HANGAR.
+     ▤ MANUAL      the wall screen: the Operator's Manual (manual.html) over
+                   the room, and the flight controls on a card.
+     ? INSTRUCTOR  ask anything. Game rules come from the built-in manual
+                   digest (instant, free); everything else from Ask Amenti
+                   (amenti-proxy Worker, Haiku). Each answer says which.
+     ♞ CHESS       the board: Amenti.live's Treasure Chess (game01) in a frame.
+     ★ TROPHIES    the wall at the stern end: your finished races.
+     ◌ LOUNGE      the window seats.
+     ↓ HANGAR      back down to the bay.
+     ⚙ ENGINEERING the engineering bay (engineering.html): a door for every department of Amenti.
+     ✈ COCKPIT the flight deck (cockpit.html): the pilot, the co-pilot and the flight engineer.
+   Move: click a station (menu, or the thing itself), ← → the next station,
+   1–8 a station, drag to look about. V voice, G glow, Esc closes overlays.
+   Later: on foot / hover scooter along the aisle, and the cockpit forward.
+   ==========================================================================
+-->
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon Racer — The Briefing Room</title>
+<style>
+:root{--ink:#f2efe6;--dim:#9fb3c2;--gold:#d4af50;--brass:#ffd070;--oak:#2a1d12;--cyan:#7fe6ff}
+html,body{margin:0;height:100%;overflow:hidden;background:#0b0d10;color:var(--ink);font:12px ui-monospace,Menlo,monospace;letter-spacing:.14em}
+canvas#gl{position:fixed;inset:0;display:block;cursor:grab}
+canvas#gl.hot{cursor:pointer}
+#top{position:fixed;left:20px;top:16px;z-index:3;background:rgba(11,13,16,.5);padding:6px 10px}
+#top a{color:var(--gold);text-decoration:none;font-size:15px;letter-spacing:.32em}
+#top .b{color:var(--dim);font-size:10px;margin-top:4px;letter-spacing:.24em}
+#rooms{position:fixed;right:20px;top:16px;z-index:3;display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:calc(100vw - 430px)}
+#rooms button{padding:6px 7px;letter-spacing:.08em;font-size:11px}
+button{background:rgba(11,13,16,.6);color:var(--ink);border:1px solid rgba(212,175,80,.35);font:inherit;letter-spacing:.16em;padding:7px 10px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+button.on{color:#0b0d10;background:var(--brass);border-color:var(--brass)}
+button.primary{color:#1c140b;background:var(--gold);border-color:var(--gold)}
+#panel{position:fixed;right:20px;top:64px;bottom:20px;z-index:3;width:min(400px,calc(100vw - 40px));display:none;flex-direction:column;background:rgba(20,16,12,.86);border:1px solid rgba(212,175,80,.45);padding:14px 16px;box-sizing:border-box}
+#panel.on{display:flex}
+#panel h1{margin:0;font-size:17px;letter-spacing:.24em;color:var(--brass);font-weight:600}
+#panel h2{margin:4px 0 10px;font-size:10px;letter-spacing:.26em;color:var(--dim);font-weight:400}
+#panel .body{flex:1;overflow:auto;min-height:0}
+#panel p{margin:0 0 10px;letter-spacing:.04em;line-height:1.6;font-size:12px}
+#panel .list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+#panel .list button{text-align:left;white-space:normal;line-height:1.5}
+#panel .list button small{display:block;font-size:10px;letter-spacing:.1em;color:var(--dim)}
+#panel .list button.on small{color:#2a1d12}
+#panel .row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+#panel h3{margin:14px 0 6px;font-size:10px;letter-spacing:.26em;color:var(--gold);font-weight:400}
+#panel .shot{width:100%;border:1px solid rgba(212,175,80,.3);display:block;margin:0 0 10px}
+#panel table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:11px;letter-spacing:.06em}
+#panel td{padding:5px 4px;border-bottom:1px solid rgba(212,175,80,.18);vertical-align:top;line-height:1.45}
+#panel td:first-child{color:var(--gold);letter-spacing:.18em;font-size:10px;white-space:nowrap;padding-right:10px}
+#chat{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.q{align-self:flex-end;max-width:85%;background:rgba(212,175,80,.14);border:1px solid rgba(212,175,80,.3);padding:7px 9px;letter-spacing:.04em;line-height:1.5}
+.a{max-width:92%;background:rgba(127,230,255,.07);border:1px solid rgba(127,230,255,.22);padding:7px 9px;letter-spacing:.04em;line-height:1.6;white-space:pre-wrap}
+.a .tag{display:block;font-size:9px;letter-spacing:.26em;margin-bottom:4px;color:var(--cyan)}
+.a .tag.kb{color:var(--gold)}
+.a .alt{display:block;margin-top:8px;font-size:10px;padding:4px 7px}
+#askRow{display:flex;gap:6px;margin-top:6px}
+#askIn{flex:1;min-width:0;background:rgba(0,0,0,.4);color:var(--ink);border:1px solid rgba(212,175,80,.4);font:inherit;letter-spacing:.06em;padding:8px}
+.keys td:first-child{color:var(--brass)!important}
+#hint{position:fixed;left:20px;bottom:20px;z-index:3;color:var(--ink);background:rgba(11,13,16,.5);padding:6px 10px;font-size:10px;letter-spacing:.18em;line-height:1.6}
+#say{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:4;max-width:min(560px,calc(100vw - 480px));background:rgba(11,13,16,.72);border:1px solid rgba(127,230,255,.3);padding:8px 12px;color:var(--ink);letter-spacing:.06em;line-height:1.5;display:none}
+#over{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:rgba(3,5,8,.86)}
+#over.on{display:flex}
+#over .bar{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;font-size:10.5px;letter-spacing:.24em;color:var(--brass)}
+#over iframe{flex:1;width:min(1100px,100%);margin:0 auto 16px;border:1px solid rgba(232,223,200,.2);background:#070b10}
+#over.wide iframe{width:calc(100% - 32px)}
+#nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:20px}
+@media (max-width:760px){#rooms{top:64px;left:20px;right:20px;max-width:none;justify-content:flex-start}#panel{top:auto;height:52vh}#hint,#say{display:none}}
+</style>
+<script src="tour.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<div id="top"><a href="index.html">MOON RACER</a><div class="b">THE BRIEFING ROOM · AMENTI STUDIOS AIRSHIP</div></div>
+<div id="rooms"></div>
+<div id="panel"><h1 id="pTitle"></h1><h2 id="pSub"></h2><div class="body" id="pBody"></div></div>
+<div id="say"></div>
+<div id="hint">CLICK A STATION · ← → NEXT · 1–8 STATION · DRAG TO LOOK<br>V VOICE · G GLOW · ESC CLOSE</div>
+<div id="over"><div class="bar"><span id="overTitle"></span><button type="button" id="overClose" class="primary">CLOSE · ESC</button></div><iframe id="overFrame" title="overlay" allow="autoplay; fullscreen"></iframe></div>
+<div id="nogl"><h1 style="font-weight:400;letter-spacing:.3em">MOON RACER</h1><p>The briefing room needs WebGL, which this browser has turned off.</p><p><a href="hangar.html" style="color:#d4af50">THE HANGAR</a> · <a href="manual.html" style="color:#d4af50">THE MANUAL</a> · <a href="start.html" style="color:#d4af50">THE GIZA RACE</a></p></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+/* ==== the renderer. Same set-up as the hangar: ACES, sRGB, a room environment for the brass to catch, bloom on G. */
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: true, canvas: Object.assign(document.createElement('canvas'), { id: 'gl' }) }); }
+catch (e) { document.getElementById('nogl').style.display = 'flex'; throw e; }
+document.body.appendChild(renderer.domElement);
+renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0d10);
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.05, 3000);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.55, 0.5, 0.9); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+let glowOn = (() => { try { return localStorage.getItem('moonracer.glow') !== 'off'; } catch (e) { return true; } })();
+
+/* Images: beside the page first, then the live site (so the preview pane works). */
+const LIVE = 'https://ianingram.github.io/moon-racer/';
+function loadTex(file, cb) {
+  const L = new THREE.TextureLoader(); L.setCrossOrigin('anonymous');
+  L.load(file, t => { t.colorSpace = THREE.SRGBColorSpace; cb(t); }, undefined,
+    () => L.load(LIVE + file, t => { t.colorSpace = THREE.SRGBColorSpace; cb(t); }, undefined, () => console.log('[moon-racer] could not load ' + file)));
+}
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
+
+/* ==== the room: a slice of the airship's hull, seen from inside.
+   The cross-section is an ellipse (half-width RZ, rise RY over a centre YC below the floor), cut by the floor; the
+   lounge runs ROOM_L along x. The port side (−z) is glazed from the sill to WIN_TOP: windows onto the clouds. Ribs
+   every RIB along the length are the hull's frames and the windows' mullions. Units are metres. */
+const RZ = 8.9, RY = 5.4, YC = -1.2, ROOM_L = 30, RIB = 3;
+const PHI_FLOOR = Math.acos(-YC / RY);                     // where the ellipse meets the floor (≈ 77°)
+const WIN_SILL = -1.26, WIN_TOP = -0.66;                    // the window's arc on the port side, in φ (radians)
+const prof = phi => new THREE.Vector2(RZ * Math.sin(phi), YC + RY * Math.cos(phi));   // (z, y) for φ (0 = the crown)
+function hullStrip(phi0, phi1, mat, segs = 24) {
+  const pos = [], uv = [], idx = [], NX = 30;
+  for (let i = 0; i <= segs; i++) { const p = prof(phi0 + (phi1 - phi0) * i / segs);
+    for (let j = 0; j <= NX; j++) { pos.push(-ROOM_L / 2 + ROOM_L * j / NX, p.y, p.x); uv.push(j / NX * 10, i / segs * 3); } }
+  for (let i = 0; i < segs; i++) for (let j = 0; j < NX; j++) { const a = i * (NX + 1) + j, b = a + NX + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat); m.material.side = THREE.DoubleSide; return m;
+}
+const room = new THREE.Group(); scene.add(room);
+/* ---- materials: cream quilted panels above, oak below, brass and steel for the frames */
+const panelTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#d9cfb8'; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(90,70,40,.35)'; x.lineWidth = 3; x.strokeRect(6, 6, w - 12, h - 12);
+  x.strokeStyle = 'rgba(255,255,255,.35)'; x.lineWidth = 1; x.strokeRect(10, 10, w - 20, h - 20); });
+panelTex.wrapS = panelTex.wrapT = THREE.RepeatWrapping;
+const oakTex = canvasTex(512, 512, (x, w, h) => {
+  for (let r = 0; r < 8; r++) { const y = r * h / 8, off = (r * 157) % w;
+    for (let k = -2; k < 2; k++) { const x0 = off + k * w / 2; const l = 34 + ((r * 7 + k * 13) % 9);
+      x.fillStyle = `rgb(${l + 40},${l + 18},${l - 4})`; x.fillRect(x0, y, w / 2 - 2, h / 8 - 2); }
+    for (let i = 0; i < 26; i++) { x.strokeStyle = `rgba(20,10,4,${.08 + (i % 5) * .03})`; x.beginPath();
+      const yy = y + 2 + (i * 37 % (h / 8 - 4)); x.moveTo(0, yy); x.bezierCurveTo(w * .3, yy + 2, w * .6, yy - 2, w, yy + 1); x.stroke(); } } });
+oakTex.wrapS = oakTex.wrapT = THREE.RepeatWrapping; oakTex.repeat.set(5, 3);
+const M = {
+  panel: new THREE.MeshStandardMaterial({ map: panelTex, roughness: .8 }),
+  oakWall: new THREE.MeshStandardMaterial({ color: 0x5a3a20, roughness: .45, metalness: .05 }),
+  floor: new THREE.MeshStandardMaterial({ map: oakTex, roughness: .42, metalness: .05 }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xc9a24a, roughness: .28, metalness: .95 }),
+  steel: new THREE.MeshStandardMaterial({ color: 0x3a4048, roughness: .4, metalness: .8 }),
+  leather: new THREE.MeshStandardMaterial({ color: 0x4a1f17, roughness: .55 }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x15181c, roughness: .5, metalness: .3 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xbfd8e8, roughness: .05, metalness: 0, transmission: 0, transparent: true, opacity: .12, depthWrite: false }),
+};
+M.floor.envMapIntensity = .3; M.panel.envMapIntensity = .5; M.oakWall.envMapIntensity = .6;      // the room's light, not the studio's, on the big surfaces
+/* ---- the hull: oak wainscot to waist height, cream panels to the crown, glass on the port side */
+const WAIST = Math.acos((1.05 - YC) / RY);                  // φ where the hull stands 1.05 m above the floor
+room.add(hullStrip(-WIN_TOP, WAIST, M.panel.clone(), 30));                       // crown and starboard upper
+room.add(hullStrip(WAIST, PHI_FLOOR, M.oakWall, 6));                              // starboard wainscot
+room.add(hullStrip(WIN_TOP, -WIN_TOP, M.panel, 14));                               // over the windows
+room.add(hullStrip(-PHI_FLOOR, WIN_SILL, M.oakWall, 4));                           // the sill
+room.add(hullStrip(WIN_SILL, WIN_TOP, M.glass, 8));                                // the glazing
+/* ---- the floor, and a runner down the aisle */
+const floorW = 2 * RZ * Math.sin(PHI_FLOOR);
+{ const f = new THREE.Mesh(new THREE.PlaneGeometry(ROOM_L, floorW), M.floor); f.rotation.x = -Math.PI / 2; room.add(f);
+  const runTex = canvasTex(64, 512, (x, w, h) => { x.fillStyle = '#4a1414'; x.fillRect(0, 0, w, h); x.strokeStyle = '#d4af50'; x.lineWidth = 3; x.strokeRect(5, -4, w - 10, h + 8);
+    x.lineWidth = 1; x.strokeRect(10, -4, w - 20, h + 8); for (let y = 16; y < h; y += 32) { x.beginPath(); x.moveTo(w / 2, y - 8); x.lineTo(w / 2 + 8, y); x.lineTo(w / 2, y + 8); x.lineTo(w / 2 - 8, y); x.closePath(); x.stroke(); } });
+  runTex.wrapT = THREE.RepeatWrapping; runTex.repeat.set(1, 6); runTex.rotation = Math.PI / 2; runTex.center.set(.5, .5);
+  const r = new THREE.Mesh(new THREE.PlaneGeometry(ROOM_L - 2, 1.5), new THREE.MeshStandardMaterial({ map: runTex, roughness: .9 })); r.rotation.x = -Math.PI / 2; r.position.y = .005; room.add(r); }
+/* ---- the ribs: a brass-capped steel frame every RIB metres, following the hull; across the glass they are mullions */
+{ const pts = []; for (let i = 0; i <= 40; i++) { const p = prof(-PHI_FLOOR + 2 * PHI_FLOOR * i / 40); pts.push(new THREE.Vector3(0, p.y, p.x * .985)); }
+  const curve = new THREE.CatmullRomCurve3(pts); const rg = new THREE.TubeGeometry(curve, 80, .07, 6, false);
+  for (let x = -ROOM_L / 2 + RIB / 2; x < ROOM_L / 2; x += RIB) { const r = new THREE.Mesh(rg, M.steel); r.position.x = x; room.add(r); }
+  /* a brass rail along the sill and along the window head */
+  for (const phi of [WIN_SILL, WIN_TOP]) { const p = prof(phi); const rail = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, ROOM_L, 8), M.brass);
+    rail.rotation.z = Math.PI / 2; rail.position.set(0, p.y, p.x * .98); room.add(rail); }
+  /* strip lights down the crown, warm, glowing */
+  const strip = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.15, .95, .7), toneMapped: false });
+  for (const z of [-1.4, 1.4]) { const p = prof(Math.asin(z / RZ)); const s = new THREE.Mesh(new THREE.BoxGeometry(ROOM_L - 1, .03, .07), strip); s.position.set(0, p.y - .05, z); room.add(s); } }
+/* ---- the end walls: the cross-section filled, oak; a doorway aft (+x) down to the hangar */
+function endWall(x, door) {
+  const sh = new THREE.Shape(); const N = 40;
+  for (let i = 0; i <= N; i++) { const p = prof(-PHI_FLOOR + 2 * PHI_FLOOR * i / N); i ? sh.lineTo(p.x, p.y) : sh.moveTo(p.x, p.y); }
+  sh.closePath();
+  if (door) { const hole = new THREE.Path(); hole.moveTo(-0.9, 0); hole.lineTo(0.9, 0); hole.lineTo(0.9, 2.3); hole.absarc(0, 2.3, .9, 0, Math.PI, false); hole.lineTo(-0.9, 0); sh.holes.push(hole); }
+  const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), M.oakWall); m.rotation.y = x > 0 ? -Math.PI / 2 : Math.PI / 2; m.position.x = x; room.add(m); return m;
+}
+endWall(-ROOM_L / 2, false); endWall(ROOM_L / 2, true);
+/* the doorway: a brass arch, the stair's glow beyond, and a sign */
+const doorGroup = new THREE.Group(); doorGroup.position.set(ROOM_L / 2 - .02, 0, 0); room.add(doorGroup);
+{ const arch = new THREE.Mesh(new THREE.TorusGeometry(.92, .06, 8, 24, Math.PI), M.brass); arch.position.y = 2.3; arch.rotation.y = Math.PI / 2; doorGroup.add(arch);
+  for (const z of [-.92, .92]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(.06, .06, 2.3, 8), M.brass); p.position.set(0, 1.15, z); doorGroup.add(p); }
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 3.2), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.0, .45), toneMapped: false }));
+  glow.position.set(.8, 1.6, 0); glow.rotation.y = -Math.PI / 2; doorGroup.add(glow);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.6, .32), new THREE.MeshBasicMaterial({ map: canvasTex(512, 102, (x, w, h) => {
+    x.fillStyle = '#120d08'; x.fillRect(0, 0, w, h); x.strokeStyle = '#d4af50'; x.strokeRect(3, 3, w - 6, h - 6);
+    x.fillStyle = '#ffd070'; x.font = '600 44px Menlo,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('↓  HANGAR · THE BAY', w / 2, h / 2 + 2); }), toneMapped: false }));
+  sign.position.set(-.04, 3.55, 0); sign.rotation.y = -Math.PI / 2; doorGroup.add(sign); }
+
+/* ==== outside the windows: a painted Cape sky, far off, and the cloud decks below (same pictures as the hangar). */
+{ const sky = new THREE.Mesh(new THREE.CylinderGeometry(900, 900, 900, 48, 1, true, Math.PI * .5, Math.PI),
+    new THREE.MeshBasicMaterial({ color: 0x8aa0b8, side: THREE.BackSide, toneMapped: true }));
+  sky.position.y = 120; scene.add(sky);
+  loadTex('cape-sky-gold.jpg', t => { sky.material.map = t; sky.material.color.set(0xffffff); sky.material.needsUpdate = true; });
+  const below = new THREE.Mesh(new THREE.PlaneGeometry(2600, 2600), new THREE.MeshBasicMaterial({ color: 0x334455 }));
+  below.rotation.x = -Math.PI / 2; below.position.y = -320; scene.add(below);
+  loadTex('hangar-earth.jpg', t => { below.material.map = t; below.material.color.set(0xb8c4cc); below.material.needsUpdate = true; }); }
+
+/* ==== the light: warm lamps in the room, daylight through the glass */
+scene.add(new THREE.HemisphereLight(0xfff1dc, 0x2a1d12, .55));
+{ const sun = new THREE.DirectionalLight(0xffe2b8, 1.4); sun.position.set(-6, 9, -14); scene.add(sun);
+  for (const [x, z] of [[-9, 2], [0, 0], [8, 2], [-12, 0]]) { const l = new THREE.PointLight(0xffc98a, 9, 12, 1.6); l.position.set(x, 3.4, z); scene.add(l); } }
+
+/* ==== hit-boxes: each station registers what can be clicked to walk to it */
+const HIT = [];
+function hittable(obj, station) { obj.traverse(o => { if (o.isMesh) { o.userData.station = station; HIT.push(o); } }); }
+
+/* ==== ◉ the map table: a round brass-rimmed table under a holographic globe. The globe is the Blue Marble turned to
+   light — land in gold, sea a faint cyan wash, a graticule every 15°, a cyan rim — with the missions marked: the
+   lane from Giza to Hells Canyon in gold, the Cape Ring as a small loop. */
+const TABLE = new THREE.Vector3(0, 0, 0), GLOBE_R = .78, GLOBE_Y = 2.05;
+const mapTable = new THREE.Group(); mapTable.position.copy(TABLE); room.add(mapTable);
+{ const top = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, .08, 48), M.oakWall); top.position.y = .95; mapTable.add(top);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.6, .05, 8, 64), M.brass); rim.rotation.x = Math.PI / 2; rim.position.y = .99; mapTable.add(rim);
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(.35, .6, .92, 24), M.dark); ped.position.y = .46; mapTable.add(ped);
+  const lens = new THREE.Mesh(new THREE.CylinderGeometry(.5, .55, .06, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(.4, 1.6, 2.0), toneMapped: false }));
+  lens.position.y = 1.02; mapTable.add(lens);
+  const cone = new THREE.Mesh(new THREE.CylinderGeometry(GLOBE_R * .9, .5, GLOBE_Y - GLOBE_R - 1.02, 32, 1, true),
+    new THREE.MeshBasicMaterial({ color: new THREE.Color(.2, .7, 1), transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+  cone.position.y = 1.02 + (GLOBE_Y - GLOBE_R - 1.02) / 2; mapTable.add(cone);
+  hittable(mapTable, 'map'); }
+const globe = new THREE.Group(); globe.position.y = GLOBE_Y; mapTable.add(globe);
+const holoMat = new THREE.ShaderMaterial({
+  uniforms: { map: { value: null }, has: { value: 0 }, t: { value: 0 } },
+  transparent: true, depthWrite: false, toneMapped: false,
+  vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+    void main(){ vUv = uv; vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`,
+  fragmentShader: `uniform sampler2D map; uniform float has; uniform float t; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
+    void main(){
+      vec3 c = has > .5 ? texture2D(map, vUv).rgb : vec3(0.);
+      float land = has > .5 ? smoothstep(.06, .18, max(c.r, c.g) - c.b * .6) : 0.;
+      float lon = abs(fract(vUv.x * 24.) - .5), lat = abs(fract(vUv.y * 12.) - .5);
+      float grid = smoothstep(.47, .5, lon) + smoothstep(.465, .5, lat);
+      float rim = pow(1. - max(dot(vN, vV), 0.), 2.5);
+      float scan = .85 + .15 * sin(gl_FragCoord.y * 1.4 + t * 6.);
+      vec3 col = vec3(1.35, 1.0, .45) * land * (.6 + .5 * max(c.r, c.g))
+               + vec3(.02, .09, .14) * (1. - land)
+               + vec3(.25, .8, 1.) * grid * .45
+               + vec3(.3, .9, 1.3) * rim * 1.1;
+      float a = clamp(.62 + .35 * land + rim + grid * .2, 0., 1.);       // a glass of dark sea, the land lit in gold
+      gl_FragColor = vec4(col * scan, a);
+    }` });
+const globeMesh = new THREE.Mesh(new THREE.SphereGeometry(GLOBE_R, 64, 40), holoMat); globe.add(globeMesh);
+loadTex('earth-bluemarble.jpg', t => { holoMat.uniforms.map.value = t; holoMat.uniforms.has.value = 1; });
+/* a point on the globe for (lat, lon), matching three's sphere UVs: lon 0 at +x, 90°E at −z */
+function onGlobe(lat, lon, r = GLOBE_R) { const p = lat * Math.PI / 180, l = lon * Math.PI / 180;
+  return new THREE.Vector3(r * Math.cos(p) * Math.cos(l), r * Math.sin(p), -r * Math.cos(p) * Math.sin(l)); }
+function textSprite(text, color = '#ffd070', h = .085, depth = false) {
+  const cw = Math.max(512, Math.ceil(text.length * 30 + 60));
+  const tex = canvasTex(cw, 96, (x, w, hh) => { x.font = '600 46px Menlo,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = 'rgba(8,10,14,.55)'; const tw = x.measureText(text).width + 30; x.fillRect((w - tw) / 2, 14, tw, hh - 28); x.fillStyle = color; x.fillText(text, w / 2, hh / 2 + 2); });
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: depth, toneMapped: false })); s.scale.set(h * cw / 96, h, 1); s.renderOrder = 5; return s;
+}
+const SITES = {
+  giza:  { name: 'GIZA', lat: 29.979, lon: 31.134 },
+  hells: { name: 'HELLS CANYON', lat: 45.244, lon: -116.700 },
+  cape:  { name: 'THE CAPE', lat: 28.50, lon: -80.45 },
+};
+const MARK = {};
+for (const [id, s] of Object.entries(SITES)) {
+  const g = new THREE.Group(); const p = onGlobe(s.lat, s.lon);
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(.018, 12, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.9, .9), toneMapped: false })); dot.position.copy(p); g.add(dot);
+  const spike = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .14, 6), dot.material); spike.position.copy(p.clone().multiplyScalar(1 + .07 / GLOBE_R));
+  spike.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), p.clone().normalize()); g.add(spike);
+  const lab = textSprite(s.name); lab.position.copy(p.clone().multiplyScalar(1 + .2 / GLOBE_R)); g.add(lab);
+  globe.add(g); MARK[id] = { g, dot, lab, p };
+}
+/* the lane, Giza → Hells Canyon: the great circle, lifted (2,000 km on a 6,371 km Earth) */
+function greatCircle(a, b, lift, n = 96) {
+  const A = onGlobe(a.lat, a.lon, 1).normalize(), B = onGlobe(b.lat, b.lon, 1).normalize(), w = Math.acos(A.dot(B)), pts = [];
+  for (let i = 0; i <= n; i++) { const f = i / n, s = Math.sin(w), k1 = Math.sin((1 - f) * w) / s, k2 = Math.sin(f * w) / s;
+    const up = Math.sin(f * Math.PI); pts.push(A.clone().multiplyScalar(k1).add(B.clone().multiplyScalar(k2)).normalize().multiplyScalar(GLOBE_R * (1 + lift * Math.min(1, up * 4)))); }
+  return pts;
+}
+const laneLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(greatCircle(SITES.giza, SITES.hells, 2000 / 6371)),
+  new THREE.LineBasicMaterial({ color: new THREE.Color(2.2, 1.7, .6), toneMapped: false, transparent: true, opacity: .9 }));
+globe.add(laneLine);
+/* the Cape Ring (from cape.html's RING), drawn just off the surface */
+const RING = [[28.50, -80.45], [28.405, -80.585], [27.861, -80.446], [27.472, -80.288], [27.245, -80.830], [26.93, -80.80], [26.945, -80.068],
+  [26.70, -78.985], [26.51, -78.70], [27.262, -78.400], [27.95, -79.50], [28.50, -80.45]];
+const ringLine = new THREE.Line(new THREE.BufferGeometry().setFromPoints(RING.map(([a, o]) => onGlobe(a, o, GLOBE_R * 1.012))),
+  new THREE.LineBasicMaterial({ color: new THREE.Color(.5, 1.8, 2.4), toneMapped: false }));
+globe.add(ringLine);
+/* the test-flight box over the Cape: a small cyan ring */
+const flightRing = new THREE.Mesh(new THREE.TorusGeometry(.03, .003, 6, 32), new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 1.8, 2.4), toneMapped: false }));
+flightRing.position.copy(onGlobe(28.5, -80.45, GLOBE_R * 1.01)); flightRing.lookAt(flightRing.position.clone().multiplyScalar(2)); globe.add(flightRing);
+
+/* ==== ▤ the manual screen: a framed screen standing against the starboard side (free-standing on brass legs,
+   since the hull curves in too sharply at head height to hang it flat), showing the manual's contents */
+const SCREEN = new THREE.Vector3(-4.5, 1.75, 5.0);
+const manualScreen = new THREE.Group(); manualScreen.position.copy(SCREEN); manualScreen.rotation.y = Math.PI; room.add(manualScreen);
+let screenT = 0;
+const screenTex = canvasTex(1024, 576, () => {});
+function drawScreen() {
+  const c = screenTex.image, x = c.getContext('2d'), w = c.width, h = c.height;
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0a1420'); g.addColorStop(1, '#05080d'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.strokeStyle = 'rgba(212,175,80,.6)'; x.lineWidth = 2; x.strokeRect(16, 16, w - 32, h - 32);
+  x.fillStyle = '#d4af50'; x.font = '600 40px Menlo,monospace'; x.fillText('MOON RACER · OPERATOR’S MANUAL', 48, 84);
+  x.fillStyle = '#9fb3c2'; x.font = '22px Menlo,monospace'; x.fillText('THE VORTEX ENGINES · FLIGHT CONTROLS · NAVIGATION', 48, 124);
+  const items = ['THE RACE', 'CONTROLS', 'ENGINES AND FUEL', 'HEAT AND THE SETTLE TICK', 'THE VORTEX · COLD CORE · ICE', 'THE STARDUST ENGINE', 'NAVIGATION · LANES · RUNS', 'LANDING', 'THE COPILOT'];
+  x.font = '26px Menlo,monospace';
+  items.forEach((s, i) => { const y = 186 + i * 38, hot = Math.floor(screenT / 1.6) % items.length === i;
+    x.fillStyle = hot ? '#ffd070' : '#f2efe6'; x.fillText((hot ? '▸ ' : '  ') + String(i + 1).padStart(2, '0') + '  ' + s, 64, y); });
+  x.fillStyle = '#7fe6ff'; x.font = '22px Menlo,monospace'; x.fillText('CLICK TO OPEN', w - 260, h - 40);
+  screenTex.needsUpdate = true;
+}
+drawScreen();
+{ const frame = new THREE.Mesh(new THREE.BoxGeometry(3.75, 2.2, .1), M.brass); frame.position.z = -.06; manualScreen.add(frame);
+  for (const x of [-1.5, 1.5]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(.04, .06, 1.75, 8), M.brass); leg.position.set(x, -.875, -.1); manualScreen.add(leg); }
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(3.55, 2.0), new THREE.MeshBasicMaterial({ map: screenTex, toneMapped: false, color: new THREE.Color(1.15, 1.15, 1.15) }));
+  manualScreen.add(scr); hittable(manualScreen, 'manual'); }
+
+/* ==== ? the instructor's station: a brass lectern, and above it the instructor — a forward probe like the
+   pathfinder, a slow-turning orb in a cyan ring. It is who answers. */
+const INSTR = new THREE.Vector3(7, 0, 5.2);
+const instructor = new THREE.Group(); instructor.position.copy(INSTR); room.add(instructor);
+const orb = new THREE.Group(); orb.position.y = 1.75; instructor.add(orb);
+{ const lect = new THREE.Mesh(new THREE.CylinderGeometry(.25, .4, 1.05, 16), M.oakWall); lect.position.y = .52; instructor.add(lect);
+  const deskTop = new THREE.Mesh(new THREE.BoxGeometry(.9, .05, .55), M.brass); deskTop.position.set(0, 1.08, 0); deskTop.rotation.x = -.25; instructor.add(deskTop);
+  const core = new THREE.Mesh(new THREE.SphereGeometry(.16, 24, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(.6, 2.2, 2.8), toneMapped: false })); orb.add(core);
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(.24, 24, 16), new THREE.MeshStandardMaterial({ color: 0x222830, metalness: .9, roughness: .25, transparent: true, opacity: .35 })); orb.add(shell);
+  for (let i = 0; i < 2; i++) { const r = new THREE.Mesh(new THREE.TorusGeometry(.36 + i * .08, .008, 6, 48), new THREE.MeshBasicMaterial({ color: new THREE.Color(.5, 1.8, 2.4), toneMapped: false }));
+    r.rotation.x = Math.PI / 2 + i * .5; orb.add(r); }
+  const lab = textSprite('THE INSTRUCTOR', '#7fe6ff', .11, true); lab.position.y = 2.35; instructor.add(lab);
+  hittable(instructor, 'instructor'); }
+
+/* ==== ♞ the chess table: by the windows, a small table with the board set and two leather chairs */
+const CHESS = new THREE.Vector3(7, 0, -5.4);
+const chess = new THREE.Group(); chess.position.copy(CHESS); room.add(chess);
+{ const t = new THREE.Mesh(new THREE.CylinderGeometry(.55, .55, .05, 32), M.oakWall); t.position.y = .74; chess.add(t);
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(.06, .25, .72, 12), M.brass); leg.position.y = .36; chess.add(leg);
+  const board = new THREE.Mesh(new THREE.PlaneGeometry(.64, .64), new THREE.MeshStandardMaterial({ roughness: .3, map: canvasTex(256, 256, (x, w) => {
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? '#2a1d12' : '#e8dcc0'; x.fillRect(i * w / 8, j * w / 8, w / 8, w / 8); } }) }));
+  board.rotation.x = -Math.PI / 2; board.position.y = .772; chess.add(board);
+  const pearl = new THREE.MeshStandardMaterial({ color: 0xf1ead8, roughness: .25, metalness: .1 }), oak = new THREE.MeshStandardMaterial({ color: 0x3a2414, roughness: .3, metalness: .1 });
+  const piece = (hgt, mat) => { const pts = [[0, 0], [.03, 0], [.03, .008], [.018, .02], [.012, hgt * .7], [.02, hgt * .78], [.01, hgt * .85], [.016, hgt], [0, hgt + .01]].map(([a, b]) => new THREE.Vector2(a, b));
+    return new THREE.Mesh(new THREE.LatheGeometry(pts, 14), mat); };
+  const sq = .08, back = [.07, .06, .065, .09, .1, .065, .06, .07];
+  for (let i = 0; i < 8; i++) for (const [row, mat, h] of [[0, pearl, back[i]], [1, pearl, .045], [6, oak, .045], [7, oak, back[i]]]) {
+    const p = piece(h, mat); p.position.set(-.28 + i * sq, .772, -.28 + row * sq); chess.add(p); }
+  for (const z of [-.95, .95]) { const ch = new THREE.Group(); ch.position.z = z; ch.rotation.y = z > 0 ? Math.PI : 0;
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(.7, .18, .65), M.leather); seat.position.y = .42; ch.add(seat);
+    const bk = new THREE.Mesh(new THREE.BoxGeometry(.7, .75, .14), M.leather); bk.position.set(0, .8, -.3); ch.add(bk);
+    for (const s of [-.38, .38]) { const arm = new THREE.Mesh(new THREE.BoxGeometry(.1, .3, .62), M.leather); arm.position.set(s, .6, 0); ch.add(arm); }
+    chess.add(ch); }
+  const lab = textSprite('THE BOARD · AMENTI.LIVE', '#ffd070', .1, true); lab.position.y = 1.55; chess.add(lab);
+  hittable(chess, 'chess'); }
+
+/* ==== ★ the trophy wall: the forward end wall, shelves of gold cups, a plaque with your races */
+const TROPHY = new THREE.Vector3(-ROOM_L / 2 + .05, 0, 0);
+const trophies = new THREE.Group(); trophies.position.copy(TROPHY); trophies.rotation.y = Math.PI / 2; room.add(trophies);
+const plaqueTex = canvasTex(768, 384, () => {});
+{ const goldM = new THREE.MeshStandardMaterial({ color: 0xd4af50, metalness: 1, roughness: .2 });
+  for (const y of [1.0, 1.8, 2.6]) { for (const sx of [-2.25, 2.25]) { const sh = new THREE.Mesh(new THREE.BoxGeometry(1.5, .05, .35), M.oakWall); sh.position.set(sx, y, .18); trophies.add(sh); }
+    for (const x of [-2.6, -1.9, 1.9, 2.6]) { const pts = [[0, 0], [.09, 0], [.09, .02], [.03, .04], [.025, .12], [.1, .16], [.12, .3], [.11, .31], [0, .2]].map(([a, b]) => new THREE.Vector2(a, b));
+      const cup = new THREE.Mesh(new THREE.LatheGeometry(pts, 18), goldM); cup.position.set(x, y + .025, .2); cup.scale.setScalar(.8 + ((x * 10 + y * 3) % 3) * .15); trophies.add(cup); } }
+  const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshBasicMaterial({ map: plaqueTex, toneMapped: false })); plaque.position.set(0, 1.85, .03); trophies.add(plaque);
+  const fr = new THREE.Mesh(new THREE.BoxGeometry(2.75, 1.45, .04), M.brass); fr.position.set(0, 1.85, .005); trophies.add(fr);
+  hittable(trophies, 'trophies'); }
+
+/* ==== ◌ the lounge: two leather settees facing the windows, a low table between */
+const LOUNGE = new THREE.Vector3(-7, 0, -4.2);
+const lounge = new THREE.Group(); lounge.position.copy(LOUNGE); room.add(lounge);
+{ for (const x of [-1.6, 1.6]) { const s = new THREE.Group(); s.position.x = x; s.rotation.y = x < 0 ? .35 : -.35;
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(2.0, .3, .8), M.leather); seat.position.y = .38; s.add(seat);
+    const bk = new THREE.Mesh(new THREE.BoxGeometry(2.0, .6, .18), M.leather); bk.position.set(0, .78, .38); s.add(bk);
+    lounge.add(s); }
+  const tbl = new THREE.Mesh(new THREE.BoxGeometry(1.2, .06, .6), M.brass); tbl.position.set(0, .42, -.4); lounge.add(tbl);
+  hittable(lounge, 'lounge'); }
+hittable(doorGroup, 'hangar');
+/* the fire pole, by the stair door on the starboard side, down to the engineering deck and the hangar bay */
+{ const pz = 3.1, top = YC + RY * Math.sqrt(1 - (pz / RZ) ** 2); hittable(firePole(room, ROOM_L / 2 - 2.4, pz, 0, top, M.brass, false), 'pole'); }
+/* ==== FRUTON, THE SHIP'S SPARKLING FRUIT DRINK (2 Dec 2026): its soda machines, one copy in each page that has them
+   (drum, hangar, engine-shop, briefing, cockpit). Keep the copies the same.
+   FRUTON.machine(kind)  a machine 1.05 m wide, 2.0 m high, 0.82 m deep; its back on the wall at the group's origin,
+                         its face to +z. kind: orange, kiwi, melon, mango, blackberry, cucumber-lemonade. The big lit
+                         picture is the painting studio/fruton-<kind>.jpg with the name and ALL NATURAL over it (a
+                         canvas glass of it until the painting loads); the selection column; the can tray; a pool of
+                         its colour on the deck.
+   FRUTON.bin()          a chrome bin for the empties, standing on the origin.                                      */
+const FRUTON = (() => {
+  const BASE = 'https://ianingram.github.io/moon-racer/';
+  const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+  /* shell, ink (the lettering's outline and the head), tag, sunburst, drink, fruit (skin, flesh), name gradient, straw, the light on the deck */
+  const K = {
+    orange:              { shell: 0xe0621c, ink: '#6b2200', tag: 'SPARKLING ORANGE',     sun: ['#fff1b8', '#ffa22e', '#c2410c'], liq: ['#ffd66b', '#ff9a1a', '#e05a00'], fruit: ['#ff9a1f', '#ffd27a'], name: ['#ffe27a', '#ff8a00'], straw: '#e8332a', pool: 0xffa040, col: '#ff9a1a', label: 'ORANGE' },
+    kiwi:                { shell: 0x3f8a2a, ink: '#1f4a12', tag: 'SPARKLING KIWI',       sun: ['#f3ffb8', '#8fd14f', '#2f6e1e'], liq: ['#e8fb8a', '#7cc63a', '#4b8f22'], fruit: ['#7e5a2c', '#9fd23e'], name: ['#dfff7a', '#5fae2a'], straw: '#3f8f2a', pool: 0x9cff6a, col: '#7cc63a', label: 'KIWI' },
+    melon:               { shell: 0x5fae84, ink: '#174a32', tag: 'SPARKLING MELON',      sun: ['#f2fff0', '#a6e6b6', '#3a8f64'], liq: ['#eaffd6', '#b6ea98', '#78bc6c'], fruit: ['#c9e58c', '#ffb36a'], name: ['#e8ffd0', '#45a874'], straw: '#ff8a50', pool: 0xa8ffc8, col: '#b6ea98', label: 'MELON' },
+    mango:               { shell: 0xf0a020, ink: '#7a3a00', tag: 'SPARKLING MANGO',      sun: ['#fff6c0', '#ffc22e', '#e0700c'], liq: ['#ffe07a', '#ffb020', '#e87a00'], fruit: ['#ffb52e', '#ffd04a'], name: ['#fff07a', '#ff9a00'], straw: '#e8332a', pool: 0xffc040, col: '#ffc22e', label: 'MANGO' },
+    blackberry:          { shell: 0x4a1a5c, ink: '#2a0a35', tag: 'SPARKLING BLACKBERRY', sun: ['#f0dcff', '#9a5ac8', '#3a0f55'], liq: ['#c84a8e', '#6a1a5a', '#2a0830'], fruit: ['#2a0c34', '#8a1a4a'], name: ['#f4d2ff', '#8a3ab8'], straw: '#8a2aa8', pool: 0xc070ff, col: '#9a2a7a', label: 'BLACKBERRY' },
+    'cucumber-lemonade': { shell: 0xb6d24a, ink: '#38560e', tag: 'CUCUMBER LEMONADE',    sun: ['#fffbd2', '#e6f07a', '#5aa040'], liq: ['#fbffd6', '#e8f59a', '#bcd870'], fruit: ['#ffe23a', '#5a9a34'], name: ['#fff7a0', '#7ab83a'], straw: '#ffcf2a', pool: 0xe8ff80, col: '#dff07a', label: 'CUCUMBER\nLEMONADE' } };
+  const KINDS = Object.keys(K);
+  /* fit text to a width */
+  const fit = (x, t, max, px, font) => { let s = px; do { x.font = font.replace('#', s); s -= 1; } while (x.measureText(t).width > max && s > 10); };
+  /* the lettering over the picture: the name in fat round letters, the flavour, an ALL NATURAL seal and line */
+  function over(x, w, h, k) {
+    x.save(); x.translate(w / 2, 150); x.rotate(-.06); x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'italic 900 170px "Arial Rounded MT Bold", "Arial Black", Helvetica, sans-serif'; x.lineJoin = 'round';
+    x.lineWidth = 26; x.strokeStyle = k.ink; x.strokeText('Fruton', 0, 0); x.lineWidth = 10; x.strokeStyle = '#ffffff'; x.strokeText('Fruton', 0, 0);
+    const lg = x.createLinearGradient(0, -80, 0, 80); lg.addColorStop(0, '#ffffff'); lg.addColorStop(.5, k.name[0]); lg.addColorStop(1, k.name[1]); x.fillStyle = lg; x.fillText('Fruton', 0, 0); x.restore();
+    x.fillStyle = k.ink; x.beginPath(); x.roundRect(w / 2 - 210, 238, 420, 50, 25); x.fill(); x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle'; fit(x, k.tag, 384, 30, 'bold #px Helvetica, Arial, sans-serif'); x.fillText(k.tag, w / 2, 264);
+    x.save(); x.translate(w - 108, 392); x.rotate(.18); x.shadowColor = 'rgba(0,0,0,.4)'; x.shadowBlur = 16; x.fillStyle = '#d4af50'; x.beginPath(); for (let i = 0; i < 40; i++) { const r = i % 2 ? 80 : 88, a = i / 40 * Math.PI * 2; x.lineTo(Math.cos(a) * r, Math.sin(a) * r); } x.closePath(); x.fill(); x.shadowColor = 'transparent';
+    x.fillStyle = '#fff6d8'; x.beginPath(); x.arc(0, 0, 70, 0, 6.3); x.fill(); x.strokeStyle = '#b8862e'; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 62, 0, 6.3); x.stroke();
+    x.fillStyle = '#2f6e1e'; for (const s of [-1, 1]) { x.beginPath(); x.ellipse(s * 16, -38, 14, 6, s * .6, 0, 6.3); x.fill(); }
+    x.fillStyle = k.ink; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = 'bold 34px Helvetica, Arial, sans-serif'; x.fillText('ALL', 0, -6); x.font = 'bold 22px Helvetica, Arial, sans-serif'; x.fillText('NATURAL', 0, 22); x.restore();
+    x.fillStyle = 'rgba(0,0,0,.35)'; x.fillRect(0, h - 66, w, 66); x.fillStyle = '#ffffff'; x.font = 'italic bold 30px Helvetica, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ALL NATURAL · ice cold · all the fizz', w / 2, h - 33); }
+  /* the canvas picture, until the painting loads: a sunburst, a tall glass of it fizzing, its fruit at the foot */
+  function art(kind) { const k = K[kind];
+    return tex(640, 1280, (x, w, h) => { const R = (a, b) => a + Math.random() * (b - a);
+      const bg = x.createRadialGradient(w / 2, h * .46, 20, w / 2, h * .5, h * .75); bg.addColorStop(0, k.sun[0]); bg.addColorStop(.45, k.sun[1]); bg.addColorStop(1, k.sun[2]); x.fillStyle = bg; x.fillRect(0, 0, w, h);
+      x.save(); x.translate(w / 2, h * .46); for (let i = 0; i < 28; i++) { x.rotate(Math.PI * 2 / 28); x.fillStyle = i % 2 ? 'rgba(255,255,230,.14)' : 'rgba(0,0,0,0)'; x.beginPath(); x.moveTo(0, 0); x.lineTo(-60, -h); x.lineTo(60, -h); x.fill(); } x.restore();
+      const gx = w / 2, gt = h * .27, gb = h * .74, tw = 150, bw = 120, lt = gt + 70;
+      const glass = () => { x.beginPath(); x.moveTo(gx - tw, gt); x.lineTo(gx + tw, gt); x.lineTo(gx + bw, gb); x.quadraticCurveTo(gx + bw, gb + 22, gx + bw - 20, gb + 22); x.lineTo(gx - bw + 20, gb + 22); x.quadraticCurveTo(gx - bw, gb + 22, gx - bw, gb); x.closePath(); };
+      x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 40; x.shadowOffsetY = 18; glass(); x.fillStyle = 'rgba(255,255,255,.12)'; x.fill(); x.restore();
+      x.save(); glass(); x.clip();
+      const lq = x.createLinearGradient(gx - tw, 0, gx + tw, 0); lq.addColorStop(0, k.liq[2]); lq.addColorStop(.35, k.liq[1]); lq.addColorStop(.6, k.liq[0]); lq.addColorStop(1, k.liq[2]); x.fillStyle = lq; x.fillRect(0, lt, w, h);
+      x.save(); x.translate(gx + 40, lt); x.rotate(.22); for (let i = -14; i < 30; i++) { x.fillStyle = i % 2 ? '#ffffff' : k.straw; x.fillRect(-11, -260 + i * 22, 22, 22); } x.restore();
+      for (const [ix, iy, s, r] of [[-70, 70, 78, -.3], [45, 105, 70, .4], [-20, 190, 66, .15], [70, 250, 58, -.5]]) { x.save(); x.translate(gx + ix, lt + iy); x.rotate(r); x.fillStyle = 'rgba(255,255,255,.28)'; x.strokeStyle = 'rgba(255,255,255,.75)'; x.lineWidth = 3; x.beginPath(); x.roundRect(-s / 2, -s / 2, s, s, 12); x.fill(); x.stroke(); x.restore(); }
+      for (let i = 0; i < 320; i++) { const by = R(lt + 6, gb + 10), bx = gx + R(-bw - 25, bw + 25), r = R(1.5, 3.5) + 5 * Math.pow((gb - by) / (gb - lt), 2) * Math.random(); x.strokeStyle = 'rgba(255,255,255,.8)'; x.lineWidth = 1.4; x.beginPath(); x.arc(bx, by, r, 0, 6.3); x.stroke(); }
+      const sh = x.createLinearGradient(gx - tw, 0, gx + tw, 0); sh.addColorStop(0, 'rgba(255,255,255,0)'); sh.addColorStop(.12, 'rgba(255,255,255,.45)'); sh.addColorStop(.2, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = sh; x.fillRect(0, gt, w, h); x.restore();
+      x.fillStyle = 'rgba(255,255,255,.92)'; for (let i = 0; i < 26; i++) { x.beginPath(); x.arc(gx - tw + 18 + i * (2 * tw - 36) / 25, lt + R(-6, 4), R(12, 22), 0, 6.3); x.fill(); }
+      x.strokeStyle = 'rgba(255,255,255,.7)'; x.lineWidth = 4; glass(); x.stroke();
+      /* the fruit: round ones for most, a heap of berries for the blackberry, lemons and cucumber slices for the lemonade */
+      const ball = (cx, cy, r, c0, c1) => { const g = x.createRadialGradient(cx - r * .35, cy - r * .4, r * .1, cx, cy, r); g.addColorStop(0, '#ffffff'); g.addColorStop(.25, c0); g.addColorStop(1, c1);
+        x.save(); x.shadowColor = 'rgba(0,0,0,.35)'; x.shadowBlur = 22; x.shadowOffsetY = 10; x.fillStyle = g; x.beginPath(); x.arc(cx, cy, r, 0, 6.3); x.fill(); x.restore(); };
+      const half = (cx, cy, r, skin, flesh) => { x.save(); x.translate(cx, cy); x.scale(1, .6); x.fillStyle = skin; x.beginPath(); x.arc(0, 0, r, 0, 6.3); x.fill(); x.fillStyle = flesh; x.beginPath(); x.arc(0, 0, r * .88, 0, 6.3); x.fill(); x.fillStyle = 'rgba(255,255,255,.35)'; x.beginPath(); x.arc(0, 0, r * .25, 0, 6.3); x.fill(); x.restore(); };
+      if (kind === 'blackberry') { for (const [cx, cy, s] of [[150, h * .85, 1], [330, h * .88, 1.2], [510, h * .85, 1], [560, h * .76, .7]]) for (let i = 0; i < 26; i++) { const a = R(0, 6.3), d = Math.sqrt(Math.random()) * 55 * s; ball(cx + Math.cos(a) * d, cy + Math.sin(a) * d * .7, 13 * s, k.fruit[1], k.fruit[0]); } }
+      else if (kind === 'cucumber-lemonade') { ball(150, h * .84, 100, k.fruit[0], '#c9a400'); half(330, h * .875, 100, '#e8c400', '#fff6a8'); half(520, h * .86, 80, '#3f7a24', '#dff2b0'); half(560, h * .77, 56, '#3f7a24', '#dff2b0'); }
+      else { const skin = kind === 'melon' ? '#c9e58c' : k.fruit[0], dark = kind === 'kiwi' ? '#4a3216' : kind === 'mango' ? '#d8402a' : kind === 'melon' ? '#8fb05a' : '#c95300';
+        ball(150, h * .84, 110, skin, dark); ball(510, h * .855, 100, skin, dark); half(330, h * .875, 105, dark, k.fruit[1]); half(560, h * .76, 60, dark, k.fruit[1]); }
+      for (let i = 0; i < 26; i++) { const a = R(-Math.PI, 0), d = R(170, 260); x.fillStyle = k.liq[1]; x.globalAlpha = R(.6, .95); x.beginPath(); x.ellipse(gx + Math.cos(a) * d * 1.2, lt + Math.sin(a) * d * .6 + 40, R(4, 10), R(6, 14), a, 0, 6.3); x.fill(); } x.globalAlpha = 1;
+      over(x, w, h, k); }); }
+  /* the painting, when it is in the repo, takes the canvas glass's place under the lettering */
+  function paint(t, kind) { const img = new Image(); img.crossOrigin = 'anonymous'; let tried = 0;
+    img.onload = () => { const c = t.image, x = c.getContext('2d'), w = c.width, h = c.height, s = Math.max(w / img.width, h / img.height); x.drawImage(img, (w - img.width * s) / 2, (h - img.height * s) / 2, img.width * s, img.height * s); over(x, w, h, K[kind]); t.needsUpdate = true; };
+    img.onerror = () => { if (!tried++) img.src = BASE + 'studio/fruton-' + kind + '.jpg'; }; img.src = 'studio/fruton-' + kind + '.jpg'; }
+  /* the selection column: all six, this machine's own first */
+  function column(kind) {
+    return tex(256, 1024, (x, w, h) => { x.fillStyle = '#16181c'; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#062a12'; x.fillRect(24, 40, w - 48, 90); x.fillStyle = '#7dff9a'; x.font = 'bold 26px Menlo, monospace'; x.textAlign = 'center'; x.fillText('FRUTON', w / 2, 78); x.font = '20px Menlo, monospace'; x.fillText('2 CR · COLD', w / 2, 110);
+      [kind, ...KINDS.filter(n => n !== kind)].forEach((n, i) => { const y = 170 + i * 96, k = K[n]; x.fillStyle = '#2a2e35'; x.beginPath(); x.roundRect(24, y, w - 48, 80, 10); x.fill();
+        x.fillStyle = k.col; x.beginPath(); x.roundRect(40, y + 12, 34, 56, 6); x.fill(); x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(44, y + 16, 6, 48); x.fillStyle = '#d8d8d8'; x.fillRect(40, y + 12, 34, 6);
+        x.fillStyle = '#f2efe6'; x.textAlign = 'left'; x.textBaseline = 'alphabetic'; const ln = k.label.split('\n');
+        if (ln.length > 1) { fit(x, ln[0], 110, 18, 'bold #px Helvetica, Arial, sans-serif'); x.fillText(ln[0], 84, y + 36); x.fillText(ln[1], 84, y + 60); }
+        else { fit(x, ln[0], 110, 22, 'bold #px Helvetica, Arial, sans-serif'); x.fillText(ln[0], 84, y + 48); }
+        x.fillStyle = '#ffd070'; x.beginPath(); x.arc(w - 40, y + 40, 9, 0, 6.3); x.fill(); });
+      x.fillStyle = '#9aa0a8'; x.fillRect(w / 2 - 50, 770, 100, 70); x.fillStyle = '#16181c'; x.fillRect(w / 2 - 6, 782, 12, 46);
+      x.fillStyle = '#2a2e35'; x.fillRect(30, 870, w - 60, 110); x.fillStyle = '#7fe6ff'; x.font = '18px Menlo, monospace'; x.textAlign = 'center'; x.fillText('TAP CARD', w / 2, 930); }); }
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xd8dde2, metalness: 1, roughness: .18 }), black = new THREE.MeshStandardMaterial({ color: 0x0d0f12, metalness: .4, roughness: .5 });
+  function machine(kind) { const k = K[kind] || K.orange, g = new THREE.Group(), W = 1.05, H = 1.95, D = .82;
+    const body = new THREE.Mesh(new THREE.BoxGeometry(W, H, D), new THREE.MeshStandardMaterial({ color: k.shell, metalness: .35, roughness: .32 })); body.position.set(0, H / 2 + .06, D / 2); g.add(body);
+    const plinth = new THREE.Mesh(new THREE.BoxGeometry(W - .06, .08, D - .06), black); plinth.position.set(0, .04, D / 2); g.add(plinth);
+    const a = art(kind); paint(a, kind); const pic = new THREE.Mesh(new THREE.PlaneGeometry(.66, 1.32), new THREE.MeshBasicMaterial({ map: a, toneMapped: false, color: new THREE.Color(1.08, 1.08, 1.08) })); pic.position.set(-.15, 1.13, D + .012); g.add(pic);
+    for (const [x, y, w, h] of [[-.15, 1.81, .72, .035], [-.15, .45, .72, .035], [-.505, 1.13, .035, 1.4], [.205, 1.13, .035, 1.4]]) { const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, .03), chrome); f.position.set(x, y, D + .015); g.add(f); }
+    const col = new THREE.Mesh(new THREE.PlaneGeometry(.24, .96), new THREE.MeshBasicMaterial({ map: column(kind), toneMapped: false })); col.position.set(.355, 1.25, D + .012); g.add(col);
+    const tray = new THREE.Mesh(new THREE.BoxGeometry(.62, .2, .06), black); tray.position.set(-.1, .26, D + .01); g.add(tray);
+    const flap = new THREE.Mesh(new THREE.BoxGeometry(.56, .15, .02), new THREE.MeshStandardMaterial({ color: 0x2a2e35, metalness: .6, roughness: .3, transparent: true, opacity: .85 })); flap.position.set(-.1, .26, D + .045); flap.rotation.x = -.15; g.add(flap);
+    const head = new THREE.Mesh(new THREE.PlaneGeometry(W - .06, .16), new THREE.MeshBasicMaterial({ toneMapped: false, map: tex(512, 80, (x, w, h) => { x.fillStyle = k.ink; x.fillRect(0, 0, w, h);
+      x.fillStyle = '#ffffff'; x.font = 'italic 900 58px "Arial Black", Helvetica, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('Fruton', w / 2, h / 2 + 2); }) })); head.position.set(0, H - .04, D + .012); g.add(head);
+    const pool = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshBasicMaterial({ color: k.pool, transparent: true, opacity: .16, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    pool.rotation.x = -Math.PI / 2; pool.scale.y = .7; pool.position.set(-.1, .02, D + .55); g.add(pool);
+    g.userData.fruton = kind; return g; }
+  function bin() { const g = new THREE.Group(), b = new THREE.Mesh(new THREE.CylinderGeometry(.2, .18, .7, 20), chrome); b.position.y = .35; g.add(b);
+    const lid = new THREE.Mesh(new THREE.TorusGeometry(.17, .03, 8, 24), new THREE.MeshStandardMaterial({ color: 0x2a6a3a, metalness: .4, roughness: .4 })); lid.rotation.x = Math.PI / 2; lid.position.y = .71; g.add(lid); return g; }
+  return { machine, bin, KINDS, W: 1.05, D: .82 };
+})();
+/* ==== THE SHIP'S STATE, ITS STATUS SCREENS AND ITS ESCAPE PODS (2 Dec 2026). One copy in each page that has them:
+   cockpit, drum, hangar, engine-shop, briefing, engineering, observation, quarters. Keep the copies the same.
+   SHIPSTAT.state()      where the airship is now. Left to her crew she flies THE TOUR: a loop over the Cape and the
+                         Gulf (Cape Canaveral, Tampa Bay, out over the Gulf to the Mississippi Delta, down to the Dry
+                         Tortugas, Key West, Miami, up the coast) at Mach 2 (680 m/s, 2,450 km/h) and 11,000 m, about an
+                         hour round; where she is on it comes from the clock, so every page agrees. When you fly her on
+                         the flight deck it writes her as she flies (moonracer.ship) and every page carries her on from
+                         there: on a course she flies the great circle to the site and circles it on arrival; holding
+                         she stays put for half an hour, then her crew takes her back onto the tour.
+   SHIPSTAT.tourAt(ms)   her place on the tour at that time (the flight deck flies it when nobody has the helm).
+   SHIPSTAT.write(s)     the flight deck, every second.
+   SHIPSTAT.monitor(w)   a status screen w metres wide (5:3): time, position and what is below, altitude and climb,
+                         airspeed, heading, attitude (pitch and roll), course and ETA, engines, water. A Mesh, facing +z;
+                         call .tick(now) each frame (it redraws twice a second).
+   SHIPSTAT.pod(n)       an escape pod in its wall bay, 1.7 m wide and 2.6 m high, facing +z, with its sign and a lit
+                         arrow on the floor in front. Needs only THREE. */
+const SHIPSTAT = (() => {
+  const KEY = 'moonracer.ship', RE = 6371000, D = Math.PI / 180, BASE = 'https://ianingram.github.io/moon-racer/';
+  const DEF = { lat: 28.50, lon: -80.45, h: 3000, v: 73, psi: 96 * D, vs: 0, roll: 0, pitch: 1.2, mode: 'hold', target: null, thr: .45, water: .81 };
+  let SITES = [];
+  const TOUR = { v: 680, h: 11000, route: [[28.46, -80.55, 'CAPE CANAVERAL', 40], [27.95, -82.50, 'TAMPA BAY', 40], [27.3, -85.6, 'THE GULF OF MEXICO', 260], [29.0, -89.25, 'THE MISSISSIPPI DELTA', 60],
+    [26.2, -87.6, 'THE GULF OF MEXICO', 300], [24.63, -82.87, 'THE DRY TORTUGAS', 30], [24.55, -81.78, 'KEY WEST', 30], [25.76, -80.19, 'MIAMI', 35], [27.2, -80.05, 'THE TREASURE COAST', 50]] };
+  fetch('sites.json').then(r => r.ok ? r.json() : Promise.reject()).catch(() => fetch(BASE + 'sites.json').then(r => r.json())).then(j => { SITES = j.sites || []; }).catch(() => {});
+  const gcDist = (a1, o1, a2, o2) => { const p1 = a1 * D, p2 = a2 * D, dp = p2 - p1, dl = (o2 - o1) * D, h = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2; return 2 * RE * Math.asin(Math.min(1, Math.sqrt(h))); };
+  const gcBear = (a1, o1, a2, o2) => { const p1 = a1 * D, p2 = a2 * D, dl = (o2 - o1) * D; return Math.atan2(Math.sin(dl) * Math.cos(p2), Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl)); };
+  const move = (a, o, brg, dist) => { const p1 = a * D, l1 = o * D, dr = dist / RE, p2 = Math.asin(Math.sin(p1) * Math.cos(dr) + Math.cos(p1) * Math.sin(dr) * Math.cos(brg));
+    const l2 = l1 + Math.atan2(Math.sin(brg) * Math.sin(dr) * Math.cos(p1), Math.cos(dr) - Math.sin(p1) * Math.sin(p2)); return [p2 / D, ((l2 / D + 540) % 360) - 180]; };
+  const LEGS = TOUR.route.map((a, i) => { const b = TOUR.route[(i + 1) % TOUR.route.length]; return { a, b, d: gcDist(a[0], a[1], b[0], b[1]), brg: gcBear(a[0], a[1], b[0], b[1]) }; }), LOOP = LEGS.reduce((t, l) => t + l.d, 0);
+  const onLoop = m => { m = ((m % LOOP) + LOOP) % LOOP; for (const l of LEGS) { if (m <= l.d) return move(l.a[0], l.a[1], gcBear(l.a[0], l.a[1], l.b[0], l.b[1]), m); m -= l.d; } return [TOUR.route[0][0], TOUR.route[0][1]]; };
+  function tourAt(ms = Date.now()) { const m = ms / 1000 * TOUR.v, [lat, lon] = onLoop(m), [a2, o2] = onLoop(m + 25000), [a0, o0] = onLoop(m - 25000);
+    const psi = gcBear(lat, lon, a2, o2), b0 = gcBear(a0, o0, lat, lon); let turn = psi - b0; turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+    return { lat, lon, h: TOUR.h + Math.sin(ms / 97000) * 120, v: TOUR.v, psi, vs: Math.cos(ms / 97000) * 120 * 1000 / 97000, roll: Math.max(-25, Math.min(25, turn / D * 2.5)), pitch: 1.2, mode: 'tour', target: null, thr: .82, water: .9 - .1 * ((m / LOOP) % 1), stamp: ms }; }
+  function read() { let s = null; try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    if (!s || !(s.stamp > Date.now() - 12 * 3600e3) || !isFinite(s.lat)) s = { ...DEF, dflt: true, stamp: Date.now() }; return s; }
+  function state(list) { const L = SITES.length ? SITES : (list || []), now = Date.now(); let s = { ...read() };
+    if (s.mode === 'tour' || !s.mode || (s.mode === 'hold' && s.stamp < now - 1800e3) || s.dflt) s = tourAt(now);
+    const dt = Math.max(0, (now - s.stamp) / 1000), T = s.target && L.find(x => x.id === s.target);
+    if (s.mode === 'course' && T && dt > 0) { const left = gcDist(s.lat, s.lon, T.lat, T.lon), go = s.v * dt;
+      if (go >= left - 7000) { [s.lat, s.lon] = move(T.lat, T.lon, Math.PI, 4000); s.mode = 'orbit'; s.h = 1500 + (T.elev || 0); s.vs = 0; }
+      else { const b = gcBear(s.lat, s.lon, T.lat, T.lon); [s.lat, s.lon] = move(s.lat, s.lon, b, go); s.psi = gcBear(s.lat, s.lon, T.lat, T.lon); } }
+    s.site = T || null; s.left = T ? gcDist(s.lat, s.lon, T.lat, T.lon) : 0; return s; }
+  function write(s) { try { localStorage.setItem(KEY, JSON.stringify({ ...s, stamp: Date.now() })); } catch (e) {} }
+  function below(s) { for (const [a, o, nm, r] of TOUR.route) if (gcDist(s.lat, s.lon, a, o) < r * 1000) return 'OVER ' + nm;
+    let best = null, bd = 1e12; for (const x of SITES) { const d = gcDist(s.lat, s.lon, x.lat, x.lon); if (d < bd) { bd = d; best = x; } }
+    for (const [a, o, nm] of TOUR.route) { const d = gcDist(s.lat, s.lon, a, o); if (d < bd) { bd = d; best = { name: nm, lat: a, lon: o, place: '' }; } }
+    if (!best) return 'OVER THE CAPE · FLORIDA'; const nm = best.name.split(' ·')[0].toUpperCase();
+    if (bd < 60000) return 'OVER ' + nm + (best.place ? ' · ' + best.place.toUpperCase() : '');
+    const b = ((gcBear(best.lat, best.lon, s.lat, s.lon) / D) + 360) % 360, dir = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(b / 45) % 8];
+    return Math.round(bd / 1000).toLocaleString('en-GB') + ' KM ' + dir + ' OF ' + nm; }
+  const pad = n => String(n).padStart(2, '0'), deg = (v, p, n) => Math.abs(v).toFixed(2) + '° ' + (v >= 0 ? p : n);
+  function draw(x, w, h, s) { const now = new Date(), U = w / 1280;
+    x.save(); x.scale(U, U); const W = 1280, H = 768;
+    x.fillStyle = '#05090e'; x.fillRect(0, 0, W, H); x.fillStyle = '#0d1a22'; x.fillRect(0, 0, W, 62); x.fillRect(0, H - 48, W, 48);
+    x.font = 'bold 28px Menlo, monospace'; x.fillStyle = '#d4af50'; x.textAlign = 'left'; x.textBaseline = 'middle'; x.fillText('AMENTI STUDIOS  ·  SHIP STATUS', 24, 32);
+    const mode = s.mode === 'course' ? 'UNDER WAY' : s.mode === 'orbit' ? 'CIRCLING' : s.mode === 'tour' ? 'THE TOUR' : 'HOLDING'; x.textAlign = 'right'; x.fillStyle = '#8fe6a0'; x.fillText(mode + '  ●', W - 24, 32);
+    const L = (t, X, Y, c = '#9fb3c2', f = 17) => { x.textAlign = 'left'; x.fillStyle = c; x.font = f + 'px Menlo, monospace'; x.fillText(t, X, Y); };
+    const B = (t, X, Y, c = '#f2efe6', f = 44) => { x.textAlign = 'left'; x.fillStyle = c; x.font = 'bold ' + f + 'px Menlo, monospace'; x.fillText(t, X, Y); };
+    /* the time */
+    L('SHIP TIME (UTC)', 28, 92); B(pad(now.getUTCHours()) + ':' + pad(now.getUTCMinutes()) + ':' + pad(now.getUTCSeconds()), 28, 142, '#f2efe6', 60);
+    const lh = (now.getUTCHours() + now.getUTCMinutes() / 60 + s.lon / 15 + 48) % 24; L('SUN TIME BELOW  ' + pad(Math.floor(lh)) + ':' + pad(Math.floor((lh % 1) * 60)) + '   ·   ' + now.toUTCString().slice(0, 11).toUpperCase(), 28, 192, '#7fe6ff', 18);
+    /* the position */
+    L('POSITION', 28, 236); B(deg(s.lat, 'N', 'S') + '   ' + deg(s.lon, 'E', 'W'), 28, 276, '#f2efe6', 36); L(below(s), 28, 316, '#ffb84a', 20);
+    /* the little globe view: the track ahead toward the course */
+    const mx0 = 28, my0 = 342, mw = 470, mh = 200; x.fillStyle = '#0c2232'; x.fillRect(mx0, my0, mw, mh); x.strokeStyle = '#28465a'; x.lineWidth = 2; x.strokeRect(mx0, my0, mw, mh);
+    x.strokeStyle = 'rgba(127,230,255,.12)'; x.lineWidth = 1; for (let i = 1; i < 6; i++) { x.beginPath(); x.moveTo(mx0 + i * mw / 6, my0); x.lineTo(mx0 + i * mw / 6, my0 + mh); x.stroke(); } for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(mx0, my0 + i * mh / 4); x.lineTo(mx0 + mw, my0 + i * mh / 4); x.stroke(); }
+    const cx = mx0 + mw * .35, cy = my0 + mh * .55; x.save(); x.translate(cx, cy); x.rotate(s.psi); x.fillStyle = '#7fe6ff'; x.beginPath(); x.moveTo(0, -16); x.lineTo(10, 12); x.lineTo(0, 6); x.lineTo(-10, 12); x.closePath(); x.fill(); x.restore();
+    if (s.site) { const b = gcBear(s.lat, s.lon, s.site.lat, s.site.lon), r = Math.min(170, 30 + Math.log10(1 + s.left / 1000) * 45), tx = cx + Math.sin(b) * r, ty = cy - Math.cos(b) * r;
+      x.setLineDash([8, 8]); x.strokeStyle = '#d4af50'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(tx, ty); x.stroke(); x.setLineDash([]); x.fillStyle = '#d4af50'; x.beginPath(); x.arc(tx, ty, 8, 0, 6.3); x.fill();
+      L(s.site.name.split(' ·')[0].toUpperCase(), Math.min(mx0 + mw - 150, tx + 12), ty - 12, '#d4af50', 15); }
+    else if (s.mode === 'tour') { const nx = TOUR.route.reduce((b, r) => { const d = gcDist(s.lat, s.lon, r[0], r[1]), ang = Math.abs(Math.atan2(Math.sin(gcBear(s.lat, s.lon, r[0], r[1]) - s.psi), Math.cos(gcBear(s.lat, s.lon, r[0], r[1]) - s.psi))); return ang < 1.2 && d > 15000 && d < b.d ? { d, r } : b; }, { d: 1e12, r: null });
+      if (nx.r) { const b = gcBear(s.lat, s.lon, nx.r[0], nx.r[1]), rr = Math.min(170, 30 + Math.log10(1 + nx.d / 1000) * 45), tx = cx + Math.sin(b) * rr, ty = cy - Math.cos(b) * rr;
+        x.setLineDash([8, 8]); x.strokeStyle = '#7fe6ff'; x.lineWidth = 2; x.beginPath(); x.moveTo(cx, cy); x.lineTo(tx, ty); x.stroke(); x.setLineDash([]); x.fillStyle = '#7fe6ff'; x.beginPath(); x.arc(tx, ty, 7, 0, 6.3); x.fill();
+        L(nx.r[2], Math.min(mx0 + mw - 230, tx + 12), ty - 12, '#7fe6ff', 15); L('THE TOUR · NEXT ' + nx.r[2] + ' · ' + Math.round(nx.d / 1000) + ' KM · ' + Math.round(nx.d / s.v / 60) + ' MIN', 28, 572, '#7fe6ff', 18); } }
+    else L('NO COURSE SET', mx0 + 16, my0 + mh - 18, '#9fb3c2', 15);
+    if (s.site) { const eta = s.mode === 'course' ? s.left / Math.max(20, s.v) : 0, et = eta > 0 ? Math.floor(eta / 3600) + ' h ' + pad(Math.floor(eta / 60) % 60) + ' m' : 'HERE';
+      L((s.mode === 'orbit' ? 'CIRCLING  ' : 'COURSE  ') + s.site.name.split(' ·')[0].toUpperCase() + '  ·  ' + Math.round(s.left / 1000).toLocaleString('en-GB') + ' KM  ·  ETA ' + et, 28, 572, '#d4af50', 18); }
+    /* altitude and airspeed */
+    const tape = (X, Y, lab, big, small, f, c) => { L(lab, X, Y); B(big, X, Y + 46, '#f2efe6', 42); L(small, X, Y + 88, c, 17); x.fillStyle = '#16222c'; x.fillRect(X, Y + 108, 260, 16); x.fillStyle = c; x.fillRect(X, Y + 108, 260 * Math.max(0, Math.min(1, f)), 16); };
+    tape(540, 92, 'ALTITUDE', Math.round(s.h).toLocaleString('en-GB') + ' m', Math.round(s.h * 3.281).toLocaleString('en-GB') + ' ft  ·  ' + (s.vs >= 0 ? '▲ +' : '▼ ') + (s.vs || 0).toFixed(1) + ' m/s', s.h / 12000, '#7fe6ff');
+    tape(540, 240, 'AIRSPEED', Math.round(s.v * 3.6).toLocaleString('en-GB') + ' km/h', 'MACH ' + (s.v / (340 - 45 * Math.min(1, s.h / 11000))).toFixed(1) + '  ·  ' + Math.round(s.v * 1.944).toLocaleString('en-GB') + ' kn', s.v / 250, '#ffb84a');
+    /* the heading */
+    const hx = 670, hy = 520, hr = 92, hd = ((s.psi / D) % 360 + 360) % 360; L('HEADING', hx - 40, hy - hr - 24);
+    x.strokeStyle = '#3c5a6e'; x.lineWidth = 3; x.beginPath(); x.arc(hx, hy, hr, 0, 6.3); x.stroke();
+    for (let k = 0; k < 360; k += 30) { const a = (k - hd - 90) * D; x.strokeStyle = '#9fb3c2'; x.lineWidth = 2; x.beginPath(); x.moveTo(hx + Math.cos(a) * (hr - 12), hy + Math.sin(a) * (hr - 12)); x.lineTo(hx + Math.cos(a) * hr, hy + Math.sin(a) * hr); x.stroke();
+      if (k % 90 === 0) { x.fillStyle = '#f2efe6'; x.font = 'bold 18px Menlo, monospace'; x.textAlign = 'center'; x.fillText('NESW'[k / 90], hx + Math.cos(a) * (hr - 28), hy + Math.sin(a) * (hr - 28)); } }
+    x.fillStyle = '#d4af50'; x.beginPath(); x.moveTo(hx, hy - 62); x.lineTo(hx - 12, hy + 6); x.lineTo(hx + 12, hy + 6); x.closePath(); x.fill(); x.font = 'bold 24px Menlo, monospace'; x.textAlign = 'center'; x.fillStyle = '#f2efe6'; x.fillText(String(Math.round(hd) % 360).padStart(3, '0') + '°', hx, hy + 36);
+    /* the attitude */
+    const ax = 1050, ay = 260, ar = 140, roll = (s.roll || 0) * D, pitch = (s.pitch || 0);
+    x.fillStyle = '#9fb3c2'; x.font = '17px Menlo, monospace'; x.textAlign = 'center'; x.fillText('ATTITUDE', ax, ay - ar - 22);
+    x.save(); x.beginPath(); x.arc(ax, ay, ar, 0, 6.3); x.clip(); x.translate(ax, ay); x.rotate(-roll); const py = pitch * 5;
+    x.fillStyle = '#2f78b4'; x.fillRect(-ar * 2, -ar * 2 + py, ar * 4, ar * 2); x.fillStyle = '#7a5228'; x.fillRect(-ar * 2, py, ar * 4, ar * 2);
+    x.strokeStyle = '#ffffff'; x.lineWidth = 3; x.beginPath(); x.moveTo(-ar * 2, py); x.lineTo(ar * 2, py); x.stroke();
+    x.lineWidth = 2; x.font = '14px Menlo, monospace'; x.fillStyle = '#ffffff'; for (const p of [-20, -10, 10, 20]) { const yy = py - p * 5, l = Math.abs(p) === 10 ? 40 : 60; x.beginPath(); x.moveTo(-l, yy); x.lineTo(l, yy); x.stroke(); x.fillText(String(Math.abs(p)), l + 18, yy); }
+    x.restore(); x.strokeStyle = '#d4af50'; x.lineWidth = 5; x.beginPath(); x.arc(ax, ay, ar, 0, 6.3); x.stroke();
+    x.save(); x.translate(ax, ay); x.rotate(-roll); x.fillStyle = '#ffffff'; x.beginPath(); x.moveTo(0, -ar + 4); x.lineTo(-9, -ar + 22); x.lineTo(9, -ar + 22); x.closePath(); x.fill(); x.restore();
+    x.strokeStyle = '#ffb84a'; x.lineWidth = 7; x.beginPath(); x.moveTo(ax - 76, ay); x.lineTo(ax - 24, ay); x.moveTo(ax + 24, ay); x.lineTo(ax + 76, ay); x.stroke(); x.fillStyle = '#ffb84a'; x.beginPath(); x.arc(ax, ay, 7, 0, 6.3); x.fill();
+    x.fillStyle = '#f2efe6'; x.font = 'bold 20px Menlo, monospace'; x.fillText('PITCH ' + (pitch >= 0 ? '+' : '') + pitch.toFixed(1) + '°    ROLL ' + Math.abs(s.roll || 0).toFixed(0) + '° ' + ((s.roll || 0) >= 0 ? 'R' : 'L'), ax, ay + ar + 30);
+    /* engines and water */
+    x.fillStyle = '#ffb84a'; x.font = 'bold 22px Menlo, monospace'; x.fillText('ENGINES ' + Math.round((s.thr || 0) * 100) + '%', ax, 520); x.fillStyle = '#8fe6a0'; x.font = '19px Menlo, monospace'; x.fillText('WATER ' + Math.round((s.water || 0) * 100) + '%   ·   HULL OK', ax, 554);
+    x.fillStyle = '#7fe6ff'; x.font = 'bold 18px Menlo, monospace'; x.textAlign = 'left'; x.fillText(s.site && s.mode === 'orbit' ? 'THE BRIEFING FOR ' + s.site.name.split(' ·')[0].toUpperCase() + ' IS OPEN ON THE BRIEFING DECK' : 'ESCAPE PODS: 16 READY   ·   ' + (s.mode === 'tour' ? 'CDR VANCE HAS HER ON THE TOUR' : 'THE FLIGHT DECK HAS THE CONN'), 24, H - 24);
+    x.restore(); }
+  function monitor(wm = 2.4) { const c = document.createElement('canvas'); c.width = 1280; c.height = 768; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    const g = new THREE.Group(), hm = wm * .6, bez = new THREE.Mesh(new THREE.BoxGeometry(wm + .12, hm + .12, .08), new THREE.MeshStandardMaterial({ color: 0x1c1f24, metalness: .6, roughness: .4 })); bez.position.z = .04; g.add(bez);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(wm, hm), new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); scr.position.z = .085; g.add(scr);
+    let last = -1e9; g.tick = (now = performance.now()) => { if (now - last < 500) return; last = now; draw(c.getContext('2d'), 1280, 768, state()); t.needsUpdate = true; }; g.tick(); return g; }
+  function pod(n = 1) { const g = new THREE.Group(), W = 1.7, H = 2.6;
+    const hz = document.createElement('canvas'); hz.width = 256; hz.height = 256; { const x = hz.getContext('2d'); x.fillStyle = '#d9a623'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#141416'; x.lineWidth = 34; for (let k = -256; k < 512; k += 96) { x.beginPath(); x.moveTo(k, 0); x.lineTo(k - 256, 256); x.stroke(); } }
+    const hzT = new THREE.CanvasTexture(hz); hzT.colorSpace = THREE.SRGBColorSpace; hzT.wrapS = hzT.wrapT = THREE.RepeatWrapping;
+    const frameM = new THREE.MeshStandardMaterial({ map: hzT, roughness: .5, metalness: .2 }), dark = new THREE.MeshStandardMaterial({ color: 0x23272e, metalness: .5, roughness: .5 }), white = new THREE.MeshStandardMaterial({ color: 0xe6e9ec, metalness: .25, roughness: .3 });
+    const bay = new THREE.Mesh(new THREE.BoxGeometry(W, H, .04), dark); bay.position.set(0, H / 2, .02); g.add(bay);
+    for (const [x, y, w, h] of [[-W / 2 + .07, H / 2, .14, H], [W / 2 - .07, H / 2, .14, H], [0, H - .07, W, .14], [0, .07, W, .14]]) { const t = hzT.clone(); t.needsUpdate = true; t.repeat.set(Math.max(w, h) / .5, 1); if (h > w) t.rotation = Math.PI / 2;
+      const f = new THREE.Mesh(new THREE.BoxGeometry(w, h, .1), new THREE.MeshStandardMaterial({ map: t, roughness: .5, metalness: .2 })); f.position.set(x, y, .05); g.add(f); }
+    /* the hatch: a white capsule shape with a porthole, the number, a READY light and the red PULL handle */
+    const sh = new THREE.Shape(), hw = .52, hh = 1.0, r = .5; sh.moveTo(-hw, -hh + r); sh.absarc(0, -hh + r, hw, Math.PI, 0, false); sh.lineTo(hw, hh - r); sh.absarc(0, hh - r, hw, 0, Math.PI, false); sh.closePath();
+    const hatch = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .08, bevelEnabled: true, bevelSize: .03, bevelThickness: .03, bevelSegments: 2, curveSegments: 24 }), white); hatch.position.set(0, 1.25, .06); g.add(hatch);
+    const port = new THREE.Mesh(new THREE.CircleGeometry(.2, 28), new THREE.MeshStandardMaterial({ color: 0x1d4a66, metalness: .4, roughness: .1, emissive: 0x0a2232 })); port.position.set(0, 1.78, .175); g.add(port);
+    const prim = new THREE.Mesh(new THREE.TorusGeometry(.21, .03, 8, 28), new THREE.MeshStandardMaterial({ color: 0xb0b6bd, metalness: .9, roughness: .25 })); prim.position.set(0, 1.78, .175); g.add(prim);
+    const lab = document.createElement('canvas'); lab.width = 256; lab.height = 64; { const x = lab.getContext('2d'); x.fillStyle = '#ff6a00'; x.fillRect(0, 0, 256, 64); x.fillStyle = '#141416'; x.font = 'bold 40px Menlo, monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('POD ' + n, 128, 34); }
+    const lt = new THREE.CanvasTexture(lab); lt.colorSpace = THREE.SRGBColorSpace; const lp = new THREE.Mesh(new THREE.PlaneGeometry(.5, .125), new THREE.MeshBasicMaterial({ map: lt })); lp.position.set(0, 1.42, .175); g.add(lp);
+    const ready = new THREE.Mesh(new THREE.CircleGeometry(.045, 16), new THREE.MeshBasicMaterial({ color: new THREE.Color(.4, 2.2, .7), toneMapped: false })); ready.position.set(-.3, 1.05, .175); g.add(ready);
+    const pull = new THREE.Mesh(new THREE.BoxGeometry(.08, .32, .07), new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: .4, metalness: .2, emissive: 0x300000 })); pull.position.set(.34, 1.0, .21); g.add(pull);
+    /* the sign over it, lit, and the arrow on the floor */
+    const sg = document.createElement('canvas'); sg.width = 512; sg.height = 96; { const x = sg.getContext('2d'); x.fillStyle = '#121418'; x.fillRect(0, 0, 512, 96); x.strokeStyle = '#ff6e5a'; x.lineWidth = 6; x.strokeRect(3, 3, 506, 90);
+      x.fillStyle = '#fff2ea'; x.font = 'bold 38px Menlo, monospace'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ESCAPE POD · 4 CREW', 256, 50); }
+    const st = new THREE.CanvasTexture(sg); st.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Mesh(new THREE.PlaneGeometry(1.7, .32), new THREE.MeshBasicMaterial({ map: st, toneMapped: false, color: new THREE.Color(1.2, 1.2, 1.2) })); sp.position.set(0, H + .26, .06); g.add(sp);
+    const ar = new THREE.Shape(); ar.moveTo(-.18, 0); ar.lineTo(.18, 0); ar.lineTo(.18, .5); ar.lineTo(.36, .5); ar.lineTo(0, .9); ar.lineTo(-.36, .5); ar.lineTo(-.18, .5); ar.closePath();
+    const am = new THREE.Mesh(new THREE.ShapeGeometry(ar), new THREE.MeshBasicMaterial({ color: new THREE.Color(.25, 1.6, .5), toneMapped: false, transparent: true, opacity: .7, depthWrite: false })); am.rotation.x = -Math.PI / 2; am.position.set(0, .012, 1.35); g.add(am);
+    g.userData.pod = n; return g; }
+  return { state, write, monitor, pod, below, tourAt, TOUR };
+})();
+
+/* the ship's status and the briefing deck's escape pods (2 Dec): on the aft end wall, a pod either side of the doorway
+   down to the hangar, and the status screen to starboard of them */
+const SS_MON = [];
+{ for (const [z, n] of [[-2.25, 3], [2.25, 4]]) { const p = SHIPSTAT.pod(n); p.position.set(ROOM_L / 2 - .02, 0, z); p.rotation.y = -Math.PI / 2; room.add(p); }
+  const m = SHIPSTAT.monitor(2.3); m.position.set(ROOM_L / 2 - .03, 1.62, 5.05); m.rotation.y = -Math.PI / 2; room.add(m); SS_MON.push(m); }
+/* the Fruton machines (2 Dec): blackberry and melon against the starboard wall behind the lounge */
+for (const [kind, x] of [['blackberry', -9.4], ['melon', -10.6]]) { const m = FRUTON.machine(kind); m.position.set(x, 0, 6.85); m.rotation.y = Math.PI; room.add(m); }
+
+/* ==== the fire pole (30 Nov), as every deck has it: brass, down through a hole in the floor ringed in hazard stripes
+   and up through a collar in the ceiling (src/js/pole-snippet.html is its slide; keep the two the same on every deck) */
+function firePole(parent, x, z, y0, y1, brass, bottom) {
+  const g = new THREE.Group(); g.position.set(x, y0, z); parent.add(g); const H = y1 - y0;
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(.045, .045, H + (bottom ? .3 : 2.2), 16), brass); rod.position.y = bottom ? (H + .3) / 2 : H / 2 - .95; g.add(rod);
+  const stripe = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 16; const x2 = c.getContext('2d');
+    for (let i = 0; i < 16; i++) { x2.fillStyle = i % 2 ? '#111' : '#e8b820'; x2.fillRect(i * 16, 0, 16, 16); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.55, .74, 40, 1), new THREE.MeshStandardMaterial({ map: stripe, roughness: .6 })); ring.rotation.x = -Math.PI / 2; ring.position.y = .006; g.add(ring);
+  const hole = new THREE.Mesh(new THREE.CircleGeometry(.55, 40), new THREE.MeshBasicMaterial({ color: bottom ? 0x5a1d18 : 0x020304 })); hole.rotation.x = -Math.PI / 2; hole.position.y = .005; g.add(hole);
+  if (bottom) { const mat = new THREE.Mesh(new THREE.TorusGeometry(.5, .1, 10, 32), new THREE.MeshStandardMaterial({ color: 0x7a2a20, roughness: .8 })); mat.rotation.x = Math.PI / 2; mat.position.y = .1; g.add(mat); }
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(.5, .06, 8, 32), brass); collar.rotation.x = Math.PI / 2; collar.position.y = H - .03; g.add(collar);
+  const top = new THREE.Mesh(new THREE.CircleGeometry(.5, 32), new THREE.MeshBasicMaterial({ color: 0x020304, side: THREE.DoubleSide })); top.rotation.x = Math.PI / 2; top.position.y = H - .01; g.add(top);
+  return g;
+}
+
+
+/* ==== the fleet, for the display case: the hangar's copy of craft5.js (src/js/craft5.js, up to stageCraft, no import
+   line), pasted whole so the models are the same craft that race. Re-paste after changing craft5.js. */
+/* ==== the Moon Racer fleet: five craft, one for each piece of the back row (built in the sandbox as concepts, Nov 2026).
+   A car designer's body on the original plan, a near-rectangular hull with four fins raked down where a car's wheels
+   would be, each piece its own school of design so it reads from behind, which is how the race sees it:
+     King   the Grand Tourer, coke-bottle: a pinched waist between flared haunches; level royal fins, squared
+     Queen  the Streamliner: pontoon fenders, a riveted gold spine, three engines; the widest royal fins, swept
+     Rook   the Tower coupé: the squarest, a glass tower for a cabin with gold battlements, a crenellated tail fin
+     Bishop the Mitre coupé: slimmer, a tall pointed mitre with its glowing slit, one diagonal gold crease
+     Knight the open-wheel Roadster: pods on double wishbones, a bubble canopy, a gold mane, Hornet twin tails
+   All share the gold shoulder line, a dorsal and a tail fin, the full-width light bar and the intake grille. White
+   flies pearl, Black flies Manor oak; the light is the side's colour. Bow to -Z, about 12.5 units long. */
+const buildCraft5 = (() => {
+const env = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+/* ==== shapes */
+const cr = (p0, p1, p2, p3, t) => 0.5 * (2*p1 + (-p0+p2)*t + (2*p0-5*p1+4*p2-p3)*t*t + (-p0+3*p1-3*p2+p3)*t*t*t);
+function smooth(keys, steps) {               // keys: arrays of numbers; Catmull-Rom between them
+  const out = [];
+  for (let i = 0; i < keys.length - 1; i++) for (let s = 0; s < steps; s++) {
+    const t = s / steps, a = keys[Math.max(0, i-1)], b = keys[i], c = keys[i+1], d = keys[Math.min(keys.length-1, i+2)];
+    out.push(b.map((_, k) => cr(a[k], b[k], c[k], d[k], t)));
+  }
+  out.push(keys[keys.length-1]); return out;
+}
+/* a body lofted along z through superellipse sections [z, halfWidth, top, bottom, n, yCentre] */
+/* LITE: the board's build, for many craft seen from afar: fewer segments, no belly, no seams (set by build()) */
+let LITE = false;
+function loft(keys, steps = 8, seg = 40) {
+  if (LITE) { steps = Math.max(3, steps >> 1); seg = 20; }
+  const S = smooth(keys, steps), pos = [], idx = [];
+  for (const [z, w, t, b, n, y] of S) for (let i = 0; i < seg; i++) {
+    const a = i / seg * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), e = 2 / n;
+    pos.push(w * Math.sign(c) * Math.abs(c) ** e, y + (s > 0 ? t : b) * Math.sign(s) * Math.abs(s) ** e, z);
+  }
+  for (let j = 0; j < S.length - 1; j++) for (let i = 0; i < seg; i++) {
+    const a = j*seg+i, b = j*seg+(i+1)%seg, c = a+seg, d = b+seg; idx.push(a, b, c, b, d, c);   // outward
+  }
+  for (const [j, flip] of [[0, 1], [S.length-1, 0]]) {
+    const ci = pos.length / 3, [z, , , , , y] = S[j]; pos.push(0, y, z);
+    for (let i = 0; i < seg; i++) { const a = j*seg+i, b = j*seg+(i+1)%seg; idx.push(...(flip ? [ci, b, a] : [ci, a, b])); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+}
+/* a wing through stations [x, y, zLeading, chord, thickness]: a true section, leading edge forward (-z) */
+function wing(stations, mirror) {
+  const K = LITE ? 7 : 14, pos = [], idx = [], ring = 2 * K;
+  const yt = u => 5 * (0.2969*Math.sqrt(u) - 0.126*u - 0.3516*u*u + 0.2843*u**3 - 0.1015*u**4);
+  for (const [x, y, z0, ch, th] of stations) {
+    for (let i = 0; i < ring; i++) {
+      const top = i < K, u = top ? (1 - Math.cos(Math.PI * i / (K-1))) / 2 : (1 - Math.cos(Math.PI * (ring-1-i) / (K-1))) / 2;
+      pos.push(x * mirror, y + (top ? 1 : -1) * yt(u) * th * ch * 0.5 + ch * 0.04 * Math.sin(Math.PI*u), z0 + u * ch);
+    }
+  }
+  for (let j = 0; j < stations.length - 1; j++) for (let i = 0; i < ring; i++) {
+    const a = j*ring+i, b = j*ring+(i+1)%ring, c = a+ring, d = b+ring; idx.push(...(mirror > 0 ? [a, b, c, b, d, c] : [a, c, b, b, c, d]));
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  g.userData.le = stations.map(([x, y, z]) => new THREE.Vector3(x * mirror, y, z)); return g;
+}
+const tube = (pts, r, mat, closed = false) => new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, closed), pts.length * (LITE ? 3 : 12), r, LITE ? 4 : 8, closed), mat);
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+/* ==== materials */
+const M = {
+  gold: new THREE.MeshStandardMaterial({ color: 0xd4af50, metalness: 1, roughness: 0.28, envMap: env }),
+  brass: new THREE.MeshStandardMaterial({ color: 0xb8862e, metalness: 1, roughness: 0.4, envMap: env }),
+  dark: new THREE.MeshStandardMaterial({ color: 0x23201c, metalness: 0.8, roughness: 0.35, envMap: env }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0x0e1820, metalness: 0.2, roughness: 0.05, clearcoat: 1, envMap: env, envMapIntensity: 1.6 }),
+  red: new THREE.MeshStandardMaterial({ color: 0xc4202c, roughness: 0.8, side: THREE.DoubleSide }),
+};
+const lacquer = (c, extra = {}) => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.35, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12, envMap: env, ...extra });
+const CACHE = new Map(), cached = (k, f) => CACHE.get(k) || (CACHE.set(k, f()), CACHE.get(k));
+const glow = c => cached('g' + c, () => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(1.6), toneMapped: false, fog: false }));
+const plasma = (c, o) => cached('p' + c + ':' + o, () => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }));
+let NEON = 0x35e6ff;
+
+/* ==== the engine flame (29 Nov). Not a solid cone: a soft plume shaded to fade along its length and at its edges,
+   white-hot at the nozzle, with shock diamonds down it once she is pushing hard. thrust(g, k, t) sets it each frame:
+   k 0 is parked (only the nozzle's idle glow, no plume), 1 full power; t (seconds) makes it flicker. A craft nobody
+   drives keeps a steady middle setting. */
+const PLUME_VS = `varying float vS; varying vec3 vN, vV;
+  void main(){ vS = position.z; vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position, 1.0); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`;
+const PLUME_FS = `uniform vec3 col; uniform float k, t; varying float vS; varying vec3 vN, vV;
+  void main(){
+    float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.7);          // soft at the silhouette: no hard cone
+    float fall = pow(1.0 - vS, 1.7);                                         // fading toward its tail
+    float flick = 0.86 + 0.14 * sin(t * 47.0 + vS * 26.0) * sin(t * 13.0 + 1.7);
+    float dia = max(0.0, k - 0.55) * 2.2 * pow(max(0.0, cos(vS * 25.13 - 0.5)), 6.0) * (1.0 - vS);   // shock diamonds, hard on the power
+    vec3 c = mix(col, vec3(1.0), clamp(smoothstep(0.32, 0.0, vS) * 0.75 + dia, 0.0, 1.0));
+    float a = edge * fall * flick * (0.3 + 0.7 * k) + dia * edge * 0.8;
+    gl_FragColor = vec4(c * 1.5, a);
+  }`;
+let PLUME_GEO = null, FLAMES = null;
+const plumeGeo = () => PLUME_GEO || (PLUME_GEO = new THREE.CylinderGeometry(1, 0.2, 1, 24, 10, true).rotateX(-Math.PI / 2).translate(0, 0, 0.5));   // nozzle at z 0, tail at z 1
+function flameSet(hue) {
+  return { neon: new THREE.Color(hue), list: [],
+    core: new THREE.MeshBasicMaterial({ color: new THREE.Color(hue), toneMapped: false, fog: false }),
+    mat: new THREE.ShaderMaterial({ uniforms: { col: { value: new THREE.Color(hue) }, k: { value: 0.45 }, t: { value: 0 } }, vertexShader: PLUME_VS, fragmentShader: PLUME_FS,
+      transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false }) };
+}
+function thrust(g, k, t = 0) {
+  const F = g.userData.flames; if (!F) return; k = Math.max(0, Math.min(1, k));
+  F.mat.uniforms.k.value = k; F.mat.uniforms.t.value = t;
+  F.core.color.copy(F.neon).multiplyScalar(0.28 + 1.4 * k);              // the nozzle: a low glow at idle, bright under power
+  for (const e of F.list) {
+    e.fl.visible = k > 0.02;
+    if (!e.fl.visible) continue;
+    const L = e.len * (0.2 + 1.0 * k) * (1 + 0.05 * Math.sin(t * 31 + e.r * 13) + 0.03 * Math.sin(t * 67 + e.r));
+    const w = e.r * 0.82 * (0.7 + 0.35 * k);
+    e.p.scale.set(w, w, L); e.hot.scale.setScalar(0.5 + 0.5 * k);
+  }
+}
+/* an engine: lipped ring, dark throat, the nozzle's glow, and its flame aft (+z) */
+function engine(g, x, y, z, r, len = 3, ring = M.gold) {
+  const t = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.16, 12, 36), ring); t.position.set(x, y, z); g.add(t);
+  const can = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.95, r * 0.8, r * 1.4, 32, 1, true), M.dark); can.rotation.x = Math.PI/2; can.position.set(x, y, z - r * 0.7); g.add(can);
+  const F = FLAMES || (FLAMES = flameSet(NEON));
+  const core = new THREE.Mesh(new THREE.CircleGeometry(r * 0.86, 32), F.core); core.position.set(x, y, z - r * 0.15); g.add(core);
+  const fl = new THREE.Group(); fl.position.set(x, y, z - r * 0.12); g.add(fl);         // the flame: its own, never merged
+  const hot = new THREE.Mesh(new THREE.CircleGeometry(r * 0.4, 24), glow(0xffffff)); hot.position.z = 0.005; fl.add(hot);
+  const p = new THREE.Mesh(plumeGeo(), F.mat); p.renderOrder = 6; fl.add(p);
+  F.list.push({ fl, p, hot, len: len * 1.5, r });
+}
+function intake(g, x, y, z, r, sx = 1, sy = 1) {
+  const t = new THREE.Mesh(new THREE.TorusGeometry(r, r * 0.13, 12, 36), M.gold); t.scale.set(sx, sy, 1); t.position.set(x, y, z); g.add(t);
+  const d = new THREE.Mesh(new THREE.CircleGeometry(r * 0.9, 32), cached('throat', () => new THREE.MeshBasicMaterial({ color: 0x05080a }))); d.scale.set(sx, sy, 1); d.rotation.y = Math.PI; d.position.set(x, y, z + 0.05); g.add(d);
+  const n = new THREE.Mesh(new THREE.RingGeometry(r * 0.55, r * 0.9, 32), plasma(NEON, 0.55)); n.scale.set(sx, sy, 1); n.rotation.y = Math.PI; n.position.set(x, y, z + 0.08); g.add(n);
+}
+const mesh = (geo, mat, g) => { const m = new THREE.Mesh(geo, mat); g.add(m); return m; };
+
+
+/* ==== the moving surfaces. Every wing is a main panel with its parts on hinges, each hinge drawn as a dark line so it
+   reads: a slat along the leading edge (droops to land), and behind, the flap inboard and the aileron outboard; the front
+   fins carry a single elevator, each tail fin a rudder. actuate() moves them from the craft's bank, pitch, turn and speed. */
+const lerpS = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+function surface(root, g, paint, kind, s, A, B, hingeAtFront, gold) {
+  const geo = wing([A, B], s), hz = hingeAtFront ? 0 : 1;
+  const p0 = V(A[0] * s, A[1], A[2] + A[3] * hz), p1 = V(B[0] * s, B[1], B[2] + B[3] * hz);
+  const pivot = new THREE.Group(); pivot.position.copy(p0); g.add(pivot);
+  geo.translate(-p0.x, -p0.y, -p0.z); pivot.add(new THREE.Mesh(geo, paint));
+  if (gold) pivot.add(tube(geo.userData.le.map(v => v.clone().sub(p0)), .045, M.gold));
+  g.add(tube([p0, p1], .022, SHUT));
+  (root.userData.surf || (root.userData.surf = [])).push({ pivot, axis: p1.clone().sub(p0).normalize(), kind, s });
+  return { pivot, p0 };
+}
+/* a wing on its sweep pivot, as the Tomcat's: the whole wing, surfaces and all, turns about a pin near its root, in the
+   wing's own plane, so the tip swings aft and the craft folds into a delta for hypersonic flight. sweepCraft() sets it. */
+function ctlWing(g, paint, R, T, s, o) {
+  const sl = o.slat || 0, h = o.h || .7, gap = .025, cut = (st, a, b) => [st[0], st[1], st[2] + st[3] * a, st[3] * (b - a), st[4] * 1.25];
+  const W = new THREE.Group(); g.add(W);
+  mesh(wing([cut(R, sl, h), cut(T, sl, h)], s), paint, W);
+  if (sl) surface(g, W, paint, 'slat', s, cut(R, 0, sl - gap), cut(T, 0, sl - gap), false, true);
+  else W.add(tube([V(R[0] * s, R[1], R[2]), V(T[0] * s, T[1], T[2])], .045, M.gold));
+  const tr = st => cut(st, h + gap, 1);
+  let flap = null;
+  if (o.split == null) surface(g, W, paint, o.kind || 'elev', s, tr(R), tr(T), true);
+  else { const M1 = lerpS(R, T, o.split); flap = surface(g, W, paint, 'flap', s, tr(R), tr(M1), true); flap.tip = V(M1[0] * s, M1[1], M1[2] + M1[3]);
+         surface(g, W, paint, 'aileron', s, tr(lerpS(R, T, o.split + .03)), tr(T), true); }
+  if (o.extra) o.extra(W);
+  // the pin: at the root, a quarter of the way back along the chord; everything in the wing is re-hung about it
+  const P = V(R[0] * s, R[1], R[2] + R[3] * .25);
+  for (const c of W.children) c.position.sub(P);
+  W.position.copy(P);
+  const span = V(T[0] * s, T[1], T[2]).sub(V(R[0] * s, R[1], R[2])), ax = span.clone().cross(V(0, 0, 1)).normalize();
+  if (ax.clone().cross(span).z < 0) ax.negate();                 // turning by + swings the tip aft
+  (g.userData.sweep || (g.userData.sweep = [])).push({ W, axis: ax, max: o.sweep || .8 });
+  const tips = g.userData.tips || (g.userData.tips = []);
+  tips.push({ obj: W, at: V(T[0] * s, T[1], T[2] + T[3]).sub(P), kind: 'tip' });
+  if (flap) tips.push({ obj: flap.pivot, at: flap.tip.clone().sub(flap.p0), kind: 'flap' });
+}
+/* four fins at the corners, where a car's wheels would be: raked down and outboard, the rear pair the larger */
+function fins(g, mat, front, rear) {
+  for (const s of [-1, 1]) {
+    { const [x, y, z, ch, tx, ty, tz, tch] = front; ctlWing(g, mat, [x, y, z, ch, .09], [x + tx, y + ty, z + tz, tch, .07], s, { h: .66, kind: 'elev', sweep: .78 }); }
+    { const [x, y, z, ch, tx, ty, tz, tch] = rear; ctlWing(g, mat, [x, y, z, ch, .09], [x + tx, y + ty, z + tz, tch, .07], s, { slat: .14, h: .7, split: .45, sweep: .87 }); }
+  }
+}
+function sweepCraft(g, k) { for (const w of g.userData.sweep || []) w.W.quaternion.setFromAxisAngle(w.axis, w.max * k); }
+function actuate(g, c) {
+  for (const f of g.userData.surf || []) {
+    let d = 0;
+    if (f.kind === 'aileron') d = f.s * c.roll * .5;
+    else if (f.kind === 'elev') d = -c.pitch * .6;
+    else if (f.kind === 'flap') d = c.flap * .6 - c.pitch * .12;
+    else if (f.kind === 'slat') d = -c.flap * .32;
+    if (f.kind === 'rudder') f.pivot.quaternion.setFromAxisAngle(f.axis, c.yaw * .45);
+    else f.pivot.quaternion.setFromAxisAngle(f.axis, f.s * d);
+  }
+}
+const lightBar = (g, w, y, z, c = NEON) => { mesh(new THREE.BoxGeometry(w, .09, .06), glow(c), g).position.set(0, y, z);
+  const h = mesh(new THREE.PlaneGeometry(w * 1.04, .5), plasma(c, .18), g); h.position.set(0, y, z + .04); };
+const lamps = (g, x, y, z, w) => { for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(w, .07, .05), glow(0xfff2d0), g).position.set(s * x, y, z); };
+const shoulder = (g, keys, f, lo = 1, hi = 1) => { for (const s of [-1, 1]) g.add(tube(smooth(keys, 4).slice(lo, -hi).map(([z, w, t, , , y]) => V(s * w * f, y + t * 0.62, z)), 0.045, M.gold)); };
+
+
+/* a blade fin on the centreline: its side profile as [z, y] points, extruded to a thickness with rounded edges, the
+   leading and top edges (the first `edge` points) in gold */
+/* the piece's mark on the tail: a gold roundel on a dark disc with the chess figure in gold, one each side of the fin */
+const BADGE = {};
+function badgeMat(glyph) {
+  return BADGE[glyph] || (BADGE[glyph] = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const gold = () => { const gr = x.createLinearGradient(0, 30, 0, 226); gr.addColorStop(0, '#8a6a1e'); gr.addColorStop(.4, '#f7e3a4'); gr.addColorStop(.55, '#fff3c4'); gr.addColorStop(1, '#9a7722'); return gr; };
+    x.fillStyle = 'rgba(14,16,22,.92)'; x.beginPath(); x.arc(128, 128, 118, 0, Math.PI * 2); x.fill();
+    x.strokeStyle = gold(); x.lineWidth = 12; x.beginPath(); x.arc(128, 128, 112, 0, Math.PI * 2); x.stroke();
+    x.lineWidth = 3; x.beginPath(); x.arc(128, 128, 96, 0, Math.PI * 2); x.stroke();
+    x.font = '150px "Apple Symbols", "Segoe UI Symbol", "DejaVu Sans", Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillStyle = 'rgba(0,0,0,.6)'; x.fillText(glyph + '\uFE0E', 131, 141); x.fillStyle = gold(); x.fillText(glyph + '\uFE0E', 128, 137);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: .04, roughness: .35, metalness: .5, emissive: 0x3a2c08, emissiveIntensity: .35, envMap: env,
+      polygonOffset: true, polygonOffsetFactor: -2 });
+  })());
+}
+function badge(g, glyph, z, y, size, th) {
+  for (const sd of [-1, 1]) { const m = mesh(new THREE.PlaneGeometry(size, size), badgeMat(glyph), g); m.position.set(sd * (th * .95 + .012), y, z); m.rotation.y = sd * Math.PI / 2; }
+}
+function blade(g, pts, th, mat, edge = 3, rudder = 0) {
+  const ext = P => { const geo = new THREE.ExtrudeGeometry(new THREE.Shape(P.map(([z, y]) => new THREE.Vector2(z, y))), { depth: th, bevelEnabled: true, bevelThickness: th * .45, bevelSize: th * .45, bevelSegments: 3 });
+    geo.rotateY(-Math.PI / 2); geo.translate(th / 2, 0, 0); return geo; };
+  let mp = pts;
+  if (rudder) {                                                       // the rudder: the trailing strip, on its own hinge
+    const n = pts.length, T1 = pts[n - 2], T0 = pts[n - 1], H1 = [T1[0] - rudder, T1[1]], H0 = [T0[0] - rudder, T0[1]];
+    mp = [...pts.slice(0, n - 2), [H1[0] - .07, H1[1]], [H0[0] - .07, H0[1]]];
+    const geo = ext([H0, H1, T1, T0].map(([z, y]) => [z - H0[0], y - H0[1]])), pivot = new THREE.Group(); pivot.position.set(0, H0[1], H0[0]); g.add(pivot);
+    pivot.add(new THREE.Mesh(geo, mat)); g.add(tube([V(0, H0[1], H0[0] - .035), V(0, H1[1], H1[0] - .035)], th * .62, SHUT));
+    (g.userData.surf || (g.userData.surf = [])).push({ pivot, axis: V(0, H1[1] - H0[1], H1[0] - H0[0]).normalize(), kind: 'rudder', s: 1 });
+  }
+  mesh(ext(mp), mat, g);
+  g.add(tube(mp.slice(0, edge).map(([z, y]) => V(0, y + th * .2, z)), th * .55, M.gold));
+}
+
+/* the royal fins: a level pair out of the rear pods, above the four that rake down, a lamp in the side's colour at each tip */
+function royal(g, paint, [x, y, z, ch, tx, tz, tch]) {
+  for (const s of [-1, 1]) ctlWing(g, paint, [x, y, z, ch, .09], [tx, y + .05, tz, tch, .08], s, { slat: .14, h: .7, split: .4, sweep: .96,
+    extra: W => mesh(new THREE.SphereGeometry(.13, 12, 8), glow(NEON), W).position.set(s * (tx + .05), y + .06, tz + tch * .5) });
+}
+
+/* ==== the body's lines, and its underside
+   Doors: gullwings, as the 300SL's. The shut line rises from the sill, and where it meets the glass the door's frame
+   carries on over the canopy towards the centre line, where both doors hang from a gold spine. A bonnet seam forward.
+   Underneath, what makes it fly: a keel strake down the middle, the belly in panels, two water scoops forward (it
+   drinks on the deck), four lift thrusters, the landing-gear bays under the cabin, and the two vortex vents aft. */
+const SHUT = cached('shut', () => new THREE.MeshStandardMaterial({ color: 0x07080a, roughness: .7, metalness: .3 }));
+const BELLY = () => cached('belly', () => new THREE.MeshStandardMaterial({ color: 0x1d1e21, roughness: .5, metalness: .75, envMap: env }));
+function sectionAt(keys, z) {
+  const S = smooth(keys, 8); if (z <= S[0][0]) return S[0];
+  for (let i = 0; i < S.length - 1; i++) if (z <= S[i + 1][0]) { const t = (z - S[i][0]) / (S[i + 1][0] - S[i][0]); return S[i].map((v, k) => v + (S[i + 1][k] - v) * t); }
+  return S[S.length - 1];
+}
+const at = (keys, z, a, k = 1.008) => onBody(sectionAt(keys, z), a, k);
+const side = (s, a) => s > 0 ? a : Math.PI - a;                    // the same angle, mirrored to port
+const seam = (g, pts, r = .024, mat = SHUT) => g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 4, r, 6), mat));
+function bottomY(keys, x, z) {                                       // the belly's height at x across, z along
+  const S = sectionAt(keys, z); let best = null;
+  for (let i = 0; i <= 40; i++) { const p = onBody(S, -Math.PI / 2 + i / 40 * Math.PI / 2, 1); if (!best || Math.abs(p.x - Math.abs(x)) < Math.abs(best.x - Math.abs(x))) best = p; }
+  return best.y;
+}
+function doors(g, paint, keys, cab, [z0, z1], aSill, aBelt, zt) {
+  if (LITE) return;
+  const N = 7;
+  /* the sweep: from the top of each door's rear edge, rising over the deck and closing on the centre line at the tail fin */
+  if (zt) for (const s of [-1, 1]) { const q = []; for (let i = 0; i <= 12; i++) { const u = i / 12; q.push(at(keys, z1 + (zt - z1) * u, side(s, aBelt + (Math.PI / 2 - .05 - aBelt) * u ** 1.7))); } seam(g, q, .026); }
+  for (const s of [-1, 1]) {
+    const pts = [];
+    for (let i = 0; i <= N; i++) { const u = i / N; pts.push(at(keys, z0 + .3 * u, side(s, aSill + (aBelt - aSill) * u))); }   // the front edge, leaning back
+    if (!cab) for (let i = 1; i < N; i++) pts.push(at(keys, z0 + .3 + (z1 - z0 - .5) * i / N, side(s, aBelt)));
+    for (let i = 0; i <= N; i++) { const u = i / N; pts.push(at(keys, z1 - .2 * u, side(s, aBelt + (aSill - aBelt) * u))); }  // the rear edge
+    for (let i = 1; i < N; i++) pts.push(at(keys, z1 - (z1 - z0) * i / N, side(s, aSill)));                             // the sill
+    pts.push(pts[0].clone());
+    seam(g, pts);
+    if (cab) {                                                       // the frame over the glass, to the spine
+      const fr = (z, dz) => { const q = []; for (let i = 0; i <= N; i++) { const u = i / N; q.push(at(cab, z + dz * u, side(s, .1 + (Math.PI / 2 - .16) * u), 1.012)); } return q; };
+      g.add(tube(fr(z0 + .3, .35), .05, paint)); g.add(tube(fr(z1 - .2, -.3), .05, paint));
+      const rail = []; for (let i = 0; i <= N; i++) rail.push(at(cab, z0 + .3 + (z1 - z0 - .5) * i / N, side(s, .1), 1.012)); g.add(tube(rail, .04, paint));
+    }
+  }
+  if (cab) { const sp = []; for (let i = 0; i <= 8; i++) sp.push(at(cab, z0 + .5 + (z1 - z0 - .9) * i / 8, Math.PI / 2, 1.02)); g.add(tube(sp, .06, M.gold)); }
+}
+function bonnet(g, keys, [z0, z1], a = .5) {
+  if (LITE) return;
+  for (const s of [-1, 1]) { const q = []; for (let i = 0; i <= 6; i++) q.push(at(keys, z0 + (z1 - z0) * i / 6, Math.PI / 2 - s * a)); seam(g, q); }
+  const c = []; for (let i = 0; i <= 8; i++) c.push(at(keys, z1, Math.PI / 2 - a + 2 * a * i / 8)); seam(g, c);
+}
+function belly(g, keys, o) {
+  if (LITE) return;
+  const B = BELLY();
+  const kk = []; for (let i = 0; i <= 10; i++) { const z = o.z0 + (o.z1 - o.z0) * i / 10, yb = bottomY(keys, 0, z), e = Math.sin(Math.PI * i / 10);
+    kk.push([z, .02 + .22 * Math.sqrt(e), .04, .02 + .14 * Math.sqrt(e), 2.6, yb + .03]); }
+  mesh(loft(kk, 3), B, g);                                                                        // the keel
+  for (let z = o.z0 + 1.2; z < o.z1 - .6; z += 1.7) { const q = []; for (let i = 0; i <= 8; i++) q.push(at(keys, z, -Math.PI / 2 - .75 + 1.5 * i / 8)); seam(g, q); }
+  for (const s of [-1, 1]) { const q = []; for (let i = 0; i <= 8; i++) q.push(at(keys, o.z0 + .8 + (o.z1 - o.z0 - 1.6) * i / 8, side(s, -.82))); seam(g, q); }
+  for (const s of [-1, 1]) {
+    const x = s * o.scoop[1], z = o.scoop[0], yb = bottomY(keys, x, z + .8);                       // the water scoops
+    const sc = mesh(loft([[z, .05, .05, .05, 2, 0], [z + .25, .34, .12, .16, 2.4, 0], [z + 1.4, .3, .1, .12, 2.4, .02], [z + 1.9, .05, .04, .04, 2, .04]], 4), B, g); sc.position.set(x, yb - .08, 0);
+    mesh(new THREE.TorusGeometry(.22, .035, 8, 24), M.gold, g).position.set(x, yb - .1, z + .22).clone();
+    { const r = g.children[g.children.length - 1]; r.scale.set(1.4, .55, 1); }
+    const n = mesh(new THREE.CircleGeometry(.2, 20), plasma(NEON, .7), g); n.scale.set(1.4, .55, 1); n.rotation.y = Math.PI; n.position.set(x, yb - .1, z + .26);
+    for (const z2 of o.thrust) {                                                                 // the lift thrusters
+      const xt = s * o.tx, y2 = bottomY(keys, xt, z2) - .02;
+      const d = mesh(new THREE.CircleGeometry(.42, 28), B, g); d.rotation.x = Math.PI / 2; d.position.set(xt, y2, z2);
+      const r = mesh(new THREE.TorusGeometry(.42, .045, 8, 28), M.gold, g); r.rotation.x = Math.PI / 2; r.position.set(xt, y2 - .01, z2);
+      const c = mesh(new THREE.CircleGeometry(.3, 24), glow(NEON), g); c.rotation.x = Math.PI / 2; c.position.set(xt, y2 - .015, z2);
+      for (let k = 0; k < 3; k++) { const v = mesh(new THREE.BoxGeometry(.62, .03, .05), B, g); v.position.set(xt, y2 - .03, z2 - .2 + k * .2); }
+    }
+    const gx = s * o.gear[2], q = [];                                                               // the gear bays
+    for (const [zz, dx] of [[o.gear[0], -.32], [o.gear[0], .32], [o.gear[1], .32], [o.gear[1], -.32], [o.gear[0], -.32]]) q.push(V(gx + dx, bottomY(keys, gx + dx, zz) - .015, zz));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q, false, 'catmullrom', 0.05), 40, .022, 5), SHUT));
+    const vx = s * o.vent[1], vz = o.vent[0], vy = bottomY(keys, vx, vz) - .02;                    // the vortex vents
+    const vr = mesh(new THREE.TorusGeometry(.3, .05, 8, 28), M.gold, g); vr.rotation.x = Math.PI / 2; vr.position.set(vx, vy, vz);
+    const vd = mesh(new THREE.CircleGeometry(.28, 24), SHUT, g); vd.rotation.x = Math.PI / 2; vd.position.set(vx, vy - .005, vz);
+    for (let k = 0; k < 4; k++) { const b = mesh(new THREE.BoxGeometry(.5, .03, .04), M.gold, g); b.rotation.y = k * Math.PI / 4 + s * .3; b.position.set(vx, vy - .02, vz); }
+  }
+}
+
+/* ==== ♚ the King: the Grand Tourer with a coke-bottle waist: long hood, the body pinched in at the cabin between flared
+   front and rear haunches, so from above it is two wishbones meeting at the waist; the cabin set back, the widest tail and
+   light in the fleet, and a level pair of royal fins, broad and squared (chosen Nov 2026 over the boxy body and the
+   open-wheel layout, which went to the Knight) */
+function king(paint) {
+  const g = new THREE.Group();
+  const keys = [[-6.0, 1.6, .22, .22, 3, .55], [-5.4, 2.15, .45, .42, 4, .6], [-3.6, 2.35, .68, .5, 4.2, .64], [-1.3, 1.65, .8, .5, 3.4, .68], [0.6, 1.55, .84, .5, 3.2, .7], [2.6, 2.3, .84, .5, 4.2, .74], [4.8, 2.45, .72, .46, 4.4, .78], [5.95, 2.1, .55, .4, 4, .8]];
+  mesh(loft(keys), paint, g);
+  for (const s of [-1, 1]) {
+    mesh(loft([[2.0, .1, .1, .1, 2, .95], [3.0, .72, .8, .6, 2.6, .95], [4.6, .8, .82, .6, 2.6, .95], [5.8, .52, .52, .45, 2.6, .9], [6.1, .1, .1, .1, 2, .9]], 6), paint, g).position.x = s * 1.95;
+    mesh(loft([[-5.6, .1, .1, .1, 2, .8], [-4.8, .62, .62, .5, 2.6, .82], [-3.0, .64, .64, .5, 2.6, .85], [-2.0, .1, .1, .1, 2, .85]], 6), paint, g).position.x = s * 1.9;
+  }
+  const cab = [[-1.5, .2, .05, .05, 2, 1.38], [-0.6, 1.15, .62, .05, 3, 1.4], [1.0, 1.22, .82, .05, 3.2, 1.42], [3.0, 1.15, .55, .05, 3, 1.45], [4.4, .8, .14, .05, 2.6, 1.48]]; mesh(loft(cab, 6), M.glass, g);
+  mesh(loft([[-0.3, .2, .03, .03, 2, 2.2], [0.4, .9, .1, .05, 4, 2.18], [2.2, .95, .1, .05, 4, 2.16], [3.2, .2, .03, .03, 2, 1.98]], 5), paint, g);
+  shoulder(g, keys, .96);
+  intake(g, 0, .5, -6.05, .42, 3.2, .55); lamps(g, 1.4, .82, -5.6, .9);
+  lightBar(g, 4.1, 1.12, 6.0); engine(g, -1.0, .45, 6.0, .34, 3); engine(g, 1.0, .45, 6.0, .34, 3);
+  for (const x of [-1.6, -.4, .4, 1.6]) mesh(new THREE.BoxGeometry(.06, .4, 1.6), M.dark, g).position.set(x, .12, 5.2);
+  fins(g, paint, [2.2, .35, -4.9, 1.7, .9, -.95, .7, .8], [2.35, .3, 2.7, 2.5, 1.3, -1.2, 1.1, 1.1]);
+  blade(g, [[0.5, 2.2], [1.9, 2.95], [2.5, 2.95], [2.8, 2.2]], .12, paint);
+  blade(g, [[4.2, 1.45], [5.5, 2.95], [6.15, 2.95], [6.0, 1.45]], .14, paint, 3, .42); badge(g, '♚', 5.17, 2.1, .72, .14);
+  royal(g, paint, [2.55, 1.2, 2.8, 2.4, 4.8, 3.4, 1.5]);
+  doors(g, paint, keys, cab, [-0.9, 1.6], -.22, 1.0, 4.3); bonnet(g, keys, [-5.3, -2.6]);
+  belly(g, keys, { z0: -5.4, z1: 5.3, scoop: [-4.8, .95], thrust: [-3.5, 3.4], tx: 1.2, gear: [-.8, 1.2, .95], vent: [4.5, .8] });
+  return g;
+}
+
+/* rounded fender pods over the fins, as the King and Queen have them: [front, rear] for each side at |x| */
+function pods(g, paint, x, front, rear) { for (const s of [-1, 1]) for (const k of [front, rear]) mesh(loft(k, 6), paint, g).position.x = s * x; }
+/* ==== ♜ the Rook: the heaviest and squarest of the family, a tower for a cabin, battlements on its roof and its tail */
+function wedge(paint) {
+  const g = new THREE.Group();
+  const keys = [[-6.0, 1.9, .35, .3, 4, .6], [-5.3, 2.3, .6, .45, 5, .62], [-2.5, 2.45, .8, .5, 5, .66], [1, 2.5, .85, .5, 5, .7], [4.2, 2.45, .85, .5, 5, .74], [5.95, 2.3, .75, .45, 5, .76]];
+  mesh(loft(keys), paint, g);
+  pods(g, paint, 2.1, [[-5.9, .1, .1, .1, 2, .82], [-5.1, .68, .72, .52, 2.8, .84], [-3.0, .72, .74, .52, 2.8, .86], [-2.0, .1, .1, .1, 2, .86]],
+                      [[1.9, .1, .1, .1, 2, .95], [2.9, .75, .82, .6, 2.8, .96], [4.7, .8, .84, .6, 2.8, .96], [5.85, .52, .52, .45, 2.6, .92], [6.15, .1, .1, .1, 2, .9]]);
+  const cab = [[-2.3, .2, .05, .05, 2, 1.42], [-1.9, 1.45, .92, .05, 5, 1.44], [1.5, 1.45, .98, .05, 5, 1.46], [1.9, .2, .05, .05, 2, 1.48]]; mesh(loft(cab, 6), M.glass, g);
+  mesh(loft([[-2.0, .2, .03, .03, 2, 2.4], [-1.75, 1.52, .1, .05, 6, 2.4], [1.45, 1.52, .1, .05, 6, 2.42], [1.75, .2, .03, .03, 2, 2.42]], 5), paint, g);
+  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(.18, .2, .3), M.gold, g).position.set(s * 1.4, 2.58, -1.6 + i * .76);
+  for (let i = 0; i < 4; i++) for (const z of [-1.72, 1.65]) mesh(new THREE.BoxGeometry(.3, .2, .16), M.gold, g).position.set(-1.05 + i * .7, 2.58, z);
+  shoulder(g, keys, .96);
+  intake(g, 0, .5, -6.05, .42, 3.6, .5); lamps(g, 1.5, .8, -5.75, .9);
+  lightBar(g, 4.4, 1.25, 6.0); engine(g, -1.1, .5, 6.0, .36, 3); engine(g, 1.1, .5, 6.0, .36, 3);
+  for (const x of [-1.6, -.4, .4, 1.6]) mesh(new THREE.BoxGeometry(.06, .4, 1.6), M.dark, g).position.set(x, .15, 5.2);
+  fins(g, paint, [2.3, .35, -5.0, 1.7, .9, -.95, .7, .8], [2.4, .3, 2.7, 2.5, 1.3, -1.2, 1.1, 1.1]);
+  blade(g, [[2.1, 1.55], [3.0, 2.35], [3.9, 2.35], [4.2, 1.55]], .14, paint);
+  blade(g, [[4.9, 1.6], [5.0, 3.0], [5.3, 3.0], [5.3, 2.78], [5.55, 2.78], [5.55, 3.0], [5.8, 3.0], [5.8, 2.78], [6.05, 2.78], [6.05, 3.0], [6.15, 3.0], [6.15, 1.6]], .16, paint, 2); badge(g, '\u265C', 5.55, 2.2, .95, .16);
+  doors(g, paint, keys, cab, [-1.7, 1.2], -.22, .95, 4.95); bonnet(g, keys, [-5.4, -2.7]); belly(g, keys, { z0: -5.5, z1: 5.4, scoop: [-4.8, 1.05], thrust: [-3.6, 3.5], tx: 1.3, gear: [-1.4, 1.1, 1.35], vent: [4.6, .9] });
+  return g;
+}
+/* ==== 3 · the Streamliner */
+function streamliner(paint) {
+  const g = new THREE.Group();
+  const keys = [[-5.9, .9, .6, .3, 2.6, .8], [-4.8, 1.4, .78, .45, 3, .8], [-2, 1.6, .92, .5, 3, .85], [1, 1.65, 1.15, .5, 3, .9], [3.5, 1.5, 1.0, .5, 3, .9], [5.6, 1.0, .6, .4, 2.8, .85], [6.5, .5, .32, .3, 2.4, .8]];
+  mesh(loft(keys), paint, g);
+  for (const s of [-1, 1]) for (const k of [[[-6.0, .1, .1, .1, 2, .6], [-5.1, .62, .7, .5, 2.4, .62], [-3.2, .72, .75, .55, 2.4, .62], [-1.4, .3, .3, .3, 2.2, .6], [-0.8, .05, .05, .05, 2, .58]],
+                                              [[0.4, .05, .05, .05, 2, .6], [1.4, .55, .6, .5, 2.4, .62], [3.4, .78, .82, .6, 2.4, .66], [5.4, .5, .55, .45, 2.4, .66], [6.2, .08, .1, .1, 2, .64]]])
+    mesh(loft(k, 6), paint, g).position.x = s * 1.7;
+  const cab = [[-1.2, .2, .05, .05, 2, 1.6], [-.4, 1.05, .45, .05, 2.6, 1.62], [1.6, 1.15, .58, .05, 2.8, 1.7], [3.2, .8, .3, .05, 2.6, 1.7], [3.8, .2, .05, .05, 2, 1.68]]; mesh(loft(cab, 6), M.glass, g);
+  const seam = smooth(keys, 4).slice(0, -1).map(([z, , t, , , y]) => V(0, y + t + .02, z)); g.add(tube(seam, 0.11, M.gold));
+  for (let i = 2; i < seam.length - 1; i += 2) mesh(new THREE.SphereGeometry(.06, 8, 6), M.brass, g).position.set(.14, seam[i].y + .02, seam[i].z).clone();
+  for (let i = 2; i < seam.length - 1; i += 2) for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(.055, 8, 6), M.brass, g).position.set(s * .15, seam[i].y, seam[i].z);
+  intake(g, 0, .72, -5.95, .45, 1.0, 1.25); lamps(g, 1.7, .72, -6.02, .5);
+  engine(g, 0, .82, 6.45, .4, 3.6); for (const s of [-1, 1]) engine(g, s * 1.7, .64, 6.15, .26, 2.4);
+  mesh(new THREE.BoxGeometry(1.6, .07, .05), glow(NEON), g).position.set(0, 1.3, 6.0);
+  fins(g, paint, [2.2, .2, -4.6, 1.6, .9, -.95, .7, .7], [2.3, .2, 2.4, 2.4, 1.3, -1.2, 1.1, 1.0]);
+  blade(g, [[2.5, 2.0], [3.6, 2.6], [4.1, 2.6], [4.5, 1.85]], .12, paint); blade(g, [[5.2, 1.3], [6.3, 2.75], [6.85, 2.7], [6.6, 1.05]], .13, paint, 3, .38); badge(g, '\u265B', 5.93, 1.82, .64, .13);
+  royal(g, paint, [2.3, .9, 2.0, 3.0, 6.0, 4.6, .75]);
+  doors(g, paint, keys, cab, [-0.6, 2.3], -.2, 1.0, 5.25); bonnet(g, keys, [-5.0, -2.6], .45); belly(g, keys, { z0: -5.2, z1: 5.9, scoop: [-4.4, .6], thrust: [-3.3, 3.2], tx: .85, gear: [-.6, 1.8, .85], vent: [5.0, .5] });
+  return g;
+}
+
+/* the point on a lofted section at angle a (0 = right side, pi/2 = top, pi = left), for lines that lie on the body */
+const onBody = ([z, w, t, b, n, y], a, k = 1.012) => { const c = Math.cos(a), s = Math.sin(a), e = 2 / n;
+  return V(k * w * Math.sign(c) * Math.abs(c) ** e, y + k * (s > 0 ? t : b) * Math.sign(s) * Math.abs(s) ** e, z); };
+/* ==== ♝ the Bishop: the family's rounded body, slimmer, a tall mitre for a cabin with its slit, one diagonal gold crease */
+function bishop(paint) {
+  const g = new THREE.Group();
+  const keys = [[-6.1, 1.3, .25, .25, 3, .55], [-5.3, 1.75, .5, .42, 3.6, .6], [-2, 1.9, .72, .48, 3.8, .64], [1.5, 1.95, .75, .48, 3.8, .68], [4.6, 1.85, .65, .45, 3.8, .72], [5.95, 1.65, .55, .42, 3.6, .74]];
+  mesh(loft(keys), paint, g);
+  pods(g, paint, 1.78, [[-5.8, .1, .1, .1, 2, .78], [-5.0, .55, .62, .45, 2.6, .8], [-3.0, .58, .64, .45, 2.6, .82], [-2.1, .1, .1, .1, 2, .82]],
+                       [[1.8, .1, .1, .1, 2, .9], [2.8, .62, .72, .52, 2.6, .9], [4.6, .66, .74, .52, 2.6, .92], [5.75, .42, .45, .4, 2.4, .9], [6.05, .1, .1, .1, 2, .88]]);
+  const mitre = [[-2.6, .15, .05, .05, 2, 1.18], [-1.5, .95, .85, .05, 1.7, 1.22], [0.3, 1.0, 1.5, .05, 1.45, 1.25], [2.2, .85, 1.1, .05, 1.6, 1.3], [3.5, .15, .08, .05, 2, 1.34]];
+  mesh(loft(mitre, 8), M.glass, g);
+  g.add(tube(smooth(mitre, 4).slice(1, -1).map(([z, , t, , , y]) => V(0, y + t + .01, z)), .05, M.gold));
+  const S = smooth(keys, 6).slice(4, -3); g.add(tube(S.map((k, i) => onBody(k, Math.PI * (1 - i / (S.length - 1)))), .06, M.gold));
+  g.add(tube([V(-.5, 1.75, -1.3), V(-.1, 2.3, 0), V(.4, 2.05, 1.3)], .03, glow(NEON)));
+  intake(g, 0, .55, -6.15, .34, 2.6, .6); lamps(g, 1.2, .72, -5.85, .6);
+  lightBar(g, 3.2, 1.15, 5.95); engine(g, 0, .62, 6.0, .42, 3.6); for (const s of [-1, 1]) engine(g, s * 1.78, .9, 6.05, .22, 2);
+  fins(g, paint, [1.85, .35, -5.0, 1.6, .95, -1.0, .75, .7], [1.95, .35, 2.6, 2.4, 1.35, -1.25, 1.1, 1.0]);
+  blade(g, [[1.4, 2.45], [2.4, 2.8], [2.8, 2.75], [3.5, 1.4]], .1, paint); blade(g, [[4.3, 1.35], [5.8, 3.35], [6.15, 3.25], [6.05, 1.3]], .13, paint, 3, .3); badge(g, '\u265D', 5.26, 2.0, .8, .13);
+  doors(g, paint, keys, mitre, [-1.8, 1.6], -.22, 1.0, 4.35); bonnet(g, keys, [-5.5, -2.9], .45); belly(g, keys, { z0: -5.6, z1: 5.4, scoop: [-4.8, .75], thrust: [-3.6, 3.4], tx: .95, gear: [-1.5, 1.2, 1.0], vent: [4.8, .6] });
+  return g;
+}
+/* ==== ♞ the Knight: the open-wheel layout, shorter and lighter than the King's: a narrow fuselage under a bubble canopy,
+   the four pods out on double wishbones, a raised neck behind the driver crested with a mane of gold blades, and twin tails
+   canted out over the two rear engines, as the Hornet's, each with its rudder. Sitting nose-down, ready to jump. */
+function knight(paint) {
+  const g = new THREE.Group();
+  const keys = [[-4.9, .45, .22, .2, 2.6, .62], [-4.1, .9, .5, .38, 3, .64], [-1.8, 1.1, .72, .46, 3.2, .66], [0.6, 1.15, .8, .48, 3.2, .7], [3.0, 1.05, .7, .44, 3, .72], [4.6, .85, .55, .4, 2.8, .74], [5.0, .6, .4, .32, 2.6, .74]];
+  mesh(loft(keys), paint, g);
+  const POD = [[-3.1, 2.3, .6, .62, .78], [3.0, 2.4, .72, .78, .86]];
+  for (const s of [-1, 1]) {
+    mesh(loft([[-4.7, .1, .1, .1, 2, .78], [-4.0, .56, .58, .44, 2.5, .78], [-2.2, .6, .62, .46, 2.5, .8], [-1.5, .1, .1, .1, 2, .8]], 6), paint, g).position.x = s * 2.3;
+    mesh(loft([[1.1, .1, .1, .1, 2, .86], [2.0, .66, .74, .56, 2.5, .86], [4.0, .72, .78, .56, 2.5, .88], [4.9, .5, .5, .42, 2.5, .86]], 6), paint, g).position.x = s * 2.4;
+    for (const [zc, x, w, , y] of POD) for (const dy of [.28, -.22]) {
+      const P = V(s * (x - w * .9), y + dy * .6, zc);
+      for (const dz of [-.85, .85]) { const A = V(s * 1.0, y + dy, zc + dz); g.add(tube([A, A.clone().lerp(P, .5).add(V(0, .04, 0)), P], .075, paint));
+        mesh(new THREE.SphereGeometry(.12, 10, 8), M.gold, g).position.copy(A); }
+      mesh(new THREE.SphereGeometry(.14, 10, 8), M.gold, g).position.copy(P);
+    }
+    /* the twin tails, canted out over the rear engines, each with a rudder */
+    const tail = new THREE.Group(); tail.position.set(s * 2.4, 1.5, 0); tail.rotation.z = -s * .35; g.add(tail);
+    blade(tail, [[2.3, 0], [3.9, 1.55], [4.55, 1.55], [4.85, 0]], .11, paint, 3, .3); badge(tail, '\u265E', 3.68, .72, .9, .11);
+    (g.userData.surf || (g.userData.surf = [])).push(...tail.userData.surf);
+    engine(g, s * 2.4, .86, 4.95, .3, 2.6);
+  }
+  /* the cockpit: a fighter's bubble canopy over the seat, a gold bow at the windscreen, flowing back into the neck and its mane */
+  mesh(loft([[-1.9, .1, .05, .05, 2, 1.32], [-1.5, .62, .16, .05, 3, 1.34], [0.4, .65, .18, .05, 3, 1.4], [0.8, .1, .05, .05, 2, 1.42]], 5), M.dark, g);
+  const cab = [[-2.6, .12, .05, .05, 2, 1.32], [-1.9, .62, .5, .05, 2.4, 1.33], [-0.6, .7, .72, .05, 2.3, 1.36], [0.6, .62, .62, .05, 2.3, 1.4], [1.5, .3, .3, .05, 2.2, 1.42], [1.9, .08, .06, .05, 2, 1.42]];
+  mesh(loft(cab, 8), M.glass, g);
+  g.add(tube([-Math.PI * .02, .25, .5, .75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5, 2.75, Math.PI * 1.02].map(a => at(cab, -1.85, Math.min(Math.PI, Math.max(0, a)), 1.02)), .05, M.gold));
+  const neck = [[0.6, .1, .05, .05, 2, 1.4], [1.3, .5, .66, .05, 2.4, 1.42], [2.4, .46, .5, .05, 2.6, 1.42], [3.6, .22, .18, .05, 2.4, 1.4], [4.1, .05, .05, .05, 2, 1.38]];
+  mesh(loft(neck, 8), paint, g);
+  smooth(neck, 6).slice(4, -4).forEach(([z, , t, , , y], i) => { if (i % 2) return; const h = .16 + t * .32; const b = mesh(new THREE.BoxGeometry(.05, h, .3), M.gold, g); b.position.set(0, y + t + h * .35, z); b.rotation.x = .5; });
+  shoulder(g, keys, .9);
+  intake(g, 0, .62, -4.95, .3, 1.5, .7); for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(.5, .07, .05), glow(0xfff2d0), g).position.set(s * 2.3, .86, -4.72);
+  lightBar(g, 1.5, 1.05, 5.05); mesh(new THREE.BoxGeometry(5.3, .07, .05), glow(NEON), g).position.set(0, .4, 5.0);
+  fins(g, paint, [2.35, .3, -3.9, 1.4, .9, -.85, .7, .6], [2.5, .3, 2.0, 2.3, 1.3, -1.2, 1.1, 1.0]);
+  doors(g, paint, keys, cab, [-1.6, 0.6], -.22, 1.05, 4.2); bonnet(g, keys, [-4.2, -2.4], .4);
+  belly(g, keys, { z0: -4.4, z1: 4.6, scoop: [-3.8, .55], thrust: [-2.6, 2.4], tx: .7, gear: [-.9, 1.0, .6], vent: [4.0, .5] });
+  g.rotation.x = -0.05;
+  return g;
+}
+
+
+const BUILD = { king, queen: streamliner, rook: wedge, bishop: bishop, knight: knight };
+const build = function (cls, side, hue, lite) {
+  NEON = hue; LITE = !!lite; FLAMES = flameSet(hue);
+  const paint = side === 'b' ? lacquer(0x22160e, { metalness: 0.55, roughness: 0.3, envMapIntensity: 1.6 }) : lacquer(0xd8d1c0, { roughness: 0.34, clearcoat: 0.7, envMapIntensity: 0.75 });
+  paint.userData.hull = true;
+  const g = (BUILD[cls] || streamliner)(paint); LITE = false;
+  g.userData.racer = { thrusters: [], phase: Math.random() * 7 }; g.userData.L = 12.5; g.userData.HB = 2.4;
+  g.userData.flames = FLAMES; FLAMES = null; thrust(g, 0.45);
+  return g;
+};
+build.actuate = actuate; build.sweep = sweepCraft; build.thrust = thrust; return build;
+})();
+
+/* ==== ◈ the display case: the fleet's five in both liveries, as 1:20 models (about 60 cm long) on brass turntables —
+   White's pearl on the upper shelf, Black's Manor oak below — in a long glass cabinet against the starboard side.
+   Built with the board's LITE build (fewer segments, no belly) since there are ten of them, for the iMac. */
+const PIECES = [
+  ['king', '♚', 'KING', 'GRAND TOURER', 'Long hood, the cabin set back, and a coke-bottle waist: the body pinched in at the cabin between flared front and rear haunches. The widest tail and light in the fleet, and a level pair of royal fins, broad and squared.'],
+  ['queen', '♛', 'QUEEN', 'STREAMLINER', 'Pontoon fenders, a riveted gold spine from nose to tail, three engines. The fleet\'s showpiece, with the widest royal fins, swept back to fine points.'],
+  ['rook', '♜', 'ROOK', 'TOWER COUPÉ', 'The squarest of the five: a glass tower for a cabin, gold battlements round its roof, and a crenellated tail fin. From behind, a fortress.'],
+  ['bishop', '♝', 'BISHOP', 'MITRE COUPÉ', 'Slimmer, with a tall pointed mitre for a cabin and a glowing slit in it, and one gold crease cut on the diagonal, from the front fin to the far rear quarter.'],
+  ['knight', '♞', 'KNIGHT', 'OPEN-WHEEL ROADSTER', 'The shortest and lightest: a fighter\'s bubble canopy on a narrow fuselage, the four pods out on double wishbones, a mane of gold blades on the raised neck behind the driver, and twin tails canted out over the two rear engines, as the Hornet\'s. Nose down, ready to jump.'],
+];
+const SIDES = { w: { label: 'WHITE', hue: 0x35e6ff }, b: { label: 'BLACK', hue: 0xff8a2a } };
+const CASE = new THREE.Vector3(1.6, 0, 5.35), CASE_W = 4.6, MODEL_S = 0.05;
+const showcase = new THREE.Group(); showcase.position.copy(CASE); showcase.rotation.y = Math.PI; room.add(showcase);
+const discM = new THREE.MeshStandardMaterial({ color: 0xa8843a, roughness: .45, metalness: .8, envMapIntensity: .5 });     // satin brass: no glare under the case lamp
+const MODELS = [];                                        // { g, turn, piece, side, lift }
+let fleetPick = null;
+{ const C = showcase, glassM = new THREE.MeshPhysicalMaterial({ color: 0xdfeef6, roughness: .04, metalness: 0, transparent: true, opacity: .1, depthWrite: false, side: THREE.DoubleSide });
+  const velvet = new THREE.MeshStandardMaterial({ color: 0x0e1a2a, roughness: .95 });
+  const base = new THREE.Mesh(new THREE.BoxGeometry(CASE_W, .8, .72), M.oakWall); base.position.y = .4; C.add(base);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(CASE_W + .08, .1, .78), M.oakWall); cap.position.y = 2.5; C.add(cap);
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(CASE_W, 1.65), velvet); back.position.set(0, 1.625, .33); back.rotation.y = Math.PI; C.add(back);
+  /* glass: front, ends and the middle shelf; brass posts at the corners */
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(CASE_W, 1.65), glassM); front.position.set(0, 1.625, -.36); C.add(front);
+  for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.PlaneGeometry(.72, 1.65), glassM); e.rotation.y = Math.PI / 2; e.position.set(sx * CASE_W / 2, 1.625, 0); C.add(e);
+    for (const sz of [-.36, .33]) { const post = new THREE.Mesh(new THREE.BoxGeometry(.04, 1.65, .04), M.brass); post.position.set(sx * CASE_W / 2, 1.625, sz); C.add(post); } }
+  for (const y of [.8, 2.45]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(CASE_W, .035, .035), M.brass); rail.position.set(0, y, -.36); C.add(rail); }
+  const shelf = new THREE.Mesh(new THREE.BoxGeometry(CASE_W - .04, .025, .68), glassM); shelf.position.y = 1.62; C.add(shelf);
+  const shelfEdge = new THREE.Mesh(new THREE.BoxGeometry(CASE_W - .04, .03, .02), M.brass); shelfEdge.position.set(0, 1.62, -.34); C.add(shelfEdge);
+  /* the case's own light: a warm strip under the cap and one lamp inside, so the models read from the room */
+  const strip = new THREE.Mesh(new THREE.BoxGeometry(CASE_W - .2, .02, .04), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.4, 1.1), toneMapped: false }));
+  strip.position.set(0, 2.43, -.25); C.add(strip);
+  const lamp = new THREE.PointLight(0xfff0d8, 1.6, 5, 1.2); lamp.position.set(0, 2.4, -1.3); C.add(lamp);
+  /* a nameplate in front of each turntable */
+  const plate = (glyph, name, side) => new THREE.Mesh(new THREE.PlaneGeometry(.5, .075), new THREE.MeshBasicMaterial({ toneMapped: false, map: canvasTex(400, 60, (x, w, h) => {
+    x.fillStyle = '#c9a24a'; x.fillRect(0, 0, w, h); x.fillStyle = '#1c140b'; x.font = '600 30px Menlo,monospace'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(glyph + ' ' + name + ' · ' + side, w / 2, h / 2 + 1); }) }));
+  [['w', .82], ['b', -.0]].forEach(([side, _], row) => {
+    const y = row ? .8 : 1.635;
+    PIECES.forEach(([k, glyph, name], i) => {
+      const x = -CASE_W / 2 + CASE_W * (i + .5) / 5;
+      const turn = new THREE.Group(); turn.position.set(x, y + .02, .02); C.add(turn);
+      const disc = new THREE.Mesh(new THREE.CylinderGeometry(.3, .32, .03, 32), discM); disc.position.y = -.005; turn.add(disc);
+      const g = buildCraft5(k, side, SIDES[side].hue, true); g.scale.setScalar(MODEL_S); g.position.y = .2; buildCraft5.thrust(g, 0, 0);
+      turn.add(g); turn.rotation.y = i * 1.1 + row * .6;
+      const pl = plate(glyph, name, SIDES[side].label); pl.position.set(x, y - .035, -.37); pl.rotation.y = Math.PI; C.add(pl);
+      const m = { g, turn, piece: i, side, lift: 0 }; MODELS.push(m);
+      turn.traverse(o => { o.userData.model = m; });
+    });
+  });
+  hittable(showcase, 'fleet');
+  console.log('[moon-racer] display case: ' + MODELS.length + ' models'); }
+function stepCase(dt, t) {
+  for (const m of MODELS) { const sel = fleetPick === m;
+    m.turn.rotation.y += dt * (sel ? .9 : .22);
+    m.lift += ((sel ? .06 : 0) - m.lift) * Math.min(1, dt * 4); m.g.position.y = .2 + m.lift + (sel ? Math.sin(t * 2) * .01 : 0);
+    buildCraft5.thrust(m.g, 0, t); }
+}
+
+/* ==== stations: where you stand and what you look at. Walking goes by the aisle (z = 0): out to it, along it, in. */
+const EYE = 1.68;
+const STATIONS = [
+  { id: 'map',        key: '1', label: '◉ MAP TABLE',   pos: [2.9, 2.35, 2.5],  look: [0, 1.85, 0] },
+  { id: 'manual',     key: '2', label: '▤ MANUAL',      pos: [-4.5, EYE, 1.5],  look: [-4.5, 1.75, 5.0] },
+  { id: 'fleet',      key: '3', label: '◈ FLEET',       pos: [1.6, 1.55, 2.45], look: [1.6, 1.5, 5.35] },
+  { id: 'instructor', key: '4', label: '? INSTRUCTOR',  pos: [5.6, EYE, 2.2],   look: [7, 1.6, 5.2] },
+  { id: 'chess',      key: '5', label: '♞ CHESS',       pos: [5.3, 1.95, -3.0], look: [7, .8, -5.4] },
+  { id: 'trophies',   key: '6', label: '★ TROPHIES',    pos: [-10.6, EYE, 0],   look: [-15, 1.8, 0] },
+  { id: 'lounge',     key: '7', label: '◌ LOUNGE',      pos: [-7, 1.3, -3.3],   look: [-7, 1.6, -14] },
+  { id: 'hangar',     key: '8', label: '↓ HANGAR',      pos: [11.5, EYE, 0],    look: [15, 1.7, 0] },
+  { id: 'pole',       key: '9', label: '⇩ FIRE POLE',   pos: [10.6, EYE, 1.6],  look: [12.6, 1.4, 3.1] },
+];
+const ST = Object.fromEntries(STATIONS.map(s => [s.id, s]));
+const roomsBar = document.getElementById('rooms'), stBtn = {};
+for (const s of STATIONS) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.onclick = () => goTo(s.id); roomsBar.appendChild(b); stBtn[s.id] = b; }
+{ const b = document.createElement('button'); b.type = 'button'; b.textContent = '⚙ ENGINEERING'; b.title = 'Down to the engineering bay: every department of Amenti';
+  b.onclick = () => { say('Down to the engineering bay\u2026'); setTimeout(() => { location.href = 'engineering.html'; }, 400); }; roomsBar.appendChild(b); }
+{ const b = document.createElement('button'); b.type = 'button'; b.textContent = '✈ COCKPIT'; b.title = 'Up to the flight deck: the pilot, the co-pilot and the flight engineer';
+  b.onclick = () => { say('Up to the flight deck\u2026'); setTimeout(() => { location.href = 'cockpit.html'; }, 400); }; roomsBar.appendChild(b); }
+{ const b = document.createElement('button'); b.type = 'button'; b.textContent = '◎ OBSERVATION DECK'; b.title = 'Down to the glass gallery under the keel: the site below, and the telescopes (30 Nov)';
+  b.onclick = () => { say('Down to the observation deck\u2026'); setTimeout(() => { location.href = 'observation.html'; }, 400); }; roomsBar.appendChild(b); }
+
+const cam = { pos: new THREE.Vector3(13.5, EYE, 0), look: new THREE.Vector3(0, 1.6, 0), at: null, walk: null, yaw: 0, pitch: 0 };
+camera.position.copy(cam.pos); camera.lookAt(cam.look);
+function goTo(id, now) {
+  const s = ST[id]; if (!s) return;
+  closeOver();
+  if (cam.at === id && !cam.walk) { openPanel(id); return; }
+  const to = new THREE.Vector3(...s.pos), look = new THREE.Vector3(...s.look), from = cam.pos.clone();
+  if (now) { cam.walk = null; cam.yaw = cam.pitch = 0; cam.pos.copy(to); cam.look.copy(look); cam.at = id; arrive(id); return; }
+  const pts = [from];
+  if (Math.abs(from.z) > .6 || Math.abs(to.z) > .6) {                       // out to the aisle, along it, and in
+    if (Math.abs(from.z) > .6) pts.push(new THREE.Vector3(from.x + (to.x - from.x) * .15, EYE, Math.sign(from.z) * .3));
+    if (Math.abs(to.z) > .6) pts.push(new THREE.Vector3(to.x + (from.x - to.x) * .15, EYE, Math.sign(to.z) * .3));
+  }
+  pts.push(to);
+  const curve = pts.length > 2 ? new THREE.CatmullRomCurve3(pts, false, 'centripetal') : new THREE.LineCurve3(pts[0], pts[1]);
+  const len = curve.getLength();
+  cam.walk = { curve, t: 0, dur: Math.max(.8, len / 3.4), lookFrom: cam.look.clone(), lookTo: look, id };
+  cam.yaw = cam.pitch = 0; cam.at = null;
+  closePanel(); for (const k in stBtn) stBtn[k].classList.toggle('on', k === id);
+  console.log('[moon-racer] briefing room → ' + id + ' (' + len.toFixed(1) + ' m)');
+}
+function arrive(id) {
+  for (const k in stBtn) stBtn[k].classList.toggle('on', k === id);
+  if (id === 'hangar') { say('Down to the hangar…'); setTimeout(() => { location.href = 'hangar.html'; }, 500); return; }
+  if (id === 'pole') { if (window.POLE) POLE.open(); return; }
+  openPanel(id);
+}
+function stepCam(dt) {
+  if (cam.walk) { const w = cam.walk; w.t = Math.min(1, w.t + dt / w.dur); const k = w.t * w.t * (3 - 2 * w.t);
+    cam.pos.copy(w.curve.getPoint(k)); cam.pos.y += Math.sin(k * w.dur * 9) * .025 * Math.sin(k * Math.PI);       // a little bob in the step
+    cam.look.lerpVectors(w.lookFrom, w.lookTo, Math.min(1, k * 1.3));
+    if (w.t >= 1) { cam.walk = null; cam.at = w.id; arrive(w.id); } }
+  camera.position.copy(cam.pos);
+  const d = cam.look.clone().sub(cam.pos); const r = d.length(); let yaw = Math.atan2(d.x, d.z), pit = Math.asin(d.y / r);
+  yaw += cam.yaw; pit = Math.max(-1.2, Math.min(1.2, pit + cam.pitch));
+  camera.lookAt(cam.pos.x + Math.sin(yaw) * Math.cos(pit), cam.pos.y + Math.sin(pit), cam.pos.z + Math.cos(yaw) * Math.cos(pit));
+}
+/* drag to look about (eases back when you walk on); click a thing to go to it */
+const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
+let drag = null;
+renderer.domElement.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, yaw: cam.yaw, pitch: cam.pitch, moved: 0 }; renderer.domElement.setPointerCapture(e.pointerId); });
+renderer.domElement.addEventListener('pointermove', e => {
+  if (drag) { const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dx) + Math.abs(dy));
+    cam.yaw = Math.max(-1.4, Math.min(1.4, drag.yaw - dx * .004)); cam.pitch = Math.max(-.6, Math.min(.6, drag.pitch - dy * .004)); return; }
+  renderer.domElement.classList.toggle('hot', !!pick(e));
+});
+addEventListener('pointerup', e => { if (drag && drag.moved < 5) { const s = pick(e);                       // at the screen or the board, a click opens it
+  if (s && s === cam.at && s === 'manual') openManual(); else if (s && s === cam.at && s === 'chess') openChess();
+  else if (s === 'fleet' && pickedModel) { const atCase = cam.at === 'fleet'; selectModel(pickedModel); if (!atCase) goTo('fleet'); } else if (s) goTo(s); } drag = null; });
+let pickedModel = null;
+function pick(e) { ptr.set(e.clientX / innerWidth * 2 - 1, -e.clientY / innerHeight * 2 + 1); ray.setFromCamera(ptr, camera);
+  const h = ray.intersectObjects(HIT, false)[0]; pickedModel = h && h.object.userData.model || null; return h && h.distance < 30 ? h.object.userData.station : null; }
+
+/* ==== the voice: the browser's own speech, an English voice if there is one; V mutes (shared with the copilot) */
+const VOICE = { on: (() => { try { return localStorage.getItem('moonracer.voice') !== 'off'; } catch (e) { return true; } })(), v: null };
+function pickVoice() { if (!('speechSynthesis' in window)) return; const vs = speechSynthesis.getVoices();
+  VOICE.v = vs.find(v => /en-GB/i.test(v.lang) && /Daniel|Arthur|Serena|Kate|Google UK/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null; }
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text) { if (!VOICE.on || !('speechSynthesis' in window)) return; speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[◉▸✦]/g, '')); if (VOICE.v) u.voice = VOICE.v; u.rate = 1.02; speechSynthesis.speak(u); }
+const sayBox = document.getElementById('say'); let sayT = 0;
+function say(text, secs = 5) { sayBox.textContent = text; sayBox.style.display = 'block'; sayT = secs; }
+
+/* ==== the missions, as the map table and the instructor know them. Game facts only (from the pages and the
+   manual); the history of each site comes later, with the approach briefings, researched and credited. */
+const MISSIONS = {
+  flight: { n: '✈ TEST FLIGHT', sub: 'Learn to fly her, over the Cape', site: 'cape', go: 'hangar.html?flight=1', goLabel: 'FLY FROM THE BAY',
+    brief: 'Your first flight. Out through the bay and she is yours. E and Q set the throttle; the arrows turn, climb and dive; space brakes. Fly the four gold gates over the Cape, then the outer marker and the blue approach ring. Come in through the stern doors below forty-five, touch down, and taxi to the stand. Touch the hull, the engines or the ground and you go back to the last checkpoint.',
+    params: [['WHERE', 'Over Cape Canaveral, under the airship'], ['COURSE', 'Four gold gates · outer marker · approach ring'], ['FINISH', 'In through the stern doors under 45, taxi to the stand'], ['PENALTY', 'Touching hull, engines or ground: back to the last checkpoint']] },
+  cape: { n: '◎ THE CAPE RING', sub: 'Round the ring through the gold gates, ~790 km', site: 'cape', go: 'hangar.html?mission=cape', goLabel: 'LAUNCH FROM THE BAY',
+    brief: 'Off the board and down to the deck, five hundred feet over the water. Round the ring through the gold gates: Port Canaveral, Sebastian and Fort Pierce, Lake Okeechobee, Jupiter Inlet, across the Gulf Stream to Grand Bahama, north to Walker’s Cay, and home over the open Atlantic. About seven hundred and ninety kilometres, never more than three hundred from the board. Then climb home and land.',
+    params: [['WHERE', 'Florida and the Bahamas, from 50,000 ft over the Cape'], ['LENGTH', 'About 790 km, a ring'], ['GATES', 'Port Canaveral · Sebastian · Fort Pierce · Okeechobee · Jupiter Inlet · Gulf Stream · West End · Freeport · Walker’s Cay'], ['ALTITUDE', 'The deck: 500 ft over the water'], ['FINISH', 'Climb home and land']] },
+  giza: { n: '▲ THE GIZA RACE', sub: 'Leg one: Giza → Hells Canyon, 11,041 km', site: 'giza', go: 'start.html', goLabel: 'CHOOSE YOUR ROUTE',
+    brief: 'Leg one. Giza to Hells Canyon, eleven thousand and forty-one kilometres. Choose your route on the start screen. The lane is the great circle through both places lifted two thousand kilometres into orbit, over Poland, the Greenland Sea and Hudson Bay. Below the lane you are held to sixty percent of full speed; in it you have everything. Past the Kármán line the stardust engine takes over. Arrive within forty kilometres of the canyon, below twenty-five kilometres up. An overshoot costs thirty seconds. Every flown leg starts from the bay.',
+    params: [['FROM · TO', 'Giza (29.98 N 31.13 E) → Hells Canyon (45.24 N 116.70 W)'], ['DISTANCE', '11,041 km · bearing 338° from Giza'], ['THE LANE', 'Great circle, 2,000 km up, tilted 70.8°'], ['SPEED', '60% below the lane · full in it'], ['ARRIVAL', 'Within 40 km, below 25 km · overshoot +30 s'], ['NEXT', 'Stage one: Hells Canyon']] },
+  'hells-canyon': { n: '≈ HELLS CANYON', sub: 'Stage one: the Snake River, low and fast', site: 'hells', go: 'hangar.html?mission=hells-canyon', goLabel: 'LAUNCH FROM THE BAY',
+    brief: 'Stage one. From the dam, down the Snake River through Hells Canyon on the real terrain, five hundred feet over the water. The gold gates hang at real places: a wall costs two seconds, a missed gate three. Hold J over the water to flood the engines and let go to jump the bends; fly the cyan jump gate and the gates on that bend are cleared. The first stretch below the dam is river only. After the Grande Ronde gate, follow the beacon to the pyramid on Craig Mountain and land inside the ring below ninety. A leg is never finished until you land.',
+    params: [['WHERE', 'Snake River, Hells Canyon Dam to the Grande Ronde (Idaho · Oregon)'], ['TERRAIN', 'Real elevation and imagery, about 27 m'], ['PENALTIES', 'Wall +2 s · missed gate +3 s'], ['JUMPS', 'Hold J to flood, release to jump · cyan gate clears the bend'], ['FINISH', 'Land in the ring on Craig Mountain (≈1,516 m) under 90'], ['RECON', 'Fly the course untimed first, if you like']] },
+};
+let mission = null;
+
+/* ==== the panel: what each station shows */
+const panel = document.getElementById('panel'), pTitle = document.getElementById('pTitle'), pSub = document.getElementById('pSub'), pBody = document.getElementById('pBody');
+function closePanel() { panel.classList.remove('on'); }
+function el(tag, attrs = {}, html = '') { const e = document.createElement(tag); Object.assign(e, attrs); if (html) e.innerHTML = html; return e; }
+function btn(label, fn, cls) { const b = el('button', { type: 'button', className: cls || '' }); b.innerHTML = label; b.onclick = fn; return b; }
+function openPanel(id) {
+  pBody.innerHTML = ''; panel.classList.add('on');
+  ({ map: panelMap, fleet: panelFleet, manual: panelManual, instructor: panelInstructor, chess: panelChess, trophies: panelTrophies, lounge: panelLounge }[id] || closePanel)();
+}
+function panelMap() {
+  mapTabs(); if (mapTab === 'tour') { panelTour(); return; }
+  pTitle.textContent = '◉ THE MAP TABLE'; pSub.textContent = 'MISSIONS · CHOOSE ONE FOR ITS BRIEFING';
+  const list = el('div', { className: 'list' });
+  for (const [id, m] of Object.entries(MISSIONS)) { const b = btn(m.n + '<small>' + m.sub + '</small>', () => { pickMission(id); panelMap(); }, mission === id ? 'on' : ''); list.appendChild(b); }
+  pBody.appendChild(list);
+  if (!mission) { pBody.appendChild(el('p', {}, 'The table turns to each mission as you choose it: the lane in gold from Giza, the Cape Ring in cyan. Every mission leaves from the hangar bay.')); return; }
+  const m = MISSIONS[mission];
+  pBody.appendChild(el('p', {}, m.brief));
+  const t = el('table'); for (const [k, v] of m.params) t.appendChild(el('tr', {}, '<td>' + k + '</td><td>' + v + '</td>')); pBody.appendChild(t);
+  const row = el('div', { className: 'row' });
+  row.appendChild(btn('▶ BRIEF ME', () => speak(m.brief)));
+  row.appendChild(btn('? ASK ABOUT IT', () => goTo('instructor')));
+  row.appendChild(btn('⤓ ' + m.goLabel, () => launch(mission), 'primary'));
+  pBody.appendChild(row);
+}
+function pickMission(id) {
+  mission = id; mapTab = 'missions'; const m = MISSIONS[id], s = SITES[m.site];
+  for (const mk of Object.values(TMARK)) if (mk.tour) { mk.dot.scale.setScalar(1); mk.lab.material.opacity = 0; }
+  /* turn the globe so the site faces the map-table view */
+  const c = new THREE.Vector3(...ST.map.pos).sub(TABLE); const az = Math.atan2(c.z, c.x);
+  GLOBE.target = -s.lon * Math.PI / 180 - az; GLOBE.spin = false;
+  for (const [k, mk] of Object.entries(MARK)) { const on = k === m.site || (id === 'giza' && k === 'hells');
+    mk.dot.scale.setScalar(on ? 1.8 : 1); mk.lab.material.opacity = on ? 1 : .45; }
+  laneLine.material.opacity = id === 'giza' || id === 'hells-canyon' ? 1 : .35;
+  ringLine.visible = id === 'cape' || id === 'flight'; flightRing.visible = id === 'flight';
+  try { localStorage.setItem('moonracer.briefing', id); } catch (e) {}
+  speak(m.n.replace(/^\S+\s/, '') + '. ' + m.brief.split('. ').slice(0, 2).join('. ') + '.');
+  console.log('[moon-racer] briefing: ' + id);
+}
+function launch(id) { const m = MISSIONS[id]; say(m.goLabel + ' — ' + m.n); if ('speechSynthesis' in window) speechSynthesis.cancel();
+  setTimeout(() => { location.href = m.go; }, 450); }
+/* ==== THE TOUR (30 Nov): the places on the atlas (sites.json, shared with the cockpit). Choose one at the map
+   table: the globe turns to it, and its briefing opens — photographs (credited), the story, the numbers, the
+   debates, the ground plan and the sources. ✈ FLY THERE takes you up to the cockpit with the course set. */
+let TOUR = [], TOUR_BY = {}, tourSite = null, mapTab = 'missions';
+const TMARK = {};
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function loadJSON(file) {
+  return fetch(file, { cache: 'no-cache' }).then(r => { if (!r.ok) throw 0; return r.json(); })
+    .catch(() => fetch(LIVE + file, { cache: 'no-cache' }).then(r => r.json()));
+}
+const tourDotMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(.6, 1.8, 2.2), toneMapped: false });
+function addTourMarks() {
+  for (const s of TOUR) {
+    if (MARK[s.id]) { TMARK[s.id] = MARK[s.id]; continue; }
+    const g = new THREE.Group(), p = onGlobe(s.lat, s.lon);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.013, 10, 8), tourDotMat); dot.position.copy(p); g.add(dot);
+    const lab = textSprite(s.name.toUpperCase(), '#9fefff', .07); lab.position.copy(p.clone().multiplyScalar(1 + .16 / GLOBE_R)); lab.material.opacity = 0; g.add(lab);
+    globe.add(g); TMARK[s.id] = { g, dot, lab, p, tour: true };
+  }
+}
+let tourP = null;
+function loadTour() {
+  if (tourP) return tourP;
+  return tourP = loadJSON('sites.json').then(j => {
+    TOUR = j.sites || []; TOUR_BY = {}; TOUR.forEach(s => TOUR_BY[s.id] = s); addTourMarks();
+    console.log('[moon-racer] the tour: ' + TOUR.length + ' places (' + TOUR.filter(s => s.ready).length + ' with full briefings)');
+  }).catch(e => console.log('[moon-racer] could not load sites.json', e));
+}
+function turnGlobeTo(lon) {
+  const c = new THREE.Vector3(...ST.map.pos).sub(TABLE); const az = Math.atan2(c.z, c.x);
+  GLOBE.target = -lon * Math.PI / 180 - az; GLOBE.spin = false;
+}
+function pickSite(id, quiet) {
+  const s = TOUR_BY[id]; if (!s) return; tourSite = s; mapTab = 'tour';
+  turnGlobeTo(s.lon);
+  for (const [k, mk] of Object.entries(MARK)) { mk.dot.scale.setScalar(k === id ? 1.8 : 1); mk.lab.material.opacity = k === id ? 1 : .45; }
+  for (const [k, mk] of Object.entries(TMARK)) if (mk.tour) { mk.dot.scale.setScalar(k === id ? 2 : 1); mk.lab.material.opacity = k === id ? 1 : 0; }
+  laneLine.material.opacity = .35; ringLine.visible = id === 'cape'; flightRing.visible = false;
+  try { localStorage.setItem('moonracer.tour', id); } catch (e) {}
+  if (!quiet) speak(s.name + '. ' + (s.line || ''));
+  console.log('[moon-racer] the tour: ' + id);
+}
+function mapTabs() {
+  const row = el('div', { className: 'row', style: 'margin:0 0 10px' });
+  row.appendChild(btn('◎ MISSIONS', () => { mapTab = 'missions'; pBody.innerHTML = ''; panelMap(); }, mapTab === 'missions' ? 'on' : ''));
+  row.appendChild(btn('◉ THE TOUR · ' + (TOUR.length || '…') + ' PLACES', () => { mapTab = 'tour'; pBody.innerHTML = ''; panelMap(); }, mapTab === 'tour' ? 'on' : ''));
+  pBody.appendChild(row);
+}
+function panelTour() {
+  pTitle.textContent = '◉ THE MAP TABLE'; pSub.textContent = 'THE TOUR · THE ANCIENT WORLD · CHOOSE A PLACE';
+  if (!TOUR.length) { pBody.appendChild(el('p', {}, 'Laying out the atlas…')); loadTour().then(() => { if (mapTab === 'tour' && panel.classList.contains('on')) { pBody.innerHTML = ''; panelMap(); } }); return; }
+  if (tourSite) { panelTourSite(tourSite); return; }
+  pBody.appendChild(el('p', {}, 'The places Moon Racer flies to. Choose one and the table turns to it; its briefing opens here. The airship carries you there from the cockpit.'));
+  const regions = []; TOUR.forEach(s => { if (!regions.includes(s.region)) regions.push(s.region); });
+  for (const r of regions) {
+    pBody.appendChild(el('h3', {}, esc(r).toUpperCase()));
+    const list = el('div', { className: 'list' });
+    TOUR.filter(s => s.region === r).forEach(s => list.appendChild(btn(esc(s.glyph || '◉') + ' ' + esc(s.name).toUpperCase() + (s.ready ? ' <span style="color:var(--gold)">✦</span>' : '') + '<small>' + esc(s.place) + ' · ' + esc(s.age) + '</small>',
+      () => { pickSite(s.id); pBody.innerHTML = ''; panelMap(); })));
+    pBody.appendChild(list);
+  }
+  pBody.appendChild(el('p', { style: 'color:var(--dim);font-size:10.5px' }, '✦ a full briefing: photographs, plans and the debates.'));
+}
+function panelTourSite(st) {
+  pTitle.textContent = (st.glyph || '◉') + '  ' + st.name.toUpperCase(); pSub.textContent = (st.place + ' · ' + st.age).toUpperCase();
+  const back = el('div', { className: 'row', style: 'margin:0 0 10px' });
+  back.appendChild(btn('◀ THE TOUR', () => { tourSite = null; pBody.innerHTML = ''; panelMap(); }));
+  const i = TOUR.indexOf(st);
+  back.appendChild(btn('▶ NEXT PLACE', () => { pickSite(TOUR[(i + 1) % TOUR.length].id); pBody.innerHTML = ''; panelMap(); }));
+  pBody.appendChild(back);
+  const ph = st.photos || []; let pi = 0;
+  if (ph.length) { const img = el('img', { className: 'shot', alt: '' }), cap = el('p', { style: 'color:var(--dim);font-size:10.5px;margin-top:-6px' });
+    const show = () => { const p = ph[pi]; img.onerror = () => { img.onerror = null; img.src = LIVE + p.file; }; img.src = p.file; img.alt = p.title;
+      cap.innerHTML = esc(p.title) + '<br>' + esc(p.credit) + ' · <a href="' + esc(p.src) + '" target="_blank" rel="noopener" style="color:var(--gold)">source</a>'; };
+    show(); pBody.appendChild(img); pBody.appendChild(cap);
+    if (ph.length > 1) { const row = el('div', { className: 'row' }); row.appendChild(btn('◀', () => { pi = (pi + ph.length - 1) % ph.length; show(); }));
+      row.appendChild(el('span', { style: 'align-self:center;color:var(--dim);font-size:10px' }, ph.length + ' PHOTOGRAPHS')); row.appendChild(btn('▶', () => { pi = (pi + 1) % ph.length; show(); })); pBody.appendChild(row); } }
+  (st.brief || []).forEach(t => pBody.appendChild(el('p', {}, esc(t))));
+  if (st.numbers) { const t = el('table'); st.numbers.forEach(([k, v]) => t.appendChild(el('tr', {}, '<td>' + esc(k) + '</td><td>' + esc(v) + '</td>'))); pBody.appendChild(el('h3', {}, 'THE NUMBERS')); pBody.appendChild(t); }
+  else { const t = el('table'); [['WHERE', st.place], ['AGE', st.age], ['POSITION', Math.abs(st.lat).toFixed(2) + (st.lat >= 0 ? ' N ' : ' S ') + Math.abs(st.lon).toFixed(2) + (st.lon >= 0 ? ' E' : ' W')], ['GROUND', Math.round(st.elev || 0).toLocaleString('en-US') + ' m above the sea']]
+      .forEach(([k, v]) => t.appendChild(el('tr', {}, '<td>' + k + '</td><td>' + esc(v) + '</td>'))); pBody.appendChild(t); }
+  if (st.debates) { pBody.appendChild(el('h3', {}, 'THE DEBATES')); st.debates.forEach(t => pBody.appendChild(el('p', {}, esc(t)))); }
+  if (st.plan) { pBody.appendChild(el('h3', {}, 'THE GROUND PLAN')); const img = el('img', { className: 'shot', alt: st.plan.title }); img.onerror = () => { img.onerror = null; img.src = LIVE + st.plan.file; }; img.src = st.plan.file; pBody.appendChild(img);
+    pBody.appendChild(el('p', { style: 'color:var(--dim);font-size:10.5px' }, esc(st.plan.title) + ' · ' + esc(st.plan.credit) + ' · <a href="' + esc(st.plan.src) + '" target="_blank" rel="noopener" style="color:var(--gold)">source</a>')); }
+  if (!st.ready) pBody.appendChild(el('p', { style: 'color:var(--dim)' }, 'Charted: the ground and the facts are in. The full briefing (the ground plan, the numbers and the debates) is still being written.'));
+  const row = el('div', { className: 'row' });
+  row.appendChild(btn('▶ BRIEF ME', () => speak((st.brief || [st.line]).join(' ')), 'primary'));
+  row.appendChild(btn('? ASK ABOUT IT', () => goTo('instructor')));
+  row.appendChild(btn('✈ FLY THERE', () => { say('Up to the cockpit. Course for ' + st.name + '…'); if ('speechSynthesis' in window) speechSynthesis.cancel(); setTimeout(() => { location.href = 'cockpit.html?course=' + st.id; }, 450); }));
+  if (st.stage) row.appendChild(btn('≈ FLY THE STAGE', () => launch('hells-canyon')));
+  pBody.appendChild(row);
+  if (st.sources && st.sources.length) { pBody.appendChild(el('h3', {}, 'SOURCES')); st.sources.forEach(([t, u]) => pBody.appendChild(el('p', { style: 'margin:0 0 4px;font-size:10.5px' }, '<a href="' + esc(u) + '" target="_blank" rel="noopener" style="color:var(--gold)">' + esc(t) + '</a>'))); }
+}
+loadTour();
+function selectModel(m) {
+  fleetPick = m; if (!m) return;
+  /* step along the case to stand in front of her (the case is wider than the view beside the panel) */
+  const p = m.turn.getWorldPosition(new THREE.Vector3()), to = new THREE.Vector3(p.x, 1.5, 2.35), look = new THREE.Vector3(p.x, p.y + .15, 5.35);
+  if (cam.at === 'fleet') {
+    cam.walk = { curve: new THREE.LineCurve3(cam.pos.clone(), to), t: 0, dur: .9, lookFrom: cam.look.clone(), lookTo: look, id: 'fleet' }; cam.at = null; }
+  else ST.fleet.pos = to.toArray(), ST.fleet.look = look.toArray();
+  if (panel.classList.contains('on')) panelFleet();
+}
+function panelFleet() {
+  pBody.innerHTML = ''; panel.classList.add('on');
+  pTitle.textContent = '\u25C8 THE FLEET'; pSub.textContent = 'FIVE CRAFT, ONE FOR EACH PIECE · WHITE ABOVE, BLACK BELOW';
+  const list = el('div', { className: 'list' });
+  PIECES.forEach(([k, glyph, name, school], i) => {
+    const on = fleetPick && fleetPick.piece === i;
+    list.appendChild(btn(glyph + '  ' + name + '<small>' + school + '</small>', () => selectModel(MODELS.find(m => m.piece === i && m.side === (fleetPick ? fleetPick.side : 'w'))), on ? 'on' : '')); });
+  pBody.appendChild(list);
+  if (!fleetPick) { pBody.appendChild(el('p', {}, 'The racers of the fleet, at one-twentieth scale. Click a model, or a name, for her card.')); return; }
+  const [k, glyph, name, school, about] = PIECES[fleetPick.piece];
+  pBody.appendChild(el('h2', {}, glyph + ' ' + name + ' · ' + school + ' · ' + SIDES[fleetPick.side].label));
+  pBody.appendChild(el('p', {}, about));
+  pBody.appendChild(el('p', {}, fleetPick.side === 'w' ? 'White flies pearl, its light cyan.' : 'Black flies Manor oak, its light amber.'));
+  const row = el('div', { className: 'row' });
+  for (const sd of ['w', 'b']) row.appendChild(btn(SIDES[sd].label, () => selectModel(MODELS.find(m => m.piece === fleetPick.piece && m.side === sd)), fleetPick.side === sd ? 'on' : ''));
+  row.appendChild(btn('SEE HER IN THE HANGAR', () => { try { localStorage.setItem('moonracer.hangar', JSON.stringify({ at: fleetPick.piece, side: fleetPick.side })); } catch (e) {}
+    location.href = 'hangar.html'; }, 'primary'));
+  pBody.appendChild(row);
+}
+function panelManual() {
+  pTitle.textContent = '▤ THE MANUAL'; pSub.textContent = 'VORTEX ENGINES · FLIGHT CONTROLS · NAVIGATION';
+  pBody.appendChild(el('p', {}, 'The Operator’s Manual, with its moving scenes: the race, the deck, heat, the vortex, jumping, the stardust engine, navigation and landing.'));
+  const row = el('div', { className: 'row' }); row.appendChild(btn('OPEN THE MANUAL', openManual, 'primary')); pBody.appendChild(row);
+  pBody.appendChild(el('h2', {}, 'FLIGHT CONTROLS'));
+  const t = el('table', { className: 'keys' });
+  for (const [k, v] of [['E · Q', 'Throttle up · down'], ['↑ ↓  W S', 'Climb · dive'], ['← →  A D', 'Turn, in stages'], ['SPACE', 'Vent: shed heat through the vortex, bank cold'], ['J (hold)', 'Flood the engines on the deck · release to jump'],
+    ['P · ESC', 'Pause'], ['R', 'Restart the stage'], ['M', 'The manual, over the game'], ['/', 'Ask the copilot'], ['V', 'Copilot voice'], ['G · N', 'Glow · sound']])
+    t.appendChild(el('tr', {}, '<td>' + k + '</td><td>' + v + '</td>'));
+  pBody.appendChild(t);
+}
+function panelChess() {
+  pTitle.textContent = '♞ THE BOARD'; pSub.textContent = 'TREASURE CHESS · AMENTI.LIVE';
+  pBody.appendChild(el('p', {}, 'A game between runs: Amenti.live’s 3D naval chess, the fleet’s pieces at sea. It opens over the room; close it to come back to the lounge.'));
+  const row = el('div', { className: 'row' }); row.appendChild(btn('OPEN THE BOARD', openChess, 'primary'));
+  row.appendChild(btn('IN A NEW TAB', () => window.open(CHESS_URL, '_blank', 'noopener'))); pBody.appendChild(row);
+}
+function panelLounge() {
+  pTitle.textContent = '◌ THE LOUNGE'; pSub.textContent = 'THE WINDOW SEATS · PORT SIDE';
+  pBody.appendChild(el('p', {}, 'Fifty thousand feet over the Cape, the cloud decks drifting below. The airship holds station here while the fleet flies.'));
+  pBody.appendChild(el('p', {}, 'Coming: the cockpit forward, and a hover scooter along the aisle. For now, click a station, or use ← → to walk the room.'));
+}
+function fmtT(s) { return Math.floor(s / 60) + ':' + (s % 60).toFixed(1).padStart(4, '0'); }
+function raceRecord() {
+  let race = null, best = null;
+  try { race = JSON.parse(localStorage.getItem('moonracer.race') || 'null'); best = JSON.parse(localStorage.getItem('moonracer.best') || 'null'); } catch (e) {}
+  if (race && race.at === 'done' && typeof race.t === 'number' && (!best || race.t < best.t)) { best = { t: race.t, route: race.route || 'lane', stamp: race.stamp || Date.now() };
+    try { localStorage.setItem('moonracer.best', JSON.stringify(best)); } catch (e) {} }
+  return { race, best };
+}
+function drawPlaque() {
+  const { race, best } = raceRecord(); const c = plaqueTex.image, x = c.getContext('2d'), w = c.width, h = c.height;
+  x.fillStyle = '#120d08'; x.fillRect(0, 0, w, h); x.strokeStyle = '#d4af50'; x.lineWidth = 3; x.strokeRect(10, 10, w - 20, h - 20);
+  x.fillStyle = '#ffd070'; x.font = '600 36px Menlo,monospace'; x.textAlign = 'center'; x.fillText('THE FLEET’S HONOURS', w / 2, 70);
+  x.font = '24px Menlo,monospace'; x.fillStyle = '#9fb3c2'; x.fillText('GIZA → HELLS CANYON', w / 2, 120);
+  x.fillStyle = '#f2efe6'; x.font = '600 54px Menlo,monospace'; x.fillText(best ? fmtT(best.t) : '— : —', w / 2, 210);
+  x.font = '22px Menlo,monospace'; x.fillStyle = '#9fb3c2';
+  x.fillText(best ? 'BEST · BY ' + String(best.route).toUpperCase() + ' · ' + new Date(best.stamp).toLocaleDateString('en-GB') : 'NO RACE FINISHED YET', w / 2, 260);
+  x.fillText(race && race.at && race.at !== 'done' ? 'IN PROGRESS · AT ' + String(race.at).toUpperCase() : '', w / 2, 310);
+  plaqueTex.needsUpdate = true;
+}
+drawPlaque();
+function panelTrophies() {
+  drawPlaque(); const { race, best } = raceRecord();
+  pTitle.textContent = '★ THE TROPHY WALL'; pSub.textContent = 'YOUR RACES · KEPT IN THIS BROWSER';
+  const t = el('table');
+  t.appendChild(el('tr', {}, '<td>BEST · GIZA RACE</td><td>' + (best ? fmtT(best.t) + ' by ' + best.route : 'Not yet finished') + '</td>'));
+  if (race) t.appendChild(el('tr', {}, '<td>LAST RACE</td><td>' + (race.at === 'done' ? 'Finished in ' + fmtT(race.t || 0) : 'At ' + race.at + (typeof race.t === 'number' ? ', clock ' + fmtT(race.t) : '')) + '</td>'));
+  pBody.appendChild(t);
+  pBody.appendChild(el('p', {}, 'A leg ends only when you land at the pyramid. Finish the Giza race and its time goes up on the wall.'));
+}
+
+/* ==== overlays: the manual, and the chess board */
+const over = document.getElementById('over'), overFrame = document.getElementById('overFrame'), overTitle = document.getElementById('overTitle');
+const CHESS_URL = 'https://amenti.live/game01.html';
+const onSite = () => location.hostname === 'ianingram.github.io' || /^(localhost|127\.)/.test(location.hostname);
+function openOver(title, url, wide) { overTitle.textContent = title; over.classList.toggle('wide', !!wide); if (overFrame.src !== url) overFrame.src = url; over.classList.add('on'); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+function closeOver() { if (!over.classList.contains('on')) return; over.classList.remove('on'); if (over.classList.contains('wide')) overFrame.src = 'about:blank'; }
+function openManual() { openOver('MOON RACER · OPERATOR’S MANUAL', onSite() ? new URL('manual.html', location.href).href : LIVE + 'manual.html'); }
+function openChess() { openOver('THE BOARD · AMENTI.LIVE · TREASURE CHESS', CHESS_URL, true); }
+document.getElementById('overClose').onclick = closeOver;
+
+/* ==== ? the instructor. Two kinds of answer, and each says which it is:
+   MANUAL · BUILT-IN  the copilot's digest of the manual (COP_KB, as in hells-canyon.html — keep them saying the same
+                      thing), matched by the words of the question. Instant, offline, free. Used for game rules.
+   ASK AMENTI         anything else (history, the sites, strategy in plain words), from Amenti's door: the
+                      amenti-proxy Worker, Haiku, with the manual digest and the chosen mission as the system prompt.
+   A built-in answer offers ASK AMENTI INSTEAD; if Amenti can't be reached it falls back to the manual. */
+const COP_KB = [
+  { k: ['refuel', 'fuel', 'drink', 'water', 'tank', 'empty', 'deck'], a: 'Fly on the deck — five hundred feet over any open water — and the intakes draw water and humid air at full rate. Above the deck it fades, to nothing by fifteen hundred feet. There is no need to go lower: below the deck are rocks, trees and debris. Dense cloud gives a steady drink, rain a moderate one.' },
+  { k: ['cut', 'cutting', 'overheat', 'hot', 'heat', 'stop', 'engines'], a: 'The engines cut out at a hundred percent heat, and come back at fifty-five. Heat comes from speed and thick air. Watch the green tick on the heat bar: if it is past the end, ease off, climb, or hold space to vent.' },
+  { k: ['broke', 'breakdown', 'broken'], a: 'Push past a hundred and twenty percent heat and the engines break down. They stay out until heat falls to thirty percent. Glide, keep off the walls, and let the air cool you.' },
+  { k: ['vent', 'space', 'vortex', 'cool', 'cooling'], a: 'Hold space to vent. The wake vortex spins up and sheds heat three times as fast, but its drag costs speed. It needs air: in a vacuum it does almost nothing.' },
+  { k: ['cold', 'core', 'bank'], a: 'Venting also banks cold in the vortex core. Let go of space and the banked cold soaks up engine heat until it is spent. Vent in a calm stretch, then run hard on the cold you saved.' },
+  { k: ['ice', 'iced', 'frost', 'choke', 'power'], a: 'Past two-thirds cold, ice forms, fast in wet air. It steals up to sixty percent of your power and weighs you down; full ice chokes the intakes. Stop venting, leave the wet air, or run warmer. Heat melts it.' },
+  { k: ['stardust', 'karman', 'space', 'vacuum', 'moon'], a: 'The stardust engine idles inside the atmosphere and wakes past the Kármán line, a hundred kilometres up. One kilogram of water carries the craft to the Moon in a day. Faster costs more, as the square of the speed.' },
+  { k: ['brake', 'slow', 'braking', 'overshoot', 'reserve'], a: 'In space there is no air to slow you: pull the throttle back and the engines brake, which burns fuel. About thirteen hundred kilometres out, brake, then dive. A three hundred gram reserve is kept for the brakes alone.' },
+  { k: ['climb', 'launch', 'take', 'off', 'altitude', 'up'], a: 'Hold the up arrow to climb out. The craft lifts itself off for the first few seconds. Open the throttle once the air has thinned — near the ground, speed cooks the engines.' },
+  { k: ['lane', 'orbit', 'great', 'circle', 'route'], a: 'A lane is the great circle through two places, lifted into orbit. It passes straight over both ends. Below the lane you are held to sixty percent of full speed; in it you have everything.' },
+  { k: ['jump', 'jumping', 'flood', 'j', 'hogback', 'shortcut', 'bend', 'bends', 'loop'], a: 'On the deck over the water, hold J to flood the engines. The charge builds, and so does the heat. Let go and the energy dumps into the river as a steam blast that throws you over the ridge between two loops. You come out cool. Fly through the cyan jump gate at the top and the gold gates on the loop you jumped are cleared. The first stretch below the dam is river only.' },
+  { k: ['gate', 'gates', 'ring', 'rings', 'missed'], a: 'Gates are the gold rings over the water. Fly through them. A missed gate costs three seconds, a wall two seconds and a jolt of heat.' },
+  { k: ['land', 'landing', 'pyramid', 'beacon', 'finish', 'field', 'end'], a: 'A leg ends only when you land. After the last gate, follow the beacon to the pyramid and set down inside the gold ring, below about ninety speed.' },
+  { k: ['pathfinder', 'companion', 'guide', 'trace', 'line', 'probe', 'vapour', 'vapor'], a: 'The pathfinder is a forward probe. It flies ahead of you at your pace, venting air and water from its tanks, and the vapour trail it leaves is the route. At a jump point it jumps first so you can see the arc. If you get into trouble it comes back, shows you the way to water, and can call in rain.' },
+  { k: ['rain', 'cloud', 'clouds'], a: 'Fly into a dense cloud to drink steadily. If you are low on fuel and far from water, the pathfinder can call in rain over you for fifteen seconds.' },
+  { k: ['turn', 'steer', 'wall', 'walls', 'crash'], a: 'Left and right turn. Turning gets weaker the faster you go, so take tight bends slower, or you will clip the wall.' },
+  { k: ['pause', 'manual', 'help', 'keys', 'controls'], a: 'P or Escape pauses. M opens the manual. V turns the copilot’s voice on or off. Slash asks the copilot. E and Q throttle, arrows climb, dive and turn, space vents.' },
+  { k: ['speed', 'light', 'fast'], a: 'Speed is shown as a fraction of the speed of light, scaled for play. Near light speed inside the air cooks the engines; in the vacuum it costs nothing but fuel.' },
+  { k: ['bay', 'hangar', 'start', 'mission', 'missions'], a: 'Every mission leaves from the hangar bay, below this deck. Choose one at the map table and launch: the bay opens, she drops through the keel, the engines light, and out of the cloud the stage begins.' },
+];
+/* Game words count double; everyday words ('great', 'up', 'pyramid', 'speed') count once, so "who built the Great
+   Pyramid?" goes to Amenti while "how do I land at the pyramid?" stays with the manual. The manual answers at 2. */
+const KB_WEAK = new Set(['great', 'circle', 'up', 'off', 'take', 'end', 'line', 'field', 'power', 'space', 'light', 'fast', 'speed', 'ring', 'rings', 'cool',
+  'stop', 'cut', 'hot', 'water', 'deck', 'bend', 'bends', 'loop', 'route', 'guide', 'trace', 'start', 'mission', 'missions', 'help', 'slow', 'pyramid', 'moon',
+  'engines', 'cold', 'core', 'bank', 'cloud', 'clouds', 'turn', 'altitude', 'climb', 'finish', 'orbit', 'companion', 'j', 'keys']);
+function kbMatch(q) {
+  const words = q.toLowerCase().replace(/[^a-zá ]/g, ' ').split(/\s+/).filter(Boolean);
+  let best = null, score = 0;
+  for (const e of COP_KB) { const sc = e.k.reduce((n, k) => n + (words.some(w => w === k || (k.length > 3 && w.startsWith(k))) ? (KB_WEAK.has(k) ? 1 : 2) : 0), 0);
+    if (sc > score) { score = sc; best = e; } }
+  return { best, score, words: words.length };
+}
+const PROXY = 'https://amenti-proxy.ingram-ian.workers.dev', AMENTI_MODEL = 'claude-haiku-4-5-20251001';
+const chatLog = [];                                       // { role, content } for Amenti; the last few turns only
+let chatEl = null;
+function systemPrompt() {
+  const m = mission ? MISSIONS[mission] : null;
+  return [
+    'You are the flight instructor aboard the Amenti Studios airship in Moon Racer, a browser racing game by Ingram Manor LLC that tours the world’s ancient megalithic sites. The player is a pilot in the airship’s briefing room.',
+    'Answer in plain spoken prose: one short paragraph, under 90 words, no lists or markdown (your answers are read aloud). British spelling. Warm, brisk, a little dry.',
+    'For the game’s rules, use ONLY the manual digest below; never invent controls, numbers or rules. If the digest does not cover it, say the manual is the place to look.',
+    'For history, archaeology and real places, give what is well established, say plainly where scholars disagree, and never make up dates, names or figures.',
+    '', 'MANUAL DIGEST:', ...COP_KB.map(e => '- ' + e.a),
+    '', 'MISSIONS:', ...Object.values(MISSIONS).map(x => '- ' + x.n.replace(/^\S+\s/, '') + ': ' + x.brief),
+    '', m ? 'The pilot has chosen this mission at the map table: ' + m.n.replace(/^\S+\s/, '') + '.' : 'No mission chosen yet.'
+  ].join('\n');
+}
+async function askAmenti(q) {
+  const msgs = chatLog.slice(-6).concat([{ role: 'user', content: q }]);
+  const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null; const timer = ctl && setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await fetch(PROXY, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ model: AMENTI_MODEL, system: systemPrompt(), messages: msgs, max_tokens: 300 }) });
+    const j = await r.json(); if (!r.ok || !j.reply) throw new Error(j.error || ('HTTP ' + r.status));
+    chatLog.push({ role: 'user', content: q }, { role: 'assistant', content: j.reply });
+    console.log('[moon-racer] Ask Amenti: ' + (j.usage ? j.usage.input_tokens + ' in / ' + j.usage.output_tokens + ' out' : 'ok'));
+    return j.reply.trim();
+  } finally { if (timer) clearTimeout(timer); }
+}
+function addMsg(cls, text, tag, kbTag) {
+  if (!chatEl) return null; const d = el('div', { className: cls });
+  if (tag) d.appendChild(el('span', { className: 'tag' + (kbTag ? ' kb' : '') }, tag));
+  d.appendChild(document.createTextNode(text)); chatEl.appendChild(d); d.scrollIntoView({ block: 'end' }); return d;
+}
+async function ask(q, forceAmenti) {
+  if (!q) return;
+  if (!forceAmenti) addMsg('q', q);
+  const { best, score, words } = kbMatch(q);
+  const rulesQ = best && score >= 2;
+  if (rulesQ && !forceAmenti) {
+    const d = addMsg('a', best.a, 'MANUAL · BUILT-IN · INSTANT', true); speak(best.a);
+    d && d.appendChild(btn('ASK AMENTI INSTEAD', e => { e.target.remove(); ask(q, true); }, 'alt'));
+    return;
+  }
+  const wait = addMsg('a', '…', 'ASK AMENTI · THINKING');
+  try { const a = await askAmenti(q); if (wait) { wait.lastChild.textContent = a; wait.firstChild.textContent = 'ASK AMENTI · HAIKU'; } speak(a); }
+  catch (err) {
+    console.log('[moon-racer] Ask Amenti failed: ' + err.message);
+    const fb = best ? best.a : 'I can’t reach Amenti from here just now, and the manual doesn’t cover that. Try again on the live site, or open the manual.';
+    if (wait) { wait.lastChild.textContent = fb; wait.firstChild.textContent = best ? 'MANUAL · BUILT-IN (AMENTI UNREACHABLE)' : 'AMENTI UNREACHABLE'; wait.firstChild.classList.add('kb'); }
+    speak(fb);
+  }
+}
+function panelInstructor() {
+  pTitle.textContent = '? THE INSTRUCTOR'; pSub.textContent = mission ? 'BRIEFED FOR · ' + MISSIONS[mission].n : 'ASK ABOUT FLYING, THE MISSIONS, OR THE SITES';
+  const prevEl = chatEl; chatEl = el('div', { id: 'chat' });
+  if (prevEl) while (prevEl.firstChild) chatEl.appendChild(prevEl.firstChild);
+  if (!chatEl.firstChild) { addMsgTo(chatEl, 'a', 'Good to have you aboard. Ask me about the engines, heat, jumping, landing — the manual answers those at once — or about the missions and the sites, and I’ll ask Amenti.' + (mission ? '' : ' Choose a mission at the map table and I’ll brief you on it.'), 'THE INSTRUCTOR'); }
+  pBody.appendChild(chatEl);
+  const sug = el('div', { className: 'row' });
+  for (const s of mission ? ['How do I win this one?', 'What should I watch for?', 'Tell me about the site'] : ['How do I keep the engines cool?', 'How does jumping work?', 'Why race to megalithic sites?'])
+    sug.appendChild(btn(s, () => ask(s)));
+  pBody.appendChild(sug);
+  const rowEl = el('div', { id: 'askRow' }); const inp = el('input', { id: 'askIn', type: 'text', placeholder: 'Ask the instructor…', autocomplete: 'off' });
+  inp.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') { const q = inp.value.trim(); inp.value = ''; ask(q); } if (e.key === 'Escape') inp.blur(); });
+  rowEl.appendChild(inp); rowEl.appendChild(btn('ASK', () => { const q = inp.value.trim(); inp.value = ''; ask(q); }, 'primary'));
+  pBody.appendChild(rowEl); setTimeout(() => inp.focus(), 50);
+  chatEl.lastChild && chatEl.lastChild.scrollIntoView({ block: 'end' });
+}
+function addMsgTo(box, cls, text, tag) { const d = el('div', { className: cls }); if (tag) d.appendChild(el('span', { className: 'tag' }, tag)); d.appendChild(document.createTextNode(text)); box.appendChild(d); }
+
+/* ==== keys */
+addEventListener('keydown', e => {
+  if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'Escape') { if (over.classList.contains('on')) closeOver(); else closePanel(); return; }
+  const s = STATIONS.find(s => s.key === e.key); if (s) { goTo(s.id); return; }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const i = STATIONS.findIndex(s => s.id === (cam.walk ? cam.walk.id : cam.at));
+    const n = (Math.max(0, i) + (e.key === 'ArrowRight' ? 1 : STATIONS.length - 1)) % STATIONS.length; goTo(STATIONS[n].id); e.preventDefault(); return; }
+  if (e.key === 'v' || e.key === 'V') { VOICE.on = !VOICE.on; try { localStorage.setItem('moonracer.voice', VOICE.on ? 'on' : 'off'); } catch (err) {} if (!VOICE.on && 'speechSynthesis' in window) speechSynthesis.cancel(); say(VOICE.on ? 'Voice on.' : 'Voice off.', 2); }
+  if (e.key === 'g' || e.key === 'G') { glowOn = !glowOn; try { localStorage.setItem('moonracer.glow', glowOn ? 'on' : 'off'); } catch (err) {} }
+});
+/* With the panel open on a wide window, the view's centre slides left so what you came to look at isn't behind it. */
+let viewShift = 0;
+function applyView() { const P = viewShift; if (P > .5) camera.setViewOffset(innerWidth + P, innerHeight, P, 0, innerWidth, innerHeight); else camera.clearViewOffset(); }
+function size() { if (innerWidth > 760) panel.style.top = Math.max(64, roomsBar.getBoundingClientRect().bottom + 10) + 'px'; else panel.style.top = '';   // clear of the station bar, however it wraps
+  renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); applyView(); }
+addEventListener('resize', size); size();
+
+/* ==== the loop, and the frame rate for 20 s (for the iMac) */
+const GLOBE = { spin: true, target: 0 }, _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3();
+const clock = new THREE.Clock(); let frames = 0, t0 = performance.now(), logged = 0;
+function frame() {
+  const dt = Math.min(.05, clock.getDelta()), t = clock.elapsedTime;
+  stepCam(dt);
+  { const want = panel.classList.contains('on') && innerWidth > 760 && !over.classList.contains('on') ? panel.offsetWidth + 20 : 0;
+    if (Math.abs(want - viewShift) > .5) { viewShift += (want - viewShift) * Math.min(1, dt * 4); applyView(); } else if (viewShift !== want) { viewShift = want; applyView(); } }
+  if (!drag && !cam.walk) { cam.yaw *= 1 - Math.min(1, dt * .25); cam.pitch *= 1 - Math.min(1, dt * .25); }
+  if (GLOBE.spin) globe.rotation.y += dt * .12;
+  else { let d = GLOBE.target - globe.rotation.y; d = Math.atan2(Math.sin(d), Math.cos(d)); globe.rotation.y += d * Math.min(1, dt * 2.2); }
+  holoMat.uniforms.t.value = t;
+  stepCase(dt, t);
+  { const gc = globe.getWorldPosition(_v1), toCam = _v2.copy(camera.position).sub(gc).normalize();        // labels on the far side of the globe hide
+    for (const mk of Object.values(MARK)) { const p = mk.dot.getWorldPosition(_v3).sub(gc).normalize(); mk.lab.visible = p.dot(toCam) > .05; } }
+  orb.position.y = 1.75 + Math.sin(t * 1.4) * .05; orb.rotation.y = t * .6; orb.children[2].rotation.z = t * .9; orb.children[3].rotation.z = -t * .7;
+  screenT += dt; if (Math.floor(screenT / 1.6) !== Math.floor((screenT - dt) / 1.6)) drawScreen();
+  if (sayT > 0) { sayT -= dt; if (sayT <= 0) sayBox.style.display = 'none'; }
+  for (const m of SS_MON) m.tick();
+  if (glowOn) composer.render(); else renderer.render(scene, camera);
+  frames++; const now = performance.now();
+  if (now - t0 > 5000 && logged < 4) { console.log('[moon-racer] briefing room ' + (frames * 1000 / (now - t0)).toFixed(1) + ' fps'); frames = 0; t0 = now; logged++; }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ==== arrival: up the stair from the hangar, then walk to the map table (or ?at=<station>, ?mission=<id>) */
+{ const q = new URLSearchParams(location.search), m = q.get('mission'), at = q.get('at');
+  let saved = null; try { saved = localStorage.getItem('moonracer.briefing'); } catch (e) {}
+  const sq = q.get('site');
+  if (sq) { mapTab = 'tour'; loadTour().then(() => { if (TOUR_BY[sq]) { pickSite(sq, true); if (cam.at === 'map') { pBody.innerHTML = ''; panelMap(); } } }); }
+  else if (MISSIONS[m]) pickMission(m); else if (MISSIONS[saved]) { mission = saved; pickMission(saved); if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  setTimeout(() => goTo(ST[at] ? at : 'map'), 700);
+  say('The briefing room. Choose a mission at the map table, ask the instructor, or take a seat by the windows.', 6); }
+console.log('[moon-racer] the briefing room: ' + STATIONS.map(s => s.id).join(', '));
+window.__briefing = { pickSite, panelTour, get TOUR() { return TOUR; }, goTo, ask, kbMatch, pickMission, MISSIONS, camera, scene, cam, MODELS, selectModel };
+</script>
+<!-- ==== THE FIRE POLE (30 Nov): the quick way down between the airship's decks. One brass pole runs down through every
+     deck, top to bottom: the flight deck (cockpit), the briefing deck (the briefing room, and its observation gallery),
+     the engineering deck, and the hangar bay at the bottom. ⇩ FIRE POLE (or the pole itself, where the deck shows it)
+     offers each deck below; the slide passes the decks on the way and lands you with ?pole=1, which plays the landing.
+     window.POLE.to(page, query) slides straight to a deck (the cockpit's GO ASHORE uses it for the hangar).
+     The same block is pasted into each deck's page (src/js/pole-snippet.html): keep them the same. -->
+<style>
+#poleBtn{position:fixed;left:20px;top:72px;z-index:6;background:rgba(7,9,12,.62);color:#f2efe6;border:1px solid rgba(212,175,80,.45);font:12px ui-monospace,Menlo,monospace;letter-spacing:.16em;padding:7px 10px;cursor:pointer}
+#poleBtn:hover{border-color:#d4af50}
+#poleMenu{position:fixed;left:20px;top:110px;z-index:7;display:none;flex-direction:column;gap:6px;min-width:240px;padding:10px;background:rgba(20,16,12,.92);border:1px solid rgba(212,175,80,.5);font:12px ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#9fb3c2}
+#poleMenu button{text-align:left;background:rgba(7,9,12,.62);color:#f2efe6;border:1px solid rgba(212,175,80,.35);font:inherit;letter-spacing:.14em;padding:7px 10px;cursor:pointer}
+#poleMenu button:hover{border-color:#d4af50;color:#ffd070}
+#poleRide{position:fixed;inset:0;z-index:99990;display:none;overflow:hidden;background:#07090c;font:12px ui-monospace,Menlo,monospace;letter-spacing:.3em;color:#ffd070}
+#poleRide .rod{position:absolute;left:50%;top:-10%;width:22px;height:120%;margin-left:-11px;background:linear-gradient(90deg,#6b4c16,#f6d58a 35%,#fff1c4 45%,#c9952e 70%,#4d3510)}
+#poleRide .deck{position:absolute;left:0;right:0;height:34px;background:linear-gradient(#3a3f47,#1b1e23);border-top:2px solid #d4af50;border-bottom:1px solid #000;text-align:center;line-height:34px;color:#9fb3c2;font-size:11px;letter-spacing:.32em}
+#poleRide .deck i{position:absolute;left:50%;top:0;width:90px;height:34px;margin-left:-45px;background:radial-gradient(ellipse at center,#000 55%,rgba(0,0,0,0) 72%)}
+#poleRide .lab{position:absolute;left:0;right:0;bottom:12%;text-align:center;text-shadow:0 0 8px #000}
+#poleBtn{display:none!important}
+</style>
+<button id="poleBtn" type="button" style="display:none">⇩ FIRE POLE</button>
+<div id="poleMenu"></div>
+<div id="poleRide"><div class="rod"></div><div class="lab"></div></div>
+<script>
+(function () {
+  var DECKS = [['cockpit.html', 'THE FLIGHT DECK'], ['briefing.html', 'THE BRIEFING DECK'], ['engineering.html', 'THE ENGINEERING DECK'], ['hangar.html', 'THE HANGAR BAY']];
+  var page = (location.pathname.match(/([\w-]+\.html)$/) || [, 'index.html'])[1]; if (page === 'observation.html') page = 'briefing.html';
+  var here = DECKS.findIndex(function (d) { return d[0] === page; });
+  var ride = document.getElementById('poleRide'), lab = ride.querySelector('.lab'), btn = document.getElementById('poleBtn'), menu = document.getElementById('poleMenu');
+  function boom() { try { var C = window.AudioContext || window.webkitAudioContext; if (!C || localStorage.getItem('moonracer.sound') === 'off') return; var c = new C(), t = c.currentTime;
+    var n = c.createBuffer(1, c.sampleRate * 1.2, c.sampleRate), d = n.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+    var s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = n; f.type = 'bandpass'; f.frequency.setValueAtTime(2600, t); f.frequency.exponentialRampToValueAtTime(500, t + 1.1); g.gain.value = .18;
+    s.connect(f).connect(g).connect(c.destination); s.start(t); } catch (e) {} }
+  /* the slide: the pole streaks past, a deck floor for each deck you go through, and the name of the one you land on */
+  function to(target, query) {
+    var ti = DECKS.findIndex(function (d) { return d[0] === target; }), n = Math.max(1, ti - Math.max(0, here)), dur = 500 + n * 420;
+    menu.style.display = 'none'; lab.textContent = '▼  ' + (ti >= 0 ? DECKS[ti][1] : 'DOWN'); ride.style.display = 'block'; ride.style.opacity = '0';
+    ride.style.transition = 'opacity .18s'; requestAnimationFrame(function () { ride.style.opacity = '1'; });
+    for (var k = 0; k < n; k++) { var dk = document.createElement('div'); dk.className = 'deck'; dk.innerHTML = '<i></i>' + (DECKS[Math.min(DECKS.length - 1, Math.max(0, here) + k + 1)] || ['', ''])[1];
+      dk.style.top = '110%'; dk.style.transition = 'top ' + (dur / 1000 * .9) + 's linear ' + (k * 420 / 1000 + .15) + 's'; ride.appendChild(dk);
+      (function (e) { requestAnimationFrame(function () { requestAnimationFrame(function () { e.style.top = '-20%'; }); }); })(dk); }
+    boom(); setTimeout(function () { location.href = target + '?pole=1' + (query ? '&' + query : ''); }, dur + 250);
+  }
+  function open() {
+    if (here < 0 || here >= DECKS.length - 1) return;
+    menu.innerHTML = '<div style="margin-bottom:2px">THE FIRE POLE · SLIDE DOWN TO</div>';
+    DECKS.slice(here + 1).forEach(function (d) { var b = document.createElement('button'); b.type = 'button'; b.textContent = '▼ ' + d[1]; b.onclick = function () { to(d[0]); }; menu.appendChild(b); });
+    var x = document.createElement('button'); x.type = 'button'; x.textContent = '✕ STAY'; x.onclick = function () { menu.style.display = 'none'; }; menu.appendChild(x);
+    menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+  }
+  if (here >= 0 && here < DECKS.length - 1) { btn.style.display = 'block'; btn.onclick = open; }
+  /* landing: the pole slows into the deck and lets you go */
+  if (new URLSearchParams(location.search).get('pole')) { lab.textContent = here >= 0 ? DECKS[here][1] : ''; ride.style.display = 'block'; ride.style.opacity = '1';
+    setTimeout(function () { ride.style.transition = 'opacity .7s'; ride.style.opacity = '0'; setTimeout(function () { ride.style.display = 'none'; }, 750); }, 450); }
+  window.POLE = { to: to, open: open, here: here, DECKS: DECKS };
+})();
+</script>
+<script>window.MRTour && MRTour.page('briefing');</script>
+</body></html>

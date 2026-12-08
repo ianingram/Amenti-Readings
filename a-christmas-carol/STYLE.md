@@ -13,7 +13,10 @@ Stave One is a world with the warmth drained out — fog, frost, soot and iron; 
 | Four · The Last Spirit | dark and silent; a dying fire |
 | Five · The End of It | frost in gold sunlight |
 
-## The painters — the same hands through the whole book
+## One hand guides each stave (Ian, 8 Dec: "the same hand should guide each chapter")
+Every picture in a stave, indoors and out, is painted in one painter's hand. Stave One: **Atkinson Grimshaw** (approved 8 Dec). The others are to be confirmed; the earlier split below (outdoors / indoors / supernatural, with guests) is superseded.
+
+## Earlier plan (superseded) — the same hands through the whole book
 - **Atkinson Grimshaw — everything outdoors**: streets, courts, fog, the house in the yard, the churchyard, Christmas morning in the street.
 - **Joseph Wright of Derby — everything indoors by flame**: the counting-house, Marley's chambers, the school, Fezziwig's warehouse, the Cratchits, Old Joe's den, Fred's party. His light carries the warming.
 - **J. M. W. Turner — the supernatural and the light**: the Spirits' glow, the flights through the air, visions dissolving into one another; the sun through the window in Stave Five.

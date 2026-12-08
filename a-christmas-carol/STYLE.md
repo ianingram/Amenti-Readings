@@ -19,13 +19,16 @@ Stave One is a world with the warmth drained out — fog, frost, soot and iron; 
 - **J. M. W. Turner — the supernatural and the light**: the Spirits' glow, the flights through the air, visions dissolving into one another; the sun through the window in Stave Five.
 
 Guests, one or two pictures each, for each stave's strangest moment:
-- One: **Henry Fuseli** — Marley's face in the knocker, the phantoms at the window.
+- One: none — Fuseli was tried and dropped (Ian, 8 Dec: "too abstract").
 - Two: **David Wilkie** — Fezziwig's ball.
 - Three: **Francisco Goya** — Ignorance and Want.
 - Four: **Arnold Böcklin** — the Phantom and the grave.
 - Five: none (Turner's sunrise).
 
 Each beat passes ONE real painting by its painter as the style reference (`sref`, files in `art/ref/style/`, sources in `art/ref/style/SOURCES.md`).
+
+## One palette per stave (Ian, 8 Dec: "too much variety")
+Within a stave every picture shares one palette, whoever the painter. Stave One: cold blue-grey fog and soot, the only warm colour small gold pinpoints of flame and lit windows; no yellow fog, no green moonlight. References that pull away from it (Grimshaw's green *Park Row*) are not used.
 
 ## The motif: iron
 Stave One is built on dead metal — the coffin-nail, the door-nail, the knocker, keys and locks, and Marley's chain of cash-boxes. Introduce it in detail shots so the chain is already known when it comes up the stairs.

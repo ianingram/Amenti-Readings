@@ -1,0 +1,71 @@
+{
+ "work": "a-christmas-carol",
+ "base": "art/",
+ "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges.",
+ "episodes": {
+  "1": [
+   {
+    "from": 1,
+    "images": [
+     "s1-city.jpg"
+    ]
+   },
+   {
+    "from": 3,
+    "images": [
+     "s1-coffin-room.jpg"
+    ]
+   },
+   {
+    "from": 3,
+    "images": [
+     "s1-quill.jpg"
+    ],
+    "at": "Scrooge signed it"
+   },
+   {
+    "from": 4,
+    "images": [
+     "s1-coffin-nail.jpg"
+    ]
+   },
+   {
+    "from": 5,
+    "images": [
+     "s1-graveside.jpg"
+    ]
+   },
+   {
+    "from": 5,
+    "images": [
+     "s1-window.jpg"
+    ],
+    "at": "an excellent man of business"
+   },
+   {
+    "from": 6,
+    "images": [
+     "s1-hamlet.jpg"
+    ]
+   },
+   {
+    "from": 6,
+    "images": [
+     "s1-st-pauls.jpg"
+    ],
+    "at": "say Saint Paul"
+   },
+   {
+    "from": 7,
+    "images": [
+     "s1-door.jpg"
+    ]
+   },
+   {
+    "from": 8,
+    "images": [],
+    "note": "pictures end here until the rest of Stave One is painted"
+   }
+  ]
+ }
+}

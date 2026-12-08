@@ -43,7 +43,7 @@ const KEY = process.env.VOICE_RENDER_KEY || ''; fs.mkdirSync(out, { recursive: t
   }, sheet.lines.map(l => l[1]));
   const log = [];
   for (let i = 0; i < sheet.lines.length; i++) {
-    const [role, fig, voice, text] = sheet.lines[i]; const s = styles[fig];
+    const [role, fig, voice, text, styleOver] = sheet.lines[i]; const s = Object.assign({}, styles[fig], styleOver ? { style: styleOver } : {});   /* 8 Dec 2026: optional 5th field audits a proposed ledger style before names.csv changes */
     let ok = false, info = '';
     for (const wait of [0, 20, 60, 120]) {
       if (wait) await new Promise(r => setTimeout(r, wait * 1000));

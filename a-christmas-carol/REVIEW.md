@@ -701,3 +701,6 @@ NOTE: the library file carries a stray heading — “STAVE FIVE. / The Last of 
 - ¶719 · **Ebenezer Scrooge** · “and therefore I am about to raise your salary!”
 - ¶721 · **Ebenezer Scrooge** · “A merry Christmas, Bob!”
 - ¶721 · **Ebenezer Scrooge** · “A merrier Christmas, Bob, my good fellow, than I have given you, for many a year! I’ll raise you…
+
+## Stave Two re-cut (8 Dec 2026)
+Three speakers who had been left in the narrator's voice are now cast (Ian): **Little Fan** — Anne Frank (base voice Autonoe; ledger dialect now "English, with a light Dutch accent"); **Young Scrooge**, the boy at school — Robert Louis Stevenson (his Jim Hawkins voice, unchanged); **Belle's Husband** — David Attenborough (base voice Iapetus). Paragraphs 114–117 and 242 cut at the quotation marks; 244 ("Guess!") and 248 ("Mr. Scrooge it was…") reassigned to the husband. The stave title (cues 1–2) is now read by Dickens over the carol (chapter score `carol`, lead 6 s, gone at the waking). Cue 163, the caption of Leech's plate "Mr. Fezziwig's Ball", is a breath (pause-v1.mp3). 262 cues → 272; every cue's text checked byte-identical to the library file.

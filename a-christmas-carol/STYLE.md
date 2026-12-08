@@ -43,6 +43,12 @@ Stave One is built on dead metal — the coffin-nail, the door-nail, the knocker
 - Google draws establishing, far, detail, looking-in-through-a-window shots; never close or medium shots of people (house rule).
 - No text anywhere: signs, pages and plates are turned away, in shadow, or cut by the frame.
 
+## Faces
+Cast portraits (3:4, Grimshaw's hand) in `art/ref/`: `scrooge.jpg`, `bob.jpg`, `fred.jpg` (8 Dec; Ian: "the faces look authentic"). Marley's face comes from the knocker picture `art/s1-face.jpg`. **Scrooge is clean-shaven** — the model often gives him a white beard; check every picture and repair with a Nano Banana 2.1 edit ("remove the beard"), which keeps everything else.
+
+## Only what is literally there
+No figures of speech painted (Ian, 8 Dec, on the "locomotive hearse": "there should not be a hearse or a carriage on the stairs").
+
 ## Size
 Pictures are drawn at the model's own size (1344×768) and cropped 7.5% at the edges. A 2K repaint was tested on the City (8 Dec) and Ian judged it unnecessary: "these images are great, no need for 2k".
 

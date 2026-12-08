@@ -1,7 +1,7 @@
 {
  "work": "a-christmas-carol",
  "base": "art/",
- "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Walk home (cues 144-162): Henry Pether.",
+ "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether.",
  "episodes": {
   "1": [
    {
@@ -63,8 +63,172 @@
    },
    {
     "from": 8,
-    "images": [],
-    "note": "no pictures from the grindstone to the end of the counting-house yet (Grimshaw, to come)"
+    "images": [
+     "s1-ch-walk.jpg"
+    ]
+   },
+   {
+    "from": 8,
+    "images": [
+     "s1-ch-frost.jpg"
+    ],
+    "at": "A frosty rime was on his head"
+   },
+   {
+    "from": 9,
+    "images": [
+     "s1-ch-weather.jpg"
+    ]
+   },
+   {
+    "from": 10,
+    "images": [
+     "s1-ch-avoided.jpg"
+    ]
+   },
+   {
+    "from": 11,
+    "images": [
+     "s1-ch-crowd.jpg"
+    ]
+   },
+   {
+    "from": 12,
+    "images": [
+     "s1-ch-court.jpg"
+    ]
+   },
+   {
+    "from": 12,
+    "images": [
+     "s1-ch-fog-in.jpg"
+    ],
+    "at": "The fog came pouring in"
+   },
+   {
+    "from": 13,
+    "images": [
+     "s1-ch-tank.jpg"
+    ]
+   },
+   {
+    "from": 15,
+    "images": [
+     "s1-ch-fred-in.jpg"
+    ]
+   },
+   {
+    "from": 20,
+    "images": [
+     "s1-ch-argue.jpg"
+    ]
+   },
+   {
+    "from": 53,
+    "images": [
+     "s1-ch-speech.jpg"
+    ]
+   },
+   {
+    "from": 54,
+    "images": [
+     "s1-ch-applaud.jpg"
+    ]
+   },
+   {
+    "from": 70,
+    "images": [
+     "s1-ch-good-afternoon.jpg"
+    ]
+   },
+   {
+    "from": 83,
+    "images": [
+     "s1-ch-fred-bob.jpg"
+    ]
+   },
+   {
+    "from": 87,
+    "images": [
+     "s1-ch-gentlemen.jpg"
+    ]
+   },
+   {
+    "from": 93,
+    "images": [
+     "s1-ch-credentials.jpg"
+    ]
+   },
+   {
+    "from": 94,
+    "images": [
+     "s1-ch-pen.jpg"
+    ]
+   },
+   {
+    "from": 123,
+    "images": [
+     "s1-ch-withdraw.jpg"
+    ]
+   },
+   {
+    "from": 124,
+    "images": [
+     "s1-ch-links.jpg"
+    ]
+   },
+   {
+    "from": 124,
+    "images": [
+     "s1-ch-brazier.jpg"
+    ],
+    "at": "lighted a great fire in a brazier"
+   },
+   {
+    "from": 124,
+    "images": [
+     "s1-ch-shops.jpg"
+    ],
+    "at": "The brightness of the shops"
+   },
+   {
+    "from": 124,
+    "images": [
+     "s1-ch-mansion.jpg"
+    ],
+    "at": "The Lord Mayor"
+   },
+   {
+    "from": 125,
+    "images": [
+     "s1-ch-keyhole.jpg"
+    ],
+    "at": "stooped down at Scrooge"
+   },
+   {
+    "from": 127,
+    "images": [
+     "s1-ch-ruler.jpg"
+    ]
+   },
+   {
+    "from": 128,
+    "images": [
+     "s1-ch-shutting.jpg"
+    ]
+   },
+   {
+    "from": 141,
+    "images": [
+     "s1-ch-greatcoat.jpg"
+    ]
+   },
+   {
+    "from": 143,
+    "images": [
+     "s1-ch-slide.jpg"
+    ],
+    "at": "went down a slide on Cornhill"
    },
    {
     "from": 144,

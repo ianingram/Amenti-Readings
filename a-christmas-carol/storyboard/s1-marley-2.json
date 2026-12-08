@@ -1,0 +1,90 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave One, Marley's Ghost repaints",
+ "note": "8 Dec 2026: Pether continues (same room, same night). Marley's face from the knocker picture.",
+ "style": "An oil painting in the hand of Henry Pether, the London moonlight painter, for Dickens's A Christmas Carol, London, 1843 — indoors and out, every picture in this one hand. Stave One palette, continuing from Grimshaw: cold silver-grey moonlight, blue-grey fog and frost, soot-black stone; the only warm colour small gold pinpoints of a candle, a low fire or a lit window. Pether's smooth, luminous glazes, a moon-haloed sky, crisp silhouettes, wet stone catching the moonlight. Light from one side only, large areas of deep shadow, figures small and off-centre. Indoors: moonlight falling through a window and one small candle or a very low fire, the rest in cold dark. Scrooge is in his dressing-gown, slippers and nightcap. Marley's Ghost is pale and transparent, faintly luminous, but painted as solidly and soberly as a real man — not a fantasy creature, no glowing effects. Shots medium-far or wider; only what is literally there, nothing symbolic. Exact dress and furniture of the 1840s; no modern objects. Not an illustration, not digital art, not a centred tableau, not fantasy. One single painting filling the whole 16:9 frame edge to edge; no window frame around the view, no text, lettering, writing, signature, border or black bars. One single continuous scene: never two pictures side by side, never a picture within the picture.",
+ "people": {
+  "scrooge": "Scrooge, a thin bent CLEAN-SHAVEN old man of sixty-five with NO beard, white hair, in a dressing-gown, slippers and nightcap",
+  "marley": "Marley's Ghost: the same old man's face as the reference (old-fashioned spectacles turned up on his forehead), with a pigtail, his usual waistcoat, tights and tasselled boots, a folded kerchief bound about his head and chin; his body pale and transparent so the two buttons on the back of his coat show through; a long chain clasped about his middle and wound about him like a tail, made of cash-boxes, keys, padlocks, ledgers, deeds and heavy steel purses"
+ },
+ "refs": {
+  "scrooge": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/scrooge.jpg",
+  "marley": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/s1-face.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s1-marley-2",
+   "chapter": 1,
+   "cue": 170,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far, full figure, the ghost alone. Marley's Ghost standing in the dim room by moonlight: pigtail, waistcoat, tights and tasselled boots, kerchief bound about head and chin; transparent, so the buttons on the back of his coat show through his waistcoat; the long chain wound about him like a tail and trailing on the floorboards. No other figure.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-chain-2",
+   "chapter": 1,
+   "cue": 170,
+   "who": [],
+   "text": "Shot: detail, close and low on the floorboards. A heavy ghostly chain lying in coils: its links are small iron cash-boxes, keys, padlocks, ledgers, folded deeds and heavy purses wrought in steel, pale and cold in a bar of moonlight. No people, only the chain.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg",
+   "at": "cash-boxes, keys, padlocks"
+  },
+  {
+   "tag": "cc-s1-wring-2",
+   "chapter": 1,
+   "cue": 231,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far, the ghost alone by the tall window. The ghost shaking its chain and wringing its shadowy hands in grief, moonlight through it.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-links-2",
+   "chapter": 1,
+   "cue": 237,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide. The ghost holding up a length of its chain in both hands towards Scrooge, who kneels on the floor before it; the links are cash-boxes, padlocks and keys; moonlight and a low fire.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-shiver-2",
+   "chapter": 1,
+   "cue": 287,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far, inside Scrooge's dim sitting-room. Scrooge, clean-shaven, in dressing-gown and nightcap, shivering and wiping the sweat from his brow with a trembling hand; a low fire; moonlight from the window.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-phantoms-2",
+   "chapter": 1,
+   "cue": 314,
+   "who": [],
+   "text": "Shot: far, looking out from an open window over the City rooftops at night: the moonlit air filled with pale transparent phantoms wandering in restless haste, every one wearing chains, some linked together; mist; the dark rooftops below. Only the window sill at the bottom edge of the frame; no person in the room.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-trafalgar-moonlight.jpg"
+  },
+  {
+   "tag": "cc-s1-fade-2",
+   "chapter": 1,
+   "cue": 315,
+   "who": [],
+   "text": "Shot: far. The moonlit City rooftops and the dark yard below, the last pale phantoms dissolving into the mist; the night as quiet as before. One single view.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-trafalgar-moonlight.jpg"
+  },
+  {
+   "tag": "cc-s1-locked-2",
+   "chapter": 1,
+   "cue": 316,
+   "who": [],
+   "text": "Shot: detail, close. The inside of a heavy dark door in a cold room: the big iron key still turned twice in the lock and two iron bolts shot and undisturbed; cold blue-grey moonlight with one small gold glint of candlelight. One single view.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  }
+ ]
+}

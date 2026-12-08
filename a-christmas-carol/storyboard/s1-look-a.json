@@ -1,0 +1,76 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave One, opening (cues 1-7) - look test A: Leech",
+ "note": "Look test, 8 Dec 2026: the opening of Stave One drawn in three candidate looks; the chosen look becomes STYLE.md and the plate. Recipe of 18 Nov: gemini-2.5-flash-image, one take a beat.",
+ "style": "A hand-coloured etching in the manner of John Leech's original 1843 plates for A Christmas Carol: a fine etched line with cross-hatched shadows, delicate transparent watercolour washes laid over the line in muted red, green, ochre and sepia, warm cream paper showing through, a slightly caricatured but human Dickensian character, lively and humane. London in the 1840s: top hats, tailcoats and greatcoats, bonnets and shawls, gas lamps and tallow candles, sooty brick and Portland stone; no modern objects. One single picture filling the whole 16:9 frame edge to edge; no text, lettering, caption, signature, border, plate mark or black bars.",
+ "people": {
+  "scrooge": "Ebenezer Scrooge in 1843: a thin, bent old man of business in his late sixties, clean-shaven, a long pointed nose, shrivelled hollow cheeks, small red-rimmed eyes, thin bluish lips, a wiry chin, thin white frost-like hair and white eyebrows; a plain black tailcoat, black waistcoat, high white collar and black neckcloth, a black top hat when out of doors"
+ },
+ "refs": {},
+ "beats": [
+  {
+   "tag": "cc-s1-city-far-a",
+   "chapter": 1,
+   "cue": 1,
+   "who": [],
+   "text": "Shot: establishing, far. The City of London on a winter afternoon in 1843: the dome of St Paul's rising above a sea of sooty roofs, chimney smoke and yellow fog, a dusting of snow on the slates, church spires, a low red sun failing behind the fog."
+  },
+  {
+   "tag": "cc-s1-register-a",
+   "chapter": 1,
+   "cue": 3,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-wide. A cold stone vestry in a City church, 1843: the burial register lies open on a sloping desk by a single candle; the clergyman in a white surplice, the parish clerk, and the undertaker in black with long black crape weepers on his top hat stand by as Scrooge, the chief mourner, bends stiffly to sign with a quill, unmoved. Grey winter light from a high window."
+  },
+  {
+   "tag": "cc-s1-coffin-nail-a",
+   "chapter": 1,
+   "cue": 4,
+   "who": [],
+   "text": "Shot: close. Marley's coffin: the undertaker's men nailing down the lid of a plain dark elm coffin by lantern light, a hammer raised over a hand-forged iron coffin-nail half driven into the wood, more nails in a row along the lid, a black pall folded beside it. No faces, only hands, hammer, nails and wood."
+  },
+  {
+   "tag": "cc-s1-graveside-a",
+   "chapter": 1,
+   "cue": 5,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide, far. A small soot-blackened City churchyard in winter: an open grave, two gravediggers leaning on their spades, the clergyman reading from a book, and one single mourner, Scrooge, standing apart in black, alone; bare plane tree, leaning headstones, iron railings, a pale cold sky."
+  },
+  {
+   "tag": "cc-s1-bargain-a",
+   "chapter": 1,
+   "cue": 5,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium. The same day, still in mourning black with crape on his hat set beside him: Scrooge at a high desk in a dim counting-house, counting coins into a ledger and pressing a bargain on a nervous merchant across the desk; a mean little fire, a stub of candle.",
+   "at": "an excellent man of business"
+  },
+  {
+   "tag": "cc-s1-hamlet-a",
+   "chapter": 1,
+   "cue": 6,
+   "who": [],
+   "text": "Shot: far. A stage-like night scene: the ghost of Hamlet's father, a pale armoured king, walking the battlements of Elsinore castle in a bitter easterly wind, his cloak streaming, cold moonlight and racing cloud over a dark sea."
+  },
+  {
+   "tag": "cc-s1-st-pauls-a",
+   "chapter": 1,
+   "cue": 6,
+   "who": [],
+   "text": "Shot: wide. Night in St Paul's Churchyard, London, 1840s: a startled middle-aged gentleman in a greatcoat, hat blown off and clutching his coat in a gusting wind, among the railings and gas lamps under the great dark bulk of the cathedral; a comic, eerie moment.",
+   "at": "say Saint Paul"
+  },
+  {
+   "tag": "cc-s1-sign-a",
+   "chapter": 1,
+   "cue": 7,
+   "who": [],
+   "text": "Shot: establishing, exterior. An old City warehouse and counting-house in a narrow court, 1840s winter dusk: a heavy door, a dirty fanlight, and above the door a long, old, weathered black signboard whose painted gold letters have faded past reading; fog in the court, a lamplighter's ladder against a lamp post."
+  }
+ ]
+}

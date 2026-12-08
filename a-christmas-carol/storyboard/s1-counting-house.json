@@ -1,0 +1,296 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave One, the counting-house (cues 8-143), Grimshaw",
+ "note": "8 Dec 2026: Grimshaw's hand; portraits as face references; medium-far or wider; only what is literally there (Ian: no hearse).",
+ "style": "An oil painting in the hand of John Atkinson Grimshaw, for Dickens's A Christmas Carol, London, 1843 — indoors and out, every picture by this one hand. Stave One palette: cold blue-grey fog, slate, soot and wet stone; the only warm colour small gold pinpoints of candle flame, gas lamps and lit windows; no yellow or brown fog, no green moonlight. Light from one side only, large areas of deep shadow, figures small and off-centre, fog layered for depth. Grimshaw's smooth, luminous glazes and wet reflections. Exact dress of the 1840s; tallow candles and gas lamps; no modern objects. Not an illustration, not digital art, not a centred tableau. One single painting filling the whole 16:9 frame edge to edge; no window frame around the view, no text, lettering, writing, signature, border or black bars. Faces are small in the frame: shots are medium-far or wider; only what is literally there, nothing symbolic.",
+ "people": {
+  "scrooge": "Scrooge, a thin bent miser of sixty-five, clean-shaven, long pointed nose, hollow cheeks, white frosty hair, in black",
+  "bob": "Bob Cratchit, a thin poor clerk of thirty-five in a threadbare coat and a long white knitted comforter",
+  "fred": "Fred, Scrooge's nephew, a ruddy, handsome, cheerful young man of twenty-eight in a good greatcoat"
+ },
+ "refs": {
+  "scrooge": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/scrooge.jpg",
+  "bob": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/bob.jpg",
+  "fred": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/fred.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s1-walk",
+   "chapter": 1,
+   "cue": 8,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: far, from behind and to one side. A narrow City court in cold fog: Scrooge walking stiffly, small, in black top hat and black greatcoat rimed with frost; the few passers-by give him a wide berth.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-frost",
+   "chapter": 1,
+   "cue": 8,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far, side view. Scrooge pausing under a gas lamp in the fog, white frost on the brim of his black hat, on his eyebrows and wiry chin; his face in hard profile, small in the frame.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg",
+   "at": "A frosty rime was on his head"
+  },
+  {
+   "tag": "cc-s1-weather",
+   "chapter": 1,
+   "cue": 9,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: far. A City street in driving sleet and snow: everyone else huddles in doorways and under umbrellas, while one small black figure, Scrooge, walks straight through it unbowed.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-avoided",
+   "chapter": 1,
+   "cue": 10,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide. A busy City pavement at dusk: people step aside as a small old man in black passes; a blind beggar's dog tugs its master back into a doorway out of his way; children stop and fall silent.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg"
+  },
+  {
+   "tag": "cc-s1-crowd",
+   "chapter": 1,
+   "cue": 11,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: far, from high above. A crowded City pavement in the fog, people packed close, and a clear empty space all round one small black figure edging along.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-court",
+   "chapter": 1,
+   "cue": 12,
+   "who": [],
+   "text": "Shot: establishing. A very narrow City court at three o'clock on Christmas Eve, already dark: thick fog pouring down, the houses opposite mere phantoms, candles flaring in the neighbouring office windows like ruddy smears in the fog; clerks wheezing up and down, beating their hands on their breasts.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg"
+  },
+  {
+   "tag": "cc-s1-fog-in",
+   "chapter": 1,
+   "cue": 12,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide, inside. Scrooge's dim counting-house: fog seeping in at the keyhole and the chinks of the door and window; Scrooge small at his high desk with his back to us, a very small fire in the grate.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg",
+   "at": "The fog came pouring in"
+  },
+  {
+   "tag": "cc-s1-tank",
+   "chapter": 1,
+   "cue": 13,
+   "who": [
+    "bob"
+   ],
+   "text": "Shot: wide, through an open door. Beyond Scrooge's room, a dismal little cell like a tank: the clerk in a long white comforter copying letters and holding his hands to a single candle; a fire so small it looks like one coal; in the foreground, Scrooge's coal-box.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-fred-in",
+   "chapter": 1,
+   "cue": 15,
+   "who": [
+    "fred",
+    "scrooge"
+   ],
+   "text": "Shot: medium-far. The outer door of the counting-house flung open, fog swirling behind: the nephew bursting in all in a glow, cheeks ruddy, breath smoking, hat in hand; Scrooge looks up sharply from his high desk.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-argue",
+   "chapter": 1,
+   "cue": 20,
+   "who": [
+    "fred",
+    "scrooge"
+   ],
+   "text": "Shot: wide, from inside the clerk's tank looking through the doorway: the nephew standing cheerful before Scrooge's high desk; Scrooge scowling up from his ledger; the room dim and cold, one candle.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-speech",
+   "chapter": 1,
+   "cue": 53,
+   "who": [
+    "fred",
+    "scrooge"
+   ],
+   "text": "Shot: medium-far. The nephew speaking warmly with one hand raised, his face lit by the tiny fire; Scrooge sits with his back half to us at the desk, unmoved.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-applaud",
+   "chapter": 1,
+   "cue": 54,
+   "who": [
+    "bob"
+   ],
+   "text": "Shot: medium-far, the tank. The clerk clapping his hands, then poking his tiny fire, the last frail spark going out; he looks round guiltily.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-good-afternoon",
+   "chapter": 1,
+   "cue": 70,
+   "who": [
+    "fred",
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge pointing stiffly to the door from his desk; the nephew, hat in hand, still smiling, turning to go.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-fred-bob",
+   "chapter": 1,
+   "cue": 83,
+   "who": [
+    "fred",
+    "bob"
+   ],
+   "text": "Shot: medium-far. At the outer door of the counting-house, fog in the doorway: the nephew shaking the clerk's hand warmly; the clerk, cold as he is, smiling back.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg"
+  },
+  {
+   "tag": "cc-s1-gentlemen",
+   "chapter": 1,
+   "cue": 87,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide. Two portly, pleasant gentlemen standing with their hats off in Scrooge's office, books and papers in their hands, bowing; Scrooge at his high desk regards them coldly.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-credentials",
+   "chapter": 1,
+   "cue": 93,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far. Scrooge frowning, shaking his head, handing a paper back across his desk to a portly gentleman.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-pen",
+   "chapter": 1,
+   "cue": 94,
+   "who": [],
+   "text": "Shot: medium-far. One portly gentleman with a pen poised over his subscription list, looking hopeful; his companion beside him; the cold room, one candle.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-refuse",
+   "chapter": 1,
+   "cue": 114,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge turning back to his ledger; the two gentlemen standing dismayed with their list.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-withdraw",
+   "chapter": 1,
+   "cue": 123,
+   "who": [],
+   "text": "Shot: far, outside. The two portly gentlemen stepping out of the counting-house door into the fog of the narrow court; a lit window behind them where a small figure bends over a desk.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg"
+  },
+  {
+   "tag": "cc-s1-links",
+   "chapter": 1,
+   "cue": 124,
+   "who": [],
+   "text": "Shot: far. A City street dark with fog: link-boys running with flaring torches before carriage horses; above, an ancient church tower vanishing into the fog.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-brazier",
+   "chapter": 1,
+   "cue": 124,
+   "who": [],
+   "text": "Shot: wide. At a street corner in the fog, labourers mending gas-pipes have lit a great fire in an iron brazier; ragged men and boys crowd round it warming their hands, faces lit gold; a water-plug nearby crusted with ice.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg",
+   "at": "lighted a great fire in a brazier"
+  },
+  {
+   "tag": "cc-s1-shops",
+   "chapter": 1,
+   "cue": 124,
+   "who": [],
+   "text": "Shot: wide. A City street in fog: shop windows bright with holly and lamps, poulterers' and grocers' windows piled with geese and fruit; passers-by with pale faces turned ruddy in the light.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg",
+   "at": "The brightness of the shops"
+  },
+  {
+   "tag": "cc-s1-mansion",
+   "chapter": 1,
+   "cue": 124,
+   "who": [],
+   "text": "Shot: establishing, far. The Mansion House in the fog at night, its great portico and tall windows lit gold, carriages before it.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg",
+   "at": "The Lord Mayor"
+  },
+  {
+   "tag": "cc-s1-keyhole",
+   "chapter": 1,
+   "cue": 125,
+   "who": [],
+   "text": "Shot: medium-far, outside. A ragged little boy in the fog stooping to the keyhole of the counting-house door, about to sing; frost on the step.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg",
+   "at": "stooped down at Scrooge"
+  },
+  {
+   "tag": "cc-s1-ruler",
+   "chapter": 1,
+   "cue": 127,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide, outside. The ragged boy running off in terror into the fog of the court; through the window of the counting-house, a small figure rising with a ruler raised.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg"
+  },
+  {
+   "tag": "cc-s1-shutting",
+   "chapter": 1,
+   "cue": 128,
+   "who": [
+    "scrooge",
+    "bob"
+   ],
+   "text": "Shot: wide. Closing time: Scrooge climbing down from his stool with ill-will; in the tank the clerk snuffing out his candle and putting on his hat.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-greatcoat",
+   "chapter": 1,
+   "cue": 141,
+   "who": [
+    "scrooge",
+    "bob"
+   ],
+   "text": "Shot: medium-far. Scrooge buttoning his greatcoat to the chin; the clerk waiting with his hat in his hands, the long white comforter round his neck.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-wet-moon-putney.jpg"
+  },
+  {
+   "tag": "cc-s1-slide",
+   "chapter": 1,
+   "cue": 143,
+   "who": [
+    "bob"
+   ],
+   "text": "Shot: far. Cornhill at night in the fog: a long icy slide down the pavement with a lane of boys, and the clerk with the long ends of his white comforter flying, sliding down among them, laughing; gas lamps and lit shop windows.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/grimshaw-shipping-clyde.jpg",
+   "at": "went down a slide on Cornhill"
+  }
+ ]
+}

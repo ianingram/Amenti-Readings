@@ -1,0 +1,277 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave One, Marley's Ghost (cues 166-318), Henry Pether",
+ "note": "8 Dec 2026: Pether continues (same room, same night). Marley's face from the knocker picture.",
+ "style": "An oil painting in the hand of Henry Pether, the London moonlight painter, for Dickens's A Christmas Carol, London, 1843 — indoors and out, every picture in this one hand. Stave One palette, continuing from Grimshaw: cold silver-grey moonlight, blue-grey fog and frost, soot-black stone; the only warm colour small gold pinpoints of a candle, a low fire or a lit window. Pether's smooth, luminous glazes, a moon-haloed sky, crisp silhouettes, wet stone catching the moonlight. Light from one side only, large areas of deep shadow, figures small and off-centre. Indoors: moonlight falling through a window and one small candle or a very low fire, the rest in cold dark. Scrooge is in his dressing-gown, slippers and nightcap. Marley's Ghost is pale and transparent, faintly luminous, but painted as solidly and soberly as a real man — not a fantasy creature, no glowing effects. Shots medium-far or wider; only what is literally there, nothing symbolic. Exact dress and furniture of the 1840s; no modern objects. Not an illustration, not digital art, not a centred tableau, not fantasy. One single painting filling the whole 16:9 frame edge to edge; no window frame around the view, no text, lettering, writing, signature, border or black bars.",
+ "people": {
+  "scrooge": "Scrooge, a thin bent clean-shaven old man of sixty-five with white hair, in a dressing-gown, slippers and nightcap",
+  "marley": "Marley's Ghost: the same old man's face as the reference (old-fashioned spectacles turned up on his forehead), with a pigtail, his usual waistcoat, tights and tasselled boots, a folded kerchief bound about his head and chin; his body pale and transparent so the two buttons on the back of his coat show through; a long chain clasped about his middle and wound about him like a tail, made of cash-boxes, keys, padlocks, ledgers, deeds and heavy steel purses"
+ },
+ "refs": {
+  "scrooge": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/scrooge.jpg",
+  "marley": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/s1-face.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s1-enter",
+   "chapter": 1,
+   "cue": 166,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge's cold sitting-room at night: a pale transparent figure passing straight through the heavy closed door into the room, dragging its chain; the dying fire in the grate leaps up; Scrooge in dressing-gown and nightcap half rising from his chair, small.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-marley",
+   "chapter": 1,
+   "cue": 170,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far, full figure. Marley's Ghost standing in the dim room by moonlight: pigtail, waistcoat, tights and tasselled boots, kerchief bound about head and chin; transparent, so the buttons on the back of his coat show through his waistcoat; the long chain wound about him like a tail.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-chain",
+   "chapter": 1,
+   "cue": 170,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: detail, close. The ghost's chain lying in coils on the floorboards: links made of small iron cash-boxes, keys, padlocks, ledgers, folded deeds and heavy purses wrought in steel, pale and cold in the moonlight; the hem of a transparent coat and a tasselled boot at the edge of the frame.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg",
+   "at": "cash-boxes, keys, padlocks"
+  },
+  {
+   "tag": "cc-s1-stare",
+   "chapter": 1,
+   "cue": 172,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide, from behind Scrooge's chair. Scrooge in his nightcap sitting rigid, staring across the room at Marley's Ghost standing before him, its death-cold eyes fixed on him; a very low fire between them.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-sits",
+   "chapter": 1,
+   "cue": 191,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide. Both figures sitting on opposite sides of the large old fireplace lined with Dutch tiles: Scrooge hunched in his chair, the transparent ghost seated calmly as if quite used to it, its chain on the floor; a low fire, moonlight from the window.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-vapour",
+   "chapter": 1,
+   "cue": 204,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far. The ghost sitting perfectly motionless with fixed glazed eyes, while its hair, coat-skirts and boot tassels stir and lift as if in hot air rising from an oven; the cold room around it utterly still.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg",
+   "at": "its hair, and skirts, and tassels"
+  },
+  {
+   "tag": "cc-s1-cry",
+   "chapter": 1,
+   "cue": 217,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide. The ghost raising a frightful cry and shaking its heavy chain; Scrooge clutching the arms of his chair as if about to faint.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-knees",
+   "chapter": 1,
+   "cue": 218,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge fallen upon his knees on the floorboards, hands clasped before his face; the transparent ghost standing over him with its chain.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-wring",
+   "chapter": 1,
+   "cue": 231,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far. The ghost shaking its chain and wringing its shadowy hands in grief.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-links",
+   "chapter": 1,
+   "cue": 237,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far. The ghost holding up a length of its chain in both hands towards Scrooge, link by link: cash-boxes, padlocks, keys.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-floor",
+   "chapter": 1,
+   "cue": 242,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far, low. Scrooge on his knees glancing about him on the bare floor, looking for an iron cable that is not there; nothing on the floorboards but moonlight.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-pockets",
+   "chapter": 1,
+   "cue": 249,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far. Scrooge still on his knees, his hands in his breeches pockets, eyes down, thinking; the ghost's chain at the edge of the frame.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-night",
+   "chapter": 1,
+   "cue": 266,
+   "who": [],
+   "text": "Shot: establishing, far. The gloomy old house up its yard in the dead silence of the night under a haloed moon; one upper window faintly lit; the City dark and silent around it.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-trafalgar-moonlight.jpg"
+  },
+  {
+   "tag": "cc-s1-business",
+   "chapter": 1,
+   "cue": 274,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far. The ghost with its arms flung wide, crying out, its chain hanging from it; moonlight through the tall window behind.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-flung",
+   "chapter": 1,
+   "cue": 275,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far. The ghost holding its chain out at arm's length, about to fling it heavily to the floor.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-shiver",
+   "chapter": 1,
+   "cue": 287,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far. Scrooge shivering, wiping the sweat from his brow with a trembling hand.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-warn",
+   "chapter": 1,
+   "cue": 305,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide. The ghost standing erect, one hand raised in warning; Scrooge in his chair, faltering.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-wrapper",
+   "chapter": 1,
+   "cue": 309,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: medium-far. The ghost binding its kerchief round its head and chin again, its chain wound over and about its arm, standing erect.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-backward",
+   "chapter": 1,
+   "cue": 310,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: wide. The ghost walking backward across the room towards the tall window, and the window sash rising by itself at every step, the cold night beyond.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-beckons",
+   "chapter": 1,
+   "cue": 311,
+   "who": [
+    "marley",
+    "scrooge"
+   ],
+   "text": "Shot: wide. At the wide-open window, the ghost holding up its hand to stop Scrooge two paces away; the night sky beyond, moonlit and misty.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-floats",
+   "chapter": 1,
+   "cue": 312,
+   "who": [
+    "marley"
+   ],
+   "text": "Shot: wide, from inside the room. The ghost floating out through the open window into the bleak dark night, its chain trailing, the curtain stirring.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-trafalgar-moonlight.jpg",
+   "at": "floated out upon the bleak"
+  },
+  {
+   "tag": "cc-s1-phantoms",
+   "chapter": 1,
+   "cue": 314,
+   "who": [],
+   "text": "Shot: far, from the window. The night sky over the City rooftops filled with pale transparent phantoms wandering in restless haste, every one wearing chains, some linked together; cold moonlight and mist; the rooftops below dark.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-trafalgar-moonlight.jpg"
+  },
+  {
+   "tag": "cc-s1-safe",
+   "chapter": 1,
+   "cue": 314,
+   "who": [],
+   "text": "Shot: wide. In the moonlit air above a dark street, an old ghost in a white waistcoat with a huge iron safe chained to its ankle, reaching down in vain towards a poor woman with an infant huddled on a door-step below.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-trafalgar-moonlight.jpg",
+   "at": "monstrous iron safe"
+  },
+  {
+   "tag": "cc-s1-fade",
+   "chapter": 1,
+   "cue": 315,
+   "who": [],
+   "text": "Shot: far. The moonlit City rooftops and the dark yard below, the phantoms dissolving into mist; the night as quiet as before.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-trafalgar-moonlight.jpg"
+  },
+  {
+   "tag": "cc-s1-locked",
+   "chapter": 1,
+   "cue": 316,
+   "who": [],
+   "text": "Shot: detail, close. The inside of the heavy door: the big iron key still turned twice in the lock and the bolts shot and undisturbed, lit by one candle.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s1-asleep",
+   "chapter": 1,
+   "cue": 318,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge fast asleep on top of his old curtained bed, still in his dressing-gown and slippers, not undressed; moonlight across the floor; the room quiet.",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  }
+ ]
+}

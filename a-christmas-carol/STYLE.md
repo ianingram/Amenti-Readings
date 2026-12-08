@@ -1,0 +1,41 @@
+# A Christmas Carol — art direction
+
+Decided with Ian, 8 Dec 2026. The first look test (three looks, the opening of Stave One) was rejected: "no art direction" — centred, evenly lit tableaux that only transcribed the text. This sheet is the direction every picture follows.
+
+## The idea: the Carol told in temperature
+Stave One is a world with the warmth drained out — fog, frost, soot and iron; the only warmth is stingy (a single coal, a stub of candle, a coin catching the flame). Each stave lets more warmth in, until Stave Five is full gold morning.
+
+| stave | light |
+|---|---|
+| One · Marley's Ghost | winter cold: fog, frost, soot, iron; one small flame |
+| Two · The First Spirit | soft, remembered, luminous |
+| Three · The Second Spirit | full firelight, plenty |
+| Four · The Last Spirit | dark and silent; a dying fire |
+| Five · The End of It | frost in gold sunlight |
+
+## The painters — the same hands through the whole book
+- **Atkinson Grimshaw — everything outdoors**: streets, courts, fog, the house in the yard, the churchyard, Christmas morning in the street.
+- **Joseph Wright of Derby — everything indoors by flame**: the counting-house, Marley's chambers, the school, Fezziwig's warehouse, the Cratchits, Old Joe's den, Fred's party. His light carries the warming.
+- **J. M. W. Turner — the supernatural and the light**: the Spirits' glow, the flights through the air, visions dissolving into one another; the sun through the window in Stave Five.
+
+Guests, one or two pictures each, for each stave's strangest moment:
+- One: **Henry Fuseli** — Marley's face in the knocker, the phantoms at the window.
+- Two: **David Wilkie** — Fezziwig's ball.
+- Three: **Francisco Goya** — Ignorance and Want.
+- Four: **Arnold Böcklin** — the Phantom and the grave.
+- Five: none (Turner's sunrise).
+
+Each beat passes ONE real painting by its painter as the style reference (`sref`, files in `art/ref/style/`, sources in `art/ref/style/SOURCES.md`).
+
+## The motif: iron
+Stave One is built on dead metal — the coffin-nail, the door-nail, the knocker, keys and locks, and Marley's chain of cash-boxes. Introduce it in detail shots so the chain is already known when it comes up the stairs.
+
+## Camera and composition
+- Narration (the eulogy, the descriptions) is carried on **detail shots and very far shots** — no people at middle distance.
+- **Scrooge's face is held back**: hands, back, a small figure, until the counting-house; then his face from the portrait, by Midjourney (Ian).
+- Figures small and off-centre; large areas of dark; light from **one side only**; fog layered for depth; framed through doorways, railings and windows.
+- Google draws establishing, far, detail, looking-in-through-a-window shots; never close or medium shots of people (house rule).
+- No text anywhere: signs, pages and plates are turned away, in shadow, or cut by the frame.
+
+## Fixed style sentence
+In every sheet's `style`; the beat's text names the painter and the shot.

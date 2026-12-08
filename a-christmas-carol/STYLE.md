@@ -43,5 +43,11 @@ Stave One is built on dead metal — the coffin-nail, the door-nail, the knocker
 - Google draws establishing, far, detail, looking-in-through-a-window shots; never close or medium shots of people (house rule).
 - No text anywhere: signs, pages and plates are turned away, in shadow, or cut by the frame.
 
+## Size
+Pictures are drawn at the model's own size (1344×768) and cropped 7.5% at the edges. A 2K repaint was tested on the City (8 Dec) and Ian judged it unnecessary: "these images are great, no need for 2k".
+
+## Hand-offs inside a stave
+A second English hand may take over a scene. Stave One: Grimshaw from the opening to the counting-house; **Henry Pether** (London moonlight) from the walk home (cue 144) — the tavern, the yard, the knocker, the house. Same palette, now under moonlight.
+
 ## Fixed style sentence
 In every sheet's `style`; the beat's text names the painter and the shot.

@@ -1,7 +1,7 @@
 {
  "work": "a-christmas-carol",
  "base": "art/",
- "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether.",
+ "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether.",
  "episodes": {
   "1": [
    {
@@ -333,8 +333,144 @@
    },
    {
     "from": 166,
-    "images": [],
-    "note": "pictures end here until Marley's Ghost is painted"
+    "images": [
+     "s1-mg-enter.jpg"
+    ]
+   },
+   {
+    "from": 170,
+    "images": [
+     "s1-mg-marley.jpg"
+    ]
+   },
+   {
+    "from": 170,
+    "images": [
+     "s1-mg-chain.jpg"
+    ],
+    "at": "cash-boxes, keys, padlocks"
+   },
+   {
+    "from": 172,
+    "images": [
+     "s1-mg-stare.jpg"
+    ]
+   },
+   {
+    "from": 191,
+    "images": [
+     "s1-mg-sits.jpg"
+    ]
+   },
+   {
+    "from": 217,
+    "images": [
+     "s1-mg-cry.jpg"
+    ]
+   },
+   {
+    "from": 218,
+    "images": [
+     "s1-mg-knees.jpg"
+    ]
+   },
+   {
+    "from": 237,
+    "images": [
+     "s1-mg-links.jpg"
+    ]
+   },
+   {
+    "from": 242,
+    "images": [
+     "s1-mg-floor.jpg"
+    ]
+   },
+   {
+    "from": 249,
+    "images": [
+     "s1-mg-pockets.jpg"
+    ]
+   },
+   {
+    "from": 266,
+    "images": [
+     "s1-mg-night.jpg"
+    ]
+   },
+   {
+    "from": 274,
+    "images": [
+     "s1-mg-business.jpg"
+    ]
+   },
+   {
+    "from": 275,
+    "images": [
+     "s1-mg-flung.jpg"
+    ]
+   },
+   {
+    "from": 287,
+    "images": [
+     "s1-mg-shiver.jpg"
+    ]
+   },
+   {
+    "from": 305,
+    "images": [
+     "s1-mg-warn.jpg"
+    ]
+   },
+   {
+    "from": 309,
+    "images": [
+     "s1-mg-wrapper.jpg"
+    ]
+   },
+   {
+    "from": 310,
+    "images": [
+     "s1-mg-backward.jpg"
+    ]
+   },
+   {
+    "from": 311,
+    "images": [
+     "s1-mg-beckons.jpg"
+    ]
+   },
+   {
+    "from": 312,
+    "images": [
+     "s1-mg-floats.jpg"
+    ],
+    "at": "floated out upon the bleak"
+   },
+   {
+    "from": 314,
+    "images": [
+     "s1-mg-phantoms.jpg"
+    ]
+   },
+   {
+    "from": 314,
+    "images": [
+     "s1-mg-safe.jpg"
+    ],
+    "at": "monstrous iron safe"
+   },
+   {
+    "from": 316,
+    "images": [
+     "s1-mg-locked.jpg"
+    ]
+   },
+   {
+    "from": 318,
+    "images": [
+     "s1-mg-asleep.jpg"
+    ]
    }
   ]
  }

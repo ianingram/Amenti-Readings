@@ -57,8 +57,7 @@
       "para": 651,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "STAVE FIVE.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/pause-v1.mp3"
+      "text": "STAVE FIVE."
     },
     {
       "n": 2,
@@ -74,7 +73,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Yes ! and the bedpost was his own. The bed was\nhis own, the room was his own. Best and happiest of all, the Time before\nhim was his own, to make amends in!",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/his-own-2-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/his-own-2-v1.mp3",
+      "bed": "chambers"
     },
     {
       "n": 4,
@@ -230,7 +230,8 @@
         "key": "carol_morning",
         "xfade": 3
       },
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/window-23-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/window-23-v1.mp3",
+      "bed": "christmas_street"
     },
     {
       "n": 25,
@@ -799,7 +800,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "He turned it gently, and sidled his face in, round the door. They were\nlooking at the table (which was spread out in great array); for these\nyoung housekeepers are always nervous on such points, and like to see\nthat everything is right.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/round-the-door-103-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/round-the-door-103-v1.mp3",
+      "bed": "fred_party"
     },
     {
       "n": 105,
@@ -864,7 +866,8 @@
       "para": 712,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "But he was early at the office next morning. Oh, he was early there. If\nhe could only be there first, and catch Bob Cratchit coming late! That\nwas the thing he had set his heart upon."
+      "text": "But he was early at the office next morning. Oh, he was early there. If\nhe could only be there first, and catch Bob Cratchit coming late! That\nwas the thing he had set his heart upon.",
+      "bed": "counting_house"
     },
     {
       "n": 114,

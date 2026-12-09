@@ -58,3 +58,9 @@ All from BigSoundBank (CC0, https://bigsoundbank.com), mixed in the sandbox (snd
 - bed-cratchit-kitchen-v1.mp3: fireplace 0030; boiling water 0149; casserole 2956.
 - bed-night-sea-v1.mp3: cliff waves 2570; Dellec cliffs 2564; wind 0659.
 - bed-fred-party-v1.mp3: fireplace 2855; restaurant talk 3542/3376 in grains, low-passed; glasses 0471.
+
+## Stave Four rooms (9 Dec 2026)
+BigSoundBank (CC0), mixed in snd/build_s4.py.
+- bed-exchange-v1.mp3: Hall des Capucins 2562; outside talks 2970 and restaurant talk 3542 in grains, low-passed (no words, checked with a transcriber); concrete footsteps 1318; coin spinning 2697.
+- bed-rag-shop-v1.mp3: fireplace 0030; drops of water 1384; creaking 1051.
+- hinge-creak-v1.mp3: creaking metallic door 0616.

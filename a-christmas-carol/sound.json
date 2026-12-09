@@ -24,7 +24,9 @@
    "christmas_street": "bed-christmas-street-v1.mp3",
    "cratchit_kitchen": "bed-cratchit-kitchen-v1.mp3",
    "night_sea": "bed-night-sea-v1.mp3",
-   "fred_party": "bed-fred-party-v1.mp3"
+   "fred_party": "bed-fred-party-v1.mp3",
+   "exchange": "bed-exchange-v1.mp3",
+   "rag_shop": "bed-rag-shop-v1.mp3"
   },
   "oneshots": {
    "keyhole_carol": "keyhole-carol-v2.mp3",
@@ -52,7 +54,8 @@
    "funeral_toll": "funeral-toll-v1.mp3",
    "coffin_nails": "coffin-nails-v1.mp3",
    "coffin_nail_short": "coffin-nail-short-v1.mp3",
-   "ponies": "ponies-v2.mp3"
+   "ponies": "ponies-v2.mp3",
+   "hinge_creak": "hinge-creak-v1.mp3"
   },
   "score": {
    "carol": "score-carol.mp3",
@@ -128,6 +131,12 @@
   },
   "fred_party": {
    "note": "Stave Three: Fred's party: a warm room, the fire, low talk with no words, a glass now and then"
+  },
+  "exchange": {
+   "note": "Stave Four: 'Change: a great stone hall, many feet, the murmur of trade with no words, a coin spinning now and then"
+  },
+  "rag_shop": {
+   "note": "Stave Four: old Joe's den: a low charcoal fire, water dripping, the old house creaking"
   }
  },
  "chapters": [
@@ -159,14 +168,14 @@
    "bed": "wind",
    "state": 1,
    "score": "dread",
-   "note": "The last Spirit never speaks: wind and the dread throughout, the far piano under the Cratchits in grief."
+   "note": "The last Spirit never speaks: wind and the dread throughout, the far piano under the Cratchits in grief. (9 Dec 2026: a room under every scene: 'Change, the street, Joe's den with its rusty door, the dead man's dark room, Caroline's home, the Cratchits' quiet room, the churchyard wind. Old Joe, the charwoman, Mrs Dilber, Caroline and her husband, and Peter now have their own voices.)"
   },
   {
    "n": 5,
    "bed": null,
    "state": 1,
    "score": null,
-   "note": "Silence until the church bells ring out the lustiest peals; then the carol, bright, with bells. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.)"
+   "note": "Silence until the church bells ring out the lustiest peals; then the carol, bright, with bells. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.) (9 Dec 2026: rooms reused from the other staves: his chambers at waking, the Christmas street from the window on, Fred's party, the counting-house next morning. Dickens reads the title.)"
   }
  ],
  "note_levels": "12 Oct 2026: everything brought up — Ian heard only the clock under the voices. One-shots and beds about 3x, the score about 2x; the borrowed one-shots copied as -v2 at full level for the Carol only."

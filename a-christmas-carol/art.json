@@ -1,475 +1,475 @@
 {
  "work": "a-christmas-carol",
  "base": "art/",
- "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was.",
+ "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was. 9 Dec 2026: Stave One switched to modern dress (present-day London), Midjourney, art/modern/m1-*.jpg, same cues and phrases as the period plan; period pictures kept in art/ for reference. Plan: storyboard/mj-s1-modern.json.",
  "episodes": {
   "1": [
    {
     "from": 1,
     "images": [
-     "s1-city.jpg"
+     "modern/m1-city.jpg"
     ]
    },
    {
     "from": 3,
     "images": [
-     "s1-coffin-room.jpg"
+     "modern/m1-coffin-room.jpg"
     ]
    },
    {
     "from": 3,
     "images": [
-     "s1-quill.jpg"
+     "modern/m1-quill.jpg"
     ],
     "at": "Scrooge signed it"
    },
    {
     "from": 4,
     "images": [
-     "s1-coffin-nail.jpg"
+     "modern/m1-coffin-nail.jpg"
     ]
    },
    {
     "from": 5,
     "images": [
-     "s1-graveside.jpg"
+     "modern/m1-graveside.jpg"
     ]
    },
    {
     "from": 5,
     "images": [
-     "s1-window.jpg"
+     "modern/m1-window.jpg"
     ],
     "at": "an excellent man of business"
    },
    {
     "from": 6,
     "images": [
-     "s1-hamlet.jpg"
+     "modern/m1-hamlet.jpg"
     ]
    },
    {
     "from": 6,
     "images": [
-     "s1-st-pauls.jpg"
+     "modern/m1-st-pauls.jpg"
     ],
     "at": "say Saint Paul"
    },
    {
     "from": 7,
     "images": [
-     "s1-door.jpg"
+     "modern/m1-door.jpg"
     ]
    },
    {
     "from": 8,
     "images": [
-     "s1-ch-walk.jpg"
+     "modern/m1-walk.jpg"
     ]
    },
    {
     "from": 8,
     "images": [
-     "s1-ch-frost.jpg"
+     "modern/m1-frost.jpg"
     ],
     "at": "A frosty rime was on his head"
    },
    {
     "from": 9,
     "images": [
-     "s1-ch-weather.jpg"
+     "modern/m1-weather.jpg"
     ]
    },
    {
     "from": 10,
     "images": [
-     "s1-ch-avoided.jpg"
+     "modern/m1-avoided.jpg"
     ]
    },
    {
     "from": 11,
     "images": [
-     "s1-ch-crowd.jpg"
+     "modern/m1-crowd.jpg"
     ]
    },
    {
     "from": 12,
     "images": [
-     "s1-ch-court.jpg"
+     "modern/m1-court.jpg"
     ]
    },
    {
     "from": 12,
     "images": [
-     "s1-ch-fog-in.jpg"
+     "modern/m1-ch-fog-in.jpg"
     ],
     "at": "The fog came pouring in"
    },
    {
     "from": 13,
     "images": [
-     "s1-ch-tank.jpg"
+     "modern/m1-ch-tank.jpg"
     ]
    },
    {
     "from": 15,
     "images": [
-     "s1-ch-fred-in.jpg"
+     "modern/m1-fred-in.jpg"
     ]
    },
    {
     "from": 20,
     "images": [
-     "s1-ch-argue.jpg"
+     "modern/m1-argue.jpg"
     ]
    },
    {
     "from": 53,
     "images": [
-     "s1-ch-speech.jpg"
+     "modern/m1-speech.jpg"
     ]
    },
    {
     "from": 54,
     "images": [
-     "s1-ch-applaud.jpg"
+     "modern/m1-applaud.jpg"
     ]
    },
    {
     "from": 70,
     "images": [
-     "s1-ch-good-afternoon.jpg"
+     "modern/m1-good-afternoon.jpg"
     ]
    },
    {
     "from": 83,
     "images": [
-     "s1-ch-fred-bob.jpg"
+     "modern/m1-fred-bob.jpg"
     ]
    },
    {
     "from": 87,
     "images": [
-     "s1-ch-gentlemen.jpg"
+     "modern/m1-gentlemen.jpg"
     ]
    },
    {
     "from": 93,
     "images": [
-     "s1-ch-credentials.jpg"
+     "modern/m1-credentials.jpg"
     ]
    },
    {
     "from": 94,
     "images": [
-     "s1-ch-pen.jpg"
+     "modern/m1-pen.jpg"
     ]
    },
    {
     "from": 123,
     "images": [
-     "s1-ch-withdraw.jpg"
+     "modern/m1-withdraw.jpg"
     ]
    },
    {
     "from": 124,
     "images": [
-     "s1-ch-links.jpg"
+     "modern/m1-links.jpg"
     ]
    },
    {
     "from": 124,
     "images": [
-     "s1-ch-brazier.jpg"
+     "modern/m1-brazier.jpg"
     ],
     "at": "lighted a great fire in a brazier"
    },
    {
     "from": 124,
     "images": [
-     "s1-ch-shops.jpg"
+     "modern/m1-shops.jpg"
     ],
     "at": "The brightness of the shops"
    },
    {
     "from": 124,
     "images": [
-     "s1-ch-mansion.jpg"
+     "modern/m1-mansion.jpg"
     ],
     "at": "The Lord Mayor"
    },
    {
     "from": 125,
     "images": [
-     "s1-ch-keyhole.jpg"
+     "modern/m1-keyhole.jpg"
     ],
     "at": "stooped down at Scrooge"
    },
    {
     "from": 127,
     "images": [
-     "s1-ch-ruler.jpg"
+     "modern/m1-ruler.jpg"
     ]
    },
    {
     "from": 128,
     "images": [
-     "s1-ch-shutting.jpg"
+     "modern/m1-shutting.jpg"
     ]
    },
    {
     "from": 141,
     "images": [
-     "s1-ch-greatcoat.jpg"
+     "modern/m1-greatcoat.jpg"
     ]
    },
    {
     "from": 143,
     "images": [
-     "s1-ch-slide.jpg"
+     "modern/m1-slide.jpg"
     ],
     "at": "went down a slide on Cornhill"
    },
    {
     "from": 144,
     "images": [
-     "s1-tavern.jpg"
+     "modern/m1-tavern.jpg"
     ]
    },
    {
     "from": 144,
     "images": [
-     "s1-house.jpg"
+     "modern/m1-house.jpg"
     ],
     "at": "a lowering pile of building"
    },
    {
     "from": 144,
     "images": [
-     "s1-yard.jpg"
+     "modern/m1-yard.jpg"
     ],
     "at": "The yard was so dark"
    },
    {
     "from": 145,
     "images": [
-     "s1-house-door.jpg"
+     "modern/m1-house-door.jpg"
     ]
    },
    {
     "from": 145,
     "images": [
-     "s1-key.jpg"
+     "modern/m1-key.jpg"
     ],
     "at": "having his key in the lock"
    },
    {
     "from": 146,
     "images": [
-     "s1-face.jpg"
+     "modern/m1-face.jpg"
     ]
    },
    {
     "from": 147,
     "images": [
-     "s1-knocker.jpg"
+     "modern/m1-knocker.jpg"
     ],
     "cut": true
    },
    {
     "from": 148,
     "images": [
-     "s1-hall.jpg"
+     "modern/m1-hall.jpg"
     ]
    },
    {
     "from": 152,
     "images": [
-     "s1-stairs.jpg"
+     "modern/m1-stairs.jpg"
     ]
    },
    {
     "from": 155,
     "images": [
-     "s1-rooms.jpg"
+     "modern/m1-rooms.jpg"
     ]
    },
    {
     "from": 156,
     "images": [
-     "s1-lock.jpg"
+     "modern/m1-lock.jpg"
     ]
    },
    {
     "from": 157,
     "images": [
-     "s1-fire.jpg"
+     "modern/m1-fire.jpg"
     ]
    },
    {
     "from": 157,
     "images": [
-     "s1-tiles.jpg"
+     "modern/m1-tiles.jpg"
     ],
     "at": "that face of Marley"
    },
    {
     "from": 160,
     "images": [
-     "s1-bell.jpg"
+     "modern/m1-bell.jpg"
     ]
    },
    {
     "from": 161,
     "images": [
-     "s1-cellar.jpg"
+     "modern/m1-cellar.jpg"
     ]
    },
    {
     "from": 162,
     "images": [
-     "s1-cellar-door.jpg"
+     "modern/m1-cellar-door.jpg"
     ]
    },
    {
     "from": 166,
     "images": [
-     "s1-mg-enter.jpg"
+     "modern/m1-mg-enter.jpg"
     ]
    },
    {
     "from": 170,
     "images": [
-     "s1-mg-marley.jpg"
+     "modern/m1-mg-marley.jpg"
     ]
    },
    {
     "from": 170,
     "images": [
-     "s1-mg-chain.jpg"
+     "modern/m1-mg-chain.jpg"
     ],
     "at": "cash-boxes, keys, padlocks"
    },
    {
     "from": 172,
     "images": [
-     "s1-mg-stare.jpg"
+     "modern/m1-mg-stare.jpg"
     ]
    },
    {
     "from": 191,
     "images": [
-     "s1-mg-sits.jpg"
+     "modern/m1-mg-sits.jpg"
     ]
    },
    {
     "from": 217,
     "images": [
-     "s1-mg-cry.jpg"
+     "modern/m1-mg-cry.jpg"
     ]
    },
    {
     "from": 218,
     "images": [
-     "s1-mg-knees.jpg"
+     "modern/m1-mg-knees.jpg"
     ]
    },
    {
     "from": 237,
     "images": [
-     "s1-mg-links.jpg"
+     "modern/m1-mg-links.jpg"
     ]
    },
    {
     "from": 242,
     "images": [
-     "s1-mg-floor.jpg"
+     "modern/m1-mg-floor.jpg"
     ]
    },
    {
     "from": 249,
     "images": [
-     "s1-mg-pockets.jpg"
+     "modern/m1-mg-pockets.jpg"
     ]
    },
    {
     "from": 266,
     "images": [
-     "s1-mg-night.jpg"
+     "modern/m1-mg-night.jpg"
     ]
    },
    {
     "from": 274,
     "images": [
-     "s1-mg-business.jpg"
+     "modern/m1-mg-business.jpg"
     ]
    },
    {
     "from": 275,
     "images": [
-     "s1-mg-flung.jpg"
+     "modern/m1-mg-flung.jpg"
     ]
    },
    {
     "from": 287,
     "images": [
-     "s1-mg-shiver.jpg"
+     "modern/m1-mg-shiver.jpg"
     ]
    },
    {
     "from": 305,
     "images": [
-     "s1-mg-warn.jpg"
+     "modern/m1-mg-warn.jpg"
     ]
    },
    {
     "from": 309,
     "images": [
-     "s1-mg-wrapper.jpg"
+     "modern/m1-mg-wrapper.jpg"
     ]
    },
    {
     "from": 310,
     "images": [
-     "s1-mg-backward.jpg"
+     "modern/m1-mg-backward.jpg"
     ]
    },
    {
     "from": 311,
     "images": [
-     "s1-mg-beckons.jpg"
+     "modern/m1-mg-beckons.jpg"
     ]
    },
    {
     "from": 312,
     "images": [
-     "s1-mg-floats.jpg"
+     "modern/m1-mg-floats.jpg"
     ],
     "at": "floated out upon the bleak"
    },
    {
     "from": 314,
     "images": [
-     "s1-mg-phantoms.jpg"
+     "modern/m1-mg-phantoms.jpg"
     ]
    },
    {
     "from": 314,
     "images": [
-     "s1-mg-safe.jpg"
+     "modern/m1-mg-safe.jpg"
     ],
     "at": "monstrous iron safe"
    },
    {
     "from": 316,
     "images": [
-     "s1-mg-locked.jpg"
+     "modern/m1-mg-locked.jpg"
     ]
    },
    {
     "from": 318,
     "images": [
-     "s1-mg-asleep.jpg"
+     "modern/m1-mg-asleep.jpg"
     ]
    }
   ],

@@ -49,6 +49,11 @@ Cast portraits (3:4, Grimshaw's hand) in `art/ref/`: `scrooge.jpg`, `bob.jpg`, `
 ## Only what is literally there
 No figures of speech painted (Ian, 8 Dec, on the "locomotive hearse": "there should not be a hearse or a carriage on the stairs").
 
+## Stave Two hands (8 Dec 2026)
+Henry Pether for Scrooge's bedroom (cues 1–58, 270–272); Thomas Webster for the road, the school and Fan (59–143); William Powell Frith for Fezziwig's (144–198); John Everett Millais for Belle (199–269). Portraits in `art/ref/`: spirit, boy, fan, apprentice, fezziwig, mrs-fezziwig, prime, belle.
+
+**Lesson:** a style image (`sref`) whose subject resembles the shot is copied almost outright: Webster's *Village School* filled the lonely schoolroom with children, Frith's *Merrymaking* put the warehouse under a tree, Millais's *Peace Concluded* came back three times, and an approved take used as an anchor was copied too, doubling Scrooge in his own bed. Use a style image only where its subject differs from the shot; otherwise name the painter in words, keep the face portraits, and stage every shot ("only these people; no other figure"). Mention the Ghost only in shots where it is present, or it appears in all of them.
+
 ## Size
 Pictures are drawn at the model's own size (1344×768) and cropped 7.5% at the edges. A 2K repaint was tested on the City (8 Dec) and Ian judged it unnecessary: "these images are great, no need for 2k".
 

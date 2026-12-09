@@ -3,6 +3,10 @@
 ## NEW DIRECTION (8 Dec 2026, Ian): modern dress, Midjourney
 Dickens's text stays word for word. The pictures move to **present-day London** — a modern-dress staging, like modern-dress Shakespeare — and are made in **Midjourney** by Ian (one-paste permutation batches of ~10 in Fast mode; Claude writes the prompts, fetches the takes from the Media Door, picks, places). Look: cinematic film still, 35mm, winter, cold blue-grey with warm practical light (lamps, windows, screens). Period details become their modern equivalents — Ian: "a lamp is a lamp, it can be big and outside or small and inside" (gas lamp → street lamp, counting-house → an old City office, link-boys → traffic in the fog, the brazier → workmen's fire drum). Target: the whole book by Christmas. Everything below this section describes the period pictures it replaces.
 
+**Midjourney practice (9 Dec).** One rejected prompt cancels the whole permutation batch ("Batch generation failed due to an error in one of the jobs"), so pastes are 5–7 prompts and these words are kept out: erect, body, binding/bound, sweat, cowering, naked, kiss. Stave One modern went live 9 Dec (75 pictures, art/modern/m1-*.jpg).
+
+**Stave Two (9 Dec): the past is the old man's own past.** Scrooge is seventy now, so the Spirit shows him his real decades: boyhood at a decaying 1960s boarding school in the country (ponies with bells kept), Fan in a red duffel coat; Fezziwig as the jolly boss of a small London firm in the 1970s with an office Christmas party (fiddler on the tall desk, line dances); Belle on a Thames Embankment bench in 1990; Belle's family now. The bedroom scenes and the snuffer are present day. Colour runs warm and luminous for the memories (the Palmer lesson: no brown drab). Plan: storyboard/mj-s2-modern.json.
+
 
 Decided with Ian, 8 Dec 2026. The first look test (three looks, the opening of Stave One) was rejected: "no art direction" — centred, evenly lit tableaux that only transcribed the text. This sheet is the direction every picture follows.
 

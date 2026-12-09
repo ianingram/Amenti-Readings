@@ -1,0 +1,445 @@
+{
+ "note": "Stave Two modern dress, Midjourney (9 Dec 2026). The past shown as the old man's own past: boyhood 1960s, Fezziwig's office 1970s, Belle 1990, her family now.",
+ "slots": [
+  {
+   "slot": "house",
+   "cue": 1,
+   "at": null,
+   "batch": 1,
+   "head": "anoldgeorgiantownhousealoneattheendofadarkyardamon",
+   "prompt": "An old Georgian townhouse alone at the end of a dark yard among silent glass office blocks at midnight, frost on the roofs, every window black, a haloed moon, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "dark",
+   "cue": 3,
+   "at": null,
+   "batch": 1,
+   "head": "insideapitchdarkbedroomatmidnightathinbentcleansha",
+   "prompt": "Inside a pitch-dark bedroom at midnight, a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown in a nightcap peering out between the curtains of his old four-poster bed, the window barely told from the walls, a faint grey of moonlight, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "repeater",
+   "cue": 5,
+   "at": null,
+   "batch": 1,
+   "head": "closeupinthedarkofanoldmansthinhandbyabedsidepress",
+   "prompt": "Close-up in the dark of an old man's thin hand by a bedside pressing the button of an old gold pocket watch, a glint of moonlight on its case, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "window",
+   "cue": 9,
+   "at": null,
+   "batch": 1,
+   "head": "seenfrominsidethebedroomathinbentcleanshavenoldman",
+   "prompt": "Seen from inside the bedroom, a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown at a tall sash window rubbing the frost off the glass with his sleeve, beyond it only thick fog and the faint shapes of office towers, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "thinking",
+   "cue": 11,
+   "at": null,
+   "batch": 1,
+   "head": "wideshotofathinbentcleanshavenoldmanofseventywithw",
+   "prompt": "Wide shot of a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown sitting up in his old curtained four-poster bed at night, hands on the coverlet, thinking hard, moonlight across the floorboards, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "curtains",
+   "cue": 28,
+   "at": null,
+   "batch": 1,
+   "head": "thecurtainsofanoldfourposterbeddrawnasidebyasmallp",
+   "prompt": "The curtains of an old four-poster bed drawn aside by a small pale hand: a strange childlike figure with long white hair down its back and an ageless unlined face, in a plain white tunic trimmed with small summer flowers, holding a sprig of fresh green holly, a clear bright light rising from the crown of its head, standing close beside the bed, its light filling the dark bedroom; a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown starting up on one elbow, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "spirit",
+   "cue": 29,
+   "at": null,
+   "batch": 1,
+   "head": "fullfigureinadarkoldbedroomastrangechildlikefigure",
+   "prompt": "Full figure in a dark old bedroom: a strange childlike figure with long white hair down its back and an ageless unlined face, in a plain white tunic trimmed with small summer flowers, holding a sprig of fresh green holly, a clear bright light rising from the crown of its head, bare feet on the floorboards, looking straight at the viewer, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "talk",
+   "cue": 34,
+   "at": null,
+   "batch": 2,
+   "head": "inadarkoldbedroomathinbentcleanshavenoldmanofseven",
+   "prompt": "In a dark old bedroom a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown standing by his bed asking questions of the strange white-haired childlike figure in a white tunic with light rising from its head, which answers gently, its light on both their faces, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "clasp",
+   "cue": 50,
+   "at": null,
+   "batch": 2,
+   "head": "closeupofasmallstrongpalehandgentlyclaspingtheslee",
+   "prompt": "Close-up of a small strong pale hand gently clasping the sleeve of an old man's dark dressing gown, soft white light from above, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "casement",
+   "cue": 52,
+   "at": null,
+   "batch": 2,
+   "head": "astrangechildlikefigurewithlongwhitehairdownitsbac",
+   "prompt": "a strange childlike figure with long white hair down its back and an ageless unlined face, in a plain white tunic trimmed with small summer flowers, holding a sprig of fresh green holly, a clear bright light rising from the crown of its head leading a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown in slippers towards a tall open sash window, the cold night and the lights of the City beyond, the old man frightened, clutching its sleeve, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "road",
+   "cue": 59,
+   "at": null,
+   "batch": 2,
+   "head": "wideshotofanopencountrylaneinwinteronaclearbrightc",
+   "prompt": "Wide shot of an open country lane in winter on a clear bright cold day, snowy fields on either side, the city gone; two small figures standing in the lane: a thin clean-shaven old man of seventy with white hair in an old dark dressing gown and the strange white-haired childlike figure in a white tunic with light rising from its head, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "gate",
+   "cue": 63,
+   "at": null,
+   "batch": 2,
+   "head": "mediumshotonasnowycountrylaneathinbentcleanshaveno",
+   "prompt": "Medium shot on a snowy country lane: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown, his lip trembling, hands clasped, gazing about at fields he knew as a boy; the strange white-haired childlike figure in a white tunic with light rising from its head watching him mildly, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "town",
+   "cue": 76,
+   "at": null,
+   "batch": 2,
+   "head": "farviewacrosssnowyfieldsofalittleenglishmarkettown",
+   "prompt": "Far view across snowy fields of a little English market town with a stone bridge, a church tower and a winding river, smoke rising from chimneys, snow on the roofs, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "ponies",
+   "cue": 76,
+   "at": "Some shaggy ponies",
+   "batch": 2,
+   "head": "schoolboysonshaggyponieswithbellsontheirharnesstro",
+   "prompt": "Schoolboys on shaggy ponies with bells on their harness trotting down a snowy country lane towards camera, calling to other boys riding in a farmer's cart, breath steaming, all in high spirits, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "crossroads",
+   "cue": 80,
+   "at": null,
+   "batch": 3,
+   "head": "atasnowycountrycrossroadsschoolboyswithsatchelspar",
+   "prompt": "At a snowy country crossroads schoolboys with satchels parting for home, waving and calling to each other; a thin clean-shaven old man of seventy with white hair in an old dark dressing gown standing at the roadside watching them go, his eyes glistening, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "mansion",
+   "cue": 85,
+   "at": null,
+   "batch": 3,
+   "head": "alargedecayingredbrickcountryhouseturnedboardingsc",
+   "prompt": "A large decaying red-brick country house turned boarding school, a small cupola with a bell and a weathercock on the roof, damp mossy walls, broken windows, rusted gates, weeds in the drive, winter, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "schoolroom",
+   "cue": 86,
+   "at": null,
+   "batch": 3,
+   "head": "alongbaremelancholyschoolroomwithrowsofoldwoodende",
+   "prompt": "A long bare melancholy schoolroom with rows of old wooden desks and benches, empty for the holidays; at one desk a lonely thin boy of about twelve with a sharp nose in a grey school uniform reading a book by a feeble little fire, cold light from a high window, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "weeps",
+   "cue": 86,
+   "at": "Scrooge sat down upon a form",
+   "batch": 3,
+   "head": "inabareemptyschoolroomathincleanshavenoldmanofseve",
+   "prompt": "In a bare empty schoolroom a thin clean-shaven old man of seventy with white hair in an old dark dressing gown sitting down on a school bench and weeping as he watches a lonely thin boy of about twelve with a sharp nose in a grey school uniform reading alone by a feeble fire; the strange white-haired childlike figure in a white tunic with light rising from its head beside him, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "ali-baba",
+   "cue": 88,
+   "at": null,
+   "batch": 3,
+   "head": "alonelythinboyofabouttwelvewithasharpnoseinagreysc",
+   "prompt": "a lonely thin boy of about twelve with a sharp nose in a grey school uniform looking up from his storybook at a schoolroom window; outside in the snow, strangely vivid like a dream, a man in Arabian robes and turban leading a donkey laden with firewood, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "cuff",
+   "cue": 102,
+   "at": null,
+   "batch": 3,
+   "head": "mediumshotofathinbentcleanshavenoldmanofseventywit",
+   "prompt": "Medium shot of a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown drying his eyes with the cuff of his dressing gown, one hand in his pocket, looking about him in a bare schoolroom, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "older",
+   "cue": 111,
+   "at": null,
+   "batch": 3,
+   "head": "thesameschoolroomyearslaterdarkerandshabbierplaste",
+   "prompt": "The same schoolroom years later, darker and shabbier: plaster fallen from the ceiling, cracked window panes, warped panels; a lonely thin boy of about twelve with a sharp nose in a grey school uniform, a little older, alone again at his desk, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "pacing",
+   "cue": 112,
+   "at": null,
+   "batch": 4,
+   "head": "wideshotofashabbybareschoolroomalonelythinboyofabo",
+   "prompt": "Wide shot of a shabby bare schoolroom: a lonely thin boy of about twelve with a sharp nose in a grey school uniform walking up and down in despair; a thin clean-shaven old man of seventy with white hair in an old dark dressing gown at one side shaking his head and glancing anxiously at the door, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "fan",
+   "cue": 113,
+   "at": null,
+   "batch": 4,
+   "head": "theschoolroomdoorflungopenalittlegirlofaboutseveni",
+   "prompt": "The schoolroom door flung open: a little girl of about seven in a red duffel coat and woolly hat running in and throwing her arms round the neck of a lonely thin boy of about twelve with a sharp nose in a grey school uniform, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "tiptoe",
+   "cue": 126,
+   "at": null,
+   "batch": 4,
+   "head": "alittlegirlofaboutseveninaredduffelcoatandwoollyha",
+   "prompt": "a little girl of about seven in a red duffel coat and woolly hat clapping her hands and laughing, on tiptoe to hug her big brother, a thin boy of twelve in a grey school uniform, then tugging him by the hand towards the door, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "schoolmaster",
+   "cue": 127,
+   "at": null,
+   "batch": 4,
+   "head": "inacoldschoolhallasternheadmasterinablackacademicg",
+   "prompt": "In a cold school hall a stern headmaster in a black academic gown shaking hands with a lonely thin boy of about twelve with a sharp nose in a grey school uniform with grim condescension; a little girl of about seven in a red duffel coat and woolly hat at his side; a porter carrying the boy's trunk down the stairs, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "chaise",
+   "cue": 127,
+   "at": "garden-sweep",
+   "batch": 4,
+   "head": "farshotofasmalloldblackcarwithatrunkstrappedtoitsr",
+   "prompt": "Far shot of a small old black car with a trunk strapped to its roof rack driving gaily down the snowy drive of a red-brick boarding school, a boy and a little girl waving from the back window, frost shaken from the dark evergreens, cinematic film still, 35mm, rural England in the 1960s, winter, soft luminous film colour, clear cold light"
+  },
+  {
+   "slot": "city",
+   "cue": 144,
+   "at": null,
+   "batch": 4,
+   "head": "busylondonstreetsateveningshoppershurryingpastlitc",
+   "prompt": "Busy London streets at evening, shoppers hurrying past lit Christmas shop windows, red buses and black taxis jostling for the road; a thin clean-shaven old man of seventy with white hair in an old dark dressing gown and the strange white-haired childlike figure in a white tunic with light rising from its head small among the crowd, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "door",
+   "cue": 145,
+   "at": null,
+   "batch": 4,
+   "head": "theoldstreetdoorofasmallfamilyfirmonalondonstreeta",
+   "prompt": "The old street door of a small family firm on a London street at evening, a warm light in the fanlight above it; a thin clean-shaven old man of seventy with white hair in an old dark dressing gown gazing at it, the strange white-haired childlike figure in a white tunic with light rising from its head beside him, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "desk",
+   "cue": 149,
+   "at": null,
+   "batch": 5,
+   "head": "insideaclutteredoldofficeastoutjollyoldbosswithagr",
+   "prompt": "Inside a cluttered old office: a stout jolly old boss with a great mop of white hair in a cardigan and bow tie sitting behind an absurdly tall old wooden desk, ledgers, a green desk lamp, a clock on the wall, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "seven",
+   "cue": 151,
+   "at": null,
+   "batch": 5,
+   "head": "sevenoclockbytheofficewallclockastoutjollyoldbossw",
+   "prompt": "Seven o'clock by the office wall clock: a stout jolly old boss with a great mop of white hair in a cardigan and bow tie laying down his pen and looking up at it, rubbing his hands and laughing all over, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "prentices",
+   "cue": 153,
+   "at": null,
+   "batch": 5,
+   "head": "twocheerfulredcheekedofficejuniorsbustlingintoanol",
+   "prompt": "Two cheerful red-cheeked office juniors bustling into an old office: a clean-shaven young man of nineteen with a sharp nose and dark hair in a 1970s shirt and tie and his friend, a stocky lad with sideburns, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "cleared",
+   "cue": 166,
+   "at": null,
+   "batch": 5,
+   "head": "anoldofficeclearedforachristmaspartydeskspushedbac",
+   "prompt": "An old office cleared for a Christmas party: desks pushed back to the walls, the floor swept, paper chains and tinsel strung across the ceiling, a record player, a fire heaped high, warm and bright; a stout jolly old boss with a great mop of white hair in a cardigan and bow tie looking on, delighted, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "guests",
+   "cue": 167,
+   "at": "In came Mrs. Fezziwig",
+   "batch": 5,
+   "head": "guestspouringintoanofficechristmaspartyhisroundsmi",
+   "prompt": "Guests pouring into an office Christmas party: his round smiling wife in a party dress, three beaming daughters, young typists and clerks, the cook, the postman, a fiddler tuning up standing on a tall desk, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "dance",
+   "cue": 167,
+   "at": "Away they all went",
+   "batch": 5,
+   "head": "twentycouplesatoncedancingalivelycountrydancedowna",
+   "prompt": "Twenty couples at once dancing a lively country dance down a long office decked with paper chains, hands round and back again, a fiddler sawing away on a tall desk, flushed happy faces, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "roger",
+   "cue": 170,
+   "at": "Sir Roger de Coverley",
+   "batch": 5,
+   "head": "atthetopofalongofficepartyastoutjollyoldbosswithag",
+   "prompt": "At the top of a long office party a stout jolly old boss with a great mop of white hair in a cardigan and bow tie and his round smiling wife in a party dress leading off a long line dance, two dozen couples lined up behind them, a fiddler striking up, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "cut",
+   "cue": 172,
+   "at": null,
+   "batch": 6,
+   "head": "middanceatanofficechristmaspartyastoutjollyoldboss",
+   "prompt": "Mid-dance at an office Christmas party: a stout jolly old boss with a great mop of white hair in a cardigan and bow tie leaping high into the air, the whole room cheering, his wife laughing, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "farewell",
+   "cue": 173,
+   "at": null,
+   "batch": 6,
+   "head": "elevenatnightastoutjollyoldbosswithagreatmopofwhit",
+   "prompt": "Eleven at night: a stout jolly old boss with a great mop of white hair in a cardigan and bow tie and his round smiling wife in a party dress standing either side of the office street door shaking hands with every guest going out into the frosty night, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "rapt",
+   "cue": 174,
+   "at": null,
+   "batch": 6,
+   "head": "inanemptyingofficechristmaspartyathinbentcleanshav",
+   "prompt": "In an emptying office Christmas party: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown standing, his old face glowing, carried away; the strange white-haired childlike figure in a white tunic with light rising from its head beside him looking full upon him, its light very clear, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "praise",
+   "cue": 180,
+   "at": null,
+   "batch": 6,
+   "head": "twoyoungofficejuniorsleaningonacounterinalamplitol",
+   "prompt": "Two young office juniors leaning on a counter in a lamp-lit old office after the party, talking warmly and laughing: a clean-shaven young man of nineteen with a sharp nose and dark hair in a 1970s shirt and tie and his stocky friend, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "lamps",
+   "cue": 195,
+   "at": null,
+   "batch": 6,
+   "head": "acleanshavenyoungmanofnineteenwithasharpnoseanddar",
+   "prompt": "a clean-shaven young man of nineteen with a sharp nose and dark hair in a 1970s shirt and tie switching off the lights one by one in an empty old office after a party, the room falling into shadow, paper chains overhead, cinematic film still, 35mm, London in the 1970s, Christmas, warm golden lamplight, rich film colour"
+  },
+  {
+   "slot": "prime",
+   "cue": 199,
+   "at": null,
+   "batch": 6,
+   "head": "mediumshotofacleanshavenmanofthirtyfivewithasharpn",
+   "prompt": "Medium shot of a clean-shaven man of thirty-five with a sharp nose and slicked dark hair in a pinstripe suit, restless eager eyes, sitting on a bench on the Thames Embankment, his face beginning to harden with care and greed, cinematic film still, 35mm, London in 1990, winter dusk, cool blue with warm lamplight"
+  },
+  {
+   "slot": "together",
+   "cue": 200,
+   "at": null,
+   "batch": 6,
+   "head": "onabenchonthethamesembankmentacleanshavenmanofthir",
+   "prompt": "On a bench on the Thames Embankment a clean-shaven man of thirty-five with a sharp nose and slicked dark hair in a pinstripe suit, restless eager eyes sitting beside a fair young woman of about thirty in a plain black dress, tears glistening in her eyes, cinematic film still, 35mm, London in 1990, winter dusk, cool blue with warm lamplight"
+  },
+  {
+   "slot": "idol",
+   "cue": 204,
+   "at": null,
+   "batch": 7,
+   "head": "turningawayonanembankmentbenchafairyoungwomanofabo",
+   "prompt": "Turning away on an Embankment bench: a fair young woman of about thirty in a plain black dress speaking softly to a clean-shaven man of thirty-five with a sharp nose and slicked dark hair in a pinstripe suit, restless eager eyes, her hands in her lap, tears in her eyes; he turns away impatiently, cinematic film still, 35mm, London in 1990, winter dusk, cool blue with warm lamplight"
+  },
+  {
+   "slot": "release",
+   "cue": 222,
+   "at": null,
+   "batch": 7,
+   "head": "asmallringgivenbackonanembankmentbenchafairyoungwo",
+   "prompt": "A small ring given back on an Embankment bench: a fair young woman of about thirty in a plain black dress, gentle and steady; a clean-shaven man of thirty-five with a sharp nose and slicked dark hair in a pinstripe suit, restless eager eyes frowning and silent, cinematic film still, 35mm, London in 1990, winter dusk, cool blue with warm lamplight"
+  },
+  {
+   "slot": "parted",
+   "cue": 237,
+   "at": null,
+   "batch": 7,
+   "head": "wideshotalongthethamesembankmentafairyoungwomanofa",
+   "prompt": "Wide shot along the Thames Embankment: a fair young woman of about thirty in a plain black dress walking away under the lamps; a clean-shaven man of thirty-five with a sharp nose and slicked dark hair in a pinstripe suit, restless eager eyes left sitting alone on the bench, cinematic film still, 35mm, London in 1990, winter dusk, cool blue with warm lamplight"
+  },
+  {
+   "slot": "pinioned",
+   "cue": 246,
+   "at": null,
+   "batch": 7,
+   "head": "outsidealitfamilywindowatnightathinbentcleanshaven",
+   "prompt": "Outside a lit family window at night: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown struggling to turn away, the strange white-haired childlike figure in a white tunic with light rising from its head holding him firmly by both arms and making him look, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "home",
+   "cue": 247,
+   "at": null,
+   "batch": 7,
+   "head": "acosyfamilylivingroomatchristmasnotlargebutfullofc",
+   "prompt": "A cosy family living room at Christmas, not large but full of comfort, a fire in the grate; a comely mother of about forty and her teenage daughter, so like her, sitting either side of it; the room full of romping children, cinematic film still, 35mm, an English family home at Christmas, warm firelight, rich colour"
+  },
+  {
+   "slot": "children",
+   "cue": 247,
+   "at": "young brigands",
+   "batch": 7,
+   "head": "ariotousfamilylivingroomatchristmasmorechildrentha",
+   "prompt": "A riotous family living room at Christmas: more children than can be counted romping and laughing, tugging at a teenage girl's sleeves while she laughs heartily, cinematic film still, 35mm, an English family home at Christmas, warm firelight, rich colour"
+  },
+  {
+   "slot": "father",
+   "cue": 248,
+   "at": null,
+   "batch": 7,
+   "head": "thefrontdooropenafathercominghomeatchristmaswithad",
+   "prompt": "The front door open: a father coming home at Christmas with a delivery man laden with brown-paper parcels and toys, children swarming over them, climbing on chairs to reach, shouting with delight, the mother laughing, cinematic film still, 35mm, an English family home at Christmas, warm firelight, rich colour"
+  },
+  {
+   "slot": "parcels",
+   "cue": 248,
+   "at": "brown-paper",
+   "batch": 8,
+   "head": "childrenwildwithjoytearingopenbrownpaperparcelsona",
+   "prompt": "Children wild with joy tearing open brown-paper parcels on a living room floor: a toy, a doll, a little toy frying pan; a toddler hugging a toy turkey, cinematic film still, 35mm, an English family home at Christmas, warm firelight, rich colour"
+  },
+  {
+   "slot": "fireside",
+   "cue": 249,
+   "at": null,
+   "batch": 8,
+   "head": "afathersettlingintohisarmchairbythefireatchristmas",
+   "prompt": "A father settling into his armchair by the fire at Christmas, his teenage daughter leaning fondly on his shoulder, her mother beside them, warm firelight, cinematic film still, 35mm, an English family home at Christmas, warm firelight, rich colour"
+  },
+  {
+   "slot": "anguish",
+   "cue": 260,
+   "at": null,
+   "batch": 8,
+   "head": "outsideawarmfamilywindowatnightathinbentcleanshave",
+   "prompt": "Outside a warm family window at night a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown turning away in anguish and crying out; the strange white-haired childlike figure in a white tunic with light rising from its head standing calm in its own light, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "struggle",
+   "cue": 270,
+   "at": null,
+   "batch": 8,
+   "head": "backinadimoldbedroomathinbentcleanshavenoldmanofse",
+   "prompt": "Back in a dim old bedroom: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown pressing a great tall cone-shaped candle snuffer down with all his strength over the head of the white-tuniced figure, light streaming out from under its rim across the floor, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "flood",
+   "cue": 271,
+   "at": null,
+   "batch": 8,
+   "head": "lowangleonbarefloorboardsinadimbedroomagreatconesh",
+   "prompt": "Low angle on bare floorboards in a dim bedroom: a great cone-shaped snuffer pressed down flat to the floor, a flood of bright light streaming out from under its rim, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "sleep",
+   "cue": 272,
+   "at": null,
+   "batch": 8,
+   "head": "wideshotofathincleanshavenoldmanofseventywithwhite",
+   "prompt": "Wide shot of a thin clean-shaven old man of seventy with white hair in an old dark dressing gown sinking back onto his old four-poster bed, overcome with sleep, the bedroom dim, a last pale glow on the floorboards, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  }
+ ]
+}

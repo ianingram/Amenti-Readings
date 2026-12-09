@@ -7,6 +7,8 @@ Dickens's text stays word for word. The pictures move to **present-day London** 
 
 **Stave Two (9 Dec): the past is the old man's own past.** Scrooge is seventy now, so the Spirit shows him his real decades: boyhood at a decaying 1960s boarding school in the country (ponies with bells kept), Fan in a red duffel coat; Fezziwig as the jolly boss of a small London firm in the 1970s with an office Christmas party (fiddler on the tall desk, line dances); Belle on a Thames Embankment bench in 1990; Belle's family now. The bedroom scenes and the snuffer are present day. Colour runs warm and luminous for the memories (the Palmer lesson: no brown drab). Plan: storyboard/mj-s2-modern.json.
 
+**Stave Three (9 Dec): painterly.** Ian: "can we go with a more painterly feel for stave three?" Still modern dress and present-day London, but loose oil painting with bold visible brushstrokes in the manner of John Singer Sargent: rich firelight, deep greens and warm amber indoors, snow light outdoors; no --style raw, and "photograph" in --no. The Ghost of Christmas Present stays as Dickens drew him (green fur-bordered robe, holly wreath with icicles, dark curls, empty rusty scabbard, torch), greying as the night goes on. Bob keeps his long white scarf; Tiny Tim has a crutch and a leg brace. The lighthouse, the ship and the miners' cottage stay as they are, simply present-day. Paste 1 is the look test. Plan: storyboard/mj-s3-modern.json.
+
 
 Decided with Ian, 8 Dec 2026. The first look test (three looks, the opening of Stave One) was rejected: "no art direction" — centred, evenly lit tableaux that only transcribed the text. This sheet is the direction every picture follows.
 

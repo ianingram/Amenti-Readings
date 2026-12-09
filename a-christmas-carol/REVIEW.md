@@ -465,6 +465,7 @@ NOTE: the library file carries a stray heading — “STAVE FIVE. / The Last of 
 ## Stave Four · The Last Of The Spirits
 
 (9 Dec 2026: cast by Claude at Ian's request ("please make the picks"): Old Joe = Marcus Licinius Crassus, the charwoman = Doris Lessing, Mrs Dilber = George Eliot, Caroline = Jane Austen, her husband = Michael Faraday, Peter Cratchit = Remus. The men on 'Change, the two businessmen, the undertaker's man, the girls and "they all" stay with Dickens, as the gentlemen did in Stave One. Quotes split from the narration: ¶526–558 (Joe's parlour), ¶575–584 (Caroline), ¶589, 595, 598, 610, 616 (Peter). "And He took a child…" is Peter reading aloud.)
+(9 Dec 2026, QA of the recording: retakes baked for 105 and 116 "replied the woman", 146 "Scrooge returned", 158 Caroline's "or bad?", 196 Peter's "Often.", 222 "said Peter", 231 "returned Bob"; 216, 239, 243 "said Bob" use Stave Three's retake. Stave Five: 101 Scrooge's "Thank'ee. He knows me" retaken.)
 
 - ¶486 · **Ebenezer Scrooge** · “I am in the presence of the Ghost of Christmas Yet To Come?”
 - ¶488 · **Ebenezer Scrooge** · “You are about to show me shadows of the things that have not happened, but will happen in the ti…

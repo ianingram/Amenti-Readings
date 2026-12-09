@@ -9,6 +9,16 @@ Dickens's text stays word for word. The pictures move to **present-day London** 
 
 **Stave Three (9 Dec): painterly.** Ian: "can we go with a more painterly feel for stave three?" Still modern dress and present-day London, but loose oil painting with bold visible brushstrokes in the manner of John Singer Sargent: rich firelight, deep greens and warm amber indoors, snow light outdoors; no --style raw, and "photograph" in --no. The Ghost of Christmas Present stays as Dickens drew him (green fur-bordered robe, holly wreath with icicles, dark curls, empty rusty scabbard, torch), greying as the night goes on. Bob keeps his long white scarf; Tiny Tim has a crutch and a leg brace. The lighthouse, the ship and the miners' cottage stay as they are, simply present-day. Paste 1 is the look test. Plan: storyboard/mj-s3-modern.json.
 
+**The arc of the whole book (Ian, 9 Dec 2026, 3 am): the pictures travel back in time.** "One of the first true time-travel novels… shouldn't the story end back in time… collapsing backward, with fine oil painting and period dress." The medium follows Scrooge's heart, not the calendar: the hard modern man lives in hard modern pictures, and as he thaws the world becomes painted and old, until Stave Five ends in Dickens's own 1843.
+| stave | medium | dress |
+|---|---|---|
+| One | film still, cold | present day |
+| Two | warm film, his own decades | 1960s–1990, now |
+| Three | loose bright painting (Sargent) | present day |
+| Four | dark nocturne painting (Grimshaw's moonlight, fog, gaslight) | drifting back towards Victorian; one or two scenes where the eras overlap (a glass tower in a gaslit window, an old-lettered headstone) so the turn reads as meant |
+| Five | fine finished oil painting, frost in gold morning sun | 1843, period dress, the Cratchits and Tiny Tim as Dickens saw them |
+Scrooge, Bob and Fred keep the same face description through every stave so they stay recognisable as their clothes change.
+
 
 Decided with Ian, 8 Dec 2026. The first look test (three looks, the opening of Stave One) was rejected: "no art direction" — centred, evenly lit tableaux that only transcribed the text. This sheet is the direction every picture follows.
 

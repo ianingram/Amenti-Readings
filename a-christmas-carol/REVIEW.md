@@ -327,6 +327,8 @@ NOTE: the library file carries a stray heading — “STAVE FIVE. / The Last of 
 
 ## Stave Three · The Second Of The Three Spirits
 
+(9 Dec 2026, Ian: Tiny Tim cast as Mozart, Scrooge's niece as Ada Lovelace; Martha, the two young Cratchits and the plump sister stay with Dickens.)
+
 - ¶337 · **The Ghost of Christmas Present** · “Come in!”
 - ¶337 · **The Ghost of Christmas Present** · “Come in! and know me better, man!”
 - ¶339 · **The Ghost of Christmas Present** · “I am the Ghost of Christmas Present,”
@@ -380,7 +382,7 @@ NOTE: the library file carries a stray heading — “STAVE FIVE. / The Last of 
 - ¶388 · **Bob Cratchit** · “As good as gold,”
 - ¶388 · **Bob Cratchit** · “and better. Somehow he gets thoughtful, sitting by himself so much, and thinks the strangest thi…
 - ¶398 · **Bob Cratchit** · “A Merry Christmas to us all, my dears. God bless us!”
-- ¶400 · **Narrator** · “God bless us every one!”
+- ¶400 · **Tiny Tim** · “God bless us every one!”
 - ¶402 · **Ebenezer Scrooge** · “Spirit,”
 - ¶402 · **Ebenezer Scrooge** · “tell me if Tiny Tim will live.”
 - ¶403 · **The Ghost of Christmas Present** · “I see a vacant seat,”
@@ -412,21 +414,21 @@ NOTE: the library file carries a stray heading — “STAVE FIVE. / The Last of 
 - ¶432 · **Fred** · “Ha, ha! Ha, ha, ha, ha!”
 - ¶433 · **Fred** · “He said that Christmas was a humbug, as I live!”
 - ¶433 · **Fred** · “He believed it too!”
-- ¶434 · **Narrator** · “More shame for him, Fred!”
+- ¶434 · **Scrooge's Niece** · “More shame for him, Fred!”
 - ¶436 · **Fred** · “He’s a comical old fellow,”
 - ¶436 · **Fred** · “that’s the truth: and not so pleasant as he might be. However, his offences carry their own puni…
-- ¶437 · **Narrator** · *inferred* · “I’m sure he is very rich, Fred,”
-- ¶437 · **Narrator** · *inferred* · “At least you always tell me so.”
+- ¶437 · **Scrooge's Niece** · “I’m sure he is very rich, Fred,”
+- ¶437 · **Scrooge's Niece** · “At least you always tell me so.”
 - ¶438 · **Fred** · “What of that, my dear!”
 - ¶438 · **Fred** · “His wealth is of no use to him. He don’t do any good with it. He don’t make himself comfortable …
-- ¶439 · **Narrator** · “I have no patience with him,”
+- ¶439 · **Scrooge's Niece** · “I have no patience with him,”
 - ¶440 · **Fred** · “Oh, I have!”
 - ¶440 · **Fred** · “I am sorry for him; I couldn’t be angry with him if I tried. Who suffers by his ill whims! Himse…
-- ¶441 · **Narrator** · “Indeed, I think he loses a very good dinner,”
+- ¶441 · **Scrooge's Niece** · “Indeed, I think he loses a very good dinner,”
 - ¶442 · **Fred** · “Well! I’m very glad to hear it,”
 - ¶442 · **Fred** · “because I haven’t great faith in these young housekeepers. What do you say, Topper?”
-- ¶444 · **Narrator** · “Do go on, Fred,”
-- ¶444 · **Narrator** · “He never finishes what he begins to say! He is such a ridiculous fellow!”
+- ¶444 · **Scrooge's Niece** · “Do go on, Fred,”
+- ¶444 · **Scrooge's Niece** · “He never finishes what he begins to say! He is such a ridiculous fellow!”
 - ¶446 · **Fred** · “I was only going to say,”
 - ¶446 · **Fred** · “that the consequence of his taking a dislike to us, and not making merry with us, is, as I think…
 - ¶452 · **Ebenezer Scrooge** · “Here is a new game,”

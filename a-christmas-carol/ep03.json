@@ -49,6 +49,14 @@
     {
       "role": "Mrs Cratchit",
       "cast_as": "Florence Nightingale"
+    },
+    {
+      "role": "Tiny Tim",
+      "cast_as": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "role": "Scrooge's Niece",
+      "cast_as": "Ada Lovelace"
     }
   ],
   "cues": [
@@ -57,8 +65,7 @@
       "para": 330,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "STAVE THREE.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/pause-v1.mp3"
+      "text": "STAVE THREE."
     },
     {
       "n": 2,
@@ -74,7 +81,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Awaking in the middle of a prodigiously tough\nsnore, and sitting up in bed to get his thoughts together, Scrooge had\nno occasion to be told that the bell was again upon the stroke of One.\nHe felt that he was restored to consciousness in the right nick of time,\nfor the especial purpose of holding a conference with the second\nmessenger despatched to him through Jacob Marley’s intervention.\nBut finding that he turned uncomfortably cold when he began to wonder\nwhich of his curtains this new spectre would draw back, he put them\nevery one aside with his own hands; and lying down again, established a\nsharp look-out all round the bed. For he wished to challenge the Spirit\non the moment of its appearance, and did not wish to be taken by\nsurprise, and made nervous.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/wake-2-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/wake-2-v1.mp3",
+      "score": null
     },
     {
       "n": 4,
@@ -852,271 +860,278 @@
     {
       "n": 111,
       "para": 400,
-      "role": "Narrator",
-      "cast": "Charles Dickens",
-      "text": "“God bless us every one!” said Tiny Tim, the last of all."
+      "role": "Tiny Tim",
+      "cast": "Wolfgang Amadeus Mozart",
+      "text": "“God bless us every one!”"
     },
     {
       "n": 112,
+      "para": 400,
+      "role": "Narrator",
+      "cast": "Charles Dickens",
+      "text": "said Tiny Tim, the last of all."
+    },
+    {
+      "n": 113,
       "para": 401,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "He sat very close to his father’s side upon his little stool. Bob\nheld his withered little hand in his, as if he loved the child, and\nwished to keep him by his side, and dreaded that he might be taken from\nhim."
     },
     {
-      "n": 113,
+      "n": 114,
       "para": 402,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“Spirit,”"
     },
     {
-      "n": 114,
+      "n": 115,
       "para": 402,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge, with an interest he had never felt\nbefore,"
     },
     {
-      "n": 115,
+      "n": 116,
       "para": 402,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“tell me if Tiny Tim will live.”"
     },
     {
-      "n": 116,
+      "n": 117,
       "para": 403,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“I see a vacant seat,”"
     },
     {
-      "n": 117,
+      "n": 118,
       "para": 403,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "replied the Ghost,"
     },
     {
-      "n": 118,
+      "n": 119,
       "para": 403,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“in the poor\nchimney-corner, and a crutch without an owner, carefully preserved. If\nthese shadows remain unaltered by the Future, the child will die.”"
     },
     {
-      "n": 119,
+      "n": 120,
       "para": 404,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“No, no,”"
     },
     {
-      "n": 120,
+      "n": 121,
       "para": 404,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge."
     },
     {
-      "n": 121,
+      "n": 122,
       "para": 404,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“Oh, no, kind Spirit! say he\nwill be spared.”"
     },
     {
-      "n": 122,
+      "n": 123,
       "para": 405,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“If these shadows remain unaltered by the Future, none other of my\nrace,”"
     },
     {
-      "n": 123,
+      "n": 124,
       "para": 405,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "returned the Ghost,"
     },
     {
-      "n": 124,
+      "n": 125,
       "para": 405,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“will find him here. What then?\nIf he be like to die, he had better do it, and decrease the surplus\npopulation.”"
     },
     {
-      "n": 125,
+      "n": 126,
       "para": 406,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Scrooge hung his head to hear his own words quoted by the Spirit, and\nwas overcome with penitence and grief."
     },
     {
-      "n": 126,
+      "n": 127,
       "para": 407,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“Man,”"
     },
     {
-      "n": 127,
+      "n": 128,
       "para": 407,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said the Ghost,"
     },
     {
-      "n": 128,
+      "n": 129,
       "para": 407,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“if man you be in heart, not\nadamant, forbear that wicked cant until you have discovered What the\nsurplus is, and Where it is. Will you decide what men shall live, what\nmen shall die? It may be, that in the sight of Heaven, you are more\nworthless and less fit to live than millions like this poor man’s\nchild. Oh God! to hear the Insect on the leaf pronouncing on the too\nmuch life among his hungry brothers in the dust!”"
     },
     {
-      "n": 129,
+      "n": 130,
       "para": 408,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Scrooge bent before the Ghost’s rebuke, and trembling cast his\neyes upon the ground. But he raised them speedily, on hearing his own\nname."
     },
     {
-      "n": 130,
+      "n": 131,
       "para": 409,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
       "text": "“Mr. Scrooge!”"
     },
     {
-      "n": 131,
+      "n": 132,
       "para": 409,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Bob;"
     },
     {
-      "n": 132,
+      "n": 133,
       "para": 409,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
       "text": "“I’ll give you Mr.\nScrooge, the Founder of the Feast!”"
     },
     {
-      "n": 133,
+      "n": 134,
       "para": 410,
       "role": "Mrs Cratchit",
       "cast": "Florence Nightingale",
       "text": "“The Founder of the Feast indeed!”"
     },
     {
-      "n": 134,
+      "n": 135,
       "para": 410,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "cried Mrs. Cratchit,\nreddening."
     },
     {
-      "n": 135,
+      "n": 136,
       "para": 410,
       "role": "Mrs Cratchit",
       "cast": "Florence Nightingale",
       "text": "“I wish I had him here. I’d give him a piece of\nmy mind to feast upon, and I hope he’d have a good appetite for\nit.”"
     },
     {
-      "n": 136,
+      "n": 137,
       "para": 411,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
       "text": "“My dear,”"
     },
     {
-      "n": 137,
+      "n": 138,
       "para": 411,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Bob,"
     },
     {
-      "n": 138,
+      "n": 139,
       "para": 411,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
       "text": "“the children! Christmas Day.”"
     },
     {
-      "n": 139,
+      "n": 140,
       "para": 412,
       "role": "Mrs Cratchit",
       "cast": "Florence Nightingale",
       "text": "“It should be Christmas Day, I am sure,”"
     },
     {
-      "n": 140,
+      "n": 141,
       "para": 412,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said she,"
     },
     {
-      "n": 141,
+      "n": 142,
       "para": 412,
       "role": "Mrs Cratchit",
       "cast": "Florence Nightingale",
       "text": "“on\nwhich one drinks the health of such an odious, stingy, hard, unfeeling\nman as Mr. Scrooge. You know he is, Robert! Nobody knows it better than\nyou do, poor fellow!”"
     },
     {
-      "n": 142,
+      "n": 143,
       "para": 413,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
       "text": "“My dear,”"
     },
     {
-      "n": 143,
+      "n": 144,
       "para": 413,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "was Bob’s mild answer,"
     },
     {
-      "n": 144,
+      "n": 145,
       "para": 413,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
       "text": "“Christmas\nDay.”"
     },
     {
-      "n": 145,
+      "n": 146,
       "para": 414,
       "role": "Mrs Cratchit",
       "cast": "Florence Nightingale",
       "text": "“I’ll drink his health for your sake and the Day’s,”"
     },
     {
-      "n": 146,
+      "n": 147,
       "para": 414,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Mrs. Cratchit,"
     },
     {
-      "n": 147,
+      "n": 148,
       "para": 414,
       "role": "Mrs Cratchit",
       "cast": "Florence Nightingale",
       "text": "“not for his. Long life to him! A merry\nChristmas and a happy new year! He’ll be very merry and very\nhappy, I have no doubt!”"
     },
     {
-      "n": 148,
+      "n": 149,
       "para": 415,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "The children drank the toast after her. It was the first of their\nproceedings which had no heartiness. Tiny Tim drank it last of all, but\nhe didn’t care twopence for it. Scrooge was the Ogre of the\nfamily. The mention of his name cast a dark shadow on the party, which\nwas not dispelled for full five minutes."
     },
     {
-      "n": 149,
+      "n": 150,
       "para": 416,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1124,14 +1139,14 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/merrier-148-v1.mp3"
     },
     {
-      "n": 150,
+      "n": 151,
       "para": 417,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "There was nothing of high mark in this. They were not a handsome family;\nthey were not well dressed; their shoes were far from being water-proof;\ntheir clothes were scanty; and Peter might have known, and very likely\ndid, the inside of a pawnbroker’s. But, they were happy, grateful,\npleased with one another, and contented with the time; and when they\nfaded, and looked happier yet in the bright sprinklings of the Spirit’s\ntorch at parting, Scrooge had his eye upon them, and especially on Tiny\nTim, until the last."
     },
     {
-      "n": 151,
+      "n": 152,
       "para": 418,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1139,7 +1154,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/snowing-150-v1.mp3"
     },
     {
-      "n": 152,
+      "n": 153,
       "para": 419,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1147,7 +1162,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/lamplighter-151-v1.mp3"
     },
     {
-      "n": 153,
+      "n": 154,
       "para": 420,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1155,42 +1170,42 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/moor-152-v1.mp3"
     },
     {
-      "n": 154,
+      "n": 155,
       "para": 421,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“What place is this?”"
     },
     {
-      "n": 155,
+      "n": 156,
       "para": 421,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "asked Scrooge."
     },
     {
-      "n": 156,
+      "n": 157,
       "para": 422,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“A place where Miners live, who labour in the bowels of the earth,”"
     },
     {
-      "n": 157,
+      "n": 158,
       "para": 422,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "returned the Spirit."
     },
     {
-      "n": 158,
+      "n": 159,
       "para": 422,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“But they know me. See!”"
     },
     {
-      "n": 159,
+      "n": 160,
       "para": 423,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1198,7 +1213,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/hut-158-v1.mp3"
     },
     {
-      "n": 160,
+      "n": 161,
       "para": 424,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1206,7 +1221,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/sea-159-v1.mp3"
     },
     {
-      "n": 161,
+      "n": 162,
       "para": 425,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1214,7 +1229,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/lighthouse-160-v1.mp3"
     },
     {
-      "n": 162,
+      "n": 163,
       "para": 426,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1222,7 +1237,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/grog-161-v1.mp3"
     },
     {
-      "n": 163,
+      "n": 164,
       "para": 427,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1230,7 +1245,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/ship-162-v1.mp3"
     },
     {
-      "n": 164,
+      "n": 165,
       "para": 428,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1238,35 +1253,35 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/laugh-163-v1.mp3"
     },
     {
-      "n": 165,
+      "n": 166,
       "para": 429,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“Ha, ha!”"
     },
     {
-      "n": 166,
+      "n": 167,
       "para": 429,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "laughed Scrooge’s nephew."
     },
     {
-      "n": 167,
+      "n": 168,
       "para": 429,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“Ha, ha, ha!”"
     },
     {
-      "n": 168,
+      "n": 169,
       "para": 430,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "If you should happen, by any unlikely chance, to know a man more blest\nin a laugh than Scrooge’s nephew, all I can say is, I should like\nto know him too. Introduce him to me, and I’ll cultivate his\nacquaintance."
     },
     {
-      "n": 169,
+      "n": 170,
       "para": 431,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1274,168 +1289,217 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/laughter-168-v1.mp3"
     },
     {
-      "n": 170,
+      "n": 171,
       "para": 432,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“Ha, ha! Ha, ha, ha, ha!”"
     },
     {
-      "n": 171,
+      "n": 172,
       "para": 433,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“He said that Christmas was a humbug, as I live!”"
     },
     {
-      "n": 172,
+      "n": 173,
       "para": 433,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "cried\nScrooge’s nephew."
     },
     {
-      "n": 173,
+      "n": 174,
       "para": 433,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“He believed it too!”"
     },
     {
-      "n": 174,
+      "n": 175,
+      "para": 434,
+      "role": "Scrooge's Niece",
+      "cast": "Ada Lovelace",
+      "text": "“More shame for him, Fred!”"
+    },
+    {
+      "n": 176,
       "para": 434,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“More shame for him, Fred!” said Scrooge’s niece,\nindignantly. Bless those women; they never do anything by halves. They\nare always in earnest."
+      "text": "said Scrooge’s niece,\nindignantly. Bless those women; they never do anything by halves. They\nare always in earnest."
     },
     {
-      "n": 175,
+      "n": 177,
       "para": 435,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "She was very pretty: exceedingly pretty. With a dimpled,\nsurprised-looking, capital face; a ripe little mouth, that seemed made\nto be kissed—as no doubt it was; all kinds of good little dots\nabout her chin, that melted into one another when she laughed; and the\nsunniest pair of eyes you ever saw in any little creature’s head.\nAltogether she was what you would have called provoking, you know; but\nsatisfactory, too. Oh, perfectly satisfactory."
     },
     {
-      "n": 176,
+      "n": 178,
       "para": 436,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“He’s a comical old fellow,”"
     },
     {
-      "n": 177,
+      "n": 179,
       "para": 436,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge’s\nnephew,"
     },
     {
-      "n": 178,
+      "n": 180,
       "para": 436,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“that’s the truth: and not so pleasant as he might\nbe. However, his offences carry their own punishment, and I have nothing\nto say against him.”"
     },
     {
-      "n": 179,
+      "n": 181,
+      "para": 437,
+      "role": "Scrooge's Niece",
+      "cast": "Ada Lovelace",
+      "text": "“I’m sure he is very rich, Fred,”"
+    },
+    {
+      "n": 182,
       "para": 437,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“I’m sure he is very rich, Fred,” hinted Scrooge’s\nniece. “At least you always tell me so.”"
+      "text": "hinted Scrooge’s\nniece."
     },
     {
-      "n": 180,
+      "n": 183,
+      "para": 437,
+      "role": "Scrooge's Niece",
+      "cast": "Ada Lovelace",
+      "text": "“At least you always tell me so.”"
+    },
+    {
+      "n": 184,
       "para": 438,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“What of that, my dear!”"
     },
     {
-      "n": 181,
-      "para": 438,
-      "role": "Narrator",
-      "cast": "Charles Dickens",
-      "text": "said Scrooge’s nephew."
-    },
-    {
-      "n": 182,
-      "para": 438,
-      "role": "Fred",
-      "cast": "Oscar Wilde",
-      "text": "“His wealth is of no use to him. He don’t do any good with\nit. He don’t make himself comfortable with it. He hasn’t the\nsatisfaction of thinking—ha, ha, ha!—that he is ever going\nto benefit US with it.”"
-    },
-    {
-      "n": 183,
-      "para": 439,
-      "role": "Narrator",
-      "cast": "Charles Dickens",
-      "text": "“I have no patience with him,” observed Scrooge’s\nniece. Scrooge’s niece’s sisters, and all the other ladies,\nexpressed the same opinion."
-    },
-    {
-      "n": 184,
-      "para": 440,
-      "role": "Fred",
-      "cast": "Oscar Wilde",
-      "text": "“Oh, I have!”"
-    },
-    {
       "n": 185,
-      "para": 440,
+      "para": 438,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge’s nephew."
     },
     {
       "n": 186,
+      "para": 438,
+      "role": "Fred",
+      "cast": "Oscar Wilde",
+      "text": "“His wealth is of no use to him. He don’t do any good with\nit. He don’t make himself comfortable with it. He hasn’t the\nsatisfaction of thinking—ha, ha, ha!—that he is ever going\nto benefit US with it.”"
+    },
+    {
+      "n": 187,
+      "para": 439,
+      "role": "Scrooge's Niece",
+      "cast": "Ada Lovelace",
+      "text": "“I have no patience with him,”"
+    },
+    {
+      "n": 188,
+      "para": 439,
+      "role": "Narrator",
+      "cast": "Charles Dickens",
+      "text": "observed Scrooge’s\nniece. Scrooge’s niece’s sisters, and all the other ladies,\nexpressed the same opinion."
+    },
+    {
+      "n": 189,
+      "para": 440,
+      "role": "Fred",
+      "cast": "Oscar Wilde",
+      "text": "“Oh, I have!”"
+    },
+    {
+      "n": 190,
+      "para": 440,
+      "role": "Narrator",
+      "cast": "Charles Dickens",
+      "text": "said Scrooge’s nephew."
+    },
+    {
+      "n": 191,
       "para": 440,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“I am sorry\nfor him; I couldn’t be angry with him if I tried. Who suffers by\nhis ill whims! Himself, always. Here, he takes it into his head to\ndislike us, and he won’t come and dine with us. What’s the\nconsequence? He don’t lose much of a dinner.”"
     },
     {
-      "n": 187,
+      "n": 192,
+      "para": 441,
+      "role": "Scrooge's Niece",
+      "cast": "Ada Lovelace",
+      "text": "“Indeed, I think he loses a very good dinner,”"
+    },
+    {
+      "n": 193,
       "para": 441,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“Indeed, I think he loses a very good dinner,” interrupted\nScrooge’s niece. Everybody else said the same, and they must be\nallowed to have been competent judges, because they had just had dinner;\nand, with the dessert upon the table, were clustered round the fire, by\nlamplight."
+      "text": "interrupted\nScrooge’s niece. Everybody else said the same, and they must be\nallowed to have been competent judges, because they had just had dinner;\nand, with the dessert upon the table, were clustered round the fire, by\nlamplight."
     },
     {
-      "n": 188,
+      "n": 194,
       "para": 442,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“Well! I’m very glad to hear it,”"
     },
     {
-      "n": 189,
+      "n": 195,
       "para": 442,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge’s\nnephew,"
     },
     {
-      "n": 190,
+      "n": 196,
       "para": 442,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“because I haven’t great faith in these young\nhousekeepers. What do you say, Topper?”"
     },
     {
-      "n": 191,
+      "n": 197,
       "para": 443,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Topper had clearly got his eye upon one of Scrooge’s niece’s\nsisters, for he answered that a bachelor was a wretched outcast, who had\nno right to express an opinion on the subject. Whereat Scrooge’s\nniece’s sister—the plump one with the lace tucker: not the\none with the roses—blushed."
     },
     {
-      "n": 192,
+      "n": 198,
+      "para": 444,
+      "role": "Scrooge's Niece",
+      "cast": "Ada Lovelace",
+      "text": "“Do go on, Fred,”"
+    },
+    {
+      "n": 199,
       "para": 444,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“Do go on, Fred,” said Scrooge’s niece, clapping her\nhands. “He never finishes what he begins to say! He is such a\nridiculous fellow!”"
+      "text": "said Scrooge’s niece, clapping her\nhands."
     },
     {
-      "n": 193,
+      "n": 200,
+      "para": 444,
+      "role": "Scrooge's Niece",
+      "cast": "Ada Lovelace",
+      "text": "“He never finishes what he begins to say! He is such a\nridiculous fellow!”"
+    },
+    {
+      "n": 201,
       "para": 445,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1443,35 +1507,35 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/laugh-192-v1.mp3"
     },
     {
-      "n": 194,
+      "n": 202,
       "para": 446,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“I was only going to say,”"
     },
     {
-      "n": 195,
+      "n": 203,
       "para": 446,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge’s nephew,"
     },
     {
-      "n": 196,
+      "n": 204,
       "para": 446,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“that the consequence of his taking a dislike to us, and not\nmaking merry with us, is, as I think, that he loses some pleasant\nmoments, which could do him no harm. I am sure he loses pleasanter\ncompanions than he can find in his own thoughts, either in his mouldy\nold office, or his dusty chambers. I mean to give him the same chance\nevery year, whether he likes it or not, for I pity him. He may rail at\nChristmas till he dies, but he can’t help thinking better of it—I\ndefy him—if he finds me going there, in good temper, year after\nyear, and saying Uncle Scrooge, how are you? If it only puts him in the\nvein to leave his poor clerk fifty pounds, that’s\nsomething; and I think I shook him yesterday.”"
     },
     {
-      "n": 197,
+      "n": 205,
       "para": 447,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "It was their turn to laugh now at the notion of his shaking Scrooge. But\nbeing thoroughly good-natured, and not much caring what they laughed at,\nso that they laughed at any rate, he encouraged them in their merriment,\nand passed the bottle joyously."
     },
     {
-      "n": 198,
+      "n": 206,
       "para": 448,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1479,7 +1543,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/harp-197-v1.mp3"
     },
     {
-      "n": 199,
+      "n": 207,
       "para": 449,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1487,42 +1551,42 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/blindmans-buff-198-v1.mp3"
     },
     {
-      "n": 200,
+      "n": 208,
       "para": 450,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Scrooge’s niece was not one of the blind-man’s buff party,\nbut was made comfortable with a large chair and a footstool, in a snug\ncorner, where the Ghost and Scrooge were close behind her. But she\njoined in the forfeits, and loved her love to admiration with all the\nletters of the alphabet. Likewise at the game of How, When, and Where,\nshe was very great, and to the secret joy of Scrooge’s nephew,\nbeat her sisters hollow: though they were sharp girls too, as Topper\ncould have told you. There might have been twenty people there, young\nand old, but they all played, and so did Scrooge; for wholly forgetting\nin the interest he had in what was going on, that his voice made no\nsound in their ears, he sometimes came out with his guess quite loud,\nand very often guessed quite right, too; for the sharpest needle, best\nWhitechapel, warranted not to cut in the eye, was not sharper than\nScrooge; blunt as he took it in his head to be."
     },
     {
-      "n": 201,
+      "n": 209,
       "para": 451,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "The Ghost was greatly pleased to find him in this mood, and looked upon\nhim with such favour, that he begged like a boy to be allowed to stay\nuntil the guests departed. But this the Spirit said could not be done."
     },
     {
-      "n": 202,
+      "n": 210,
       "para": 452,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“Here is a new game,”"
     },
     {
-      "n": 203,
+      "n": 211,
       "para": 452,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge."
     },
     {
-      "n": 204,
+      "n": 212,
       "para": 452,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“One half hour,\nSpirit, only one!”"
     },
     {
-      "n": 205,
+      "n": 213,
       "para": 453,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1530,105 +1594,105 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/yes-and-no-204-v1.mp3"
     },
     {
-      "n": 206,
+      "n": 214,
       "para": 454,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "“I have found it out! I know what it is, Fred! I know what it is!”"
     },
     {
-      "n": 207,
+      "n": 215,
       "para": 455,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“What is it?”"
     },
     {
-      "n": 208,
+      "n": 216,
       "para": 455,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "cried Fred."
     },
     {
-      "n": 209,
+      "n": 217,
       "para": 456,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "“It’s your Uncle Scro-o-o-o-oge!”"
     },
     {
-      "n": 210,
+      "n": 218,
       "para": 457,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Which it certainly was. Admiration was the universal sentiment, though\nsome objected that the reply to “Is it a bear?” ought to\nhave been “Yes;” inasmuch as an answer in the negative was\nsufficient to have diverted their thoughts from Mr. Scrooge, supposing\nthey had ever had any tendency that way."
     },
     {
-      "n": 211,
+      "n": 219,
       "para": 458,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“He has given us plenty of merriment, I am sure,”"
     },
     {
-      "n": 212,
+      "n": 220,
       "para": 458,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Fred,"
     },
     {
-      "n": 213,
+      "n": 221,
       "para": 458,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“and it would be ungrateful not to drink his health. Here is a\nglass of mulled wine ready to our hand at the moment; and I say, ‘Uncle\nScrooge!’ ”"
     },
     {
-      "n": 214,
+      "n": 222,
       "para": 459,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "“Well! Uncle Scrooge!” they cried."
     },
     {
-      "n": 215,
+      "n": 223,
       "para": 460,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“A Merry Christmas and a Happy New Year to the old man, whatever\nhe is!”"
     },
     {
-      "n": 216,
+      "n": 224,
       "para": 460,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said Scrooge’s nephew."
     },
     {
-      "n": 217,
+      "n": 225,
       "para": 460,
       "role": "Fred",
       "cast": "Oscar Wilde",
       "text": "“He wouldn’t take\nit from me, but may he have it, nevertheless. Uncle Scrooge!”"
     },
     {
-      "n": 218,
+      "n": 226,
       "para": 461,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Uncle Scrooge had imperceptibly become so gay and light of heart, that\nhe would have pledged the unconscious company in return, and thanked\nthem in an inaudible speech, if the Ghost had given him time. But the\nwhole scene passed off in the breath of the last word spoken by his\nnephew; and he and the Spirit were again upon their travels."
     },
     {
-      "n": 219,
+      "n": 227,
       "para": 462,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Much they saw, and far they went, and many homes they visited, but\nalways with a happy end. The Spirit stood beside sick beds, and they\nwere cheerful; on foreign lands, and they were close at home; by\nstruggling men, and they were patient in their greater hope; by poverty,\nand it was rich. In almshouse, hospital, and jail, in misery’s\nevery refuge, where vain man in his little brief authority had not made\nfast the door, and barred the Spirit out, he left his blessing, and\ntaught Scrooge his precepts."
     },
     {
-      "n": 220,
+      "n": 228,
       "para": 463,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1636,112 +1700,112 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/grey-219-v1.mp3"
     },
     {
-      "n": 221,
+      "n": 229,
       "para": 464,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“Are spirits’ lives so short?”"
     },
     {
-      "n": 222,
+      "n": 230,
       "para": 464,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "asked Scrooge."
     },
     {
-      "n": 223,
+      "n": 231,
       "para": 465,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“My life upon this globe, is very brief,”"
     },
     {
-      "n": 224,
+      "n": 232,
       "para": 465,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "replied the Ghost."
     },
     {
-      "n": 225,
+      "n": 233,
       "para": 465,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“It ends to-night.”"
     },
     {
-      "n": 226,
+      "n": 234,
       "para": 466,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“To-night!”"
     },
     {
-      "n": 227,
+      "n": 235,
       "para": 466,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "cried Scrooge."
     },
     {
-      "n": 228,
+      "n": 236,
       "para": 467,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“To-night at midnight. Hark! The time is drawing near.”"
     },
     {
-      "n": 229,
+      "n": 237,
       "para": 468,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "The chimes were ringing the three quarters past eleven at that moment."
     },
     {
-      "n": 230,
+      "n": 238,
       "para": 469,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“Forgive me if I am not justified in what I ask,”"
     },
     {
-      "n": 231,
+      "n": 239,
       "para": 469,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said\nScrooge, looking intently at the Spirit’s robe,"
     },
     {
-      "n": 232,
+      "n": 240,
       "para": 469,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“but I see\nsomething strange, and not belonging to yourself, protruding from your\nskirts. Is it a foot or a claw?”"
     },
     {
-      "n": 233,
+      "n": 241,
       "para": 470,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“It might be a claw, for the flesh there is upon it,”"
     },
     {
-      "n": 234,
+      "n": 242,
       "para": 470,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "was\nthe Spirit’s sorrowful reply."
     },
     {
-      "n": 235,
+      "n": 243,
       "para": 470,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“Look here.”"
     },
     {
-      "n": 236,
+      "n": 244,
       "para": 471,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1749,7 +1813,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/children-235-v1.mp3"
     },
     {
-      "n": 237,
+      "n": 245,
       "score": {
         "key": "dread",
         "xfade": 5
@@ -1760,21 +1824,21 @@
       "text": "“Oh, Man! look here. Look, look, down here!”"
     },
     {
-      "n": 238,
+      "n": 246,
       "para": 472,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "exclaimed the\nGhost."
     },
     {
-      "n": 239,
+      "n": 247,
       "para": 473,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "They were a boy and girl. Yellow, meagre, ragged, scowling, wolfish; but\nprostrate, too, in their humility. Where graceful youth should have\nfilled their features out, and touched them with its freshest tints, a\nstale and shrivelled hand, like that of age, had pinched, and twisted\nthem, and pulled them into shreds. Where angels might have sat\nenthroned, devils lurked, and glared out menacing. No change, no\ndegradation, no perversion of humanity, in any grade, through all the\nmysteries of wonderful creation, has monsters half so horrible and\ndread."
     },
     {
-      "n": 240,
+      "n": 248,
       "para": 474,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1782,91 +1846,91 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/appalled-239-v1.mp3"
     },
     {
-      "n": 241,
+      "n": 249,
       "para": 475,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“Spirit! are they yours?”"
     },
     {
-      "n": 242,
+      "n": 250,
       "para": 475,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Scrooge could say no more."
     },
     {
-      "n": 243,
+      "n": 251,
       "para": 476,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“They are Man’s,”"
     },
     {
-      "n": 244,
+      "n": 252,
       "para": 476,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said the Spirit, looking down upon\nthem."
     },
     {
-      "n": 245,
+      "n": 253,
       "para": 476,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“And they cling to me, appealing from their fathers. This\nboy is Ignorance. This girl is Want. Beware them both, and all of their\ndegree, but most of all beware this boy, for on his brow I see that\nwritten which is Doom, unless the writing be erased. Deny it!”"
     },
     {
-      "n": 246,
+      "n": 254,
       "para": 476,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "cried the Spirit, stretching out its hand towards the city."
     },
     {
-      "n": 247,
+      "n": 255,
       "para": 476,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“Slander\nthose who tell it ye! Admit it for your factious purposes, and make it\nworse. And bide the end!”"
     },
     {
-      "n": 248,
+      "n": 256,
       "para": 477,
       "role": "Ebenezer Scrooge",
       "cast": "Oliver Cromwell",
       "text": "“Have they no refuge or resource?”"
     },
     {
-      "n": 249,
+      "n": 257,
       "para": 477,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "cried Scrooge."
     },
     {
-      "n": 250,
+      "n": 258,
       "para": 478,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“Are there no prisons?”"
     },
     {
-      "n": 251,
+      "n": 259,
       "para": 478,
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "said the Spirit, turning on him for\nthe last time with his own words."
     },
     {
-      "n": 252,
+      "n": 260,
       "para": 478,
       "role": "The Ghost of Christmas Present",
       "cast": "Henry VIII of England",
       "text": "“Are there no workhouses?”"
     },
     {
-      "n": 253,
+      "n": 261,
       "para": 479,
       "role": "Narrator",
       "cast": "Charles Dickens",
@@ -1874,7 +1938,7 @@
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/twelve-252-v1.mp3"
     },
     {
-      "n": 254,
+      "n": 262,
       "para": 480,
       "role": "Narrator",
       "cast": "Charles Dickens",

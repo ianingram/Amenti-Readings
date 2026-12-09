@@ -1,156 +1,157 @@
 {
-  "_file": "Amenti-Readings/a-christmas-carol/sound.json",
-  "_updated": "2026-10-12 05:20 UTC",
-  "work": "a-christmas-carol",
-  "note": "The sound of the Carol. Fog and frost in the City, the hearths of the Cratchits and of Fred, the wind among the graves. The score: the carol itself (God Rest Ye Merry, Gentlemen, traditional), a music box for the Ghost of Christmas Past, the warm pastoral for the Ghost of Christmas Present, the dread for Marley and for the last Spirit, Fezziwig’s fiddler, and the carol again, with bells, for Christmas morning. Shared sounds are borrowed from Dracula by URL rather than copied.",
-  "files": {
-    "note": "Keys to recordings. Names without a scheme live under base; full URLs are borrowed from another production.",
-    "base": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/",
-    "beds": {
-      "london": "https://ianingram.github.io/Amenti-Readings/dracula/sound/london.mp3",
-      "hearth": "https://ianingram.github.io/Amenti-Readings/dracula/sound/fire.mp3",
-      "wind": "https://ianingram.github.io/Amenti-Readings/dracula/sound/wind.mp3",
-      "counting_house": "bed-counting-house-v2.mp3",
-      "street_fog": "bed-street-fog-v2.mp3",
-      "tavern": "bed-tavern-v2.mp3",
-      "yard": "bed-yard-v2.mp3",
-      "chambers": "bed-chambers-v2.mp3",
-      "winter_fields": "bed-winter-fields-v1.mp3",
-      "schoolroom": "bed-schoolroom-v1.mp3",
-      "winter_street": "https://amenti-media.ingram-ian.workers.dev/m/sounds/bed/winter_street.mp3",
-      "warehouse_hearth": "bed-warehouse-hearth-v1.mp3",
-      "parlour_quiet": "bed-parlour-quiet-v1.mp3",
-      "family_parlour": "bed-family-parlour-v1.mp3"
-    },
-    "oneshots": {
-      "keyhole_carol": "keyhole-carol-v2.mp3",
-      "house_bells": "house-bells-v2.mp3",
-      "chime": "chime-v2.mp3",
-      "toll": "toll-v2.mp3",
-      "chains": "chains-v2.mp3",
-      "door_heavy": "door-heavy-v2.mp3",
-      "steps_stone": "steps-stone-v2.mp3",
-      "church_bells": "church-bells-v2.mp3",
-      "door_bell": "door-bell-v2.mp3",
-      "door_close": "door-close-v2.mp3",
-      "poke_fire": "poke-fire-v2.mp3",
-      "ruler": "ruler-v2.mp3",
-      "run_off": "run-off-v2.mp3",
-      "stool": "stool-v2.mp3",
-      "snuff": "snuff-v2.mp3",
-      "boys_slide": "boys-slide-v2.mp3",
-      "key_lock": "key-lock-v2.mp3",
-      "door_bang": "door-bang-v2.mp3",
-      "double_lock": "double-lock-v2.mp3",
-      "flame_leap": "flame-leap-v2.mp3",
-      "window": "window-v2.mp3",
-      "lament": "lament-v2.mp3",
-      "funeral_toll": "funeral-toll-v1.mp3",
-      "coffin_nails": "coffin-nails-v1.mp3",
-      "coffin_nail_short": "coffin-nail-short-v1.mp3",
-      "ponies": "ponies-v2.mp3"
-    },
-    "score": {
-      "carol": "score-carol.mp3",
-      "carol_morning": "score-carol-morning.mp3",
-      "past": "score-past.mp3",
-      "fezziwig_dance": "fezziwig-dance.mp3",
-      "present": "https://ianingram.github.io/Amenti-Readings/dracula/sound/score-pastoral-warm.mp3",
-      "dread": "https://ianingram.github.io/Amenti-Readings/dracula/sound/score-dread.mp3"
-    },
-    "under": {
-      "piano_far": "https://ianingram.github.io/Amenti-Readings/dracula/sound/piano-far.mp3"
-    },
-    "levels": {
-      "carol": 0.7,
-      "carol_morning": 0.75,
-      "past": 0.7,
-      "fezziwig_dance": 0.79,
-      "present": 0.66,
-      "dread": 0.66
-    }
-  },
+ "_file": "Amenti-Readings/a-christmas-carol/sound.json",
+ "_updated": "2026-10-12 05:20 UTC",
+ "work": "a-christmas-carol",
+ "note": "The sound of the Carol. Fog and frost in the City, the hearths of the Cratchits and of Fred, the wind among the graves. The score: the carol itself (God Rest Ye Merry, Gentlemen, traditional), a music box for the Ghost of Christmas Past, the warm pastoral for the Ghost of Christmas Present, the dread for Marley and for the last Spirit, Fezziwig’s fiddler, and the carol again, with bells, for Christmas morning. Shared sounds are borrowed from Dracula by URL rather than copied.",
+ "files": {
+  "note": "Keys to recordings. Names without a scheme live under base; full URLs are borrowed from another production.",
+  "base": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/",
   "beds": {
-    "london": {
-      "note": "the City: a quiet room, the street muffled beyond the glass"
-    },
-    "hearth": {
-      "note": "a fire in the grate"
-    },
-    "wind": {
-      "note": "cold wind over the churchyard"
-    },
-    "counting_house": {
-      "note": "Scrooge's counting-house: a very small fire, the clock, hooves and wheels muffled through the fog-bound glass"
-    },
-    "street_fog": {
-      "note": "the City in fog: horses and carriages on the stones, people with links, the labourers' brazier"
-    },
-    "tavern": {
-      "note": "his melancholy tavern"
-    },
-    "yard": {
-      "note": "the dark yard: the City far off, nothing near"
-    },
-    "chambers": {
-      "note": "Marley's old chambers: a very low fire, a slow clock"
-    },
-    "winter_fields": {
-      "note": "Stave Two: the open country road in winter: crisp air, distant crows, wind in a tree"
-    },
-    "schoolroom": {
-      "note": "Stave Two: the empty school, from Dickens's own list: a feeble fire, the drip of the half-thawed water-spout outside, a bough creaking in the wind"
-    },
-    "winter_street": {
-      "note": "Stave Two: the city at evening (library bed)"
-    },
-    "warehouse_hearth": {
-      "note": "Stave Two: Fezziwig's warehouse before and after the ball: a big fire, the clock"
-    },
-    "parlour_quiet": {
-      "note": "Stave Two: Belle's parting: a small clock, a low fire, barely there"
-    },
-    "family_parlour": {
-      "note": "Stave Two: Belle's home years later: a warm fire, the children muffled through the ceiling"
-    }
+   "london": "https://ianingram.github.io/Amenti-Readings/dracula/sound/london.mp3",
+   "hearth": "https://ianingram.github.io/Amenti-Readings/dracula/sound/fire.mp3",
+   "wind": "https://ianingram.github.io/Amenti-Readings/dracula/sound/wind.mp3",
+   "counting_house": "bed-counting-house-v2.mp3",
+   "street_fog": "bed-street-fog-v2.mp3",
+   "tavern": "bed-tavern-v2.mp3",
+   "yard": "bed-yard-v2.mp3",
+   "chambers": "bed-chambers-v2.mp3",
+   "winter_fields": "bed-winter-fields-v1.mp3",
+   "schoolroom": "bed-schoolroom-v1.mp3",
+   "winter_street": "https://amenti-media.ingram-ian.workers.dev/m/sounds/bed/winter_street.mp3",
+   "warehouse_hearth": "bed-warehouse-hearth-v1.mp3",
+   "parlour_quiet": "bed-parlour-quiet-v1.mp3",
+   "family_parlour": "bed-family-parlour-v1.mp3"
   },
-  "chapters": [
-    {
-      "n": 1,
-      "bed": null,
-      "state": 1,
-      "score": null,
-      "note": "The carol under the opening, gone by \"Marley was dead\"; the boy at the keyhole; the dread from the knocker; every bell in the house, the chains, the cellar door. Richer layer (12 Oct 2026): the counting-house (small fire, clock, hooves through the glass), the fog-bound street, the tavern, the dark yard, Marley's chambers; Fred's door and bell, the poker, the ruler, the stool and candle, the boys on Cornhill, the key, the door like thunder, the double lock, the flame leaping, the window, the lamentation. (12 Oct 2026, Ian: the borrowed City room removed from the opening — it sounded like constant rain behind a wall. The weather, the street and \"nuts\" are baked into weather-9 / street-10 / street-11, 4/4 at 66 bpm: drops and hooves on the beat, thunder on \"Foul weather\", the snare loading from \"hail\" to the dead stop on \"came down\", the Carol bell striking three, a whimpering dog.)"
-    },
-    {
-      "n": 2,
-      "bed": null,
-      "state": 1,
-      "score": "carol",
-      "note": "The quarters chime and the hour tolls One; the music box for the Ghost of Christmas Past; Fezziwig’s fiddler for the ball. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.) (8 Dec 2026: the carol under the title, as on Stave One; Dickens reads the title over it; it gives way at the waking.)",
-      "lead": 6
-    },
-    {
-      "n": 3,
-      "bed": null,
-      "state": 1,
-      "score": null,
-      "note": "The warm pastoral for the Ghost of Christmas Present; the steeples; the Cratchits’ hearth; the dread for Ignorance and Want. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.)"
-    },
-    {
-      "n": 4,
-      "bed": "wind",
-      "state": 1,
-      "score": "dread",
-      "note": "The last Spirit never speaks: wind and the dread throughout, the far piano under the Cratchits in grief."
-    },
-    {
-      "n": 5,
-      "bed": null,
-      "state": 1,
-      "score": null,
-      "note": "Silence until the church bells ring out the lustiest peals; then the carol, bright, with bells. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.)"
-    }
-  ],
-  "note_levels": "12 Oct 2026: everything brought up — Ian heard only the clock under the voices. One-shots and beds about 3x, the score about 2x; the borrowed one-shots copied as -v2 at full level for the Carol only."
+  "oneshots": {
+   "keyhole_carol": "keyhole-carol-v2.mp3",
+   "house_bells": "house-bells-v2.mp3",
+   "chime": "chime-v2.mp3",
+   "toll": "toll-v2.mp3",
+   "chains": "chains-v2.mp3",
+   "door_heavy": "door-heavy-v2.mp3",
+   "steps_stone": "steps-stone-v2.mp3",
+   "church_bells": "church-bells-v2.mp3",
+   "door_bell": "door-bell-v2.mp3",
+   "door_close": "door-close-v2.mp3",
+   "poke_fire": "poke-fire-v2.mp3",
+   "ruler": "ruler-v2.mp3",
+   "run_off": "run-off-v2.mp3",
+   "stool": "stool-v2.mp3",
+   "snuff": "snuff-v2.mp3",
+   "boys_slide": "boys-slide-v2.mp3",
+   "key_lock": "key-lock-v2.mp3",
+   "door_bang": "door-bang-v2.mp3",
+   "double_lock": "double-lock-v2.mp3",
+   "flame_leap": "flame-leap-v2.mp3",
+   "window": "window-v2.mp3",
+   "lament": "lament-v2.mp3",
+   "funeral_toll": "funeral-toll-v1.mp3",
+   "coffin_nails": "coffin-nails-v1.mp3",
+   "coffin_nail_short": "coffin-nail-short-v1.mp3",
+   "ponies": "ponies-v2.mp3"
+  },
+  "score": {
+   "carol": "score-carol.mp3",
+   "carol_morning": "score-carol-morning.mp3",
+   "past": "score-past.mp3",
+   "fezziwig_dance": "fezziwig-dance.mp3",
+   "present": "https://ianingram.github.io/Amenti-Readings/dracula/sound/score-pastoral-warm.mp3",
+   "dread": "https://ianingram.github.io/Amenti-Readings/dracula/sound/score-dread.mp3"
+  },
+  "under": {
+   "piano_far": "https://ianingram.github.io/Amenti-Readings/dracula/sound/piano-far.mp3"
+  },
+  "levels": {
+   "carol": 0.7,
+   "carol_morning": 0.75,
+   "past": 0.7,
+   "fezziwig_dance": 0.79,
+   "present": 0.66,
+   "dread": 0.66
+  }
+ },
+ "beds": {
+  "london": {
+   "note": "the City: a quiet room, the street muffled beyond the glass"
+  },
+  "hearth": {
+   "note": "a fire in the grate"
+  },
+  "wind": {
+   "note": "cold wind over the churchyard"
+  },
+  "counting_house": {
+   "note": "Scrooge's counting-house: a very small fire, the clock, hooves and wheels muffled through the fog-bound glass"
+  },
+  "street_fog": {
+   "note": "the City in fog: horses and carriages on the stones, people with links, the labourers' brazier"
+  },
+  "tavern": {
+   "note": "his melancholy tavern"
+  },
+  "yard": {
+   "note": "the dark yard: the City far off, nothing near"
+  },
+  "chambers": {
+   "note": "Marley's old chambers: a very low fire, a slow clock"
+  },
+  "winter_fields": {
+   "note": "Stave Two: the open country road in winter: crisp air, distant crows, wind in a tree"
+  },
+  "schoolroom": {
+   "note": "Stave Two: the empty school, from Dickens's own list: a feeble fire, the drip of the half-thawed water-spout outside, a bough creaking in the wind"
+  },
+  "winter_street": {
+   "note": "Stave Two: the city at evening (library bed)"
+  },
+  "warehouse_hearth": {
+   "note": "Stave Two: Fezziwig's warehouse before and after the ball: a big fire, the clock"
+  },
+  "parlour_quiet": {
+   "note": "Stave Two: Belle's parting: a small clock, a low fire, barely there"
+  },
+  "family_parlour": {
+   "note": "Stave Two: Belle's home years later: a warm fire, the children muffled through the ceiling"
+  }
+ },
+ "chapters": [
+  {
+   "n": 1,
+   "bed": null,
+   "state": 1,
+   "score": null,
+   "note": "The carol under the opening, gone by \"Marley was dead\"; the boy at the keyhole; the dread from the knocker; every bell in the house, the chains, the cellar door. Richer layer (12 Oct 2026): the counting-house (small fire, clock, hooves through the glass), the fog-bound street, the tavern, the dark yard, Marley's chambers; Fred's door and bell, the poker, the ruler, the stool and candle, the boys on Cornhill, the key, the door like thunder, the double lock, the flame leaping, the window, the lamentation. (12 Oct 2026, Ian: the borrowed City room removed from the opening — it sounded like constant rain behind a wall. The weather, the street and \"nuts\" are baked into weather-9 / street-10 / street-11, 4/4 at 66 bpm: drops and hooves on the beat, thunder on \"Foul weather\", the snare loading from \"hail\" to the dead stop on \"came down\", the Carol bell striking three, a whimpering dog.)"
+  },
+  {
+   "n": 2,
+   "bed": null,
+   "state": 1,
+   "score": "carol",
+   "note": "The quarters chime and the hour tolls One; the music box for the Ghost of Christmas Past; Fezziwig’s fiddler for the ball. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.) (8 Dec 2026: the carol under the title, as on Stave One; Dickens reads the title over it; it gives way at the waking.)",
+   "lead": 6
+  },
+  {
+   "n": 3,
+   "bed": null,
+   "state": 1,
+   "score": "carol",
+   "note": "The warm pastoral for the Ghost of Christmas Present; the steeples; the Cratchits’ hearth; the dread for Ignorance and Want. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.) (9 Dec 2026: the carol under the title, as on Staves One and Two; Dickens reads the title over it; it gives way at the waking.)",
+   "lead": 6
+  },
+  {
+   "n": 4,
+   "bed": "wind",
+   "state": 1,
+   "score": "dread",
+   "note": "The last Spirit never speaks: wind and the dread throughout, the far piano under the Cratchits in grief."
+  },
+  {
+   "n": 5,
+   "bed": null,
+   "state": 1,
+   "score": null,
+   "note": "Silence until the church bells ring out the lustiest peals; then the carol, bright, with bells. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.)"
+  }
+ ],
+ "note_levels": "12 Oct 2026: everything brought up — Ian heard only the clock under the voices. One-shots and beds about 3x, the score about 2x; the borrowed one-shots copied as -v2 at full level for the Carol only."
 }

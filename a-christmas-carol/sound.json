@@ -14,7 +14,13 @@
       "street_fog": "bed-street-fog-v2.mp3",
       "tavern": "bed-tavern-v2.mp3",
       "yard": "bed-yard-v2.mp3",
-      "chambers": "bed-chambers-v2.mp3"
+      "chambers": "bed-chambers-v2.mp3",
+      "winter_fields": "bed-winter-fields-v1.mp3",
+      "schoolroom": "bed-schoolroom-v1.mp3",
+      "winter_street": "https://amenti-media.ingram-ian.workers.dev/m/sounds/bed/winter_street.mp3",
+      "warehouse_hearth": "bed-warehouse-hearth-v1.mp3",
+      "parlour_quiet": "bed-parlour-quiet-v1.mp3",
+      "family_parlour": "bed-family-parlour-v1.mp3"
     },
     "oneshots": {
       "keyhole_carol": "keyhole-carol-v2.mp3",
@@ -41,7 +47,8 @@
       "lament": "lament-v2.mp3",
       "funeral_toll": "funeral-toll-v1.mp3",
       "coffin_nails": "coffin-nails-v1.mp3",
-      "coffin_nail_short": "coffin-nail-short-v1.mp3"
+      "coffin_nail_short": "coffin-nail-short-v1.mp3",
+      "ponies": "ponies-v2.mp3"
     },
     "score": {
       "carol": "score-carol.mp3",
@@ -87,6 +94,24 @@
     },
     "chambers": {
       "note": "Marley's old chambers: a very low fire, a slow clock"
+    },
+    "winter_fields": {
+      "note": "Stave Two: the open country road in winter: crisp air, distant crows, wind in a tree"
+    },
+    "schoolroom": {
+      "note": "Stave Two: the empty school, from Dickens's own list: a feeble fire, the drip of the half-thawed water-spout outside, a bough creaking in the wind"
+    },
+    "winter_street": {
+      "note": "Stave Two: the city at evening (library bed)"
+    },
+    "warehouse_hearth": {
+      "note": "Stave Two: Fezziwig's warehouse before and after the ball: a big fire, the clock"
+    },
+    "parlour_quiet": {
+      "note": "Stave Two: Belle's parting: a small clock, a low fire, barely there"
+    },
+    "family_parlour": {
+      "note": "Stave Two: Belle's home years later: a warm fire, the children muffled through the ceiling"
     }
   },
   "chapters": [

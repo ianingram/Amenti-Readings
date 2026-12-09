@@ -41,3 +41,13 @@ Built by `build_stave1.py` from BigSoundBank recordings (CC0, site-wide licence;
 | `double-lock.mp3` | 0378 lock and big key |
 | `window.mp3` | 0039 window |
 | `lament.mp3` | 3515 crowd, slowed to a moan and smeared far off |
+
+## Stave Two rooms and the ponies (8 Dec 2026), all BigSoundBank CC0
+| file | from |
+|---|---|
+| `bed-winter-fields-v1.mp3` | 0222 birds waking (1 March, country), 0659 wind in a tree, 3462–3465 carrion crows |
+| `bed-schoolroom-v1.mp3` | 0030 fireplace (hearth closed), 1384 drops of water (thinned, outside), 1051 wind and tree squeaks |
+| `bed-warehouse-hearth-v1.mp3` | 2855 fireplace, 1567 grandfather clock |
+| `bed-parlour-quiet-v1.mp3` | 0030 fireplace, 0007 clock |
+| `bed-family-parlour-v1.mp3` | 2855 fireplace, 1082 children's games (low-passed to the floor above; no words survive) |
+| `ponies-v2.mp3` | 0979 horses in the street, 1854 horse walking on a path (quickened to a pony's trot), 0585 bells, 0863 and 1542 neighs |

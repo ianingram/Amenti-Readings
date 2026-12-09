@@ -89,7 +89,8 @@
       "cast": "Charles Dickens",
       "text": "When Scrooge awoke, it was so dark, that\nlooking out of bed, he could scarcely distinguish the transparent window\nfrom the opaque walls of his chamber. He was endeavouring to pierce the\ndarkness with his ferret eyes, when the chimes of a neighbouring church\nstruck the four quarters. So he listened for the hour.",
       "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/stave2-wake-2-v1.mp3",
-      "score": null
+      "score": null,
+      "bed": "chambers"
     },
     {
       "n": 4,
@@ -519,7 +520,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "As the words were spoken, they passed through the wall, and stood upon\nan open country road, with fields on either hand. The city had entirely\nvanished. Not a vestige of it was to be seen. The darkness and the mist\nhad vanished with it, for it was a clear, cold, winter day, with snow\nupon the ground.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/road-58-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/road-58-v1.mp3",
+      "bed": "winter_fields"
     },
     {
       "n": 60,
@@ -639,7 +641,13 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "They walked along the road, Scrooge recognising every gate, and post,\nand tree; until a little market-town appeared in the distance, with its\nbridge, its church, and winding river. Some shaggy ponies now were seen\ntrotting towards them with boys upon their backs, who called to other\nboys in country gigs and carts, driven by farmers. All these boys were\nin great spirits, and shouted to each other, until the broad fields were\nso full of merry music, that the crisp air laughed to hear it!",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/market-town-75-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/market-town-75-v1.mp3",
+      "sfx": [
+        {
+          "key": "ponies",
+          "at": "Some shaggy ponies"
+        }
+      ]
     },
     {
       "n": 77,
@@ -712,7 +720,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "They went, the Ghost and Scrooge, across the hall, to a door at the back\nof the house. It opened before them, and disclosed a long, bare,\nmelancholy room, made barer still by lines of plain deal forms and\ndesks. At one of these a lonely boy was reading near a feeble fire; and\nScrooge sat down upon a form, and wept to see his poor forgotten self as\nhe used to be.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/schoolroom-85-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/schoolroom-85-v1.mp3",
+      "bed": "schoolroom"
     },
     {
       "n": 87,
@@ -1126,7 +1135,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "Although they had but that moment left the school behind them, they were\nnow in the busy thoroughfares of a city, where shadowy passengers passed\nand repassed; where shadowy carts and coaches battled for the way, and\nall the strife and tumult of a real city were. It was made plain enough,\nby the dressing of the shops, that here too it was Christmas time again;\nbut it was evening, and the streets were lighted up.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/city-135-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/city-135-v1.mp3",
+      "bed": "winter_street"
     },
     {
       "n": 145,
@@ -1163,7 +1173,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "They went in. At sight of an old gentleman in a Welsh wig, sitting\nbehind such a high desk, that if he had been two inches taller he must\nhave knocked his head against the ceiling, Scrooge cried in great\nexcitement:",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/fezziwig-140-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/fezziwig-140-v1.mp3",
+      "bed": "warehouse_hearth"
     },
     {
       "n": 150,
@@ -1533,7 +1544,12 @@
       "para": 288,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "This was not addressed to Scrooge, or to any one whom he could see, but\nit produced an immediate effect. For again Scrooge saw himself. He was\nolder now; a man in the prime of life. His face had not the harsh and\nrigid lines of later years; but it had begun to wear the signs of care\nand avarice. There was an eager, greedy, restless motion in the eye,\nwhich showed the passion that had taken root, and where the shadow of\nthe growing tree would fall."
+      "text": "This was not addressed to Scrooge, or to any one whom he could see, but\nit produced an immediate effect. For again Scrooge saw himself. He was\nolder now; a man in the prime of life. His face had not the harsh and\nrigid lines of later years; but it had begun to wear the signs of care\nand avarice. There was an eager, greedy, restless motion in the eye,\nwhich showed the passion that had taken root, and where the shadow of\nthe growing tree would fall.",
+      "bed": "parlour_quiet",
+      "score": {
+        "key": null,
+        "xfade": 6
+      }
     },
     {
       "n": 200,
@@ -1799,7 +1815,13 @@
       "para": 309,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "She left him, and they parted."
+      "text": "She left him, and they parted.",
+      "sfx": [
+        {
+          "key": "door_close",
+          "at": "She left him"
+        }
+      ]
     },
     {
       "n": 238,
@@ -1827,7 +1849,11 @@
       "para": 311,
       "role": "The Ghost of Christmas Past",
       "cast": "Audrey Hepburn",
-      "text": "“One shadow more!”"
+      "text": "“One shadow more!”",
+      "score": {
+        "key": "past",
+        "xfade": 4
+      }
     },
     {
       "n": 242,
@@ -1870,7 +1896,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "They were in another scene and place; a room, not very large or\nhandsome, but full of comfort. Near to the winter fire sat a beautiful\nyoung girl, so like that last that Scrooge believed it was the same,\nuntil he saw her , now a comely matron, sitting opposite her\ndaughter. The noise in this room was perfectly tumultuous, for there\nwere more children there, than Scrooge in his agitated state of mind\ncould count; and, unlike the celebrated herd in the poem, they were not\nforty children conducting themselves like one, but every child was\nconducting itself like forty. The consequences were uproarious beyond\nbelief; but no one seemed to care; on the contrary, the mother and\ndaughter laughed heartily, and enjoyed it very much; and the latter,\nsoon beginning to mingle in the sports, got pillaged by the young\nbrigands most ruthlessly. What would I not have given to be one of them!\nThough I never could have been so rude, no, no! I wouldn’t for the\nwealth of all the world have crushed that braided hair, and torn it\ndown; and for the precious little shoe, I wouldn’t have plucked it\noff, God bless my soul! to save my life. As to measuring her waist in\nsport, as they did, bold young brood, I couldn’t have done it; I\nshould have expected my arm to have grown round it for a punishment, and\nnever come straight again. And yet I should have dearly liked, I own, to\nhave touched her lips; to have questioned her, that she might have\nopened them; to have looked upon the lashes of her downcast eyes, and\nnever raised a blush; to have let loose waves of hair, an inch of which\nwould be a keepsake beyond price: in short, I should have liked, I do\nconfess, to have had the lightest licence of a child, and yet to have\nbeen man enough to know its value.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/belle-238-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/belle-238-v1.mp3",
+      "bed": "family_parlour"
     },
     {
       "n": 248,
@@ -2034,7 +2061,8 @@
       "role": "Narrator",
       "cast": "Charles Dickens",
       "text": "In the struggle, if that can be called a struggle in which the Ghost\nwith no visible resistance on its own part was undisturbed by any effort\nof its adversary, Scrooge observed that its light was burning high and\nbright; and dimly connecting that with its influence over him, he seized\nthe extinguisher-cap, and by a sudden action pressed it down upon its\nhead.",
-      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/cap-259-v1.mp3"
+      "audio": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/sound/cap-259-v1.mp3",
+      "bed": "chambers"
     },
     {
       "n": 271,

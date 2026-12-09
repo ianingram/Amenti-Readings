@@ -20,7 +20,11 @@
    "winter_street": "https://amenti-media.ingram-ian.workers.dev/m/sounds/bed/winter_street.mp3",
    "warehouse_hearth": "bed-warehouse-hearth-v1.mp3",
    "parlour_quiet": "bed-parlour-quiet-v1.mp3",
-   "family_parlour": "bed-family-parlour-v1.mp3"
+   "family_parlour": "bed-family-parlour-v1.mp3",
+   "christmas_street": "bed-christmas-street-v1.mp3",
+   "cratchit_kitchen": "bed-cratchit-kitchen-v1.mp3",
+   "night_sea": "bed-night-sea-v1.mp3",
+   "fred_party": "bed-fred-party-v1.mp3"
   },
   "oneshots": {
    "keyhole_carol": "keyhole-carol-v2.mp3",
@@ -112,6 +116,18 @@
   },
   "family_parlour": {
    "note": "Stave Two: Belle's home years later: a warm fire, the children muffled through the ceiling"
+  },
+  "christmas_street": {
+   "note": "Stave Three: Christmas morning in the streets: footsteps in the snow, cheerful far-off voices (no words), a shovel now and then"
+  },
+  "cratchit_kitchen": {
+   "note": "Stave Three: the Cratchits' small room: a little fire, the saucepan bubbling, the lid knocking"
+  },
+  "night_sea": {
+   "note": "Stave Three: the lighthouse and the ship: waves breaking on rocks, the wind over the sea"
+  },
+  "fred_party": {
+   "note": "Stave Three: Fred's party: a warm room, the fire, low talk with no words, a glass now and then"
   }
  },
  "chapters": [
@@ -135,7 +151,7 @@
    "bed": null,
    "state": 1,
    "score": "carol",
-   "note": "The warm pastoral for the Ghost of Christmas Present; the steeples; the Cratchits’ hearth; the dread for Ignorance and Want. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.) (9 Dec 2026: the carol under the title, as on Staves One and Two; Dickens reads the title over it; it gives way at the waking.)",
+   "note": "The warm pastoral for the Ghost of Christmas Present; the steeples; the Cratchits’ hearth; the dread for Ignorance and Want. (13 Oct 2026: the borrowed City room taken off this Stave, as on Stave One — it sounded like rain behind a wall; the sound is baked into the narration.) (9 Dec 2026: the carol under the title, as on Staves One and Two; Dickens reads the title over it; it gives way at the waking.) (9 Dec 2026: a room under every scene, as on Stave Two: his bedroom, the blaze in the grove, the Christmas street, the Cratchits' kitchen, the snowy evening, the moor, the night sea, Fred's party, the wind for the Spirit's last hour; the chime at three quarters past eleven.)",
    "lead": 6
   },
   {

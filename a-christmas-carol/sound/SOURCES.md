@@ -51,3 +51,10 @@ Built by `build_stave1.py` from BigSoundBank recordings (CC0, site-wide licence;
 | `bed-parlour-quiet-v1.mp3` | 0030 fireplace, 0007 clock |
 | `bed-family-parlour-v1.mp3` | 2855 fireplace, 1082 children's games (low-passed to the floor above; no words survive) |
 | `ponies-v2.mp3` | 0979 horses in the street, 1854 horse walking on a path (quickened to a pony's trot), 0585 bells, 0863 and 1542 neighs |
+
+## Stave Three rooms (9 Dec 2026)
+All from BigSoundBank (CC0, https://bigsoundbank.com), mixed in the sandbox (snd/build_s3.py).
+- bed-christmas-street-v1.mp3: footsteps in the snow 2890; outside talks 2968/2970 cut into shuffled 0.6–1.8 s grains, low-passed (no words survive, checked with a transcriber); dig with a shovel 1305.
+- bed-cratchit-kitchen-v1.mp3: fireplace 0030; boiling water 0149; casserole 2956.
+- bed-night-sea-v1.mp3: cliff waves 2570; Dellec cliffs 2564; wind 0659.
+- bed-fred-party-v1.mp3: fireplace 2855; restaurant talk 3542/3376 in grains, low-passed; glasses 0471.

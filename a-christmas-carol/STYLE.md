@@ -1,5 +1,9 @@
 # A Christmas Carol — art direction
 
+## NEW DIRECTION (8 Dec 2026, Ian): modern dress, Midjourney
+Dickens's text stays word for word. The pictures move to **present-day London** — a modern-dress staging, like modern-dress Shakespeare — and are made in **Midjourney** by Ian (one-paste permutation batches of ~10 in Fast mode; Claude writes the prompts, fetches the takes from the Media Door, picks, places). Look: cinematic film still, 35mm, winter, cold blue-grey with warm practical light (lamps, windows, screens). Period details become their modern equivalents — Ian: "a lamp is a lamp, it can be big and outside or small and inside" (gas lamp → street lamp, counting-house → an old City office, link-boys → traffic in the fog, the brazier → workmen's fire drum). Target: the whole book by Christmas. Everything below this section describes the period pictures it replaces.
+
+
 Decided with Ian, 8 Dec 2026. The first look test (three looks, the opening of Stave One) was rejected: "no art direction" — centred, evenly lit tableaux that only transcribed the text. This sheet is the direction every picture follows.
 
 ## The idea: the Carol told in temperature

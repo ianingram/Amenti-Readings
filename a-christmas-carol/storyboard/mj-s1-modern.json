@@ -1,0 +1,533 @@
+{
+ "note": "Stave One modern dress, Midjourney (8 Dec 2026). Test takes already cover city, coffin-room, quill, coffin-nail, graveside, window, door, fog-in, tank.",
+ "slots": [
+  {
+   "slot": "hamlet",
+   "cue": 6,
+   "at": null,
+   "batch": 1,
+   "head": "Hamlet_s_ghost_on_a_London_stage_seen_fr",
+   "prompt": "Hamlet's ghost on a London stage seen from the dark stalls over the silhouetted heads of the audience: an actor as the Ghost of Hamlet's father in silver armour walking stark battlements in cold white stage light and haze, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "st-pauls",
+   "cue": 6,
+   "at": "say Saint Paul",
+   "batch": 1,
+   "head": "A_man_caught_in_the_wind_in_St_Paul_s_Ch",
+   "prompt": "A man caught in the wind in St Paul's Churchyard at night: a middle-aged man in a suit and coat staggering in a violent gust, umbrella blown inside out, the great dark dome above, street lamps, torn fog, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "walk",
+   "cue": 8,
+   "at": null,
+   "batch": 1,
+   "head": "Scrooge_walking_alone_down_a_narrow_City",
+   "prompt": "Scrooge walking alone down a narrow City lane in fog, seen from behind: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old black overcoat, the few passers-by giving him a wide berth, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "frost",
+   "cue": 8,
+   "at": "A frosty rime was on his head",
+   "batch": 1,
+   "head": "Frost_on_an_old_man_s_hair_and_eyebrows_",
+   "prompt": "Frost on an old man's hair and eyebrows under a street lamp at night, medium shot in profile: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks, frost glittering on his white hair, eyebrows and wiry chin, his breath not steaming, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "weather",
+   "cue": 9,
+   "at": null,
+   "batch": 1,
+   "head": "An_old_man_walking_straight_through_driv",
+   "prompt": "An old man walking straight through driving sleet on a City street while everyone else huddles under umbrellas and in doorways: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old black overcoat, bareheaded and unbowed, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "avoided",
+   "cue": 10,
+   "at": null,
+   "batch": 1,
+   "head": "People_stepping_out_of_an_old_man_s_way_",
+   "prompt": "People stepping out of an old man's way on a City pavement: office workers with phones and coffee cups visibly stepping aside and turning away to leave a wide empty space around a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old black overcoat; a guide dog tugs its blind owner into a shop doorway away from him, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "crowd",
+   "cue": 11,
+   "at": null,
+   "batch": 1,
+   "head": "From_high_above_a_crowded_City_pavement_",
+   "prompt": "From high above, a crowded City pavement at rush hour in fog, coats and umbrellas packed close, and one clear empty ring around a single small figure in black, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "court",
+   "cue": 12,
+   "at": null,
+   "batch": 1,
+   "head": "A_narrow_City_alley_at_three_o_clock_on_",
+   "prompt": "A narrow City alley at three o'clock on Christmas Eve already dark: thick fog, office windows lit and blurred like smears of light, office workers hurrying, breath steaming, stamping their feet, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "fred-in",
+   "cue": 15,
+   "at": null,
+   "batch": 1,
+   "head": "A_young_man_bursting_into_a_small_cold_o",
+   "prompt": "A young man bursting into a small cold office from the foggy street: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair in a navy wool coat, cheeks glowing, breath steaming; the old man at his desk looks up sharply, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "argue",
+   "cue": 20,
+   "at": null,
+   "batch": 1,
+   "head": "From_inside_a_small_glass_cubicle_lookin",
+   "prompt": "From inside a small glass cubicle looking through its open door: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair in a navy wool coat standing cheerfully before the desk of a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in a black suit, who scowls up from his ledger; one desk lamp, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "speech",
+   "cue": 53,
+   "at": null,
+   "batch": 2,
+   "head": "A_young_man_speaking_warmly_with_one_han",
+   "prompt": "A young man speaking warmly with one hand raised in a cold office: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair in a navy wool coat, his face lit by a small electric heater; the old man at his desk with his back half turned, unmoved, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "applaud",
+   "cue": 54,
+   "at": null,
+   "batch": 2,
+   "head": "A_clerk_in_a_glass_cubicle_clapping_then",
+   "prompt": "A clerk in a glass cubicle clapping then looking round guiltily: a thin gentle clerk of thirty-five with tired eyes and short brown hair in a cheap grey suit and a long white knitted scarf, a tiny heater beside him with its glow dying, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "good-afternoon",
+   "cue": 70,
+   "at": null,
+   "batch": 2,
+   "head": "An_old_man_pointing_stiffly_to_the_door_",
+   "prompt": "An old man pointing stiffly to the door from his desk: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in a black suit; the young man in the navy coat, still smiling, turning to go, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "fred-bob",
+   "cue": 83,
+   "at": null,
+   "batch": 2,
+   "head": "At_an_office_door_with_fog_outside_a_you",
+   "prompt": "At an office door with fog outside, a young man in a navy wool coat shaking the hand of a thin gentle clerk of thirty-five with tired eyes and short brown hair in a cheap grey suit and a long white knitted scarf; both smiling, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "gentlemen",
+   "cue": 87,
+   "at": null,
+   "batch": 2,
+   "head": "Two_portly_pleasant_charity_collectors_i",
+   "prompt": "Two portly pleasant charity collectors in good overcoats with a clipboard and a collection folder standing in a small cold office; a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in a black suit at his desk regards them coldly, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "credentials",
+   "cue": 93,
+   "at": null,
+   "batch": 2,
+   "head": "An_old_man_frowning_and_handing_a_leafle",
+   "prompt": "An old man frowning and handing a leaflet back across his desk to a portly charity collector: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in a black suit; cold office, one lamp, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "pen",
+   "cue": 94,
+   "at": null,
+   "batch": 2,
+   "head": "A_portly_charity_collector_with_a_pen_po",
+   "prompt": "A portly charity collector with a pen poised over his clipboard looking hopeful, his companion holding a collection tin, in a cold dim office, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "withdraw",
+   "cue": 123,
+   "at": null,
+   "batch": 2,
+   "head": "Two_charity_collectors_stepping_out_of_a",
+   "prompt": "Two charity collectors stepping out of an old office doorway into the fog of a narrow City alley; behind them a lit window where a small figure bends over a desk, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "links",
+   "cue": 124,
+   "at": null,
+   "batch": 2,
+   "head": "A_City_street_dark_with_fog_on_Christmas",
+   "prompt": "A City street dark with fog on Christmas Eve: black cabs and buses with blurred headlights, cyclists with lights, an old church tower vanishing into the fog above, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "brazier",
+   "cue": 124,
+   "at": "lighted a great fire in a brazier",
+   "batch": 2,
+   "head": "Workmen_in_hi_vis_jackets_at_a_street_wo",
+   "prompt": "Workmen in hi-vis jackets at a street-works barrier warming their hands round a fire burning in an oil drum, homeless men and boys gathered round, faces lit gold, fog, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "shops",
+   "cue": 124,
+   "at": "The brightness of the shops",
+   "batch": 3,
+   "head": "London_shop_windows_blazing_with_Christm",
+   "prompt": "London shop windows blazing with Christmas lights and holly, a butcher's and a greengrocer's window piled high with geese and fruit, passers-by faces lit warm in the fog, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mansion",
+   "cue": 124,
+   "at": "The Lord Mayor",
+   "batch": 3,
+   "head": "The_Mansion_House_in_the_City_of_London_",
+   "prompt": "The Mansion House in the City of London at night in fog, its great portico and tall windows lit gold for a Christmas banquet, black cars arriving, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "keyhole",
+   "cue": 125,
+   "at": "stooped down at Scrooge",
+   "batch": 3,
+   "head": "A_small_boy_in_a_hoodie_stooping_to_sing",
+   "prompt": "A small boy in a hoodie stooping to sing a Christmas carol through the brass letterbox of an old office door in the fog, frost on the step, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "ruler",
+   "cue": 127,
+   "at": null,
+   "batch": 3,
+   "head": "A_boy_running_off_in_terror_into_the_fog",
+   "prompt": "A boy running off in terror into the fog of a narrow alley; behind him through a lit office window an old man rising with a ruler raised, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "shutting",
+   "cue": 128,
+   "at": null,
+   "batch": 3,
+   "head": "Closing_time_on_Christmas_Eve_in_a_small",
+   "prompt": "Closing time on Christmas Eve in a small cold office: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in a black suit climbing down from his tall stool with ill-will; in his glass cubicle a thin gentle clerk of thirty-five with tired eyes and short brown hair in a cheap grey suit and a long white knitted scarf switches off his lamp and puts on his coat, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "greatcoat",
+   "cue": 141,
+   "at": null,
+   "batch": 3,
+   "head": "An_old_man_buttoning_his_black_overcoat_",
+   "prompt": "An old man buttoning his black overcoat to the chin: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks; a thin gentle clerk of thirty-five with tired eyes and short brown hair in a cheap grey suit and a long white knitted scarf waiting by the door, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "slide",
+   "cue": 143,
+   "at": "went down a slide on Cornhill",
+   "batch": 3,
+   "head": "A_clerk_sliding_down_an_icy_City_pavemen",
+   "prompt": "A clerk sliding down an icy City pavement with a gang of laughing kids at night among Christmas lights: a thin gentle clerk of thirty-five with tired eyes and short brown hair in a cheap grey suit and a long white knitted scarf, the long ends of his white scarf flying, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "tavern",
+   "cue": 144,
+   "at": null,
+   "batch": 3,
+   "head": "Through_the_steamed_window_of_a_cheap_al",
+   "prompt": "Through the steamed window of a cheap all-night cafe on a dark City street: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old black overcoat alone at a table reading a newspaper, his back half to the window, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "house",
+   "cue": 144,
+   "at": "a lowering pile of building",
+   "batch": 3,
+   "head": "A_gloomy_old_Georgian_townhouse_standing",
+   "prompt": "A gloomy old Georgian townhouse standing alone at the dark end of a dead-end yard between modern office blocks, its windows black, an old iron gateway, fog and frost, a pale moon behind, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "yard",
+   "cue": 144,
+   "at": "The yard was so dark",
+   "batch": 3,
+   "head": "An_old_man_groping_his_way_along_a_wall_",
+   "prompt": "An old man groping his way along a wall in a pitch-dark yard in fog and frost, seen from behind, only faint moonlight on wet stones, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "house-door",
+   "cue": 145,
+   "at": null,
+   "batch": 4,
+   "head": "The_heavy_black_front_door_of_an_old_Geo",
+   "prompt": "The heavy black front door of an old Georgian townhouse at the top of worn stone steps, a very large old iron door knocker in its centre catching the light of a street lamp, frost on the steps, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "key",
+   "cue": 145,
+   "at": "having his key in the lock",
+   "batch": 4,
+   "head": "Close_up_of_an_old_man_s_thin_bare_hand_",
+   "prompt": "Close-up of an old man's thin bare hand turning a large key in the lock of a heavy black door, the edge of a great iron knocker above, frost on the iron, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "face",
+   "cue": 146,
+   "at": null,
+   "batch": 4,
+   "head": "Close_up_of_a_large_iron_door_knocker_on",
+   "prompt": "Close-up of a large iron door knocker on a black door turned into the face of an old man: a pale livid face giving off a faint dismal light, wide motionless eyes, spectacles pushed up on its forehead, thin hair stirring as if in hot air; realistic and eerie, everything else in darkness, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "knocker",
+   "cue": 147,
+   "at": null,
+   "batch": 4,
+   "head": "Close_up_of_a_plain_large_old_iron_door_",
+   "prompt": "Close-up of a plain large old iron door knocker on a black door at night, nothing strange about it, cold street-lamp light on the iron, darkness around, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "hall",
+   "cue": 148,
+   "at": null,
+   "batch": 4,
+   "head": "Inside_the_dark_hallway_of_an_old_townho",
+   "prompt": "Inside the dark hallway of an old townhouse: an old man seen from behind holding up a lit candle and peering behind the open front door, whose back shows only the bolts of the knocker, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "stairs",
+   "cue": 152,
+   "at": null,
+   "batch": 4,
+   "head": "A_broad_old_Georgian_staircase_rising_in",
+   "prompt": "A broad old Georgian staircase rising into darkness, the small figure of an old man climbing slowly far up it with one candle, pale bars of street light from a tall landing window, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "rooms",
+   "cue": 155,
+   "at": null,
+   "batch": 4,
+   "head": "A_cold_sparse_old_sitting_room_at_night_",
+   "prompt": "A cold sparse old sitting room at night: a tiny fire in the grate, a small saucepan of soup on the hob, a bowl and spoon on the table, a dressing gown hanging on a door like a standing figure, no people, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "lock",
+   "cue": 156,
+   "at": null,
+   "batch": 4,
+   "head": "Close_up_of_a_thin_old_hand_turning_a_bi",
+   "prompt": "Close-up of a thin old hand turning a big key twice in a heavy old lock on the inside of a door, a bolt shot, a glint of candlelight, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "fire",
+   "cue": 157,
+   "at": null,
+   "batch": 4,
+   "head": "An_old_man_in_a_dressing_gown_hunched_ov",
+   "prompt": "An old man in a dressing gown hunched over a very low fire in a large old fireplace lined with blue-and-white Dutch tiles, seen from behind and to the side, the cold room dark, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "tiles",
+   "cue": 157,
+   "at": "that face of Marley",
+   "batch": 4,
+   "head": "Close_up_of_old_blue_and_white_Dutch_fir",
+   "prompt": "Close-up of old blue-and-white Dutch fireplace tiles with tiny painted Bible scenes lit by a low fire; on many tiles the same pale old man's face looks out faintly, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "bell",
+   "cue": 160,
+   "at": null,
+   "batch": 5,
+   "head": "Close_up_of_an_old_disused_brass_servant",
+   "prompt": "Close-up of an old disused brass servants' bell on a curled spring high on a dark wall, just beginning to swing, dust, a line of street light across it, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "cellar",
+   "cue": 161,
+   "at": null,
+   "batch": 5,
+   "head": "A_wine_merchant_s_vaulted_cellar_beneath",
+   "prompt": "A wine merchant's vaulted cellar beneath an old house: rows of barrels in near darkness, one cold shaft of light from a grating, a heavy iron chain lying across the casks, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "cellar-door",
+   "cue": 162,
+   "at": null,
+   "batch": 5,
+   "head": "A_heavy_cellar_door_at_the_bottom_of_sto",
+   "prompt": "A heavy cellar door at the bottom of stone steps bursting open on its own, dust and cold air rushing out of the black, seen from the stairs above, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-enter",
+   "cue": 166,
+   "at": null,
+   "batch": 5,
+   "head": "A_pale_translucent_ghost_walking_straigh",
+   "prompt": "A pale translucent ghost walking straight through a closed heavy door into a dim sitting room dragging a chain, the low fire leaping up, a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown half rising from his chair, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-marley",
+   "cue": 170,
+   "at": null,
+   "batch": 5,
+   "head": "Marley_s_ghost_standing_full_figure_in_a",
+   "prompt": "Marley's ghost standing full figure in a dim sitting room: a pale translucent ghost of an old man in an old-fashioned three-piece suit, a cloth bound round his head and jaw, spectacles pushed up on his forehead, a heavy chain of steel cash boxes and padlocks wound round his waist; the room visible through his body, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-chain",
+   "cue": 170,
+   "at": "cash-boxes, keys, padlocks",
+   "batch": 5,
+   "head": "Close_up_on_bare_floorboards_of_a_heavy_",
+   "prompt": "Close-up on bare floorboards of a heavy ghostly chain lying in coils, its links made of small steel cash boxes, keys, padlocks, ledgers, folded deeds and heavy steel purses, pale and cold, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-stare",
+   "cue": 172,
+   "at": null,
+   "batch": 5,
+   "head": "From_behind_an_armchair_an_old_man_in_a_",
+   "prompt": "From behind an armchair, an old man in a dressing gown sitting rigid and staring across the room at a pale translucent ghost of an old man in an old-fashioned three-piece suit, a cloth bound round his head and jaw, spectacles pushed up on his forehead, a heavy chain of steel cash boxes and padlocks wound round his waist, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-sits",
+   "cue": 191,
+   "at": null,
+   "batch": 5,
+   "head": "An_old_man_in_a_dressing_gown_and_a_pale",
+   "prompt": "An old man in a dressing gown and a pale translucent ghost sitting on opposite sides of a large old tiled fireplace, the ghost's chain on the floor, a low fire, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-cry",
+   "cue": 217,
+   "at": null,
+   "batch": 5,
+   "head": "A_pale_translucent_ghost_raising_a_terri",
+   "prompt": "A pale translucent ghost raising a terrible cry and shaking its heavy chain of cash boxes and padlocks; a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown clutching the arms of his chair, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-knees",
+   "cue": 218,
+   "at": null,
+   "batch": 5,
+   "head": "An_old_man_in_a_dressing_gown_fallen_to_",
+   "prompt": "An old man in a dressing gown fallen to his knees on the floorboards, hands clasped before his face, a pale translucent ghost standing over him with its chain, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-links",
+   "cue": 237,
+   "at": null,
+   "batch": 6,
+   "head": "A_pale_translucent_ghost_holding_up_a_le",
+   "prompt": "A pale translucent ghost holding up a length of its chain of cash boxes and padlocks in both hands towards an old man kneeling before it, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-floor",
+   "cue": 242,
+   "at": null,
+   "batch": 6,
+   "head": "Low_angle_of_an_old_man_on_his_knees_gla",
+   "prompt": "Low angle of an old man on his knees glancing round at the bare floorboards, nothing there but a bar of street light, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-pockets",
+   "cue": 249,
+   "at": null,
+   "batch": 6,
+   "head": "An_old_man_in_a_dressing_gown_on_his_kne",
+   "prompt": "An old man in a dressing gown on his knees with his hands in his pockets, eyes down, thinking, a ghost's chain at the edge of the frame, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-night",
+   "cue": 266,
+   "at": null,
+   "batch": 6,
+   "head": "The_gloomy_old_townhouse_in_its_dark_yar",
+   "prompt": "The gloomy old townhouse in its dark yard at dead of night among silent office blocks, one upper window faintly lit, a haloed moon, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-business",
+   "cue": 274,
+   "at": null,
+   "batch": 6,
+   "head": "A_pale_translucent_ghost_flinging_its_ar",
+   "prompt": "A pale translucent ghost flinging its arms wide and crying out, its chain hanging from it, street light through the tall window behind, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-flung",
+   "cue": 275,
+   "at": null,
+   "batch": 6,
+   "head": "A_pale_translucent_ghost_holding_its_hea",
+   "prompt": "A pale translucent ghost holding its heavy chain out at arm's length about to fling it down, a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown cowering in his chair, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-shiver",
+   "cue": 287,
+   "at": null,
+   "batch": 6,
+   "head": "An_old_man_in_a_dressing_gown_shivering_",
+   "prompt": "An old man in a dressing gown shivering and wiping sweat from his brow with a trembling hand: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks; low fire, dim room, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-warn",
+   "cue": 305,
+   "at": null,
+   "batch": 6,
+   "head": "A_pale_translucent_ghost_standing_erect_",
+   "prompt": "A pale translucent ghost standing erect with one hand raised in warning, an old man in his chair faltering, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-wrapper",
+   "cue": 309,
+   "at": null,
+   "batch": 6,
+   "head": "A_pale_translucent_ghost_binding_a_cloth",
+   "prompt": "A pale translucent ghost binding a cloth round its head and jaw again, its chain wound over its arm, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-backward",
+   "cue": 310,
+   "at": null,
+   "batch": 6,
+   "head": "A_pale_translucent_ghost_walking_backwar",
+   "prompt": "A pale translucent ghost walking backward across a dark room towards a tall sash window that rises by itself at each step, the cold night beyond, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-beckons",
+   "cue": 311,
+   "at": null,
+   "batch": 7,
+   "head": "At_a_wide_open_sash_window_a_pale_transl",
+   "prompt": "At a wide-open sash window a pale translucent ghost holding up its hand to stop an old man two paces away, the misty night beyond, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-floats",
+   "cue": 312,
+   "at": "floated out upon the bleak",
+   "batch": 7,
+   "head": "From_inside_the_room_a_pale_translucent_",
+   "prompt": "From inside the room, a pale translucent ghost floating out of an open window into the bleak dark night above the City, its chain trailing, the curtain stirring, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-phantoms",
+   "cue": 314,
+   "at": null,
+   "batch": 7,
+   "head": "From_a_window_high_above_the_City_of_Lon",
+   "prompt": "From a window high above the City of London at night, the air filled with pale translucent phantoms in office clothes wandering in restless haste, every one bound in chains, some linked together, glass towers and mist below, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-safe",
+   "cue": 314,
+   "at": "monstrous iron safe",
+   "batch": 7,
+   "head": "In_the_misty_air_above_a_dark_London_str",
+   "prompt": "In the misty air above a dark London street an old translucent ghost in a white waistcoat with a huge steel safe chained to its ankle reaching down in vain to a homeless woman with a baby huddled in a shop doorway below, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-locked",
+   "cue": 316,
+   "at": null,
+   "batch": 7,
+   "head": "Close_up_of_the_inside_of_a_heavy_door_t",
+   "prompt": "Close-up of the inside of a heavy door, the key still turned twice in the lock and the bolts shot and undisturbed, one candle, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  },
+  {
+   "slot": "mg-asleep",
+   "cue": 318,
+   "at": null,
+   "batch": 7,
+   "head": "An_old_man_fast_asleep_on_top_of_his_old",
+   "prompt": "An old man fast asleep on top of his old four-poster bed still in his dressing gown and slippers, street light across the floor, the room quiet, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+  }
+ ]
+}

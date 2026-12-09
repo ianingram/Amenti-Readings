@@ -359,7 +359,7 @@
    "at": null,
    "batch": 5,
    "head": "A_ghost_standing_full_figure_in_a_dim_si",
-   "prompt": "A ghost standing full figure in a dim sitting room: a pale translucent ghost of an old man in an old-fashioned three-piece suit, a cloth bound round his head and jaw, spectacles pushed up on his forehead, a heavy chain of steel cash boxes and padlocks wound round his waist; the room visible through his body, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+   "prompt": "A ghost standing full figure in a dim sitting room: a pale translucent ghost of an old man in an old-fashioned three-piece suit, a cloth bound round his head and jaw, spectacles pushed up on his forehead, a heavy chain of steel cash boxes and padlocks wound round his waist; the room showing faintly through him, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
   },
   {
    "slot": "mg-chain",
@@ -447,7 +447,7 @@
    "at": null,
    "batch": 6,
    "head": "A_pale_translucent_ghost_holding_its_hea",
-   "prompt": "A pale translucent ghost holding its heavy chain out at arm's length about to fling it down, a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown cowering in his chair, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+   "prompt": "A pale translucent ghost holding its heavy chain out at arm's length about to fling it down, a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown shrinking back in his chair, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
   },
   {
    "slot": "mg-shiver",
@@ -455,7 +455,7 @@
    "at": null,
    "batch": 6,
    "head": "An_old_man_in_a_dressing_gown_shivering_",
-   "prompt": "An old man in a dressing gown shivering and wiping sweat from his brow with a trembling hand: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks; low fire, dim room, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+   "prompt": "An old man in a dressing gown shivering and wiping his brow with a trembling hand: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks; low fire, dim room, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
   },
   {
    "slot": "mg-warn",
@@ -463,7 +463,7 @@
    "at": null,
    "batch": 6,
    "head": "A_pale_translucent_ghost_standing_erect_",
-   "prompt": "A pale translucent ghost standing erect with one hand raised in warning, an old man in his chair faltering, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+   "prompt": "A pale translucent ghost standing tall with one hand raised in warning, an old man in his chair faltering, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
   },
   {
    "slot": "mg-wrapper",
@@ -471,7 +471,7 @@
    "at": null,
    "batch": 6,
    "head": "A_pale_translucent_ghost_binding_a_cloth",
-   "prompt": "A pale translucent ghost binding a cloth round its head and jaw again, its chain wound over its arm, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
+   "prompt": "A pale translucent ghost tying a cloth round its head and jaw again, its chain wound over its arm, cinematic film still, 35mm, present-day London, winter, cold blue-grey with warm practical light"
   },
   {
    "slot": "mg-backward",

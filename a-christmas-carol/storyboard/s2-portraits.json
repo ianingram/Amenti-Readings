@@ -1,0 +1,92 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave Two cast portraits (3:4)",
+ "note": "8 Dec 2026: face references for Stave Two; young Scrooge from the old Scrooge portrait.",
+ "style": "A portrait study in oil, head and shoulders, three-quarter view, against a plain dark background; an ordinary, unidealised face painted with real character; exact dress of the period named. Painted in the hand named in the text. Not an illustration, not digital art. One single painting filling the 3:4 frame; no text, signature or border.",
+ "people": {
+  "scrooge": "the same face as the reference portrait, younger"
+ },
+ "refs": {
+  "scrooge": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/scrooge.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-portrait-spirit",
+   "chapter": 2,
+   "cue": null,
+   "who": [],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg",
+   "text": "Painted in the hand of Henry Pether, by cold moonlight. The Ghost of Christmas Past: a strange figure like a child, yet not so like a child as like an old man; long white hair hanging about its neck and down its back, white as with age, yet the face without a wrinkle and with the tenderest bloom on the skin; a tunic of the purest white with a lustrous belt; a branch of fresh green holly in its hand, its dress trimmed with summer flowers; from the crown of its head a clear, pale jet of light rises straight upward, painted soberly like a real flame of light, not a fantasy glow."
+  },
+  {
+   "tag": "cc-portrait-boy",
+   "chapter": 2,
+   "cue": null,
+   "who": [
+    "scrooge"
+   ],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/webster-late-at-school.jpg",
+   "text": "Painted in the hand of Thomas Webster. The same person as the reference portrait, but as a lonely, thin boy of about ten, around 1780: the same long pointed nose and narrow face, clean-shaven boy's cheeks, short brown hair, solemn eyes; a threadbare dark jacket too small for him and a plain white collar. Quiet, bookish, solitary."
+  },
+  {
+   "tag": "cc-portrait-fan",
+   "chapter": 2,
+   "cue": null,
+   "who": [],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/webster-dames-school.jpg",
+   "text": "Painted in the hand of Thomas Webster. Little Fan, Scrooge's sister, a girl of about seven around 1780: a small, delicate, fair child with bright eager eyes, flushed cheeks, a warm loving smile, fair curls under a little bonnet, a cloak over a simple dress. Brimful of glee."
+  },
+  {
+   "tag": "cc-portrait-apprentice",
+   "chapter": 2,
+   "cue": null,
+   "who": [
+    "scrooge"
+   ],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/frith-english-merrymaking.jpg",
+   "text": "Painted in the hand of William Powell Frith. The same person as the reference portrait, but as a young apprentice clerk of about nineteen, around 1790: the same long pointed nose and narrow face, smooth clean-shaven cheeks, NO beard, dark hair tied back, bright eyes, a dark coat, white neckcloth. Eager and cheerful."
+  },
+  {
+   "tag": "cc-portrait-fezziwig",
+   "chapter": 2,
+   "cue": null,
+   "who": [],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/frith-may-day.jpg",
+   "text": "Painted in the hand of William Powell Frith. Old Fezziwig, a merchant around 1790: a stout, jolly old gentleman in a Welsh wig, rosy-cheeked, beaming with comfortable, oily, rich, fat, jovial delight; a brightly coloured waistcoat and white neckcloth. Generous and kind."
+  },
+  {
+   "tag": "cc-portrait-mrs-fezziwig",
+   "chapter": 2,
+   "cue": null,
+   "who": [],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/frith-may-day.jpg",
+   "text": "Painted in the hand of William Powell Frith. Mrs Fezziwig around 1790: a stout, comfortable matron, one vast substantial smile, rosy cheeks, a frilled white cap and a fichu over her best gown."
+  },
+  {
+   "tag": "cc-portrait-prime",
+   "chapter": 2,
+   "cue": null,
+   "who": [
+    "scrooge"
+   ],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg",
+   "text": "Painted in the hand of John Everett Millais. The same person as the reference portrait, but as a man in the prime of life, about thirty-five, around 1805: the same long nose and narrow face, smooth clean-shaven, NO beard or whiskers, dark hair; his face has not yet the harsh, rigid lines of later years but has begun to wear the signs of care and avarice; an eager, greedy, restless motion in the eye. A dark coat and high white collar."
+  },
+  {
+   "tag": "cc-portrait-belle",
+   "chapter": 2,
+   "cue": null,
+   "who": [],
+   "aspect": "3:4",
+   "sref": "https://ianingram.github.io/Amenti-Readings/a-christmas-carol/art/ref/style/millais-wedding-cards.jpg",
+   "text": "Painted in the hand of John Everett Millais. Belle, a fair young woman of about twenty around 1805, in a black mourning-dress; dark hair parted and drawn back, a gentle, honest, beautiful face, eyes bright with tears she is holding back."
+  }
+ ]
+}

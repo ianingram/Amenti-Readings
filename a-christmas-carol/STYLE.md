@@ -52,6 +52,8 @@ No figures of speech painted (Ian, 8 Dec, on the "locomotive hearse": "there sho
 ## Stave Two hands (8 Dec 2026)
 Henry Pether for Scrooge's bedroom (cues 1–58, 270–272); Thomas Webster for the road, the school and Fan (59–143); William Powell Frith for Fezziwig's (144–198); John Everett Millais for Belle (199–269). Portraits in `art/ref/`: spirit, boy, fan, apprentice, fezziwig, mrs-fezziwig, prime, belle.
 
+**Palmer's colour (8 Dec):** Ian found Stave Two "continual brown drab"; the Webster, Frith and Millais pictures were recoloured with Samuel Palmer's luminous colour (golds, ultramarine and violet shadows, emerald, rose), at full strength by his choice, compositions kept. Brown varnish is out for the rest of the book.
+
 **Lesson:** a style image (`sref`) whose subject resembles the shot is copied almost outright: Webster's *Village School* filled the lonely schoolroom with children, Frith's *Merrymaking* put the warehouse under a tree, Millais's *Peace Concluded* came back three times, and an approved take used as an anchor was copied too, doubling Scrooge in his own bed. Use a style image only where its subject differs from the shot; otherwise name the painter in words, keep the face portraits, and stage every shot ("only these people; no other figure"). Mention the Ghost only in shots where it is present, or it appears in all of them.
 
 ## Size

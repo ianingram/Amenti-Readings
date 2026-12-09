@@ -19,6 +19,8 @@ Dickens's text stays word for word. The pictures move to **present-day London** 
 | Five | fine finished oil painting, frost in gold morning sun | 1843, period dress, the Cratchits and Tiny Tim as Dickens saw them |
 Scrooge, Bob and Fred keep the same face description through every stave so they stay recognisable as their clothes change.
 
+**Stave Four look test (9 Dec, evening).** The outdoor nocturnes came out strong: the phantom in fog and gaslight, Scrooge kneeling, the follow. Grimshaw's name pulls in a huge moon and a wet street every time, so the trading-hall scenes came out as streets under a moon, with the phantom holding a phone and the "monstrous chin" drawn as a monster. Fixes: indoor scenes use a separate lamplit-interior style with "no moon"; no "monstrous"; "realistic faces" for crowds; the phantom is never given anything to hold.
+
 
 Decided with Ian, 8 Dec 2026. The first look test (three looks, the opening of Stave One) was rejected: "no art direction" — centred, evenly lit tableaux that only transcribed the text. This sheet is the direction every picture follows.
 

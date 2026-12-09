@@ -1,7 +1,7 @@
 {
  "work": "a-christmas-carol",
  "base": "art/",
- "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was. 9 Dec 2026: Stave One switched to modern dress (present-day London), Midjourney, art/modern/m1-*.jpg, same cues and phrases as the period plan; period pictures kept in art/ for reference. Plan: storyboard/mj-s1-modern.json.",
+ "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was. 9 Dec 2026: Stave One switched to modern dress (present-day London), Midjourney, art/modern/m1-*.jpg, same cues and phrases as the period plan; period pictures kept in art/ for reference. Plan: storyboard/mj-s1-modern.json. 9 Dec 2026: Stave Two switched to modern dress (art/modern/m2-*.jpg): the past as the old man's own decades — 1960s boyhood, 1970s office party, Belle 1990, her family now. Plan: storyboard/mj-s2-modern.json.",
  "episodes": {
   "1": [
    {
@@ -477,339 +477,339 @@
    {
     "from": 1,
     "images": [
-     "s2-house.jpg"
+     "modern/m2-house.jpg"
     ]
    },
    {
     "from": 3,
     "images": [
-     "s2-dark.jpg"
+     "modern/m2-dark.jpg"
     ]
    },
    {
     "from": 5,
     "images": [
-     "s2-repeater.jpg"
+     "modern/m2-repeater.jpg"
     ]
    },
    {
     "from": 9,
     "images": [
-     "s2-window.jpg"
+     "modern/m2-window.jpg"
     ]
    },
    {
     "from": 11,
     "images": [
-     "s2-thinking.jpg"
+     "modern/m2-thinking.jpg"
     ]
    },
    {
     "from": 28,
     "images": [
-     "s2-curtains.jpg"
+     "modern/m2-curtains.jpg"
     ]
    },
    {
     "from": 29,
     "images": [
-     "s2-spirit.jpg"
+     "modern/m2-spirit.jpg"
     ]
    },
    {
     "from": 34,
     "images": [
-     "s2-talk.jpg"
+     "modern/m2-talk.jpg"
     ]
    },
    {
     "from": 50,
     "images": [
-     "s2-clasp.jpg"
+     "modern/m2-clasp.jpg"
     ]
    },
    {
     "from": 52,
     "images": [
-     "s2-casement.jpg"
+     "modern/m2-casement.jpg"
     ]
    },
    {
     "from": 59,
     "images": [
-     "s2p-road.jpg"
+     "modern/m2-road.jpg"
     ]
    },
    {
     "from": 63,
     "images": [
-     "s2p-gate.jpg"
+     "modern/m2-gate.jpg"
     ]
    },
    {
     "from": 76,
     "images": [
-     "s2p-town.jpg"
+     "modern/m2-town.jpg"
     ]
    },
    {
     "from": 76,
     "images": [
-     "s2p-ponies.jpg"
+     "modern/m2-ponies.jpg"
     ],
     "at": "Some shaggy ponies"
    },
    {
     "from": 80,
     "images": [
-     "s2p-crossroads.jpg"
+     "modern/m2-crossroads.jpg"
     ]
    },
    {
     "from": 85,
     "images": [
-     "s2p-mansion.jpg"
+     "modern/m2-mansion.jpg"
     ]
    },
    {
     "from": 86,
     "images": [
-     "s2p-schoolroom.jpg"
+     "modern/m2-schoolroom.jpg"
     ]
    },
    {
     "from": 86,
     "images": [
-     "s2p-weeps.jpg"
+     "modern/m2-weeps.jpg"
     ],
     "at": "Scrooge sat down upon a form"
    },
    {
     "from": 88,
     "images": [
-     "s2p-ali-baba.jpg"
+     "modern/m2-ali-baba.jpg"
     ]
    },
    {
     "from": 102,
     "images": [
-     "s2p-cuff.jpg"
+     "modern/m2-cuff.jpg"
     ]
    },
    {
     "from": 111,
     "images": [
-     "s2p-older.jpg"
+     "modern/m2-older.jpg"
     ]
    },
    {
     "from": 112,
     "images": [
-     "s2p-pacing.jpg"
+     "modern/m2-pacing.jpg"
     ]
    },
    {
     "from": 113,
     "images": [
-     "s2p-fan.jpg"
+     "modern/m2-fan.jpg"
     ]
    },
    {
     "from": 126,
     "images": [
-     "s2p-tiptoe.jpg"
+     "modern/m2-tiptoe.jpg"
     ]
    },
    {
     "from": 127,
     "images": [
-     "s2p-schoolmaster.jpg"
+     "modern/m2-schoolmaster.jpg"
     ]
    },
    {
     "from": 127,
     "images": [
-     "s2p-chaise.jpg"
+     "modern/m2-chaise.jpg"
     ],
     "at": "garden-sweep"
    },
    {
     "from": 144,
     "images": [
-     "s2p-city.jpg"
+     "modern/m2-city.jpg"
     ]
    },
    {
     "from": 145,
     "images": [
-     "s2p-door.jpg"
+     "modern/m2-door.jpg"
     ]
    },
    {
     "from": 149,
     "images": [
-     "s2p-desk.jpg"
+     "modern/m2-desk.jpg"
     ]
    },
    {
     "from": 151,
     "images": [
-     "s2p-seven.jpg"
+     "modern/m2-seven.jpg"
     ]
    },
    {
     "from": 153,
     "images": [
-     "s2p-prentices.jpg"
+     "modern/m2-prentices.jpg"
     ]
    },
    {
     "from": 166,
     "images": [
-     "s2p-cleared.jpg"
+     "modern/m2-cleared.jpg"
     ]
    },
    {
     "from": 167,
     "images": [
-     "s2p-guests.jpg"
+     "modern/m2-guests.jpg"
     ],
     "at": "In came Mrs. Fezziwig"
    },
    {
     "from": 167,
     "images": [
-     "s2p-dance.jpg"
+     "modern/m2-dance.jpg"
     ],
     "at": "Away they all went"
    },
    {
     "from": 170,
     "images": [
-     "s2p-roger.jpg"
+     "modern/m2-roger.jpg"
     ],
     "at": "Sir Roger de Coverley"
    },
    {
     "from": 172,
     "images": [
-     "s2p-cut.jpg"
+     "modern/m2-cut.jpg"
     ]
    },
    {
     "from": 173,
     "images": [
-     "s2p-farewell.jpg"
+     "modern/m2-farewell.jpg"
     ]
    },
    {
     "from": 174,
     "images": [
-     "s2p-rapt.jpg"
+     "modern/m2-rapt.jpg"
     ]
    },
    {
     "from": 180,
     "images": [
-     "s2p-praise.jpg"
+     "modern/m2-praise.jpg"
     ]
    },
    {
     "from": 195,
     "images": [
-     "s2p-lamps.jpg"
+     "modern/m2-lamps.jpg"
     ]
    },
    {
     "from": 199,
     "images": [
-     "s2p-prime.jpg"
+     "modern/m2-prime.jpg"
     ]
    },
    {
     "from": 200,
     "images": [
-     "s2p-together.jpg"
+     "modern/m2-together.jpg"
     ]
    },
    {
     "from": 204,
     "images": [
-     "s2p-idol.jpg"
+     "modern/m2-idol.jpg"
     ]
    },
    {
     "from": 222,
     "images": [
-     "s2p-release.jpg"
+     "modern/m2-release.jpg"
     ]
    },
    {
     "from": 237,
     "images": [
-     "s2p-parted.jpg"
+     "modern/m2-parted.jpg"
     ]
    },
    {
     "from": 246,
     "images": [
-     "s2p-pinioned.jpg"
+     "modern/m2-pinioned.jpg"
     ]
    },
    {
     "from": 247,
     "images": [
-     "s2p-home.jpg"
+     "modern/m2-home.jpg"
     ]
    },
    {
     "from": 247,
     "images": [
-     "s2p-children.jpg"
+     "modern/m2-children.jpg"
     ],
     "at": "young brigands"
    },
    {
     "from": 248,
     "images": [
-     "s2p-father.jpg"
+     "modern/m2-father.jpg"
     ]
    },
    {
     "from": 248,
     "images": [
-     "s2p-parcels.jpg"
+     "modern/m2-parcels.jpg"
     ],
     "at": "brown-paper"
    },
    {
     "from": 249,
     "images": [
-     "s2p-fireside.jpg"
+     "modern/m2-fireside.jpg"
     ]
    },
    {
     "from": 260,
     "images": [
-     "s2p-anguish.jpg"
+     "modern/m2-anguish.jpg"
     ]
    },
    {
     "from": 270,
     "images": [
-     "s2-struggle.jpg"
+     "modern/m2-struggle.jpg"
     ]
    },
    {
     "from": 271,
     "images": [
-     "s2-flood.jpg"
+     "modern/m2-flood.jpg"
     ]
    },
    {
     "from": 272,
     "images": [
-     "s2-sleep.jpg"
+     "modern/m2-sleep.jpg"
     ]
    }
   ]

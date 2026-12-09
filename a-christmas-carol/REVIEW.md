@@ -328,6 +328,7 @@ NOTE: the library file carries a stray heading — “STAVE FIVE. / The Last of 
 ## Stave Three · The Second Of The Three Spirits
 
 (9 Dec 2026, Ian: Tiny Tim cast as Mozart, Scrooge's niece as Ada Lovelace; Martha, the two young Cratchits and the plump sister stay with Dickens.)
+(9 Dec 2026, QA of the recording: cue 16, the plate caption "Scrooge's Third Visitor", made a breath (the voice invented a sentence for it); cue 71's tail "hall." invented a sentence, so the cue is baked from its first piece and a retake of the whole last sentence; retakes baked for 32 "submissively", 98 and 138 "said Bob", 167 "nephew", 87 "Martha" (was heard as "mother") and 111 Tiny Tim's "God bless us every one!".)
 
 - ¶337 · **The Ghost of Christmas Present** · “Come in!”
 - ¶337 · **The Ghost of Christmas Present** · “Come in! and know me better, man!”

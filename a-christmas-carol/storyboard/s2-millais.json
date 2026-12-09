@@ -1,0 +1,154 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave Two, millais",
+ "note": "8 Dec 2026: Stave Two pictures, one hand per scene (Ian).",
+ "style": "An oil painting in the hand of John Everett Millais, for Dickens's A Christmas Carol, Stave Two, around 1805 and later: tender, close and real, rich jewel-like colour, faces painted with feeling. Exact dress of the period; no modern objects. Light from one side, figures off-centre, real art direction; shots medium-far or wider; only what is literally there, nothing symbolic. Old Scrooge is a thin bent CLEAN-SHAVEN old man with NO beard, white hair, in a dressing-gown, slippers and nightcap. The Ghost of Christmas Past is painted soberly as a real presence, with its pale jet of light rising from its crown. Not an illustration, not digital art, not a centred tableau. One single continuous painting filling the 16:9 frame edge to edge; no text, lettering, signature, border, black bars or picture within the picture.",
+ "people": {
+  "scrooge": "old Scrooge, clean-shaven, white hair, in dressing-gown and nightcap",
+  "spirit": "the Ghost of Christmas Past as in its reference: child-like, long white hair, white tunic trimmed with summer flowers, a holly branch, a clear jet of light from its crown",
+  "boy": "the boy Scrooge, about twelve, as in his reference",
+  "fan": "little Fan, about seven, as in her reference",
+  "apprentice": "young Scrooge the apprentice, about nineteen, clean-shaven, as in his reference",
+  "fezziwig": "old Fezziwig in his Welsh wig, as in his reference",
+  "mrs-fezziwig": "Mrs Fezziwig, as in her reference",
+  "prime": "Scrooge in the prime of life, about thirty-five, clean-shaven, as in his reference",
+  "belle": "Belle, as in her reference"
+ },
+ "refs": {
+  "scrooge": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/scrooge.jpg",
+  "spirit": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/spirit.jpg",
+  "boy": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/boy.jpg",
+  "fan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fan.jpg",
+  "apprentice": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/apprentice.jpg",
+  "fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fezziwig.jpg",
+  "mrs-fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/mrs-fezziwig.jpg",
+  "prime": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/prime.jpg",
+  "belle": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/belle.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s2-prime",
+   "chapter": 2,
+   "cue": 199,
+   "who": [
+    "prime"
+   ],
+   "text": "Shot: medium-far. Scrooge in the prime of life, about thirty-five, seated: his face not yet harsh and rigid but beginning to wear the signs of care and avarice, an eager, greedy, restless motion in his eye.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-together",
+   "chapter": 2,
+   "cue": 200,
+   "who": [
+    "prime",
+    "belle"
+   ],
+   "text": "Shot: medium-far. Scrooge in his prime sitting beside a fair young girl in a black mourning-dress, tears sparkling in her eyes in a soft pale light.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-idol",
+   "chapter": 2,
+   "cue": 204,
+   "who": [
+    "belle",
+    "prime"
+   ],
+   "text": "Shot: medium-far. Belle speaking softly to him, her hands in her lap, tears in her eyes; he turns away with impatience.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-release",
+   "chapter": 2,
+   "cue": 222,
+   "who": [
+    "belle",
+    "prime"
+   ],
+   "text": "Shot: medium-far. Belle, gentle and steady, releasing him; Scrooge in his prime, frowning, silent.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-parted",
+   "chapter": 2,
+   "cue": 237,
+   "who": [
+    "belle",
+    "prime"
+   ],
+   "text": "Shot: wide. Belle in her mourning-dress walking away through a doorway; Scrooge in his prime left sitting alone.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-pinioned",
+   "chapter": 2,
+   "cue": 246,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide. Old Scrooge in his dressing-gown struggling, the Spirit holding him firmly in both its arms and making him look.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-home",
+   "chapter": 2,
+   "cue": 247,
+   "who": [
+    "belle"
+   ],
+   "text": "Shot: wide. A room not very large or handsome but full of comfort, a winter fire; near it a beautiful young girl, so like Belle, and opposite her daughter her mother, the same woman as the reference now a comely matron of forty; the room full of romping children.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-children",
+   "chapter": 2,
+   "cue": 247,
+   "who": [],
+   "text": "Shot: wide. A tumultuous family parlour: more children than could be counted, romping and laughing, rifling the young girl's pockets and pulling at her dress, she laughing heartily.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg",
+   "at": "young brigands"
+  },
+  {
+   "tag": "cc-s2-father",
+   "chapter": 2,
+   "cue": 248,
+   "who": [
+    "belle"
+   ],
+   "text": "Shot: wide. The door open: the father coming home attended by a porter laden with Christmas toys and presents in brown paper, the children rushing upon them, scaling the porter with chairs for ladders, shouting with delight; the mother laughing.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-parcels",
+   "chapter": 2,
+   "cue": 248,
+   "who": [],
+   "text": "Shot: medium-far. Children in transports of joy tearing open brown-paper parcels: a toy, a doll, a pretended frying-pan; a baby holding a fictitious turkey.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg",
+   "at": "brown-paper"
+  },
+  {
+   "tag": "cc-s2-fireside",
+   "chapter": 2,
+   "cue": 249,
+   "who": [
+    "belle"
+   ],
+   "text": "Shot: medium-far. The master of the house sitting down at his own fireside with his daughter leaning fondly on him and her mother beside them, warm firelight.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  },
+  {
+   "tag": "cc-s2-anguish",
+   "chapter": 2,
+   "cue": 260,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide. Old Scrooge in his dressing-gown turning away in anguish from the happy fireside, crying out to the Spirit, which stands calm in its light.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/millais-peace-concluded.jpg"
+  }
+ ]
+}

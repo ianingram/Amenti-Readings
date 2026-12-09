@@ -1,0 +1,168 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave Two, pether",
+ "note": "8 Dec 2026: Stave Two pictures, one hand per scene (Ian).",
+ "style": "An oil painting in the hand of Henry Pether, for Dickens's A Christmas Carol, Stave Two, Scrooge's chambers by night, 1843: cold silver moonlight and deep shadow, the Spirit's pale clear light the only warmth that is not a small candle. Exact dress of the period; no modern objects. Light from one side, figures off-centre, real art direction; shots medium-far or wider; only what is literally there, nothing symbolic. Old Scrooge is a thin bent CLEAN-SHAVEN old man with NO beard, white hair, in a dressing-gown, slippers and nightcap. The Ghost of Christmas Past is painted soberly as a real presence, with its pale jet of light rising from its crown. Not an illustration, not digital art, not a centred tableau. One single continuous painting filling the 16:9 frame edge to edge; no text, lettering, signature, border, black bars or picture within the picture.",
+ "people": {
+  "scrooge": "old Scrooge, clean-shaven, white hair, in dressing-gown and nightcap",
+  "spirit": "the Ghost of Christmas Past as in its reference: child-like, long white hair, white tunic trimmed with summer flowers, a holly branch, a clear jet of light from its crown",
+  "boy": "the boy Scrooge, about twelve, as in his reference",
+  "fan": "little Fan, about seven, as in her reference",
+  "apprentice": "young Scrooge the apprentice, about nineteen, clean-shaven, as in his reference",
+  "fezziwig": "old Fezziwig in his Welsh wig, as in his reference",
+  "mrs-fezziwig": "Mrs Fezziwig, as in her reference",
+  "prime": "Scrooge in the prime of life, about thirty-five, clean-shaven, as in his reference",
+  "belle": "Belle, as in her reference"
+ },
+ "refs": {
+  "scrooge": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/scrooge.jpg",
+  "spirit": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/spirit.jpg",
+  "boy": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/boy.jpg",
+  "fan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fan.jpg",
+  "apprentice": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/apprentice.jpg",
+  "fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fezziwig.jpg",
+  "mrs-fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/mrs-fezziwig.jpg",
+  "prime": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/prime.jpg",
+  "belle": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/belle.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s2-house",
+   "chapter": 2,
+   "cue": 1,
+   "who": [],
+   "text": "Shot: establishing, far. Scrooge's gloomy old house up its dark yard at midnight under a haloed moon, frost on the roofs, one upper window black; the City silent.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-dark",
+   "chapter": 2,
+   "cue": 3,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide, inside, very dark. Scrooge in his nightcap peering out between his bed-curtains into a room so dark he can scarcely tell the window from the walls; a faint grey of moonlight.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-repeater",
+   "chapter": 2,
+   "cue": 5,
+   "who": [],
+   "text": "Shot: detail, close. An old thin hand by the bedside pressing the spring of a gold repeater watch in the dark; a glint of moonlight on the case.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-window",
+   "chapter": 2,
+   "cue": 9,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far, from inside the room. Scrooge in dressing-gown and nightcap at the window, rubbing the frost off the glass with his sleeve; beyond it only thick fog and darkness, no people in the street.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-thinking",
+   "chapter": 2,
+   "cue": 11,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge sitting up in his old curtained bed, thinking it over, his hands on the coverlet; moonlight across the floorboards.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-listening",
+   "chapter": 2,
+   "cue": 12,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge lying awake in bed with his eyes open, listening; the dark room, the window grey with fog.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-curtains",
+   "chapter": 2,
+   "cue": 28,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide. The curtains of the bed drawn aside by a hand; the Spirit stands close beside the bed, a clear pale light springing from its crown and filling the room; Scrooge starting up into a half-recumbent attitude.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-spirit",
+   "chapter": 2,
+   "cue": 29,
+   "who": [
+    "spirit"
+   ],
+   "text": "Shot: medium-far, full figure. The Ghost of Christmas Past standing in the dark bedroom: child-like yet old, long white hair down its back, an unwrinkled face, a white tunic with a lustrous belt and a trim of summer flowers, a branch of fresh green holly in its hand, bare feet, and a bright clear jet of light springing from its crown; a great extinguisher cap held under its arm.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-talk",
+   "chapter": 2,
+   "cue": 34,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide. Scrooge in nightcap and dressing-gown standing by his bed, asking his questions of the Spirit, which answers gently; its light on both their faces; moonlight beyond.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-clasp",
+   "chapter": 2,
+   "cue": 50,
+   "who": [
+    "spirit"
+   ],
+   "text": "Shot: detail, close. The Spirit's strong pale hand clasping the sleeve of an old man's dressing-gown gently by the arm; its light from above.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-casement",
+   "chapter": 2,
+   "cue": 52,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide. The Spirit leading Scrooge to the open window, the cold night beyond; Scrooge in slippers, dressing-gown and nightcap clasping its robe, frightened.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-struggle",
+   "chapter": 2,
+   "cue": 270,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide. Back in Scrooge's dim bedroom: Scrooge seizing the great extinguisher cap and pressing it down with all his force upon the Spirit's head, light streaming out from under its rim in an unbroken flood upon the floor.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-flood",
+   "chapter": 2,
+   "cue": 271,
+   "who": [],
+   "text": "Shot: medium-far, low. The great extinguisher cap pressed down to the floorboards, the Spirit gone beneath it, and the light still streaming out from under its rim in a flood across the floor.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  },
+  {
+   "tag": "cc-s2-sleep",
+   "chapter": 2,
+   "cue": 272,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide. Scrooge sinking back on his bed in his own bedroom, overcome with drowsiness, falling into a heavy sleep; the room dim, a last glow on the floor.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/style/pether-lambeth-palace.jpg"
+  }
+ ]
+}

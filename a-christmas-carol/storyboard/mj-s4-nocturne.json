@@ -1,0 +1,309 @@
+{
+ "note": "Stave Four (9 Dec 2026): moonlit nocturne in the manner of Grimshaw; the dress drifts back from present-day London to the Victorian city (STYLE: the pictures travel back in time).",
+ "slots": [
+  {
+   "slot": "approach",
+   "cue": 3,
+   "at": null,
+   "batch": 1,
+   "head": "inanemptysquareatmidnightatallsolemnphantomshroude",
+   "prompt": "In an empty square at midnight a tall solemn phantom shrouded from head to foot in a deep black hooded garment that hides its face, only one pale outstretched hand showing gliding slowly towards a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown, a low mist along the ground, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "shroud",
+   "cue": 4,
+   "at": null,
+   "batch": 1,
+   "head": "fullfigureofatallsolemnphantomshroudedfromheadtofo",
+   "prompt": "Full figure of a tall solemn phantom shrouded from head to foot in a deep black hooded garment that hides its face, only one pale outstretched hand showing, standing in darkness, faint mist about its hem, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "kneel",
+   "cue": 15,
+   "at": null,
+   "batch": 1,
+   "head": "kneelinginthefogathinbentcleanshavenoldmanofsevent",
+   "prompt": "Kneeling in the fog: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown sinking to his knees before the tall black-shrouded hooded phantom in the fog, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "follow",
+   "cue": 22,
+   "at": null,
+   "batch": 1,
+   "head": "athinwhitehairedoldmaninadarkdressinggownfollowing",
+   "prompt": "a thin white-haired old man in a dark dressing gown following in the shadow of the robe of the tall black-shrouded hooded phantom through a dark street, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "exchange",
+   "cue": 23,
+   "at": null,
+   "batch": 1,
+   "head": "agreatbusycitytradinghallbrokershurryingupanddownc",
+   "prompt": "A great busy City trading hall: brokers hurrying up and down, checking their phones, chinking coins, conferring in groups; a thin white-haired old man in a dark dressing gown and the tall black-shrouded hooded phantom unseen among them, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "chin",
+   "cue": 25,
+   "at": "said a great fat man with a monstrous chin",
+   "batch": 1,
+   "head": "aknotofwealthycitybusinessmenindarkcoatschattingid",
+   "prompt": "A knot of wealthy City businessmen in dark coats chatting idly, a great fat man with a monstrous chin yawning, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "snuff",
+   "cue": 28,
+   "at": "taking a vast quantity of snuff",
+   "batch": 1,
+   "head": "aredfacedbusinessmantakingsnufffromalargesnuffboxa",
+   "prompt": "A red-faced businessman taking snuff from a large snuff-box among bored colleagues in a stone hall, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "lunch",
+   "cue": 34,
+   "at": "if a lunch is provided",
+   "batch": 2,
+   "head": "wealthybusinessmenlaughingtogetherinagrandtradingh",
+   "prompt": "Wealthy businessmen laughing together in a grand trading hall, one with a large red nose, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "meet",
+   "cue": 40,
+   "at": "“How are you?”",
+   "batch": 2,
+   "head": "twoverywealthymenmeetingonacoldcitystreetatnightan",
+   "prompt": "Two very wealthy men meeting on a cold City street at night and greeting each other coolly, breath steaming, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "corner",
+   "cue": 48,
+   "at": null,
+   "batch": 2,
+   "head": "athinwhitehairedoldmaninadarkdressinggownsearching",
+   "prompt": "a thin white-haired old man in a dark dressing gown searching a busy City hall for his own likeness; another man stands in his usual corner by the clock, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "hand",
+   "cue": 49,
+   "at": null,
+   "batch": 2,
+   "head": "thetallblackshroudedhoodedphantomstandingquietandd",
+   "prompt": "the tall black-shrouded hooded phantom standing quiet and dark beside a thin white-haired old man in a dark dressing gown, its pale hand outstretched, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, present-day London"
+  },
+  {
+   "slot": "alleys",
+   "cue": 50,
+   "at": null,
+   "batch": 2,
+   "head": "afoulnarrowbackstreetofcrookedoldhousesdirtyandwre",
+   "prompt": "A foul narrow back street of crooked old houses, dirty and wretched, a few half-drunk figures, gas lamps and the faint shapes of glass towers beyond, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "den",
+   "cue": 51,
+   "at": null,
+   "batch": 2,
+   "head": "alowbeetlingragandboneshoppilesofrustykeysnailscha",
+   "prompt": "A low beetling rag-and-bone shop: piles of rusty keys, nails, chains, hinges, files, scales and old iron, a screen of hanging rags, a grey-haired old rascal of nearly seventy smoking a pipe by a charcoal stove, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "bundles",
+   "cue": 52,
+   "at": null,
+   "batch": 2,
+   "head": "intoalowragandboneshopslinkawomanwithaheavybundlea",
+   "prompt": "Into a low rag-and-bone shop slink a woman with a heavy bundle, a laundress with another, and a man in faded black, all stopping short as they recognise each other; the old dealer with his pipe, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "parlour",
+   "cue": 59,
+   "at": null,
+   "batch": 3,
+   "head": "behindascreenofragsanolddealerrakinghissmokyfireto",
+   "prompt": "Behind a screen of rags an old dealer raking his smoky fire together with an old stair-rod and trimming a smoky lamp, the three visitors waiting, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "bold",
+   "cue": 60,
+   "at": "threw her bundle on the floor",
+   "batch": 3,
+   "head": "aboldcoarsewomanthrowingherbundleonthefloorandsitt",
+   "prompt": "A bold coarse woman throwing her bundle on the floor and sitting on a stool with her elbows crossed on her knees, looking defiant, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "seals",
+   "cue": 85,
+   "at": "the man in faded black",
+   "batch": 3,
+   "head": "amaninfadedblackproducinghissmallplundersealsapenc",
+   "prompt": "A man in faded black producing his small plunder, seals, a pencil case, sleeve buttons, a cheap brooch, while the old dealer chalks sums on the wall, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "dilber",
+   "cue": 89,
+   "at": null,
+   "batch": 3,
+   "head": "alaundressshowingsheetsandtowelsoldsilverteaspoons",
+   "prompt": "A laundress showing sheets and towels, old silver teaspoons, sugar tongs and boots to an old dealer in a rag shop, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "curtains",
+   "cue": 95,
+   "at": null,
+   "batch": 3,
+   "head": "anolddealeronhiskneesonthefloorofaragshopdraggingo",
+   "prompt": "An old dealer on his knees on the floor of a rag shop dragging out a large heavy roll of dark bed-curtains, the bold woman laughing and leaning on her crossed arms, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "money",
+   "cue": 130,
+   "at": "producing a flannel bag",
+   "batch": 3,
+   "head": "anolddealercountingoutcoinsfromaflannelbagontheflo",
+   "prompt": "An old dealer counting out coins from a flannel bag on the floor of a rag shop by lamplight, the bold woman laughing, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "bed",
+   "cue": 135,
+   "at": null,
+   "batch": 3,
+   "head": "terrorinabareroomathinbentcleanshavenoldmanofseven",
+   "prompt": "Terror in a bare room: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown recoiling in terror in a dark bare room: a bare uncurtained bed with a still shape beneath a ragged sheet, one pale ray of light falling on it, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "dark",
+   "cue": 136,
+   "at": null,
+   "batch": 4,
+   "head": "thetallblackshroudedhoodedphantompointingasteadyha",
+   "prompt": "the tall black-shrouded hooded phantom pointing a steady hand towards the head of a sheeted bed in a very dark room; a thin white-haired old man in a dark dressing gown unable to look, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "cat",
+   "cue": 140,
+   "at": null,
+   "batch": 4,
+   "head": "adarkemptyhouseatnightacatscratchingatacloseddoorr",
+   "prompt": "A dark empty house at night, a cat scratching at a closed door, rats gnawing beneath the hearth stone, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, a London where old and new overlap, gas lamps beside glass towers"
+  },
+  {
+   "slot": "waiting",
+   "cue": 153,
+   "at": null,
+   "batch": 4,
+   "head": "ayoungmotherwithmildpatienteyeswalkinganxiouslyupa",
+   "prompt": "A young mother with mild patient eyes walking anxiously up and down a small room, starting at every sound, looking out of the window, glancing at the clock, her children playing, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "husband",
+   "cue": 154,
+   "at": null,
+   "batch": 4,
+   "head": "acarewornyounghusbandcominghomeandsittingdowntohis",
+   "prompt": "A careworn young husband coming home and sitting down to his dinner by the fire, his face troubled yet strangely glad, his young wife looking at him, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "cratchit-street",
+   "cue": 178,
+   "at": null,
+   "batch": 4,
+   "head": "athinwhitehairedoldmaninadarkdressinggownandthetal",
+   "prompt": "a thin white-haired old man in a dark dressing gown and the tall black-shrouded hooded phantom passing through familiar narrow London streets at night towards a poor little house, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "quiet",
+   "cue": 179,
+   "at": null,
+   "batch": 4,
+   "head": "apoorsmallroomveryquietlittlechildrenasstillasstat",
+   "prompt": "A poor small room, very quiet: little children as still as statues in a corner, a boy of twelve reading from a book, a mother and her daughters sewing by the lamp, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "eyes",
+   "cue": 182,
+   "at": null,
+   "batch": 4,
+   "head": "atiredmotherlayingdownhersewingandputtingherhandup",
+   "prompt": "A tired mother laying down her sewing and putting her hand up to her face, her daughters watching her, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "bob",
+   "cue": 201,
+   "at": null,
+   "batch": 5,
+   "head": "athingentleclerkofthirtyfivewithtiredeyesandshortb",
+   "prompt": "A thin gentle clerk of thirty-five with tired eyes and short brown hair in a long white knitted comforter coming home; two small children climbing on his knees and laying their cheeks against his face, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "upstairs",
+   "cue": 211,
+   "at": null,
+   "batch": 5,
+   "head": "afathersittingaloneinasmallupperroomhungwithchrist",
+   "prompt": "A father sitting alone in a small upper room hung with Christmas greenery, beside a chair placed close to a small bed, his head bowed, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "promise",
+   "cue": 245,
+   "at": null,
+   "batch": 5,
+   "head": "apoorfamilygatheredroundtheirfatherbythefireallhol",
+   "prompt": "A poor family gathered round their father by the fire, all holding his hands, tearful but loving, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "office",
+   "cue": 262,
+   "at": null,
+   "batch": 5,
+   "head": "athinwhitehairedoldmaninadarkdressinggownpeeringin",
+   "prompt": "a thin white-haired old man in a dark dressing gown peering in at the window of an old office on a dark street; the furniture is not the same and the figure in the chair is not himself, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "gate",
+   "cue": 263,
+   "at": null,
+   "batch": 5,
+   "head": "thetallblackshroudedhoodedphantomstandingatanirong",
+   "prompt": "the tall black-shrouded hooded phantom standing at an iron gate in the fog, a thin white-haired old man in a dark dressing gown hurrying to join it, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "churchyard",
+   "cue": 264,
+   "at": null,
+   "batch": 5,
+   "head": "aneglectedchurchyardwalledinbyhousesoverrunwithgra",
+   "prompt": "A neglected churchyard walled in by houses, overrun with grass and weeds, old headstones leaning, fog and a low moon, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "graves",
+   "cue": 265,
+   "at": null,
+   "batch": 5,
+   "head": "thetallblackshroudedhoodedphantomstandingamongtheo",
+   "prompt": "the tall black-shrouded hooded phantom standing among the old graves pointing down at one neglected stone; a thin white-haired old man in a dark dressing gown trembling, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "stone",
+   "cue": 274,
+   "at": null,
+   "batch": 6,
+   "head": "atthewornheadstoneathinbentcleanshavenoldmanofseve",
+   "prompt": "At the worn headstone: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown creeping on his knees towards a neglected old headstone, its lettering worn and indistinct, the phantom's finger pointing at it, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "plea",
+   "cue": 289,
+   "at": null,
+   "batch": 6,
+   "head": "thelastpleaathinbentcleanshavenoldmanofseventywith",
+   "prompt": "The last plea: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown on his knees clutching the pale hand of the tall black-shrouded hooded phantom in agony, pleading, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  },
+  {
+   "slot": "bedpost",
+   "cue": 290,
+   "at": null,
+   "batch": 6,
+   "head": "thetallblackshroudedhoodedphantomshrinkingcollapsi",
+   "prompt": "the tall black-shrouded hooded phantom shrinking, collapsing and dwindling down into the carved post of an old four-poster bed, a thin white-haired old man in a dark dressing gown holding up his hands in prayer, moonlit nocturne painting in the manner of John Atkinson Grimshaw, fog and lamplight, wet stones reflecting light, deep blue-green and amber, Victorian London, period dress"
+  }
+ ]
+}

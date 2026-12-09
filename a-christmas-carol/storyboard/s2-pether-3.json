@@ -1,0 +1,59 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave Two, pether, third takes, no style image",
+ "note": "8 Dec 2026: Stave Two pictures, one hand per scene (Ian).",
+ "style": "An oil painting in the hand of Henry Pether, for Dickens's A Christmas Carol, Stave Two, Scrooge's bedroom by night, 1843: cold silver moonlight and deep shadow. Exact dress of the period; no modern objects, no Christmas tree. Light from one side, figures off-centre, real art direction; shots medium-far or wider; only what is literally there. Any old Scrooge shown is a thin bent CLEAN-SHAVEN old man with NO beard, white hair, in a dressing-gown, slippers and nightcap. Only the people named in the shot appear. Not an illustration, not digital art, not a copy of any existing painting. One single continuous painting filling the 16:9 frame edge to edge; no text, signature, border, black bars or picture within the picture.",
+ "people": {
+  "scrooge": "old Scrooge, clean-shaven, white hair, in dressing-gown and nightcap",
+  "spirit": "the Ghost of Christmas Past as in its reference: child-like, long white hair, white tunic trimmed with summer flowers, a holly branch, a clear jet of light from its crown; it wears NO hat or cap",
+  "boy": "the boy Scrooge, about twelve, as in his reference",
+  "fan": "little Fan, about seven, as in her reference",
+  "apprentice": "young Scrooge the apprentice, about nineteen, clean-shaven, as in his reference",
+  "fezziwig": "old Fezziwig in his Welsh wig, as in his reference",
+  "mrs-fezziwig": "Mrs Fezziwig, as in her reference",
+  "prime": "Scrooge in the prime of life, about thirty-five, clean-shaven, as in his reference",
+  "belle": "Belle, as in her reference"
+ },
+ "refs": {
+  "scrooge": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/scrooge.jpg",
+  "spirit": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/spirit.jpg",
+  "boy": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/boy.jpg",
+  "fan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fan.jpg",
+  "apprentice": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/apprentice.jpg",
+  "fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fezziwig.jpg",
+  "mrs-fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/mrs-fezziwig.jpg",
+  "prime": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/prime.jpg",
+  "belle": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/belle.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s2-spirit-3",
+   "chapter": 2,
+   "cue": 29,
+   "who": [
+    "spirit",
+    "scrooge"
+   ],
+   "text": "Shot: medium-far, seen from the foot of the bed. One old man only: Scrooge, clean-shaven, in nightcap and dressing-gown, sitting up in his four-post bed and staring; standing beside the bed, the Ghost of Christmas Past, full figure, its jet of light springing from its crown and lighting the dark room, a great extinguisher cap under its arm."
+  },
+  {
+   "tag": "cc-s2-casement-3",
+   "chapter": 2,
+   "cue": 52,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide, from inside the bedroom looking towards a tall open window with the moonlit night beyond. One old man only: Scrooge, clean-shaven, in slippers, dressing-gown and nightcap, being led to the window by the Spirit, clasping its robe in fear."
+  },
+  {
+   "tag": "cc-s2-sleep-3",
+   "chapter": 2,
+   "cue": 272,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: wide, from the doorway of a dark bedroom. One old man only: Scrooge, clean-shaven, lying asleep on top of his four-post bed in dressing-gown and slippers, one arm hanging down; moonlight across the floor. No other figure."
+  }
+ ]
+}

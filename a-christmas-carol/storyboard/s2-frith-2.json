@@ -1,0 +1,113 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave Two, frith, retakes",
+ "note": "8 Dec 2026: Stave Two pictures, one hand per scene (Ian).",
+ "style": "An oil painting in the hand of William Powell Frith, for Dickens's A Christmas Carol, Stave Two, a London merchant's warehouse around 1790: warm lamplight and firelight, lively characterful faces, rich colour; indoors unless the shot says otherwise. Exact dress of the period; no modern objects, no Christmas tree. Light from one side, figures off-centre, real art direction; shots medium-far or wider; only what is literally there. Any old Scrooge shown is a thin bent CLEAN-SHAVEN old man with NO beard, white hair, in a dressing-gown, slippers and nightcap. Only the people named in the shot appear. Not an illustration, not digital art, not a copy of any existing painting. One single continuous painting filling the 16:9 frame edge to edge; no text, signature, border, black bars or picture within the picture.",
+ "people": {
+  "scrooge": "old Scrooge, clean-shaven, white hair, in dressing-gown and nightcap",
+  "spirit": "the Ghost of Christmas Past as in its reference: child-like, long white hair, white tunic trimmed with summer flowers, a holly branch, a clear jet of light from its crown; it wears NO hat or cap",
+  "boy": "the boy Scrooge, about twelve, as in his reference",
+  "fan": "little Fan, about seven, as in her reference",
+  "apprentice": "young Scrooge the apprentice, about nineteen, clean-shaven, as in his reference",
+  "fezziwig": "old Fezziwig in his Welsh wig, as in his reference",
+  "mrs-fezziwig": "Mrs Fezziwig, as in her reference",
+  "prime": "Scrooge in the prime of life, about thirty-five, clean-shaven, as in his reference",
+  "belle": "Belle, as in her reference"
+ },
+ "refs": {
+  "scrooge": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/scrooge.jpg",
+  "spirit": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/spirit.jpg",
+  "boy": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/boy.jpg",
+  "fan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fan.jpg",
+  "apprentice": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/apprentice.jpg",
+  "fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fezziwig.jpg",
+  "mrs-fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/mrs-fezziwig.jpg",
+  "prime": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/prime.jpg",
+  "belle": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/belle.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s2-city-2",
+   "chapter": 2,
+   "cue": 144,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide, outdoors, a London street at evening around 1790 in winter: shop windows lit for Christmas, shadowy passengers and carts and coaches battling for the way on the cobbles, lamps lit; old Scrooge and the white Spirit small among them. A city street, not the countryside.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg"
+  },
+  {
+   "tag": "cc-s2-desk-2",
+   "chapter": 2,
+   "cue": 149,
+   "who": [
+    "fezziwig"
+   ],
+   "text": "Shot: wide. The quiet warehouse before the ball: old Fezziwig alone in his Welsh wig, sitting at a desk so high his head nearly touches the ceiling, writing in a ledger by lamplight; bales and casks; the room empty.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg"
+  },
+  {
+   "tag": "cc-s2-seven-2",
+   "chapter": 2,
+   "cue": 151,
+   "who": [
+    "fezziwig"
+   ],
+   "text": "Shot: medium-far. Old Fezziwig alone at his high desk, laying down his pen and looking up at the clock on the wall, which points to seven, rubbing his hands and laughing all over himself.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg"
+  },
+  {
+   "tag": "cc-s2-prentices-2",
+   "chapter": 2,
+   "cue": 153,
+   "who": [
+    "apprentice"
+   ],
+   "text": "Shot: medium-far, inside the warehouse. Two young apprentices, young Scrooge and Dick Wilkins, coming briskly in at the door, cheerful and red-cheeked, ready for orders.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg"
+  },
+  {
+   "tag": "cc-s2-porter-2",
+   "chapter": 2,
+   "cue": 169,
+   "who": [],
+   "text": "Shot: medium-far. The fiddler at the lofty desk of the warehouse plunging his hot face into a pewter pot of porter, dancers laughing round him; firelight, lamps.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg"
+  },
+  {
+   "tag": "cc-s2-roger-2",
+   "chapter": 2,
+   "cue": 170,
+   "who": [
+    "fezziwig",
+    "mrs-fezziwig"
+   ],
+   "text": "Shot: wide, inside the lamplit warehouse ballroom. Old Fezziwig and Mrs Fezziwig standing out at the top of the room to dance Sir Roger de Coverley, a long line of partners behind them, the fiddler striking up at the desk.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg",
+   "at": "Sir Roger de Coverley"
+  },
+  {
+   "tag": "cc-s2-cut-2",
+   "chapter": 2,
+   "cue": 172,
+   "who": [
+    "fezziwig",
+    "mrs-fezziwig"
+   ],
+   "text": "Shot: medium-far, inside the warehouse ballroom. Old Fezziwig leaping high in the dance and landing neatly on his feet, the dancers cheering, Mrs Fezziwig laughing beside him.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg"
+  },
+  {
+   "tag": "cc-s2-farewell-2",
+   "chapter": 2,
+   "cue": 173,
+   "who": [
+    "fezziwig",
+    "mrs-fezziwig"
+   ],
+   "text": "Shot: wide. Eleven o'clock at the warehouse door, frosty night outside: Mr and Mrs Fezziwig standing one on either side of the doorway, shaking hands with each guest going out and wishing them a Merry Christmas.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-dance.jpg"
+  }
+ ]
+}

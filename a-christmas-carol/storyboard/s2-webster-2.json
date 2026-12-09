@@ -1,0 +1,127 @@
+{
+ "book": "a-christmas-carol",
+ "part": "Stave Two, webster, retakes",
+ "note": "8 Dec 2026: Stave Two pictures, one hand per scene (Ian).",
+ "style": "An oil painting in the hand of Thomas Webster, for Dickens's A Christmas Carol, Stave Two, Scrooge's boyhood around 1780: soft, remembered, luminous light, warm earth colours, honest English faces; winter. Exact dress of the period; no modern objects, no Christmas tree. Light from one side, figures off-centre, real art direction; shots medium-far or wider; only what is literally there. Any old Scrooge shown is a thin bent CLEAN-SHAVEN old man with NO beard, white hair, in a dressing-gown, slippers and nightcap. Only the people named in the shot appear. Not an illustration, not digital art, not a copy of any existing painting. One single continuous painting filling the 16:9 frame edge to edge; no text, signature, border, black bars or picture within the picture.",
+ "people": {
+  "scrooge": "old Scrooge, clean-shaven, white hair, in dressing-gown and nightcap",
+  "spirit": "the Ghost of Christmas Past as in its reference: child-like, long white hair, white tunic trimmed with summer flowers, a holly branch, a clear jet of light from its crown; it wears NO hat or cap",
+  "boy": "the boy Scrooge, about twelve, as in his reference",
+  "fan": "little Fan, about seven, as in her reference",
+  "apprentice": "young Scrooge the apprentice, about nineteen, clean-shaven, as in his reference",
+  "fezziwig": "old Fezziwig in his Welsh wig, as in his reference",
+  "mrs-fezziwig": "Mrs Fezziwig, as in her reference",
+  "prime": "Scrooge in the prime of life, about thirty-five, clean-shaven, as in his reference",
+  "belle": "Belle, as in her reference"
+ },
+ "refs": {
+  "scrooge": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/scrooge.jpg",
+  "spirit": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/spirit.jpg",
+  "boy": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/boy.jpg",
+  "fan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fan.jpg",
+  "apprentice": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/apprentice.jpg",
+  "fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/fezziwig.jpg",
+  "mrs-fezziwig": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/mrs-fezziwig.jpg",
+  "prime": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/prime.jpg",
+  "belle": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/ref/belle.jpg"
+ },
+ "beats": [
+  {
+   "tag": "cc-s2-ponies-2",
+   "chapter": 2,
+   "cue": 76,
+   "who": [],
+   "text": "Shot: wide, outdoors on a snowy country road on a bright winter day. Boys on shaggy ponies trotting towards us, calling to other boys in country gigs and carts driven by farmers, breath steaming, bells on the harness. Only boys, ponies and farmers.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg",
+   "at": "Some shaggy ponies"
+  },
+  {
+   "tag": "cc-s2-ali-baba-2",
+   "chapter": 2,
+   "cue": 88,
+   "who": [
+    "boy",
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: wide. The long bare schoolroom, empty but for the lonely boy at one desk looking up from his book; outside the window, wonderfully real and distinct in the snow, a man in Eastern garments with an axe stuck in his belt, leading an ass laden with wood; old Scrooge and the Spirit stand at one side.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg"
+  },
+  {
+   "tag": "cc-s2-laughing-2",
+   "chapter": 2,
+   "cue": 94,
+   "who": [
+    "scrooge",
+    "spirit"
+   ],
+   "text": "Shot: medium-far. In the empty bare schoolroom, old Scrooge laughing and crying at once, his face transfigured; the Spirit beside him watching gently. No children.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg"
+  },
+  {
+   "tag": "cc-s2-cuff-2",
+   "chapter": 2,
+   "cue": 102,
+   "who": [
+    "scrooge"
+   ],
+   "text": "Shot: medium-far. In the empty bare schoolroom, old Scrooge drying his eyes with his cuff, one hand in his pocket, looking about him. No one else.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg"
+  },
+  {
+   "tag": "cc-s2-older-2",
+   "chapter": 2,
+   "cue": 111,
+   "who": [
+    "boy"
+   ],
+   "text": "Shot: wide. The same schoolroom darker and dirtier: panels shrunk, windows cracked, plaster fallen and the naked laths showing; the boy, a little older, alone at a desk. No other children.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg"
+  },
+  {
+   "tag": "cc-s2-pacing-2",
+   "chapter": 2,
+   "cue": 112,
+   "who": [
+    "boy",
+    "scrooge"
+   ],
+   "text": "Shot: wide. The empty bare schoolroom: the boy walking up and down despairingly; old Scrooge at one side, shaking his head, glancing towards the door. No other children.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg"
+  },
+  {
+   "tag": "cc-s2-fan-2",
+   "chapter": 2,
+   "cue": 113,
+   "who": [
+    "fan",
+    "boy"
+   ],
+   "text": "Shot: medium-far. The schoolroom door flung open: little Fan in her green cloak and bonnet darting in and throwing her arms about the boy's neck, kissing him. No other children.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg"
+  },
+  {
+   "tag": "cc-s2-schoolmaster-2",
+   "chapter": 2,
+   "cue": 127,
+   "who": [
+    "boy",
+    "fan"
+   ],
+   "text": "Shot: wide. The school's front hall: a stern, bony old schoolmaster in black glaring down at the boy with ferocious condescension as he shakes his hand; little Fan beside her brother; the boy's small box being carried down the stairs.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg"
+  },
+  {
+   "tag": "cc-s2-parlour-2",
+   "chapter": 2,
+   "cue": 127,
+   "who": [
+    "boy",
+    "fan"
+   ],
+   "text": "Shot: wide. A cold, shabby old best-parlour: maps on the wall, celestial and terrestrial globes in the window waxy with cold; a decanter of light wine and a block of heavy cake on the table; the boy and little Fan alone at the table being served by a thin servant.",
+   "sref": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/a-christmas-carol/art/s2-tiptoe.jpg",
+   "at": "best-parlour"
+  }
+ ]
+}

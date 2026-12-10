@@ -59,3 +59,11 @@ draws, the cannon and the shells' hiss, the heartbeat; the dance in D.
 
 ## 9 Dec 2026: moved to the Media Door
 This production's pictures and sound now live on the Media Door (Cloudflare R2) at https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/<the same path as before inside romeo-and-juliet/>. The GitHub copies were removed (they remain in history). Licences above still apply.
+
+## Sword draws — real recordings (Ian, 9 Dec 2026: "metal scraping against metal as the sword is drawn")
+Freesound, CC0 (public domain dedication), from the high-quality previews; the piazza's stone room added (2.2 s, a little more than dry, Ian's ask).
+| file | recording |
+|---|---|
+| `rj-sword-draw-a-v1.mp3` | *Sword from sheath.wav* by Aleks41 — https://freesound.org/s/449552/ |
+| `rj-sword-draw-b-v1.mp3` | *Sword Drawing 1.wav* by paulfabb — https://freesound.org/s/577619/ |
+Used alternately (keys `sword_draw_a`, `sword_draw_b`), so no two draws sound alike. On the Media Door at `romeo-and-juliet/site/sound/`.

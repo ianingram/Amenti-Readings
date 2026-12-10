@@ -4,7 +4,7 @@
   "work": "dracula",
   "files": {
     "note": "WHERE EACH SOUND'S RECORDING IS. sound.js reads this; a key with no entry falls back to <key>.mp3 under base. FIRST PASS IS ONE FILE PER BED: the castle is the fire until a stone room tone exists, the pass is the wind, Whitby and the Demeter share the sea. london_interior has no file yet and plays no bed. Both wolf one-shots share one recording; detune and rate make them two animals. CHAPTER 7: the loops (storm, pulse, captain's heart) are WAV, cut to exact bars, because an MP3 loop stutters at its seam; everything else is MP3.",
-    "base": "https://ianingram.github.io/Amenti-Readings/dracula/sound/",
+    "base": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/",
     "beds": {
       "castle": "fire.mp3",
       "pass": "wind.mp3",

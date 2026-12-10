@@ -245,3 +245,6 @@ is cue 4's score (first light), handing back to the journey theme at cue 5. Buil
 | `tavern.mp3` (bed `tavern`, Jack Straw's Castle) | the same talk in five layers of grains, low-passed 1.7 kHz; glasses #0472, #0471; laughter #0490 and bar #0480, grains, low-passed and well back; fireplace #2855/#2856 | CC0 |
 | `zoo.mp3` (bed `zoo`, the Zoological Gardens) | Thoiry aviary #1164; birds #0222; the big-cat and monkey houses of the Paris menagerie #1005, #1004, low-passed 1.5 kHz (at a distance); park visitors #1082, #2728 in grains; gravel footsteps #3216 | CC0 |
 | `street-1893.mp3` (bed `street`, Hyde Park Corner and Piccadilly) | carriages passing, built from horse recordings #0610, #0496, #1854, #0289 with wheels #1316; crowd #3515, #2969, #2728 in grains; footsteps #1318, #0514 | CC0 |
+
+## 9 Dec 2026: moved to the Media Door
+All of Dracula's pictures, clips and sound (3,484 files) now live on the Media Door (Cloudflare R2) under https://amenti-media.ingram-ian.workers.dev/m/dracula/site/<the same path as before inside dracula/>. art.json and sound.json use the door as their base; cue sheets, dossier pages, boards and every production that borrows a Dracula sound point there. The GitHub copies were removed (they remain in the repo's history). Licences above still apply.

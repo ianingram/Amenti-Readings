@@ -303,7 +303,7 @@ function tick(){var now=performance.now()/1000;if(!clock.paused&&clock.last)cloc
 function startClock(n){clock.cue=n;clock.t=0;clock.last=performance.now()/1000;if(!tm)tm=setInterval(tick,200);tick();}
 
 /* Hear Jonathan: the reading's own recording of the plate in view */
-var AUD={atlas:'atlas-speech.mp3',plan:'carfax-speech.mp3'},aud=new Audio(),audView=null,atm=null,btn=document.getElementById('play');
+var AUD={atlas:'https://amenti-media.ingram-ian.workers.dev/m/dracula/site/dossier/atlas-speech.mp3',plan:'https://amenti-media.ingram-ian.workers.dev/m/dracula/site/dossier/carfax-speech.mp3'},aud=new Audio(),audView=null,atm=null,btn=document.getElementById('play');
 function playing(){return audView&&!aud.paused;}
 function stopPlay(){if(!aud.paused)aud.pause();clearInterval(atm);btn.textContent='Hear Jonathan';}
 function follow(){var k=-1,t=aud.currentTime;S.forEach(function(s,j){if(s.view===audView&&s.abs<=t+0.4)k=j;});if(k>=0&&k!==cur)showTo(k,false);}

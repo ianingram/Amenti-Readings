@@ -198,7 +198,7 @@
   {
    "key": "chapel",
    "kind": "bed",
-   "file": "dracula/sound/chapel.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/chapel.mp3",
    "seconds": 60.02,
    "lufs": -32.9,
    "books": [
@@ -422,7 +422,7 @@
   {
    "key": "demeter",
    "kind": "bed",
-   "file": "dracula/sound/hull.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/hull.mp3",
    "seconds": 64.03,
    "lufs": -26.3,
    "books": [
@@ -441,7 +441,7 @@
   {
    "key": "demeter_gale",
    "kind": "bed",
-   "file": "dracula/sound/demeter-gale.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/demeter-gale.mp3",
    "seconds": 60.03,
    "lufs": -15.6,
    "books": [
@@ -645,7 +645,7 @@
   {
    "key": "hearth",
    "kind": "bed",
-   "file": "dracula/sound/fire.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/fire.mp3",
    "seconds": 60.02,
    "lufs": -25.8,
    "books": [
@@ -667,7 +667,7 @@
   {
    "key": "hearth",
    "kind": "bed",
-   "file": "dracula/sound/hearth.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/hearth.mp3",
    "seconds": 96.03,
    "lufs": -25.1,
    "books": [
@@ -718,7 +718,7 @@
   {
    "key": "london",
    "kind": "bed",
-   "file": "dracula/sound/london.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/london.mp3",
    "seconds": 64.03,
    "lufs": -32.6,
    "books": [
@@ -834,7 +834,7 @@
   {
    "key": "port",
    "kind": "bed",
-   "file": "dracula/sound/port.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/port.mp3",
    "seconds": 60.02,
    "lufs": -28.9,
    "books": [
@@ -905,7 +905,7 @@
   {
    "key": "river",
    "kind": "bed",
-   "file": "dracula/sound/river.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/river.mp3",
    "seconds": 55.18,
    "lufs": -30.0,
    "books": [
@@ -1123,7 +1123,7 @@
   {
    "key": "train",
    "kind": "bed",
-   "file": "dracula/sound/train-run.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/train-run.mp3",
    "seconds": 202.03,
    "lufs": -26.7,
    "books": [
@@ -1246,7 +1246,7 @@
   {
    "key": "whitby",
    "kind": "bed",
-   "file": "dracula/sound/sea.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/sea.mp3",
    "seconds": 64.03,
    "lufs": -23.3,
    "books": [
@@ -1263,7 +1263,7 @@
   {
    "key": "wind",
    "kind": "bed",
-   "file": "dracula/sound/wind.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wind.mp3",
    "seconds": 66.02,
    "lufs": -24.6,
    "books": [
@@ -1317,7 +1317,7 @@
   {
    "key": "campfire",
    "kind": "fill",
-   "file": "dracula/sound/campfire.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/campfire.mp3",
    "seconds": 53.04,
    "lufs": -33.7,
    "books": [
@@ -1334,7 +1334,7 @@
   {
    "key": "piano_far",
    "kind": "fill",
-   "file": "dracula/sound/piano-far.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/piano-far.mp3",
    "seconds": 64.03,
    "lufs": -30.6,
    "books": [
@@ -1350,7 +1350,7 @@
   {
    "key": "piano_near",
    "kind": "fill",
-   "file": "dracula/sound/piano-near.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/piano-near.mp3",
    "seconds": 64.03,
    "lufs": -21.9,
    "books": [
@@ -1944,7 +1944,7 @@
   {
    "key": "bolts",
    "kind": "oneshot",
-   "file": "dracula/sound/bolts-low.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/bolts-low.mp3",
    "seconds": 4.75,
    "lufs": -25.8,
    "books": [
@@ -2132,7 +2132,7 @@
   {
    "key": "cart",
    "kind": "oneshot",
-   "file": "dracula/sound/cart.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/cart.mp3",
    "seconds": 16.03,
    "lufs": -23.7,
    "books": [
@@ -2201,7 +2201,7 @@
   {
    "key": "chains",
    "kind": "oneshot",
-   "file": "dracula/sound/chains-low.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/chains-low.mp3",
    "seconds": 5.3,
    "lufs": -24.7,
    "books": [
@@ -2220,7 +2220,7 @@
   {
    "key": "chair_creak",
    "kind": "oneshot",
-   "file": "dracula/sound/chair_creak.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/chair_creak.mp3",
    "seconds": 2.42,
    "lufs": -41.3,
    "books": [
@@ -2237,7 +2237,7 @@
   {
    "key": "chair_draw",
    "kind": "oneshot",
-   "file": "dracula/sound/chair_draw.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/chair_draw.mp3",
    "seconds": 3.02,
    "lufs": -28.1,
    "books": [
@@ -2356,7 +2356,7 @@
   {
    "key": "church_bells",
    "kind": "oneshot",
-   "file": "dracula/sound/church-bells.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/church-bells.mp3",
    "seconds": 16.03,
    "lufs": -29.2,
    "books": [
@@ -2407,7 +2407,7 @@
   {
    "key": "clock_strike",
    "kind": "oneshot",
-   "file": "dracula/sound/clock-strike.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/clock-strike.mp3",
    "seconds": 9.02,
    "lufs": -30.5,
    "books": [
@@ -2504,7 +2504,7 @@
   {
    "key": "coins",
    "kind": "oneshot",
-   "file": "dracula/sound/coins.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/coins.mp3",
    "seconds": 4.15,
    "lufs": -38.8,
    "books": [
@@ -2777,7 +2777,7 @@
   {
    "key": "dish_cover",
    "kind": "oneshot",
-   "file": "dracula/sound/dish_cover.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/dish_cover.mp3",
    "seconds": 2.64,
    "lufs": -34.4,
    "books": [
@@ -2842,7 +2842,7 @@
   {
    "key": "door_clang",
    "kind": "oneshot",
-   "file": "dracula/sound/door_heavy.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/door_heavy.mp3",
    "seconds": 12.34,
    "lufs": -22.1,
    "books": [
@@ -2876,7 +2876,7 @@
   {
    "key": "door_close",
    "kind": "oneshot",
-   "file": "dracula/sound/door_close.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/door_close.mp3",
    "seconds": 4.22,
    "lufs": -38.4,
    "books": [
@@ -2926,7 +2926,7 @@
   {
    "key": "door_open",
    "kind": "oneshot",
-   "file": "dracula/sound/door_open.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/door_open.mp3",
    "seconds": 4.44,
    "lufs": -32.0,
    "books": [
@@ -3235,7 +3235,7 @@
   {
    "key": "fire_flare",
    "kind": "oneshot",
-   "file": "dracula/sound/fire_flare.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/fire_flare.mp3",
    "seconds": 4.03,
    "lufs": -38.1,
    "books": [
@@ -3252,7 +3252,7 @@
   {
    "key": "fire_roar",
    "kind": "oneshot",
-   "file": "dracula/sound/fire_roar.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/fire_roar.mp3",
    "seconds": 6.53,
    "lufs": -30.8,
    "books": [
@@ -3331,7 +3331,7 @@
   {
    "key": "glass_smash",
    "kind": "oneshot",
-   "file": "dracula/sound/glass-crash.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/glass-crash.mp3",
    "seconds": 3.53,
    "lufs": -28.5,
    "books": [
@@ -3622,7 +3622,7 @@
   {
    "key": "gulls",
    "kind": "oneshot",
-   "file": "dracula/sound/gulls.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/gulls.mp3",
    "seconds": 9.53,
    "lufs": -30.1,
    "books": [
@@ -3639,7 +3639,7 @@
   {
    "key": "hammering",
    "kind": "oneshot",
-   "file": "dracula/sound/hammering.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/hammering.mp3",
    "seconds": 7.03,
    "lufs": -28.1,
    "books": [
@@ -3691,7 +3691,7 @@
   {
    "key": "heart_last",
    "kind": "oneshot",
-   "file": "dracula/sound/heart-last.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/heart-last.mp3",
    "seconds": 3.02,
    "lufs": -40.0,
    "books": [
@@ -3708,7 +3708,7 @@
   {
    "key": "horse_gallop",
    "kind": "oneshot",
-   "file": "dracula/sound/horses-gallop.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/horses-gallop.mp3",
    "seconds": 13.22,
    "lufs": -29.2,
    "books": [
@@ -3725,7 +3725,7 @@
   {
    "key": "horse_neigh",
    "kind": "oneshot",
-   "file": "dracula/sound/horse-neigh.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/horse-neigh.mp3",
    "seconds": 3.48,
    "lufs": -23.6,
    "books": [
@@ -3962,7 +3962,7 @@
   {
    "key": "key_turn",
    "kind": "oneshot",
-   "file": "dracula/sound/key_turn-low.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/key_turn-low.mp3",
    "seconds": 4.61,
    "lufs": -28.5,
    "books": [
@@ -4032,7 +4032,7 @@
   {
    "key": "lamp_bracket",
    "kind": "oneshot",
-   "file": "dracula/sound/lamp_bracket.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/lamp_bracket.mp3",
    "seconds": 2.5,
    "lufs": -33.7,
    "books": [
@@ -4067,7 +4067,7 @@
   {
    "key": "letter",
    "kind": "oneshot",
-   "file": "dracula/sound/letter.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/letter.mp3",
    "seconds": 2.64,
    "lufs": -34.5,
    "books": [
@@ -4086,7 +4086,7 @@
   {
    "key": "lightning_depths",
    "kind": "oneshot",
-   "file": "dracula/sound/lightning-depths.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/lightning-depths.mp3",
    "seconds": 13.54,
    "lufs": -23.8,
    "books": [
@@ -4103,7 +4103,7 @@
   {
    "key": "loco_whistle",
    "kind": "oneshot",
-   "file": "dracula/sound/loco-whistle.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/loco-whistle.mp3",
    "seconds": 3.0,
    "lufs": -13.6,
    "books": [
@@ -4120,7 +4120,7 @@
   {
    "key": "loco_whistle_far",
    "kind": "oneshot",
-   "file": "dracula/sound/loco-whistle-far.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/loco-whistle-far.mp3",
    "seconds": 6.03,
    "lufs": -17.4,
    "books": [
@@ -4137,7 +4137,7 @@
   {
    "key": "loco_whistle_short",
    "kind": "oneshot",
-   "file": "dracula/sound/loco-whistle-short.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/loco-whistle-short.mp3",
    "seconds": 1.88,
    "lufs": -21.1,
    "books": [
@@ -4154,7 +4154,7 @@
   {
    "key": "log_rain",
    "kind": "oneshot",
-   "file": "dracula/sound/log-rain.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/log-rain.mp3",
    "seconds": 5.04,
    "lufs": -39.1,
    "books": [
@@ -4171,7 +4171,7 @@
   {
    "key": "log_rough",
    "kind": "oneshot",
-   "file": "dracula/sound/log-rough-weather.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/log-rough-weather.mp3",
    "seconds": 12.02,
    "lufs": -36.6,
    "books": [
@@ -4188,7 +4188,7 @@
   {
    "key": "log_tempest",
    "kind": "oneshot",
-   "file": "dracula/sound/log-tempest.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/log-tempest.mp3",
    "seconds": 16.03,
    "lufs": -33.0,
    "books": [
@@ -4205,7 +4205,7 @@
   {
    "key": "log_warn",
    "kind": "oneshot",
-   "file": "dracula/sound/log-distant-roll.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/log-distant-roll.mp3",
    "seconds": 5.54,
    "lufs": -40.1,
    "books": [
@@ -4239,7 +4239,7 @@
   {
    "key": "loss_heart",
    "kind": "oneshot",
-   "file": "dracula/sound/loss-heart.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/loss-heart.mp3",
    "seconds": 10.03,
    "lufs": -32.4,
    "books": [
@@ -4256,7 +4256,7 @@
   {
    "key": "loss_heart_double",
    "kind": "oneshot",
-   "file": "dracula/sound/loss-heart-double.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/loss-heart-double.mp3",
    "seconds": 10.03,
    "lufs": -30.5,
    "books": [
@@ -4273,7 +4273,7 @@
   {
    "key": "luggage_down",
    "kind": "oneshot",
-   "file": "dracula/sound/luggage_down.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/luggage_down.mp3",
    "seconds": 2.64,
    "lufs": -35.5,
    "books": [
@@ -4291,7 +4291,7 @@
   {
    "key": "luggage_lift",
    "kind": "oneshot",
-   "file": "dracula/sound/luggage_lift.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/luggage_lift.mp3",
    "seconds": 2.83,
    "lufs": -35.8,
    "books": [
@@ -4370,7 +4370,7 @@
   {
    "key": "match",
    "kind": "oneshot",
-   "file": "dracula/sound/match.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/match.mp3",
    "seconds": 2.23,
    "lufs": -39.1,
    "books": [
@@ -4388,7 +4388,7 @@
   {
    "key": "mate_racing",
    "kind": "oneshot",
-   "file": "dracula/sound/mate-racing.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/mate-racing.mp3",
    "seconds": 3.62,
    "lufs": -27.6,
    "books": [
@@ -4640,7 +4640,7 @@
   {
    "key": "pistol_shot",
    "kind": "oneshot",
-   "file": "dracula/sound/pistol-shot.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pistol-shot.mp3",
    "seconds": 2.74,
    "lufs": -23.6,
    "books": [
@@ -4724,7 +4724,7 @@
   {
    "key": "rats",
    "kind": "oneshot",
-   "file": "dracula/sound/rats.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/rats.mp3",
    "seconds": 10.63,
    "lufs": -25.4,
    "books": [
@@ -5098,7 +5098,7 @@
   {
    "key": "sear",
    "kind": "oneshot",
-   "file": "dracula/sound/sear.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/sear.mp3",
    "seconds": 1.63,
    "lufs": -26.2,
    "books": [
@@ -5182,7 +5182,7 @@
   {
    "key": "shudder",
    "kind": "oneshot",
-   "file": "dracula/sound/shudder.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/shudder.mp3",
    "seconds": 1.9,
    "lufs": -35.6,
    "books": [
@@ -5299,7 +5299,7 @@
   {
    "key": "stairs",
    "kind": "oneshot",
-   "file": "dracula/sound/stairs.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/stairs.mp3",
    "seconds": 7.68,
    "lufs": -30.5,
    "books": [
@@ -5317,7 +5317,7 @@
   {
    "key": "steam_hiss",
    "kind": "oneshot",
-   "file": "dracula/sound/steam-hiss.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/steam-hiss.mp3",
    "seconds": 7.84,
    "lufs": -17.1,
    "books": [
@@ -5334,7 +5334,7 @@
   {
    "key": "steam_whistle",
    "kind": "oneshot",
-   "file": "dracula/sound/steam-whistle.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/steam-whistle.mp3",
    "seconds": 6.84,
    "lufs": -21.5,
    "books": [
@@ -5351,7 +5351,7 @@
   {
    "key": "step_threshold",
    "kind": "oneshot",
-   "file": "dracula/sound/step_threshold.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/step_threshold.mp3",
    "seconds": 2.04,
    "lufs": -39.1,
    "books": [
@@ -5368,7 +5368,7 @@
   {
    "key": "steps_approach",
    "kind": "oneshot",
-   "file": "dracula/sound/steps_approach.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/steps_approach.mp3",
    "seconds": 4.73,
    "lufs": -32.9,
    "books": [
@@ -5435,7 +5435,7 @@
   {
    "key": "steps_stone",
    "kind": "oneshot",
-   "file": "dracula/sound/steps_stone.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/steps_stone.mp3",
    "seconds": 7.13,
    "lufs": -29.9,
    "books": [
@@ -5605,7 +5605,7 @@
   {
    "key": "telegraph",
    "kind": "oneshot",
-   "file": "dracula/sound/telegraph.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/telegraph.mp3",
    "seconds": 9.27,
    "lufs": -22.8,
    "books": [
@@ -5620,7 +5620,7 @@
   {
    "key": "terriers",
    "kind": "oneshot",
-   "file": "dracula/sound/terriers.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/terriers.mp3",
    "seconds": 11.04,
    "lufs": -24.0,
    "books": [
@@ -5637,7 +5637,7 @@
   {
    "key": "thunder",
    "kind": "oneshot",
-   "file": "dracula/sound/thunder.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/thunder.mp3",
    "seconds": 6.62,
    "lufs": -21.2,
    "books": [
@@ -6156,7 +6156,7 @@
   {
    "key": "whistle",
    "kind": "oneshot",
-   "file": "dracula/sound/whistle.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/whistle.mp3",
    "seconds": 2.33,
    "lufs": -20.0,
    "books": [
@@ -6193,7 +6193,7 @@
   {
    "key": "winchester",
    "kind": "oneshot",
-   "file": "dracula/sound/winchester.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/winchester.mp3",
    "seconds": 4.37,
    "lufs": -23.4,
    "books": [
@@ -6228,7 +6228,7 @@
   {
    "key": "wine",
    "kind": "oneshot",
-   "file": "dracula/sound/wine.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wine.mp3",
    "seconds": 6.02,
    "lufs": -42.3,
    "books": [
@@ -6261,7 +6261,7 @@
   {
    "key": "wing_beat",
    "kind": "oneshot",
-   "file": "dracula/sound/wing-beat.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wing-beat.mp3",
    "seconds": 4.03,
    "lufs": -35.5,
    "books": [
@@ -6278,7 +6278,7 @@
   {
    "key": "wolf_howl",
    "kind": "oneshot",
-   "file": "dracula/sound/wolf-howl.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wolf-howl.mp3",
    "seconds": 7.94,
    "lufs": -24.0,
    "books": [
@@ -6296,7 +6296,7 @@
   {
    "key": "wolves_chorus",
    "kind": "oneshot",
-   "file": "dracula/sound/wolves.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wolves.mp3",
    "seconds": 19.22,
    "lufs": -18.5,
    "books": [
@@ -6314,7 +6314,7 @@
   {
    "key": "wreck_hit",
    "kind": "oneshot",
-   "file": "dracula/sound/wreck-hit.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wreck-hit.mp3",
    "seconds": 9.02,
    "lufs": -23.2,
    "books": [
@@ -6349,7 +6349,7 @@
   {
    "key": "bloofer",
    "kind": "score",
-   "file": "dracula/sound/score-bloofer.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-bloofer.mp3",
    "seconds": 53.38,
    "lufs": -20.6,
    "books": [
@@ -6400,7 +6400,7 @@
   {
    "key": "captain_heart",
    "kind": "score",
-   "file": "dracula/sound/captain-heart.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/captain-heart.wav",
    "seconds": 8.89,
    "lufs": -36.0,
    "books": [
@@ -6524,7 +6524,7 @@
   {
    "key": "dawn",
    "kind": "score",
-   "file": "dracula/sound/score-dawn.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-dawn.mp3",
    "seconds": 70.03,
    "lufs": -18.9,
    "books": [
@@ -6542,7 +6542,7 @@
   {
    "key": "dread",
    "kind": "score",
-   "file": "dracula/sound/score-dread.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-dread.mp3",
    "seconds": 128.04,
    "lufs": -23.2,
    "books": [
@@ -6563,7 +6563,7 @@
   {
    "key": "earth_boxes",
    "kind": "score",
-   "file": "dracula/sound/score-earth-boxes.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-earth-boxes.mp3",
    "seconds": 63.02,
    "lufs": -26.2,
    "books": [
@@ -6718,7 +6718,7 @@
   {
    "key": "journey",
    "kind": "score",
-   "file": "dracula/sound/score-journey.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-journey.mp3",
    "seconds": 130.61,
    "lufs": -23.5,
    "books": [
@@ -6992,7 +6992,7 @@
   {
    "key": "pastoral_sour",
    "kind": "score",
-   "file": "dracula/sound/score-pastoral-sour.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-pastoral-sour.mp3",
    "seconds": 96.02,
    "lufs": -25.0,
    "books": [
@@ -7026,7 +7026,7 @@
   {
    "key": "phonograph",
    "kind": "score",
-   "file": "dracula/sound/phonograph-crackle.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/phonograph-crackle.wav",
    "seconds": 24.0,
    "lufs": -33.0,
    "books": [
@@ -7043,7 +7043,7 @@
   {
    "key": "present",
    "kind": "score",
-   "file": "dracula/sound/score-pastoral-warm.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-pastoral-warm.mp3",
    "seconds": 96.02,
    "lufs": -24.0,
    "books": [
@@ -7059,7 +7059,7 @@
   {
    "key": "pulse_1",
    "kind": "score",
-   "file": "dracula/sound/pulse-1.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pulse-1.wav",
    "seconds": 14.77,
    "lufs": -43.7,
    "books": [
@@ -7076,7 +7076,7 @@
   {
    "key": "pulse_2",
    "kind": "score",
-   "file": "dracula/sound/pulse-2.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pulse-2.wav",
    "seconds": 14.77,
    "lufs": -46.4,
    "books": [
@@ -7091,7 +7091,7 @@
   {
    "key": "pulse_3",
    "kind": "score",
-   "file": "dracula/sound/pulse-3.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pulse-3.wav",
    "seconds": 14.77,
    "lufs": -47.8,
    "books": [
@@ -7106,7 +7106,7 @@
   {
    "key": "pulse_5",
    "kind": "score",
-   "file": "dracula/sound/pulse-5.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pulse-5.wav",
    "seconds": 14.77,
    "lufs": -48.4,
    "books": [
@@ -7121,7 +7121,7 @@
   {
    "key": "pulse_6",
    "kind": "score",
-   "file": "dracula/sound/pulse-6.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pulse-6.wav",
    "seconds": 14.77,
    "lufs": -48.5,
    "books": [
@@ -7136,7 +7136,7 @@
   {
    "key": "pulse_7",
    "kind": "score",
-   "file": "dracula/sound/pulse-7.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pulse-7.wav",
    "seconds": 14.77,
    "lufs": -48.3,
    "books": [
@@ -7151,7 +7151,7 @@
   {
    "key": "pulse_8",
    "kind": "score",
-   "file": "dracula/sound/pulse-8.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/pulse-8.wav",
    "seconds": 14.77,
    "lufs": -48.5,
    "books": [
@@ -7168,7 +7168,7 @@
   {
    "key": "pursuit",
    "kind": "score",
-   "file": "dracula/sound/score-pursuit.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-pursuit.mp3",
    "seconds": 58.22,
    "lufs": -23.2,
    "books": [
@@ -7203,7 +7203,7 @@
   {
    "key": "requiem",
    "kind": "score",
-   "file": "dracula/sound/score-requiem.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-requiem.mp3",
    "seconds": 182.04,
    "lufs": -23.0,
    "books": [
@@ -7259,7 +7259,7 @@
   {
    "key": "storm_1",
    "kind": "score",
-   "file": "dracula/sound/storm-1.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/storm-1.wav",
    "seconds": 40.0,
    "lufs": -43.4,
    "books": [
@@ -7276,7 +7276,7 @@
   {
    "key": "storm_3",
    "kind": "score",
-   "file": "dracula/sound/storm-3.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/storm-3.wav",
    "seconds": 40.0,
    "lufs": -32.4,
    "books": [
@@ -7293,7 +7293,7 @@
   {
    "key": "storm_4",
    "kind": "score",
-   "file": "dracula/sound/storm-4.wav",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/storm-4.wav",
    "seconds": 40.0,
    "lufs": -27.8,
    "books": [
@@ -7359,7 +7359,7 @@
   {
    "key": "under_castle",
    "kind": "score",
-   "file": "dracula/sound/score-under-castle.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-under-castle.mp3",
    "seconds": 360.02,
    "lufs": -26.7,
    "books": [
@@ -7434,7 +7434,7 @@
   {
    "key": "under_light",
    "kind": "score",
-   "file": "dracula/sound/score-under-light.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-under-light.mp3",
    "seconds": 360.02,
    "lufs": -26.4,
    "books": [
@@ -7479,7 +7479,7 @@
   {
    "key": "vigil",
    "kind": "score",
-   "file": "dracula/sound/score-vigil.mp3",
+   "file": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-vigil.mp3",
    "seconds": 55.42,
    "lufs": -25.4,
    "books": [

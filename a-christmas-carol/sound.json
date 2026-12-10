@@ -7,9 +7,9 @@
   "note": "Keys to recordings. Names without a scheme live under base (the Media Door since 9 Dec 2026); full URLs are borrowed from another production.",
   "base": "https://amenti-media.ingram-ian.workers.dev/m/a-christmas-carol/",
   "beds": {
-   "london": "https://ianingram.github.io/Amenti-Readings/dracula/sound/london.mp3",
-   "hearth": "https://ianingram.github.io/Amenti-Readings/dracula/sound/fire.mp3",
-   "wind": "https://ianingram.github.io/Amenti-Readings/dracula/sound/wind.mp3",
+   "london": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/london.mp3",
+   "hearth": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/fire.mp3",
+   "wind": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wind.mp3",
    "counting_house": "bed-counting-house-v2.mp3",
    "street_fog": "bed-street-fog-v2.mp3",
    "tavern": "bed-tavern-v2.mp3",
@@ -62,11 +62,11 @@
    "carol_morning": "score-carol-morning.mp3",
    "past": "score-past.mp3",
    "fezziwig_dance": "fezziwig-dance.mp3",
-   "present": "https://ianingram.github.io/Amenti-Readings/dracula/sound/score-pastoral-warm.mp3",
-   "dread": "https://ianingram.github.io/Amenti-Readings/dracula/sound/score-dread.mp3"
+   "present": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-pastoral-warm.mp3",
+   "dread": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-dread.mp3"
   },
   "under": {
-   "piano_far": "https://ianingram.github.io/Amenti-Readings/dracula/sound/piano-far.mp3"
+   "piano_far": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/piano-far.mp3"
   },
   "levels": {
    "carol": 0.7,

@@ -225,7 +225,7 @@
     return sheets[work] === 'loading' ? null : sheets[work];
   }
 
-  function url(work, sheet, f) { return /^https?:/.test(f) ? f : ROOT + work + '/' + (sheet.base || '') + f; }
+  function url(work, sheet, f) { if (/^https?:/.test(f)) return f; var b = sheet.base || ''; return /^https?:/.test(b) ? b + f : ROOT + work + '/' + b + f; }  // base may be a full URL (the Media Door), 9 Dec 2026
   var pre = {};
   function preload(u) { if (pre[u]) return; pre[u] = 1; if (/\.mp4(\?|$)/i.test(u)) { var v = document.createElement('video'); v.preload = 'auto'; v.muted = true; v.src = u; return; } var im = new Image(); im.src = u; }
 

@@ -286,7 +286,7 @@ function tick(){var now=performance.now()/1000;if(!clock.paused&&clock.last)cloc
   var k=-1;S.forEach(function(s,j){if(s.at[0]<clock.cue||(s.at[0]===clock.cue&&s.at[1]<=clock.t+0.4))k=j;});if(k>=0&&k!==cur)showTo(k,false);}
 function startClock(n){clock.cue=n;clock.t=0;clock.last=performance.now()/1000;if(!tm)tm=setInterval(tick,200);tick();}
 /* Hear the log: the captain's recording from the reading */
-var aud=new Audio('demeter-log.mp3');aud.preload='none';var btn=document.getElementById('play'),atm=null;
+var aud=new Audio('https://amenti-media.ingram-ian.workers.dev/m/dracula/site/dossier/demeter-log.mp3');aud.preload='none';var btn=document.getElementById('play'),atm=null;
 function stopPlay(){if(!aud.paused)aud.pause();clearInterval(atm);btn.textContent='Hear the log';}
 function follow(){var k=-1,t=aud.currentTime;S.forEach(function(s,j){if(s.at[2]<=t+0.4)k=j;});if(k>=0&&k!==cur)showTo(k,false);}
 btn.onclick=function(){if(!aud.paused){stopPlay();return;}if(aud.ended||aud.currentTime===0){aud.currentTime=0;cur=-1;showTo(0,true);}

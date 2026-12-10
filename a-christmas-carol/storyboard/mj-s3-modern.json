@@ -1,21 +1,22 @@
 {
- "note": "Stave Three modern dress, painterly (Ian, 9 Dec 2026: 'a more painterly feel'), Midjourney. Trimmed to 40 scenes in 4 pastes of 10 (Ian: nine pastes is a lot).",
+ "note": "Stave Three modern dress, painterly (Ian, 9 Dec 2026). The shared style sits outside the braces so each paste stays under Midjourney's 4,096 characters.",
+ "common": "loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas",
  "slots": [
   {
    "slot": "waking",
    "cue": 3,
    "at": null,
    "batch": 1,
-   "head": "oneinthemorninginadarkbedroomathinbentcleanshaveno",
-   "prompt": "One in the morning in a dark bedroom: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown sitting bolt upright in an old four-poster bed at one in the morning, every bed curtain flung back, keeping a sharp look-out round the dark bedroom, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "oneinthemorninginadarkbedroomathincleanshavenwhite",
+   "prompt": "One in the morning in a dark bedroom: a thin clean-shaven white-haired old man of seventy with a sharp nose, in a dark dressing gown sitting bolt upright in an old four-poster bed at one in the morning, every bed curtain flung back, keeping a sharp look-out round the dark bedroom, night, dark blues and greens, one warm light"
   },
   {
    "slot": "blaze",
    "cue": 5,
    "at": "a blaze of ruddy light",
    "batch": 1,
-   "head": "abedroomfloodedwithredlightathinbentcleanshavenold",
-   "prompt": "A bedroom flooded with red light: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown lying rigid on his bed, the whole bed bathed in a strange blaze of ruddy light streaming in from the doorway of the next room, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "abedroomfloodedwithredlightathincleanshavenwhiteha",
+   "prompt": "A bedroom flooded with red light: a thin clean-shaven white-haired old man of seventy with a sharp nose, in a dark dressing gown lying rigid on his bed, the whole bed bathed in a strange blaze of ruddy light streaming in from the doorway of the next room, night, dark blues and greens, one warm light"
   },
   {
    "slot": "grove",
@@ -23,7 +24,7 @@
    "at": null,
    "batch": 1,
    "head": "anoldlondonsittingroomtransformedintoalivinggrovew",
-   "prompt": "An old London sitting room transformed into a living grove: walls and ceiling hung thick with holly, mistletoe and ivy glittering with red berries, a mighty fire roaring up the chimney, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "An old London sitting room transformed into a living grove: walls and ceiling hung thick with holly, mistletoe and ivy glittering with red berries, a mighty fire roaring up the chimney, rich firelight, deep greens and amber"
   },
   {
    "slot": "throne",
@@ -31,7 +32,7 @@
    "at": "Heaped up on the floor",
    "batch": 1,
    "head": "heapeduponthefloorofagreenhollyhungroomagreatthron",
-   "prompt": "Heaped up on the floor of a green holly-hung room a great throne of turkeys, geese, hams, mince pies, plum puddings, oranges, cakes and steaming bowls of punch; seated on it a towering, larger-than-life jolly man with long dark brown curls, a genial ruddy face and sparkling eyes, in a loose deep green robe bordered with white fur, a holly wreath set with shining icicles on his head, bare feet, an empty rusty scabbard at his waist, holding a glowing golden torch shaped like a horn of plenty, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Heaped up on the floor of a green holly-hung room a great throne of turkeys, geese, hams, mince pies, plum puddings, oranges, cakes and steaming bowls of punch; seated on it a towering jolly man with long dark brown curls and a ruddy face, in a loose green fur-trimmed robe, a holly wreath with icicles on his head, bare feet, holding a glowing golden torch, rich firelight, deep greens and amber"
   },
   {
    "slot": "spirit",
@@ -39,7 +40,7 @@
    "at": null,
    "batch": 1,
    "head": "portraitofachristmasspiritfullfigureportraitofatow",
-   "prompt": "Portrait of a Christmas spirit: Full figure portrait of a towering, larger-than-life jolly man with long dark brown curls, a genial ruddy face and sparkling eyes, in a loose deep green robe bordered with white fur, a holly wreath set with shining icicles on his head, bare feet, an empty rusty scabbard at his waist, holding a glowing golden torch shaped like a horn of plenty, standing in a room hung with holly before a roaring fire, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Portrait of a Christmas spirit: Full figure portrait of a towering jolly man with long dark brown curls and a ruddy face, in a loose green fur-trimmed robe, a holly wreath with icicles on his head, bare feet, holding a glowing golden torch, standing in a room hung with holly before a roaring fire, rich firelight, deep greens and amber"
   },
   {
    "slot": "scraping",
@@ -47,7 +48,7 @@
    "at": null,
    "batch": 1,
    "head": "alondonstreetofoldhousesonasnowychristmasmorningpe",
-   "prompt": "A London street of old houses on a snowy Christmas morning: people scraping snow off the pavements and doorsteps, snow plumping down from a roof into the road in little snowstorms, boys delighted, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "prompt": "A London street of old houses on a snowy Christmas morning: people scraping snow off the pavements and doorsteps, snow plumping down from a roof into the road in little snowstorms, boys delighted, snow, cold blue daylight, warm windows"
   },
   {
    "slot": "fruit",
@@ -55,7 +56,7 @@
    "at": "fruiterers",
    "batch": 1,
    "head": "agreengrocersshopfrontonasnowymorningradiantwithfr",
-   "prompt": "A greengrocer's shopfront on a snowy morning radiant with fruit: great baskets of chestnuts tumbling into the street, ruddy Spanish onions, pears and apples in heaps, bunches of grapes hung up, holly, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "prompt": "A greengrocer's shopfront on a snowy morning radiant with fruit: great baskets of chestnuts tumbling into the street, ruddy Spanish onions, pears and apples in heaps, bunches of grapes hung up, holly, snow, cold blue daylight, warm windows"
   },
   {
    "slot": "church",
@@ -63,7 +64,7 @@
    "at": null,
    "batch": 1,
    "head": "churchbellsringingonasnowylondonchristmasmorningpe",
-   "prompt": "Church bells ringing on a snowy London Christmas morning, people in their best clothes and happiest faces flocking along the street to church, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "prompt": "Church bells ringing on a snowy London Christmas morning, people in their best clothes and happiest faces flocking along the street to church, snow, cold blue daylight, warm windows"
   },
   {
    "slot": "dinners",
@@ -71,7 +72,7 @@
    "at": "carrying their dinners",
    "batch": 1,
    "head": "abakerydoorwayinabakerydoorwayonasnowystreetthetow",
-   "prompt": "A bakery doorway: In a bakery doorway on a snowy street the towering jolly green-robed spirit with a holly wreath and a glowing golden torch sprinkling a shimmer of golden light from his torch over the covered dishes of poor families hurrying past; a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "prompt": "A bakery doorway: In a bakery doorway on a snowy street the towering green-robed spirit with a holly wreath and golden torch sprinkling a shimmer of golden light from his torch over the covered dishes of poor families hurrying past; a thin white-haired old man in a dark dressing gown beside him, snow, cold blue daylight, warm windows"
   },
   {
    "slot": "argue",
@@ -79,7 +80,7 @@
    "at": null,
    "batch": 1,
    "head": "onastreetofshutshopsonahushedsnowystreetofshutshop",
-   "prompt": "On a street of shut shops: On a hushed snowy street of shut shops a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown arguing earnestly with the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, who looks down at him gravely, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "prompt": "On a street of shut shops: On a hushed snowy street of shut shops a thin clean-shaven white-haired old man of seventy with a sharp nose, in a dark dressing gown arguing earnestly with the towering green-robed spirit with a holly wreath and golden torch, who looks down at him gravely, snow, cold blue daylight, warm windows"
   },
   {
    "slot": "threshold",
@@ -87,15 +88,15 @@
    "at": null,
    "batch": 2,
    "head": "ashabbydoorsteponthedoorstepofasmallshabbyterraced",
-   "prompt": "A shabby doorstep: On the doorstep of a small shabby terraced house the towering jolly green-robed spirit with a holly wreath and a glowing golden torch smiling and sprinkling golden light from his torch over the door; a thin white-haired old man in a dark dressing gown holding his robe, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
+   "prompt": "A shabby doorstep: On the doorstep of a small shabby terraced house the towering green-robed spirit with a holly wreath and golden torch smiling and sprinkling golden light from his torch over the door; a thin white-haired old man in a dark dressing gown holding his robe, snowy dusk, deep blue, amber windows"
   },
   {
    "slot": "cloth",
    "cue": 73,
    "at": null,
    "batch": 2,
-   "head": "inasmallpoorfrontroomathincheerfulmotherofaboutfor",
-   "prompt": "In a small poor front room a thin cheerful mother of about forty in a cheap twice-mended dress brightened with ribbons laying a cloth on the table helped by a girl of thirteen in ribbons, while a boy of twelve swamped in his father's huge white shirt collar prods the potatoes in a saucepan, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "head": "inasmallpoorfrontroomathincheerfulmotheroffortyina",
+   "prompt": "In a small poor front room a thin cheerful mother of forty in a mended dress with ribbons laying a cloth on the table helped by a girl of thirteen in ribbons, while a boy of twelve swamped in his father's huge white shirt collar prods the potatoes in a saucepan, rich firelight, deep greens and amber"
   },
   {
    "slot": "martha",
@@ -103,7 +104,7 @@
    "at": null,
    "batch": 2,
    "head": "agirlofseventeeninashopassistantscoatarrivinginasm",
-   "prompt": "A girl of seventeen in a shop assistant's coat arriving in a small poor front room at Christmas and being hugged warmly by a thin cheerful mother of about forty in a cheap twice-mended dress brightened with ribbons, the little ones cheering, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "A girl of seventeen in a shop assistant's coat arriving in a small poor front room at Christmas and being hugged warmly by a thin cheerful mother of forty in a mended dress with ribbons, the little ones cheering, rich firelight, deep greens and amber"
   },
   {
    "slot": "bob-home",
@@ -111,7 +112,7 @@
    "at": null,
    "batch": 2,
    "head": "fatherhomeonchristmasdayathingentleclerkofthirtyfi",
-   "prompt": "Father home on Christmas Day: a thin gentle clerk of thirty-five with tired eyes and short brown hair in a darned old jumper and a long white knitted scarf coming in at the door of a small poor home with a small pale boy of six with a little crutch and a metal brace on his legs riding on his shoulder, snow on them both, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Father home on Christmas Day: a thin gentle clerk of thirty-five with short brown hair, in a darned jumper and a long white scarf coming in at the door of a small poor home with a small pale boy of six with a little crutch and a metal brace on his legs riding on his shoulder, snow on them both, rich firelight, deep greens and amber"
   },
   {
    "slot": "stool",
@@ -119,15 +120,15 @@
    "at": null,
    "batch": 2,
    "head": "backfromthekitchenasmallpaleboyofsixwithalittlecru",
-   "prompt": "Back from the kitchen: a small pale boy of six with a little crutch and a metal brace on his legs on his little stool before the fire; a thin gentle clerk in a long white knitted scarf with his cuffs turned up stirring a hot drink in a jug on the hob; children marching in with the goose in high procession, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Back from the kitchen: a small pale boy of six with a little crutch and a metal brace on his legs on his little stool before the fire; a thin gentle clerk in a long white knitted scarf with his cuffs turned up stirring a hot drink in a jug on the hob; children marching in with the goose in high procession, rich firelight, deep greens and amber"
   },
   {
    "slot": "bustle",
    "cue": 102,
    "at": null,
    "batch": 2,
-   "head": "ajoyfulbustleroundatinytableathincheerfulmotherofa",
-   "prompt": "A joyful bustle round a tiny table: a thin cheerful mother of about forty in a cheap twice-mended dress brightened with ribbons making the gravy, a boy mashing potatoes with vigour, a girl sweetening the apple sauce, little ones with spoons crammed in their mouths waiting for the goose, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "head": "ajoyfulbustleroundatinytableathincheerfulmotheroff",
+   "prompt": "A joyful bustle round a tiny table: a thin cheerful mother of forty in a mended dress with ribbons making the gravy, a boy mashing potatoes with vigour, a girl sweetening the apple sauce, little ones with spoons crammed in their mouths waiting for the goose, rich firelight, deep greens and amber"
   },
   {
    "slot": "carving",
@@ -135,15 +136,15 @@
    "at": null,
    "batch": 2,
    "head": "apoorfamilycrowdedroundasmalltableasathingentlecle",
-   "prompt": "A poor family crowded round a small table as a thin gentle clerk in a long white knitted scarf carves a small roast goose, every face shining with delight, a small pale boy of six with a little crutch and a metal brace on his legs beating the table with his knife, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "A poor family crowded round a small table as a thin gentle clerk in a long white knitted scarf carves a small roast goose, every face shining with delight, a small pale boy of six with a little crutch and a metal brace on his legs beating the table with his knife, rich firelight, deep greens and amber"
   },
   {
    "slot": "pudding",
    "cue": 105,
    "at": null,
    "batch": 2,
-   "head": "athincheerfulmotherofaboutfortyinacheaptwicemended",
-   "prompt": "a thin cheerful mother of about forty in a cheap twice-mended dress brightened with ribbons, flushed and proud, carrying in a round Christmas pudding blazing with brandy flames, holly stuck in the top, the family gasping, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "head": "athincheerfulmotheroffortyinamendeddresswithribbon",
+   "prompt": "a thin cheerful mother of forty in a mended dress with ribbons, flushed and proud, carrying in a round Christmas pudding blazing with brandy flames, holly stuck in the top, the family gasping, rich firelight, deep greens and amber"
   },
   {
    "slot": "hearth",
@@ -151,15 +152,15 @@
    "at": null,
    "batch": 2,
    "head": "apoorfamilydrawnroundthefireinahalfcirclechestnuts",
-   "prompt": "A poor family drawn round the fire in a half circle, chestnuts spitting on the fire, apples and oranges on the table, two tumblers and a custard cup without a handle by the father's elbow, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "A poor family drawn round the fire in a half circle, chestnuts spitting on the fire, apples and oranges on the table, two tumblers and a custard cup without a handle by the father's elbow, rich firelight, deep greens and amber"
   },
   {
    "slot": "toast",
    "cue": 109,
    "at": null,
    "batch": 2,
-   "head": "thechristmastoastathingentleclerkofthirtyfivewitht",
-   "prompt": "The Christmas toast: a thin gentle clerk of thirty-five with tired eyes and short brown hair in a darned old jumper and a long white knitted scarf raising a chipped tumbler in a toast by the fire, his family raising theirs, warm faces, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "head": "thechristmastoastathingentleclerkofthirtyfivewiths",
+   "prompt": "The Christmas toast: a thin gentle clerk of thirty-five with short brown hair, in a darned jumper and a long white scarf raising a chipped tumbler in a toast by the fire, his family raising theirs, warm faces, rich firelight, deep greens and amber"
   },
   {
    "slot": "tim",
@@ -167,7 +168,7 @@
    "at": null,
    "batch": 3,
    "head": "thelittleboysblessingasmallpaleboyofsixwithalittle",
-   "prompt": "The little boy's blessing: a small pale boy of six with a little crutch and a metal brace on his legs on his stool close by his father's side, lifting his face and smiling, firelight on him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "The little boy's blessing: a small pale boy of six with a little crutch and a metal brace on his legs on his stool close by his father's side, lifting his face and smiling, firelight on him, rich firelight, deep greens and amber"
   },
   {
    "slot": "vacant",
@@ -175,7 +176,7 @@
    "at": null,
    "batch": 3,
    "head": "anemptylittlestoolinapoorchimneycornerwithasmallcr",
-   "prompt": "An empty little stool in a poor chimney corner with a small crutch leaning against it, carefully kept, the fire low, a pale cold light, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "prompt": "An empty little stool in a poor chimney corner with a small crutch leaning against it, carefully kept, the fire low, a pale cold light, night, dark blues and greens, one warm light"
   },
   {
    "slot": "content",
@@ -183,7 +184,7 @@
    "at": null,
    "batch": 3,
    "head": "apoorplainlydressedfamilyhappyandgratefultogetherb",
-   "prompt": "A poor, plainly dressed family happy and grateful together by the fire as the light fades; a thin white-haired old man in a dark dressing gown watching from the shadows, his eyes on a small pale boy of six with a little crutch and a metal brace on his legs, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "A poor, plainly dressed family happy and grateful together by the fire as the light fades; a thin white-haired old man in a dark dressing gown watching from the shadows, his eyes on a small pale boy of six with a little crutch and a metal brace on his legs, rich firelight, deep greens and amber"
   },
   {
    "slot": "windows",
@@ -191,7 +192,7 @@
    "at": null,
    "batch": 3,
    "head": "alondonstreetinheavyfallingsnowatduskwindowsglowin",
-   "prompt": "A London street in heavy falling snow at dusk, windows glowing with roaring fires and deep red curtains, children running out into the snow to greet arriving relatives, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
+   "prompt": "A London street in heavy falling snow at dusk, windows glowing with roaring fires and deep red curtains, children running out into the snow to greet arriving relatives, snowy dusk, deep blue, amber windows"
   },
   {
    "slot": "moor",
@@ -199,7 +200,7 @@
    "at": null,
    "batch": 3,
    "head": "ableakdesertmoorunderafadingwintersunsethugemasses",
-   "prompt": "A bleak desert moor under a fading winter sunset: huge masses of rough stone strewn about like ancient standing stones, frozen pools, moss and gorse, one streak of fiery red in the west, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
+   "prompt": "A bleak desert moor under a fading winter sunset: huge masses of rough stone strewn about like ancient standing stones, frozen pools, moss and gorse, one streak of fiery red in the west, snowy dusk, deep blue, amber windows"
   },
   {
    "slot": "hut",
@@ -207,7 +208,7 @@
    "at": null,
    "batch": 3,
    "head": "insideasmallstonecottageonableakmoorthreegeneratio",
-   "prompt": "Inside a small stone cottage on a bleak moor, three generations gathered round a glowing fire in their holiday best, a very old man singing a Christmas song and all joining in, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Inside a small stone cottage on a bleak moor, three generations gathered round a glowing fire in their holiday best, a very old man singing a Christmas song and all joining in, rich firelight, deep greens and amber"
   },
   {
    "slot": "lighthouse",
@@ -215,7 +216,7 @@
    "at": null,
    "batch": 3,
    "head": "asolitarylighthouseonadismalreefofsunkenrocksfarou",
-   "prompt": "A solitary lighthouse on a dismal reef of sunken rocks far out at sea, waves dashing on it, heaps of seaweed at its base, storm birds wheeling, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "prompt": "A solitary lighthouse on a dismal reef of sunken rocks far out at sea, waves dashing on it, heaps of seaweed at its base, storm birds wheeling, night, dark blues and greens, one warm light"
   },
   {
    "slot": "ship",
@@ -223,7 +224,7 @@
    "at": null,
    "batch": 3,
    "head": "ashipfaroutonablackheavingseaatnightthehelmsmanatt",
-   "prompt": "A ship far out on a black heaving sea at night, the helmsman at the wheel and the look-out in the bow, dark figures in their oilskins, each quietly humming a Christmas tune, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "prompt": "A ship far out on a black heaving sea at night, the helmsman at the wheel and the look-out in the bow, dark figures in their oilskins, each quietly humming a Christmas tune, night, dark blues and greens, one warm light"
   },
   {
    "slot": "fred-laugh",
@@ -231,7 +232,7 @@
    "at": null,
    "batch": 3,
    "head": "thenephewslaughahandsomewarmruddycheekedmanoftwent",
-   "prompt": "The nephew's laugh: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair laughing heartily, holding his sides, in a bright warm London flat decorated for Christmas, friends around him laughing too, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "The nephew's laugh: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair laughing heartily, holding his sides, in a bright warm London flat decorated for Christmas, friends around him laughing too, rich firelight, deep greens and amber"
   },
   {
    "slot": "niece",
@@ -239,7 +240,7 @@
    "at": null,
    "batch": 3,
    "head": "theindignantnieceaveryprettyyoungwomanwithadimpled",
-   "prompt": "The indignant niece: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth at a Christmas party, indignant and laughing, in a warm room full of friends, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "The indignant niece: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth at a Christmas party, indignant and laughing, in a warm room full of friends, rich firelight, deep greens and amber"
   },
   {
    "slot": "harp",
@@ -247,7 +248,7 @@
    "at": null,
    "batch": 4,
    "head": "theharpatthepartyaveryprettyyoungwomanwithadimpled",
-   "prompt": "The harp at the party: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth playing a small harp by the fire at a Christmas party, friends singing; in the shadows a thin white-haired old man in a dark dressing gown listening, softened, the towering jolly green-robed spirit with a holly wreath and a glowing golden torch beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "The harp at the party: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth playing a small harp by the fire at a Christmas party, friends singing; in the shadows a thin white-haired old man in a dark dressing gown listening, softened, the towering green-robed spirit with a holly wreath and golden torch beside him, rich firelight, deep greens and amber"
   },
   {
    "slot": "buff",
@@ -255,7 +256,7 @@
    "at": null,
    "batch": 4,
    "head": "ariotousgameofblindmansbuffatachristmaspartyablind",
-   "prompt": "A riotous game of blind man's buff at a Christmas party: a blindfolded young man chasing a plump young woman in a lace collar round the room, knocking over chairs, everyone shrieking with laughter, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "A riotous game of blind man's buff at a Christmas party: a blindfolded young man chasing a plump young woman in a lace collar round the room, knocking over chairs, everyone shrieking with laughter, rich firelight, deep greens and amber"
   },
   {
    "slot": "forfeits",
@@ -263,7 +264,7 @@
    "at": null,
    "batch": 4,
    "head": "parlourgamesaveryprettyyoungwomanwithadimpledsurpr",
-   "prompt": "Parlour games: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth in a large armchair with a footstool playing parlour games at a Christmas party; close behind her chair a thin white-haired old man in a dark dressing gown joining in eagerly though no one hears him, the towering jolly green-robed spirit with a holly wreath and a glowing golden torch beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Parlour games: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth in a large armchair with a footstool playing parlour games at a Christmas party; close behind her chair a thin white-haired old man in a dark dressing gown joining in eagerly though no one hears him, the towering green-robed spirit with a holly wreath and golden torch beside him, rich firelight, deep greens and amber"
   },
   {
    "slot": "uncle",
@@ -271,23 +272,23 @@
    "at": null,
    "batch": 4,
    "head": "atoasttotheuncleahandsomewarmruddycheekedmanoftwen",
-   "prompt": "A toast to the uncle: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair raising a glass of mulled wine at a Christmas party, everyone raising theirs and calling out a toast, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "A toast to the uncle: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair raising a glass of mulled wine at a Christmas party, everyone raising theirs and calling out a toast, rich firelight, deep greens and amber"
   },
   {
    "slot": "wards",
    "cue": 227,
    "at": null,
    "batch": 4,
-   "head": "ahospitalwardatchristmasthetoweringjollygreenrobed",
-   "prompt": "A hospital ward at Christmas: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch standing by the beds of patients in a hospital ward at Christmas, the patients cheerful; a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "ahospitalwardatchristmasthetoweringgreenrobedspiri",
+   "prompt": "A hospital ward at Christmas: the towering green-robed spirit with a holly wreath and golden torch standing by the beds of patients in a hospital ward at Christmas, the patients cheerful; a thin white-haired old man in a dark dressing gown beside him, night, dark blues and greens, one warm light"
   },
   {
    "slot": "grey",
    "cue": 228,
    "at": null,
    "batch": 4,
-   "head": "thespiritgrownoldthetoweringjollygreenrobedspiritw",
-   "prompt": "The Spirit grown old: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, his long curls now turned grey and his face older, standing with a thin white-haired old man in a dark dressing gown in an open square at night after a children's party, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "thespiritgrownoldthetoweringgreenrobedspiritwithah",
+   "prompt": "The Spirit grown old: the towering green-robed spirit with a holly wreath and golden torch, his long curls now turned grey and his face older, standing with a thin white-haired old man in a dark dressing gown in an open square at night after a children's party, night, dark blues and greens, one warm light"
   },
   {
    "slot": "chimes",
@@ -295,7 +296,7 @@
    "at": null,
    "batch": 4,
    "head": "anoldchurchclocktoweragainstthenightskyoverlondonr",
-   "prompt": "An old church clock tower against the night sky over London rooftops at a quarter to midnight, snow falling, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "prompt": "An old church clock tower against the night sky over London rooftops at a quarter to midnight, snow falling, night, dark blues and greens, one warm light"
   },
   {
    "slot": "children",
@@ -303,23 +304,23 @@
    "at": null,
    "batch": 4,
    "head": "twochildrenfromtherobefromthefoldsofthegreenrobeof",
-   "prompt": "Two children from the robe: From the folds of the green robe of the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, now old and grey, two ragged hollow-eyed children appear, a boy and a girl, kneeling and clinging to the hem; a thin white-haired old man in a dark dressing gown starting back appalled, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "prompt": "Two children from the robe: From the folds of the green robe of the towering green-robed spirit with a holly wreath and golden torch, now old and grey, two ragged hollow-eyed children appear, a boy and a girl, kneeling and clinging to the hem; a thin white-haired old man in a dark dressing gown starting back appalled, night, dark blues and greens, one warm light"
   },
   {
    "slot": "city",
    "cue": 251,
    "at": null,
    "batch": 4,
-   "head": "pointingtowardsthecitythetoweringjollygreenrobedsp",
-   "prompt": "Pointing towards the city: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, old and grey, stretching out his hand towards the lights of the city at night, the two ragged children clinging to his robe, a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "pointingtowardsthecitythetoweringgreenrobedspiritw",
+   "prompt": "Pointing towards the city: the towering green-robed spirit with a holly wreath and golden torch, old and grey, stretching out his hand towards the lights of the city at night, the two ragged children clinging to his robe, a thin white-haired old man in a dark dressing gown beside him, night, dark blues and greens, one warm light"
   },
   {
    "slot": "phantom",
    "cue": 262,
    "at": null,
    "batch": 4,
-   "head": "midnightinanemptysquareathinbentcleanshavenoldmano",
-   "prompt": "Midnight in an empty square: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown alone in an empty open square at midnight lifting his eyes in dread as a tall solemn hooded phantom glides towards him like a mist along the ground, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "midnightinanemptysquareathincleanshavenwhitehaired",
+   "prompt": "Midnight in an empty square: a thin clean-shaven white-haired old man of seventy with a sharp nose, in a dark dressing gown alone in an empty open square at midnight lifting his eyes in dread as a tall solemn hooded phantom glides towards him like a mist along the ground, night, dark blues and greens, one warm light"
   }
  ]
 }

@@ -232,7 +232,13 @@
    "n": 31,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Draws.*]"
+   "text": "[*Draws.*]",
+   "sfx": [
+    {
+     "key": "sword_draw_a",
+     "at": "Draws."
+    }
+   ]
   },
   {
    "n": 32,
@@ -256,7 +262,13 @@
    "n": 35,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Drawing.*]"
+   "text": "[*Drawing.*]",
+   "sfx": [
+    {
+     "key": "sword_draw_b",
+     "at": "Drawing."
+    }
+   ]
   },
   {
    "n": 36,
@@ -413,7 +425,14 @@
    "n": 59,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "This shall determine that."
+   "text": "This shall determine that.",
+   "sfx": [
+    {
+     "key": "sword_draw_a",
+     "at": "determine that.",
+     "offset": 0.3
+    }
+   ]
   },
   {
    "n": 60,

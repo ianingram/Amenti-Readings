@@ -67,3 +67,10 @@ Freesound, CC0 (public domain dedication), from the high-quality previews; the p
 | `rj-sword-draw-a-v1.mp3` | *Sword from sheath.wav* by Aleks41 — https://freesound.org/s/449552/ |
 | `rj-sword-draw-b-v1.mp3` | *Sword Drawing 1.wav* by paulfabb — https://freesound.org/s/577619/ |
 Used alternately (keys `sword_draw_a`, `sword_draw_b`), so no two draws sound alike. On the Media Door at `romeo-and-juliet/site/sound/`.
+
+## The fights, v2 — the steel made real (Ian, 9 Dec 2026)
+`fight-mercutio-v2.mp3`, `fight-romeo-tybalt-v2.mp3`, `fight-paris-v2.mp3`: October's choreography (4/4 at 112), rebuilt by
+`build_fights.py` (sandbox) around the real sword draws above. Blade-on-blade binds and slides are slices of the two draws;
+the strikes are this production's clash, parry and beat; the air is BigSoundBank #0128 (CC0) and the swish, slowed and darkened
+for slow wide whips, quickened and brightened, close and nearly dry, for fast whips past the ear. Piazza reverb for III.1, the
+vault for V.3. The v1 fights stay on the door, unused.

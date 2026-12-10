@@ -23,9 +23,9 @@
    "sword_beat": "sword-beat.mp3",
    "fight_brawl": "fight-brawl.mp3",
    "fight_brawl_2": "fight-brawl-2.mp3",
-   "fight_mercutio": "fight-mercutio.mp3",
-   "fight_romeo_tybalt": "fight-romeo-tybalt.mp3",
-   "fight_paris": "fight-paris.mp3",
+   "fight_mercutio": "fight-mercutio-v2.mp3",
+   "fight_romeo_tybalt": "fight-romeo-tybalt-v2.mp3",
+   "fight_paris": "fight-paris-v2.mp3",
    "sword_swish": "sword-swish.mp3",
    "sword_draw_a": "rj-sword-draw-a-v1.mp3",
    "sword_draw_b": "rj-sword-draw-b-v1.mp3"
@@ -39,6 +39,10 @@
    "lovers": 0.45,
    "organ": 0.4,
    "dread": 0.26
+  },
+  "sfx_levels": {
+   "sword_draw_a": 0.85,
+   "sword_draw_b": 0.85
   }
  },
  "beds": {

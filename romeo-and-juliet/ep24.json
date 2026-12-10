@@ -214,13 +214,27 @@
    "n": 24,
    "role": "Paris",
    "cast": "Titian",
-   "text": "I do defy thy conjuration,\n\nAnd apprehend thee for a felon here."
+   "text": "I do defy thy conjuration,\n\nAnd apprehend thee for a felon here.",
+   "sfx": [
+    {
+     "key": "sword_draw_b",
+     "at": "felon here.",
+     "offset": 0.2
+    }
+   ]
   },
   {
    "n": 25,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "Wilt thou provoke me? Then have at thee, boy!"
+   "text": "Wilt thou provoke me? Then have at thee, boy!",
+   "sfx": [
+    {
+     "key": "sword_draw_a",
+     "at": "have at thee, boy!",
+     "offset": 0.1
+    }
+   ]
   },
   {
    "n": 26,

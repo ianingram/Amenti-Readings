@@ -233,10 +233,11 @@
    "role": "Stage directions",
    "cast": "William Shakespeare",
    "text": "[*Draws.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-1500ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)",
    "sfx": [
     {
-     "key": "sword_draw_a",
-     "at": "Draws."
+     "key": "sword_draw_a"
     }
    ]
   },
@@ -263,10 +264,11 @@
    "role": "Stage directions",
    "cast": "William Shakespeare",
    "text": "[*Drawing.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-1500ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)",
    "sfx": [
     {
-     "key": "sword_draw_b",
-     "at": "Drawing."
+     "key": "sword_draw_b"
     }
    ]
   },
@@ -292,13 +294,14 @@
    "n": 39,
    "sfx": [
     {
-     "key": "fight_mercutio",
-     "at": "They fight."
+     "key": "fight_mercutio"
     }
    ],
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*They fight.*]"
+   "text": "[*They fight.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-2500ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)"
   },
   {
    "n": 40,
@@ -310,7 +313,9 @@
    "n": 41,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exeunt Tybalt with his\nPartizans.*]"
+   "text": "[*Exeunt Tybalt with his\nPartizans.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-1500ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)"
   },
   {
    "n": 42,
@@ -334,7 +339,9 @@
    "n": 45,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exit Page.*]"
+   "text": "[*Exit Page.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-1000ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)"
   },
   {
    "n": 46,
@@ -364,7 +371,9 @@
    "n": 50,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exeunt Mercutio and\nBenvolio.*]"
+   "text": "[*Exeunt Mercutio and\nBenvolio.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-1500ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)"
   },
   {
    "n": 51,
@@ -438,24 +447,27 @@
    "n": 60,
    "sfx": [
     {
-     "key": "passing_bell",
-     "at": "They fight; Tybalt falls.",
-     "offset": 8.6
-    },
-    {
-     "key": "fight_romeo_tybalt",
-     "at": "They fight; Tybalt falls."
+     "key": "fight_romeo_tybalt"
     }
    ],
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*They fight; Tybalt falls.*]"
+   "text": "[*They fight; Tybalt falls.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-5500ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)"
   },
   {
    "n": 61,
    "role": "Benvolio",
    "cast": "Guglielmo Marconi",
-   "text": "Romeo, away, be gone!\n\nThe citizens are up, and Tybalt slain.\n\nStand not amaz’d. The Prince will doom thee death\n\nIf thou art taken. Hence, be gone, away!"
+   "text": "Romeo, away, be gone!\n\nThe citizens are up, and Tybalt slain.\n\nStand not amaz’d. The Prince will doom thee death\n\nIf thou art taken. Hence, be gone, away!",
+   "sfx": [
+    {
+     "key": "passing_bell",
+     "at": "Tybalt slain.",
+     "offset": 0.4
+    }
+   ]
   },
   {
    "n": 62,
@@ -473,7 +485,9 @@
    "n": 64,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exit Romeo.*]"
+   "text": "[*Exit Romeo.*]",
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-hold-1000ms-v1.mp3",
+   "note": "stage direction held in silence, its sound plays it (Ian, 9 Dec 2026: the directions cut into the wound scene)"
   },
   {
    "n": 65,

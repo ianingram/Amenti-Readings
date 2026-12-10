@@ -35,6 +35,7 @@ jobs:
         run: |
           set -e
           SRC="${LIST#sync:}"
+          aws configure set default.s3.multipart_threshold 512MB   # R2 refused some multipart uploads; door files are under 100 MB
           aws s3 sync "$SRC" "s3://$BUCKET/$FOLDER/" --endpoint-url "$EP" --size-only --only-show-errors \
             --exclude "*" --include "*.jpg" --include "*.jpeg" --include "*.png" --include "*.webp" --include "*.gif" \
             --include "*.mp3" --include "*.mp4" --include "*.wav" --include "*.m4a" --include "*.zip"

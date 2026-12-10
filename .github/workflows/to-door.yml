@@ -8,7 +8,7 @@ name: To the Media Door (copy finished media from the repo to the door's R2 buck
 on:
   workflow_dispatch:
     inputs:
-      list:   { description: "repo file listing the paths to copy, one per line (or 'probe' to show the buckets this key sees)", required: true }
+      list:   { description: "repo file listing the paths to copy, one per line; or 'sync:<repo folder>' to copy a whole folder (media files only, sub-folders kept) under <folder>/; or 'probe'", required: true }
       folder: { description: "door folder, e.g. a-christmas-carol", required: true, default: "a-christmas-carol" }
       bucket: { description: "the door's R2 bucket", required: true, default: "amenti-media" }
 jobs:
@@ -30,8 +30,17 @@ jobs:
         run: |
           echo "== buckets this key can list"; aws s3 ls --endpoint-url "$EP" || echo "(cannot list buckets)"
           echo "== $BUCKET/$FOLDER/"; aws s3 ls "s3://$BUCKET/$FOLDER/" --endpoint-url "$EP" 2>&1 | tail -3
+      - name: Sync a folder
+        if: ${{ startsWith(inputs.list, 'sync:') }}
+        run: |
+          set -e
+          SRC="${LIST#sync:}"
+          aws s3 sync "$SRC" "s3://$BUCKET/$FOLDER/" --endpoint-url "$EP" --size-only --only-show-errors \
+            --exclude "*" --include "*.jpg" --include "*.jpeg" --include "*.png" --include "*.webp" --include "*.gif" \
+            --include "*.mp3" --include "*.mp4" --include "*.wav" --include "*.m4a" --include "*.zip"
+          echo "on the door under $FOLDER/: $(aws s3 ls "s3://$BUCKET/$FOLDER/" --recursive --endpoint-url "$EP" | wc -l) files"
       - name: Copy
-        if: ${{ inputs.list != 'probe' }}
+        if: ${{ inputs.list != 'probe' && !startsWith(inputs.list, 'sync:') }}
         run: |
           set -e
           aws s3 ls "s3://$BUCKET/$FOLDER/" --endpoint-url "$EP" | awk '{print $4}' > on-door.txt || true

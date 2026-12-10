@@ -42,3 +42,6 @@ Antony recorded for this file alone through the Amenti voice service (Charon), i
 
 ## The Forum v6 (8 Oct 2026)
 A twelve-second opening before the first stanza: the crowd rising out of silence and the legion's drum far off; the first "Caesar!" at about 15 seconds. Nothing else changed.
+
+## 9 Dec 2026: moved to the Media Door
+This production's pictures and sound now live on the Media Door (Cloudflare R2) at https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/<the same path as before inside julius-caesar/>. The GitHub copies were removed (they remain in history). Licences above still apply.

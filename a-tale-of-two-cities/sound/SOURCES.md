@@ -103,3 +103,6 @@ One-shots (`build-oneshots-b3.py`):
 - **blade.mp3** #1234 (a trap snapping) and Dracula's `door_heavy.mp3` · **pistol.mp3** #0437 · **door-blow.mp3** Dracula's `door_heavy.mp3` · **chains.mp3** #0619, #0359 · **tumbril.mp3** #1316, #2517 · **saw.mp3** #0559 · **snow-step.mp3** #3363 · **clock-hour.mp3**, **clock-two.mp3** #3446.
 
 Score (`build-moods.py`, VSCO 2 CE, CC0): **score-terror.mp3** (the Terror: C minor, a timpani tolling every bar) and **score-farewell.mp3** ("It is a far, far better thing": D major, a slow hymn with Recalled to Life in every phrase).
+
+## 9 Dec 2026: moved to the Media Door
+This production's pictures and sound now live on the Media Door (Cloudflare R2) at https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/<the same path as before inside a-tale-of-two-cities/>. The GitHub copies were removed (they remain in history). Licences above still apply.

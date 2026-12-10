@@ -75,3 +75,6 @@ All from **BigSoundBank** (CC0, bigsoundbank.com) unless noted.
 | `qv-dusk-child-dogs-v1.mp3` | a child crying 2552, two dogs behind a gate 0868, far off |
 | `baths-v2.mp3` | replaces the built water of `baths.mp3`: a real indoor pool hall, jets and water, almost empty (1210), a fountain spout (0913), drops of water (1384) in a marble-hall reverb, our own `rome-street.mp3` far off |
 | `garden-v2.mp3` | replaces the built cicadas of `garden.mp3`: a fountain (0913), many cicadas (3002), a common blackbird now and then (3483, 3484) |
+
+## 9 Dec 2026: moved to the Media Door
+This production's pictures and sound now live on the Media Door (Cloudflare R2) at https://amenti-media.ingram-ian.workers.dev/m/quo-vadis/site/<the same path as before inside quo-vadis/>. The GitHub copies were removed (they remain in history). Licences above still apply.

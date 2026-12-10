@@ -110,3 +110,6 @@ Cut into short players and placed from the text by place-players.py. By BigSound
 - trees in the wind: 1450–1452, 1051 · birds: dawn 0222, 0999, 1906; day 2713, 2715, 2749, 1164, 1165; dusk 1859; night 0315, 0429, 1400; the cry 1762 (screaming piha)
 - insects: day 1779–1781 (sun and heat); night 0425, 0426, 0110 · waves: 1445, 1446, 1448, 2564, 2566, 2572
 - horses: 1848 (gallop arrival), 1849 (gallop start), 0285, 0286 (snort, breath), 0610 (trotting) · the map: 2799, 2796 (road map)
+
+## 9 Dec 2026: moved to the Media Door
+This production's pictures and sound now live on the Media Door (Cloudflare R2) at https://amenti-media.ingram-ian.workers.dev/m/treasure-island/site/<the same path as before inside treasure-island/>. The GitHub copies were removed (they remain in history). Licences above still apply.

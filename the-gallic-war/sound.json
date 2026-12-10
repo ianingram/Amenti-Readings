@@ -4,35 +4,35 @@
  "work": "the-gallic-war",
  "note": "18 Nov 2026: rooms, score and sounds on the words for Part 1; every part has a room and a score. New score in four moods (march, gaul, camp, battle) built on the shared mood engine; Caesar's own theme and Philippi reused from Julius Caesar. Sources in sound/SOURCES.md.",
  "files": {
-  "base": "https://ianingram.github.io/Amenti-Readings/the-gallic-war/sound/",
+  "base": "https://amenti-media.ingram-ian.workers.dev/m/the-gallic-war/site/sound/",
   "beds": {
    "gaul_open": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wind.mp3",
    "rhone": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/river.mp3",
    "march": "march-column.mp3",
-   "camp": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/camp-night.mp3",
+   "camp": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/camp-night.mp3",
    "campfire": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/campfire.mp3",
-   "council": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/senate.mp3",
-   "battle": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/philippi.mp3",
-   "coast": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/dover-beach.mp3",
-   "storm": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/storm.mp3",
+   "council": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/senate.mp3",
+   "battle": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/philippi.mp3",
+   "coast": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/dover-beach.mp3",
+   "storm": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/storm.mp3",
    "forest": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wind.mp3"
   },
   "oneshots": {
-   "blaze": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/blaze.mp3",
+   "blaze": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/blaze.mp3",
    "hammering": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/hammering.mp3",
-   "saw": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/saw.mp3",
-   "spade": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/spade.mp3",
+   "saw": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/saw.mp3",
+   "spade": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/spade.mp3",
    "horse_gallop": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/horses-gallop.mp3",
    "horse_neigh": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/horse-neigh.mp3",
-   "horse_snort": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/horse-snort.mp3",
+   "horse_snort": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/horse-snort.mp3",
    "cart": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/cart.mp3",
-   "sword_clash": "https://ianingram.github.io/Amenti-Readings/romeo-and-juliet/sound/sword-clash.mp3",
-   "roar": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/roar.mp3",
-   "trumpet": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/flourish.mp3",
-   "sennet": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/sennet.mp3",
-   "alarum": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/alarum.mp3",
-   "drum_march": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/drum-march.mp3",
-   "creak": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/creak.mp3"
+   "sword_clash": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/sword-clash.mp3",
+   "roar": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/roar.mp3",
+   "trumpet": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/flourish.mp3",
+   "sennet": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/sennet.mp3",
+   "alarum": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/alarum.mp3",
+   "drum_march": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/drum-march.mp3",
+   "creak": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/creak.mp3"
   },
   "score": {
    "main": "score-march.mp3",
@@ -40,8 +40,8 @@
    "gaul": "score-gaul.mp3",
    "camp": "score-camp.mp3",
    "battle": "score-battle.mp3",
-   "caesar": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/score-caesar.mp3",
-   "philippi": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/score-philippi.mp3"
+   "caesar": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/score-caesar.mp3",
+   "philippi": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/score-philippi.mp3"
   },
   "levels": {
    "main": 0.7,

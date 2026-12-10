@@ -56,3 +56,6 @@ rendered as test renders; 1.1 in the original style, the rest in the conversatio
 
 **Synthesis (our own).** The steel ring and blade-on-blade scrapes, the swishes, the sword
 draws, the cannon and the shells' hiss, the heartbeat; the dance in D.
+
+## 9 Dec 2026: moved to the Media Door
+This production's pictures and sound now live on the Media Door (Cloudflare R2) at https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/<the same path as before inside romeo-and-juliet/>. The GitHub copies were removed (they remain in history). Licences above still apply.

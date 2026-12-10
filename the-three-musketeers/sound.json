@@ -4,15 +4,15 @@
  "work": "the-three-musketeers",
  "note": "Rooms, sounds on the words and score for The Three Musketeers. Chapter 1 is placed by hand (sounds on the words); later chapters carry a room and a score mood chosen from the chapter title. Score: four moods built from VSCO 2 CE (build-moods.py). Sources in sound/SOURCES.md.",
  "files": {
-  "base": "https://ianingram.github.io/Amenti-Readings/the-three-musketeers/sound/",
+  "base": "https://amenti-media.ingram-ian.workers.dev/m/the-three-musketeers/site/sound/",
   "beds": {
    "meung": "meung-crowd.mp3",
    "gascon_road": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/wind.mp3",
    "inn": "https://amenti-media.ingram-ian.workers.dev/m/a-christmas-carol/bed-tavern-v2.mp3",
-   "antechamber": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/old-bailey.mp3",
-   "paris_street": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/fleet-street.mp3",
-   "louvre": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/salon.mp3",
-   "night_street": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/soho-night.mp3"
+   "antechamber": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/old-bailey.mp3",
+   "paris_street": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/fleet-street.mp3",
+   "louvre": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/salon.mp3",
+   "night_street": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/soho-night.mp3"
   },
   "oneshots": {
    "sword_draw": "sword-draw.mp3",
@@ -21,17 +21,17 @@
    "blade_break": "blade-break.mp3",
    "horse_trot": "horse-trot.mp3",
    "horse_neigh": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/horse-neigh.mp3",
-   "horse_snort": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/horse-snort.mp3",
-   "horses_halt": "https://ianingram.github.io/Amenti-Readings/treasure-island/sound/horses-arrive.mp3",
-   "horses_start": "https://ianingram.github.io/Amenti-Readings/treasure-island/sound/horses-trot-away.mp3",
+   "horse_snort": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/horse-snort.mp3",
+   "horses_halt": "https://amenti-media.ingram-ian.workers.dev/m/treasure-island/site/sound/horses-arrive.mp3",
+   "horses_start": "https://amenti-media.ingram-ian.workers.dev/m/treasure-island/site/sound/horses-trot-away.mp3",
    "horse_gallop": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/horses-gallop.mp3",
-   "whip_crack": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/whip-crack.mp3",
+   "whip_crack": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/whip-crack.mp3",
    "cart": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/cart.mp3",
-   "laughter": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/crowd-giggle.mp3",
+   "laughter": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/crowd-giggle.mp3",
    "door_open": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/door_open.mp3",
-   "body_fall": "https://ianingram.github.io/Amenti-Readings/treasure-island/sound/body-fall.mp3",
-   "blows": "https://ianingram.github.io/Amenti-Readings/julius-caesar/sound/stalls-overturned.mp3",
-   "coin": "https://ianingram.github.io/Amenti-Readings/a-tale-of-two-cities/sound/coin.mp3",
+   "body_fall": "https://amenti-media.ingram-ian.workers.dev/m/treasure-island/site/sound/body-fall.mp3",
+   "blows": "https://amenti-media.ingram-ian.workers.dev/m/julius-caesar/site/sound/stalls-overturned.mp3",
+   "coin": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/coin.mp3",
    "stairs": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/stairs.mp3"
   },
   "score": {

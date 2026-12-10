@@ -1,7 +1,7 @@
 {
  "work": "a-christmas-carol",
  "base": "art/",
- "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was. 9 Dec 2026: Stave One switched to modern dress (present-day London), Midjourney, art/modern/m1-*.jpg, same cues and phrases as the period plan; period pictures kept in art/ for reference. Plan: storyboard/mj-s1-modern.json. 9 Dec 2026: Stave Two switched to modern dress (art/modern/m2-*.jpg): the past as the old man's own decades — 1960s boyhood, 1970s office party, Belle 1990, her family now. Plan: storyboard/mj-s2-modern.json. 9 Dec 2026: Stave Four in moonlit nocturne (Grimshaw), dress drifting back towards the Victorian city (art/modern/m4-*.jpg; plan storyboard/mj-s4-nocturne.json).",
+ "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was. 9 Dec 2026: Stave One switched to modern dress (present-day London), Midjourney, art/modern/m1-*.jpg, same cues and phrases as the period plan; period pictures kept in art/ for reference. Plan: storyboard/mj-s1-modern.json. 9 Dec 2026: Stave Two switched to modern dress (art/modern/m2-*.jpg): the past as the old man's own decades — 1960s boyhood, 1970s office party, Belle 1990, her family now. Plan: storyboard/mj-s2-modern.json. 9 Dec 2026: Stave Four in moonlit nocturne (Grimshaw), dress drifting back towards the Victorian city (art/modern/m4-*.jpg; plan storyboard/mj-s4-nocturne.json). 9 Dec 2026: Stave Three painterly, modern dress, in the manner of Sargent (art/modern/m3-*.jpg; plan storyboard/mj-s3-modern.json).",
  "episodes": {
   "1": [
    {
@@ -810,6 +810,252 @@
     "from": 272,
     "images": [
      "modern/m2-sleep.jpg"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "from": 1,
+    "images": [
+     "modern/m3-waking.jpg"
+    ]
+   },
+   {
+    "from": 5,
+    "images": [
+     "modern/m3-blaze.jpg"
+    ],
+    "at": "a blaze of ruddy light"
+   },
+   {
+    "from": 7,
+    "images": [
+     "modern/m3-grove.jpg"
+    ]
+   },
+   {
+    "from": 7,
+    "images": [
+     "modern/m3-throne.jpg"
+    ],
+    "at": "Heaped up on the floor"
+   },
+   {
+    "from": 15,
+    "images": [
+     "modern/m3-spirit.jpg"
+    ]
+   },
+   {
+    "from": 36,
+    "images": [
+     "modern/m3-scraping.jpg"
+    ]
+   },
+   {
+    "from": 38,
+    "images": [
+     "modern/m3-fruit.jpg"
+    ],
+    "at": "fruiterers"
+   },
+   {
+    "from": 40,
+    "images": [
+     "modern/m3-church.jpg"
+    ]
+   },
+   {
+    "from": 40,
+    "images": [
+     "modern/m3-dinners.jpg"
+    ],
+    "at": "carrying their dinners"
+   },
+   {
+    "from": 53,
+    "images": [
+     "modern/m3-argue.jpg"
+    ]
+   },
+   {
+    "from": 72,
+    "images": [
+     "modern/m3-threshold.jpg"
+    ]
+   },
+   {
+    "from": 73,
+    "images": [
+     "modern/m3-cloth.jpg"
+    ]
+   },
+   {
+    "from": 77,
+    "images": [
+     "modern/m3-martha.jpg"
+    ]
+   },
+   {
+    "from": 86,
+    "images": [
+     "modern/m3-bob-home.jpg"
+    ]
+   },
+   {
+    "from": 101,
+    "images": [
+     "modern/m3-stool.jpg"
+    ]
+   },
+   {
+    "from": 102,
+    "images": [
+     "modern/m3-bustle.jpg"
+    ]
+   },
+   {
+    "from": 103,
+    "images": [
+     "modern/m3-carving.jpg"
+    ]
+   },
+   {
+    "from": 105,
+    "images": [
+     "modern/m3-pudding.jpg"
+    ]
+   },
+   {
+    "from": 107,
+    "images": [
+     "modern/m3-hearth.jpg"
+    ]
+   },
+   {
+    "from": 109,
+    "images": [
+     "modern/m3-toast.jpg"
+    ]
+   },
+   {
+    "from": 111,
+    "images": [
+     "modern/m3-tim.jpg"
+    ]
+   },
+   {
+    "from": 117,
+    "images": [
+     "modern/m3-vacant.jpg"
+    ]
+   },
+   {
+    "from": 151,
+    "images": [
+     "modern/m3-content.jpg"
+    ]
+   },
+   {
+    "from": 152,
+    "images": [
+     "modern/m3-windows.jpg"
+    ]
+   },
+   {
+    "from": 154,
+    "images": [
+     "modern/m3-moor.jpg"
+    ]
+   },
+   {
+    "from": 160,
+    "images": [
+     "modern/m3-hut.jpg"
+    ]
+   },
+   {
+    "from": 162,
+    "images": [
+     "modern/m3-lighthouse.jpg"
+    ]
+   },
+   {
+    "from": 164,
+    "images": [
+     "modern/m3-ship.jpg"
+    ]
+   },
+   {
+    "from": 166,
+    "images": [
+     "modern/m3-fred-laugh.jpg"
+    ]
+   },
+   {
+    "from": 175,
+    "images": [
+     "modern/m3-niece.jpg"
+    ]
+   },
+   {
+    "from": 206,
+    "images": [
+     "modern/m3-harp.jpg"
+    ]
+   },
+   {
+    "from": 207,
+    "images": [
+     "modern/m3-buff.jpg"
+    ]
+   },
+   {
+    "from": 208,
+    "images": [
+     "modern/m3-forfeits.jpg"
+    ]
+   },
+   {
+    "from": 219,
+    "images": [
+     "modern/m3-uncle.jpg"
+    ]
+   },
+   {
+    "from": 227,
+    "images": [
+     "modern/m3-wards.jpg"
+    ]
+   },
+   {
+    "from": 228,
+    "images": [
+     "modern/m3-grey.jpg"
+    ]
+   },
+   {
+    "from": 237,
+    "images": [
+     "modern/m3-chimes.jpg"
+    ]
+   },
+   {
+    "from": 244,
+    "images": [
+     "modern/m3-children.jpg"
+    ]
+   },
+   {
+    "from": 251,
+    "images": [
+     "modern/m3-city.jpg"
+    ]
+   },
+   {
+    "from": 262,
+    "images": [
+     "modern/m3-phantom.jpg"
     ]
    }
   ],

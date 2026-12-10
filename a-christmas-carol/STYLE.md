@@ -21,6 +21,10 @@ Scrooge, Bob and Fred keep the same face description through every stave so they
 
 **Stave Four look test (9 Dec, evening).** The outdoor nocturnes came out strong: the phantom in fog and gaslight, Scrooge kneeling, the follow. Grimshaw's name pulls in a huge moon and a wet street every time, so the trading-hall scenes came out as streets under a moon, with the phantom holding a phone and the "monstrous chin" drawn as a monster. Fixes: indoor scenes use a separate lamplit-interior style with "no moon"; no "monstrous"; "realistic faces" for crowds; the phantom is never given anything to hold.
 
+**Two more Midjourney rules (9 Dec, evening).** A paste over 4,096 characters is cut off (Midjourney warns under the box), so the style shared by every scene sits outside the braces and only the light goes inside each prompt; pastes are as many as fit, up to 10. Words like "giant" and "monstrous" are drawn literally: the Ghost of Christmas Present is "towering", the moor's stones are "huge".
+
+**Stave Five's hand (Ian, 9 Dec): James Tissot**, in place of Frith: fine, luminous, finished oil, London in 1843, period dress.
+
 
 Decided with Ian, 8 Dec 2026. The first look test (three looks, the opening of Stave One) was rejected: "no art direction" — centred, evenly lit tableaux that only transcribed the text. This sheet is the direction every picture follows.
 

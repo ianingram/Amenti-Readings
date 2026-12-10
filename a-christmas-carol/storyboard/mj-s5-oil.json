@@ -1,213 +1,214 @@
 {
- "note": "Stave Five (9 Dec 2026): fine finished oil, 1843 period dress, frost in gold morning sun: the end of the journey back in time.",
+ "note": "Stave Five (9 Dec 2026): fine finished oil in the manner of James Tissot (Ian chose a new hand), 1843 period dress, frost and gold: the end of the journey back in time.",
+ "common": "fine finished oil painting in the manner of James Tissot, London in 1843, period dress, luminous detail",
  "slots": [
   {
    "slot": "bedpost",
    "cue": 3,
    "at": null,
-   "batch": 1,
-   "head": "wakinginhisownbedathinbentcleanshavenoldmanofseven",
-   "prompt": "Waking in his own bed: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in a white nightgown and nightcap joyfully hugging the carved post of his own four-poster bed in his own bedroom, morning light, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Waking in his own bed: a thin clean-shaven white-haired old man of seventy with a sharp nose in a white nightgown and nightcap joyfully hugging the carved post of his own four-poster bed in his own bedroom, morning light, crisp frost, golden morning sun",
+   "head": "wakinginhisownbedathincleanshavenwhitehairedoldman",
+   "batch": 1
   },
   {
    "slot": "garments",
    "cue": 11,
    "at": null,
-   "batch": 1,
-   "head": "dressinginamuddleathinbentcleanshavenoldmanofseven",
-   "prompt": "Dressing in a muddle: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in nightgown and nightcap turning his clothes inside out and putting them on upside down in happy confusion, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Dressing in a muddle: a thin clean-shaven white-haired old man of seventy with a sharp nose in nightgown and nightcap turning his clothes inside out and putting them on upside down in happy confusion, crisp frost, golden morning sun",
+   "head": "dressinginamuddleathincleanshavenwhitehairedoldman",
+   "batch": 1
   },
   {
    "slot": "stockings",
    "cue": 13,
    "at": "making a perfect Laocoön",
-   "batch": 1,
-   "head": "laughingandcryingathinbentcleanshavenoldmanofseven",
-   "prompt": "Laughing and crying: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in his nightcap laughing and crying at once, tangled up in his stockings like a statue, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Laughing and crying: a thin clean-shaven white-haired old man of seventy with a sharp nose in his nightcap laughing and crying at once, tangled up in his stockings like a statue, crisp frost, golden morning sun",
+   "head": "laughingandcryingathincleanshavenwhitehairedoldman",
+   "batch": 1
   },
   {
    "slot": "frisked",
    "cue": 15,
    "at": null,
-   "batch": 1,
-   "head": "intothesittingroomathinbentcleanshavenoldmanofseve",
-   "prompt": "Into the sitting room: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in nightgown and nightcap frisking breathless into his old sitting room, morning sun on the floor, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Into the sitting room: a thin clean-shaven white-haired old man of seventy with a sharp nose in nightgown and nightcap frisking breathless into his old sitting room, morning sun on the floor, crisp frost, golden morning sun",
+   "head": "intothesittingroomathincleanshavenwhitehairedoldma",
+   "batch": 1
   },
   {
    "slot": "bells",
    "cue": 23,
    "at": null,
-   "batch": 1,
+   "prompt": "Church towers of London ringing out joyous peals on a frosty golden Christmas morning, birds wheeling over the rooftops, crisp frost, golden morning sun",
    "head": "churchtowersoflondonringingoutjoyouspealsonafrosty",
-   "prompt": "Church towers of London ringing out joyous peals on a frosty golden Christmas morning, birds wheeling over the rooftops, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "batch": 1
   },
   {
    "slot": "window",
    "cue": 24,
    "at": null,
-   "batch": 1,
-   "head": "throwingopenthewindowathinbentcleanshavenoldmanofs",
-   "prompt": "Throwing open the window: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in his nightcap leaning out of a wide open window into clear bright golden sunlight and frost, no fog, delighted, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Throwing open the window: a thin clean-shaven white-haired old man of seventy with a sharp nose in his nightcap leaning out of a wide open window into clear bright golden sunlight and frost, no fog, delighted, crisp frost, golden morning sun",
+   "head": "throwingopenthewindowathincleanshavenwhitehairedol",
+   "batch": 1
   },
   {
    "slot": "boy",
    "cue": 26,
    "at": "calling downward to a boy",
-   "batch": 1,
-   "head": "callingtotheboyathinbentcleanshavenoldmanofseventy",
-   "prompt": "Calling to the boy: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in his nightcap calling down from an upper window to a boy in Sunday clothes in the frosty street below, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Calling to the boy: a thin clean-shaven white-haired old man of seventy with a sharp nose in his nightcap calling down from an upper window to a boy in Sunday clothes in the frosty street below, crisp frost, golden morning sun",
+   "head": "callingtotheboyathincleanshavenwhitehairedoldmanof",
+   "batch": 1
   },
   {
    "slot": "turkey",
    "cue": 45,
    "at": null,
-   "batch": 2,
+   "prompt": "A poulterer's shop on a frosty morning with an enormous prize turkey hanging in the window, crisp frost, golden morning sun",
    "head": "apoulterersshoponafrostymorningwithanenormousprize",
-   "prompt": "A poulterer's shop on a frosty morning with an enormous prize turkey hanging in the window, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "batch": 1
   },
   {
    "slot": "shot",
    "cue": 53,
    "at": null,
-   "batch": 2,
-   "head": "aboyrunningofflikeashotdownafrostysunlitstreetfine",
-   "prompt": "A boy running off like a shot down a frosty sunlit street, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "A boy running off like a shot down a frosty sunlit street, crisp frost, golden morning sun",
+   "head": "aboyrunningofflikeashotdownafrostysunlitstreetcris",
+   "batch": 1
   },
   {
    "slot": "knocker",
    "cue": 57,
    "at": null,
-   "batch": 2,
-   "head": "athisownfrontdoorathinbentcleanshavenoldmanofseven",
-   "prompt": "At his own front door: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks, dressed now, standing at his street door on a sunlit frosty morning patting the brass knocker fondly, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "At his own front door: a thin clean-shaven white-haired old man of seventy with a sharp nose, dressed now, standing at his street door on a sunlit frosty morning patting the brass knocker fondly, crisp frost, golden morning sun",
+   "head": "athisownfrontdoorathincleanshavenwhitehairedoldman",
+   "batch": 1
   },
   {
    "slot": "cab",
    "cue": 65,
    "at": null,
-   "batch": 2,
-   "head": "payingfortheturkeyathinbentcleanshavenoldmanofseve",
-   "prompt": "Paying for the turkey: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks chuckling as he pays a poulterer's man and a cab driver for an enormous turkey at his door, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Paying for the turkey: a thin clean-shaven white-haired old man of seventy with a sharp nose chuckling as he pays a poulterer's man and a cab driver for an enormous turkey at his door, crisp frost, golden morning sun",
+   "head": "payingfortheturkeyathincleanshavenwhitehairedoldma",
+   "batch": 2
   },
   {
    "slot": "shaving",
    "cue": 66,
    "at": null,
-   "batch": 2,
-   "head": "shavingwithashakinghandathinbentcleanshavenoldmano",
-   "prompt": "Shaving with a shaking hand: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks shaving with a shaking hand before a small mirror, grinning, a sticking plaster on his chin, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Shaving with a shaking hand: a thin clean-shaven white-haired old man of seventy with a sharp nose shaving with a shaking hand before a small mirror, grinning, a sticking plaster on his chin, crisp frost, golden morning sun",
+   "head": "shavingwithashakinghandathincleanshavenwhitehaired",
+   "batch": 2
   },
   {
    "slot": "best",
    "cue": 69,
    "at": null,
-   "batch": 2,
-   "head": "outintothestreetsathinbentcleanshavenoldmanofseven",
-   "prompt": "Out into the streets: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in his best black coat and top hat walking out into sunlit frosty streets with his hands behind him, smiling at everyone, people pouring out in their holiday clothes, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Out into the streets: a thin clean-shaven white-haired old man of seventy with a sharp nose in his best black coat and top hat walking out into sunlit frosty streets with his hands behind him, smiling at everyone, people pouring out in their holiday clothes, crisp frost, golden morning sun",
+   "head": "outintothestreetsathincleanshavenwhitehairedoldman",
+   "batch": 2
   },
   {
    "slot": "portly",
    "cue": 72,
    "at": null,
-   "batch": 2,
-   "head": "meetingtheportlygentlemanathinbentcleanshavenoldma",
-   "prompt": "Meeting the portly gentleman: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in top hat taking both hands of a portly old gentleman on a sunlit street, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Meeting the portly gentleman: a thin clean-shaven white-haired old man of seventy with a sharp nose in top hat taking both hands of a portly old gentleman on a sunlit street, crisp frost, golden morning sun",
+   "head": "meetingtheportlygentlemanathincleanshavenwhitehair",
+   "batch": 2
   },
   {
    "slot": "whisper",
    "cue": 81,
    "at": "My dear Mr. Scrooge, are you serious",
-   "batch": 3,
-   "head": "awhisperedpromiseathinbentcleanshavenoldmanofseven",
-   "prompt": "A whispered promise: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks whispering in the ear of a portly gentleman, who looks astonished and delighted, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "A whispered promise: a thin clean-shaven white-haired old man of seventy with a sharp nose whispering in the ear of a portly gentleman, who looks astonished and delighted, crisp frost, golden morning sun",
+   "head": "awhisperedpromiseathincleanshavenwhitehairedoldman",
+   "batch": 2
   },
   {
    "slot": "church",
    "cue": 93,
    "at": null,
-   "batch": 3,
-   "head": "amongthechristmascrowdsathinbentcleanshavenoldmano",
-   "prompt": "Among the Christmas crowds: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in top hat patting children on the head and talking to a beggar in a crowded festive street, looking into the windows of kitchens, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Among the Christmas crowds: a thin clean-shaven white-haired old man of seventy with a sharp nose in top hat patting children on the head and talking to a beggar in a crowded festive street, looking into the windows of kitchens, crisp frost, golden morning sun",
+   "head": "amongthechristmascrowdsathincleanshavenwhitehaired",
+   "batch": 2
   },
   {
    "slot": "fred-door",
    "cue": 94,
    "at": null,
-   "batch": 3,
-   "head": "atthenephewsdoorathinbentcleanshavenoldmanofsevent",
-   "prompt": "At the nephew's door: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in top hat hesitating at the steps of a handsome house, a smiling servant girl at the door, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "At the nephew's door: a thin clean-shaven white-haired old man of seventy with a sharp nose in top hat hesitating at the steps of a handsome house, a smiling servant girl at the door, crisp frost, golden morning sun",
+   "head": "atthenephewsdoorathincleanshavenwhitehairedoldmano",
+   "batch": 2
   },
   {
    "slot": "round-door",
    "cue": 104,
    "at": null,
-   "batch": 3,
-   "head": "roundthediningroomdoorathinbentcleanshavenoldmanof",
-   "prompt": "Round the dining room door: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks sidling his face round the dining room door of a warm house where a Christmas table is spread, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, warm firelight and gold, rich colour"
+   "prompt": "Round the dining room door: a thin clean-shaven white-haired old man of seventy with a sharp nose sidling his face round the dining room door of a warm house where a Christmas table is spread, warm firelight and gold",
+   "head": "roundthediningroomdoorathincleanshavenwhitehairedo",
+   "batch": 2
   },
   {
    "slot": "niece",
    "cue": 107,
    "at": null,
-   "batch": 3,
+   "prompt": "A pretty young woman with dimples starting up from her footstool in surprise as an old man appears at a Christmas party; a handsome ruddy-cheeked young man with dark curly hair delighted, warm firelight and gold",
    "head": "aprettyyoungwomanwithdimplesstartingupfromherfoots",
-   "prompt": "A pretty young woman with dimples starting up from her footstool in surprise as an old man appears at a Christmas party; a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair in a Victorian frock coat delighted, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, warm firelight and gold, rich colour"
+   "batch": 2
   },
   {
    "slot": "party",
    "cue": 112,
    "at": null,
-   "batch": 3,
-   "head": "welcomedatthepartyathinbentcleanshavenoldmanofseve",
-   "prompt": "Welcomed at the party: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks warmly welcomed at a joyful Christmas party, shaking hands, wonderful games, everyone laughing, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, warm firelight and gold, rich colour"
+   "prompt": "Welcomed at the party: a thin clean-shaven white-haired old man of seventy with a sharp nose warmly welcomed at a joyful Christmas party, shaking hands, wonderful games, everyone laughing, warm firelight and gold",
+   "head": "welcomedatthepartyathincleanshavenwhitehairedoldma",
+   "batch": 2
   },
   {
    "slot": "nine",
    "cue": 114,
    "at": null,
-   "batch": 3,
-   "head": "earlyattheofficeathinbentcleanshavenoldmanofsevent",
-   "prompt": "Early at the office: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks sitting in his office with the door wide open early in the morning, watching the clock at past nine, grinning, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "Early at the office: a thin clean-shaven white-haired old man of seventy with a sharp nose sitting in his office with the door wide open early in the morning, watching the clock at past nine, grinning, crisp frost, golden morning sun",
+   "head": "earlyattheofficeathincleanshavenwhitehairedoldmano",
+   "batch": 3
   },
   {
    "slot": "late",
    "cue": 115,
    "at": null,
-   "batch": 4,
-   "head": "athingentleclerkofthirtyfivewithtiredeyesandshortb",
-   "prompt": "a thin gentle clerk of thirty-five with tired eyes and short brown hair in a shabby Victorian coat and a long white knitted comforter hurrying in late to an old office, his hat and comforter already off, scrambling onto his stool and scribbling fast, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "a thin gentle clerk of thirty-five with short brown hair in a shabby coat and long white comforter hurrying in late to an old office, his hat and comforter already off, scrambling onto his stool and scribbling fast, crisp frost, golden morning sun",
+   "head": "athingentleclerkofthirtyfivewithshortbrownhairinas",
+   "batch": 3
   },
   {
    "slot": "dig",
    "cue": 131,
    "at": "leaping from his stool",
-   "batch": 4,
-   "head": "adiginthewaistcoatathinbentcleanshavenoldmanofseve",
-   "prompt": "A dig in the waistcoat: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks leaping from his stool and giving a thin gentle clerk of thirty-five with tired eyes and short brown hair in a shabby Victorian coat and a long white knitted comforter a playful dig in the waistcoat, Bob staggering back towards the ruler, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "A dig in the waistcoat: a thin clean-shaven white-haired old man of seventy with a sharp nose leaping from his stool and giving a thin gentle clerk of thirty-five with short brown hair in a shabby coat and long white comforter a playful dig in the waistcoat, Bob staggering back towards the ruler, crisp frost, golden morning sun",
+   "head": "adiginthewaistcoatathincleanshavenwhitehairedoldma",
+   "batch": 3
   },
   {
    "slot": "clap",
    "cue": 135,
    "at": "as he clapped him on the back",
-   "batch": 4,
-   "head": "araisefortheclerkathinbentcleanshavenoldmanofseven",
-   "prompt": "A raise for the clerk: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks clapping a thin gentle clerk of thirty-five with tired eyes and short brown hair in a shabby Victorian coat and a long white knitted comforter on the back with great warmth, a fire freshly made up in the grate, a new coal scuttle, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, warm firelight and gold, rich colour"
+   "prompt": "A raise for the clerk: a thin clean-shaven white-haired old man of seventy with a sharp nose clapping a thin gentle clerk of thirty-five with short brown hair in a shabby coat and long white comforter on the back with great warmth, a fire freshly made up in the grate, a new coal scuttle, warm firelight and gold",
+   "head": "araisefortheclerkathincleanshavenwhitehairedoldman",
+   "batch": 3
   },
   {
    "slot": "second-father",
    "cue": 137,
    "at": null,
-   "batch": 4,
-   "head": "asecondfatherathinbentcleanshavenoldmanofseventywi",
-   "prompt": "A second father: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in top hat walking through a frosty sunlit London street with a small pale boy of six with a little crutch and an iron frame on his legs riding on his shoulder, a thin gentle clerk of thirty-five with tired eyes and short brown hair in a shabby Victorian coat and a long white knitted comforter beside them laughing, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, crisp frost and golden morning sunlight, warm rich colour"
+   "prompt": "A second father: a thin clean-shaven white-haired old man of seventy with a sharp nose in top hat walking through a frosty sunlit London street with a small pale boy of six with a little crutch riding on his shoulder, a thin gentle clerk of thirty-five with short brown hair in a shabby coat and long white comforter beside them laughing, crisp frost, golden morning sun",
+   "head": "asecondfatherathincleanshavenwhitehairedoldmanofse",
+   "batch": 3
   },
   {
    "slot": "every-one",
    "cue": 138,
    "at": null,
-   "batch": 4,
-   "head": "apoorfamilyschristmastablein1843withathinbentclean",
-   "prompt": "A poor family's Christmas table in 1843 with a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks as their guest of honour, a small pale boy of six with a little crutch and an iron frame on his legs raising his little cup, everyone smiling, holly and candlelight, fine finished oil painting in the manner of William Powell Frith, London in 1843, period dress, warm firelight and gold, rich colour"
+   "prompt": "A poor family's Christmas table in 1843 with a thin clean-shaven white-haired old man of seventy with a sharp nose as their guest of honour, a small pale boy of six with a little crutch raising his little cup, everyone smiling, holly and candlelight, warm firelight and gold",
+   "head": "apoorfamilyschristmastablein1843withathincleanshav",
+   "batch": 3
   }
  ]
 }

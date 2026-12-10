@@ -1,0 +1,196 @@
+{
+ "note": "Book the First, Ch II–VI (10 Dec 2026): print set — Book painting, one card and three scenes per chapter. Midjourney, oil, matching Ch I (sref ch01-obest-1). London cold fog, Paris warm smoky red.",
+ "common": "oil painting in the manner of nineteenth-century English narrative painting, Frith and Fildes, rich dark palette, dramatic chiaroscuro, visible brushwork, 1775 period dress",
+ "tail": " --ar 16:9 --sref https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/art/ch01-obest-1.jpg --no text, letters, words, signature, watermark, frame, border, photograph",
+ "slots": [
+  {
+   "slot": "b1",
+   "ep": 0,
+   "cue": null,
+   "at": null,
+   "label": "Book the First: Recalled to Life",
+   "prompt": "Recalled to Life: a gaunt white-haired old prisoner with a short ragged white beard, hollow cheeks and very bright eyes, in yellowed rags of shirt and a canvas smock rising out of the darkness of a stone prison cell toward a warm golden light, where a slight pretty English girl of seventeen with long golden curls and blue eyes, in a dark blue travelling cloak holds out her hands to him, one shaft of pale daylight in deep darkness",
+   "paste": 1
+  },
+  {
+   "slot": "c02",
+   "ep": 2,
+   "cue": 71,
+   "at": null,
+   "label": "Ch II card: the rider in the mist",
+   "prompt": "On a hilltop at night beside a halted mail coach, a stocky English messenger with spiky rusty hair, muffled to the hat-brim in a mud-splashed greatcoat on a steaming horse comes out of the eddying mist to the coach side, the guard on the roof aiming a blunderbuss at him, cold fog and lamplight, deep blues and greys",
+   "paste": 1
+  },
+  {
+   "slot": "c02-a",
+   "ep": 2,
+   "cue": 3,
+   "at": null,
+   "label": "The passengers walk up Shooter's Hill",
+   "prompt": "Three passengers in greatcoats and tricorns trudging up a steep muddy hill in the dark beside a heavy mail coach, the horses straining, mist in the hollows, cold fog and lamplight, deep blues and greys",
+   "paste": 1
+  },
+  {
+   "slot": "c02-b",
+   "ep": 2,
+   "cue": 78,
+   "at": null,
+   "label": "Reading the note by the coach lamp",
+   "prompt": "a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes in a greatcoat reading a small folded note by the light of the coach lamp at night, a rider on horseback waiting beside him, the guard watching from the roof, cold fog and lamplight, deep blues and greys",
+   "paste": 1
+  },
+  {
+   "slot": "c02-c",
+   "ep": 2,
+   "cue": 96,
+   "at": null,
+   "label": "Jerry alone in the mist",
+   "prompt": "a stocky English messenger with spiky rusty hair, muffled to the hat-brim in a mud-splashed greatcoat standing alone in the mist and darkness on a hill road wiping the mud from his face, holding the bridle of his spent steaming horse, cold fog and lamplight, deep blues and greys",
+   "paste": 1
+  },
+  {
+   "slot": "c03",
+   "ep": 3,
+   "cue": 12,
+   "at": null,
+   "label": "Ch III card: the bank passenger dozes",
+   "prompt": "a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes dozing upright in a dark swaying mail coach at night with an arm through the leather strap, two other passengers asleep, lamplight flickering through the window, cold fog and lamplight, deep blues and greys",
+   "paste": 1
+  },
+  {
+   "slot": "c03-a",
+   "ep": 3,
+   "cue": 5,
+   "at": null,
+   "label": "Jerry rides back past the ale-houses",
+   "prompt": "a stocky English messenger with spiky rusty hair, muffled to the hat-brim in a mud-splashed greatcoat trotting on horseback past a lamplit roadside ale-house at night, scratching his head under his hat, cold fog and lamplight, deep blues and greys",
+   "paste": 1
+  },
+  {
+   "slot": "c03-b",
+   "ep": 3,
+   "cue": 31,
+   "at": null,
+   "label": "The dream: digging him out",
+   "prompt": "a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes in a dream at night digging with a spade in dark earth, uncovering a gaunt white-haired old prisoner with a short ragged white beard, hollow cheeks and very bright eyes, in yellowed rags of shirt and a canvas smock who stares up bewildered, dreamlike mist, cold fog and lamplight, deep blues and greys",
+   "paste": 1
+  },
+  {
+   "slot": "c03-c",
+   "ep": 3,
+   "cue": 43,
+   "at": null,
+   "label": "Sunrise over the ploughed field",
+   "prompt": "a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes leaning from a coach window at sunrise looking out at a ridge of ploughed land with a plough left upon it, a quiet wood of brown autumn leaves beyond, golden low sun through mist",
+   "paste": 1
+  },
+  {
+   "slot": "c04",
+   "ep": 4,
+   "cue": 26,
+   "at": null,
+   "label": "Ch IV card: Dover",
+   "prompt": "The little narrow crooked town of Dover in 1775 tucked under white chalk cliffs, the sea beating on a pebble beach, fishing boats, a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes small on the beach, cold grey-blue November daylight",
+   "paste": 2
+  },
+  {
+   "slot": "c04-a",
+   "ep": 4,
+   "cue": 11,
+   "at": null,
+   "label": "Breakfast at the Royal George",
+   "prompt": "a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes sitting very upright at breakfast by a coal fire in an old inn coffee-room, a hand on each knee, as if sitting for his portrait, cold grey-blue November daylight",
+   "paste": 2
+  },
+  {
+   "slot": "c04-b",
+   "ep": 4,
+   "cue": 36,
+   "at": null,
+   "label": "Miss Manette in the dark room",
+   "prompt": "A large dark inn sitting-room furnished in black horsehair, two tall candles on a dark polished table, a slight pretty English girl of seventeen with long golden curls and blue eyes, in a dark blue travelling cloak standing by the table, a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes bowing to her, candlelight",
+   "paste": 2
+  },
+  {
+   "slot": "c04-c",
+   "ep": 4,
+   "cue": 113,
+   "at": null,
+   "label": "Miss Pross rushes in",
+   "prompt": "a tall wild-looking red-faced Englishwoman with red hair, in a tight old-fashioned dress and an enormous tall bonnet rushing into a dark candlelit inn sitting-room and pushing a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes back against the wall with one strong hand, a slight pretty English girl of seventeen with long golden curls and blue eyes, in a dark blue travelling cloak fainted in a chair, servants staring in the doorway",
+   "paste": 2
+  },
+  {
+   "slot": "c05",
+   "ep": 5,
+   "cue": 3,
+   "at": null,
+   "label": "Ch V card: the wine cask",
+   "prompt": "A narrow winding street of Saint Antoine in Paris, 1775: a great wine cask dropped and burst on the cobbles, ragged men, women and children on their knees scooping up the red wine in their hands, warm smoky red and umber light",
+   "paste": 2
+  },
+  {
+   "slot": "c05-a",
+   "ep": 5,
+   "cue": 6,
+   "at": null,
+   "label": "The red stain in Saint Antoine",
+   "prompt": "A narrow grey Paris street, 1775: a tall gaunt joker in a long ragged nightcap dipping his finger in the wine mud and smearing the wall, faces and hands stained red around him, warm smoky red and umber light",
+   "paste": 2
+  },
+  {
+   "slot": "c05-b",
+   "ep": 5,
+   "cue": 27,
+   "at": null,
+   "label": "Madame Defarge at the counter",
+   "prompt": "Inside a dark low Paris wine-shop: a stout composed Frenchwoman of thirty with strong features and a watchful eye, a bright shawl twined about her head, rings on her large hand, knitting behind the counter, a bull-necked martial-looking Frenchman of thirty with short black curly hair, in a waistcoat with shirtsleeves rolled to the elbow coming in from the street, three ragged customers drinking at a table, warm smoky red and umber light",
+   "paste": 2
+  },
+  {
+   "slot": "c05-c",
+   "ep": 5,
+   "cue": 78,
+   "at": null,
+   "label": "Up the dark staircase",
+   "prompt": "a bull-necked martial-looking Frenchman of thirty with short black curly hair, in a waistcoat with shirtsleeves rolled to the elbow carrying a candle up a dark foul winding staircase in an old Paris house, a neat methodical English banker of sixty in a worn brown suit with large square cuffs and a sleek close crisp flaxen wig, clean-shaven, bright eyes and a slight pretty English girl of seventeen with long golden curls and blue eyes, in a dark blue travelling cloak climbing behind him, warm smoky red and umber light",
+   "paste": 2
+  },
+  {
+   "slot": "c06",
+   "ep": 6,
+   "cue": 21,
+   "at": null,
+   "label": "Ch VI card: the shoemaker",
+   "prompt": "A bare dim garret under the roof: a gaunt white-haired old prisoner with a short ragged white beard, hollow cheeks and very bright eyes, in yellowed rags of shirt and a canvas smock bent low over a shoemaker's bench making a shoe, a bull-necked martial-looking Frenchman of thirty with short black curly hair, in a waistcoat with shirtsleeves rolled to the elbow standing at the half-open door, one shaft of pale daylight in deep darkness",
+   "paste": 3
+  },
+  {
+   "slot": "c06-a",
+   "ep": 6,
+   "cue": 82,
+   "at": null,
+   "label": "The golden hair",
+   "prompt": "a slight pretty English girl of seventeen with long golden curls and blue eyes, in a dark blue travelling cloak kneeling beside a gaunt white-haired old prisoner with a short ragged white beard, hollow cheeks and very bright eyes, in yellowed rags of shirt and a canvas smock on his shoemaker's bench as he lifts a long golden curl from her neck and stares at it, one shaft of pale daylight in deep darkness",
+   "paste": 3
+  },
+  {
+   "slot": "c06-b",
+   "ep": 6,
+   "cue": 99,
+   "at": null,
+   "label": "His white head in her radiant hair",
+   "prompt": "a slight pretty English girl of seventeen with long golden curls and blue eyes, in a dark blue travelling cloak holding a gaunt white-haired old prisoner with a short ragged white beard, hollow cheeks and very bright eyes, in yellowed rags of shirt and a canvas smock in her arms, his white head resting against her radiant golden hair which seems to light the dim garret, one shaft of pale daylight in deep darkness",
+   "paste": 3
+  },
+  {
+   "slot": "c06-c",
+   "ep": 6,
+   "cue": 147,
+   "at": null,
+   "label": "Out under the stars",
+   "prompt": "An old travelling coach rolling out of a Paris city gate at night past soldiers holding lanterns, under a great sky of stars, a white-haired old man and a golden-haired girl glimpsed inside, deep blue night and lantern gold",
+   "paste": 3
+  }
+ ]
+}

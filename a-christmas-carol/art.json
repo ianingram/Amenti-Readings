@@ -1,7 +1,7 @@
 {
  "work": "a-christmas-carol",
  "base": "art/",
- "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was. 9 Dec 2026: Stave One switched to modern dress (present-day London), Midjourney, art/modern/m1-*.jpg, same cues and phrases as the period plan; period pictures kept in art/ for reference. Plan: storyboard/mj-s1-modern.json. 9 Dec 2026: Stave Two switched to modern dress (art/modern/m2-*.jpg): the past as the old man's own decades — 1960s boyhood, 1970s office party, Belle 1990, her family now. Plan: storyboard/mj-s2-modern.json. 9 Dec 2026: Stave Four in moonlit nocturne (Grimshaw), dress drifting back towards the Victorian city (art/modern/m4-*.jpg; plan storyboard/mj-s4-nocturne.json). 9 Dec 2026: Stave Three painterly, modern dress, in the manner of Sargent (art/modern/m3-*.jpg; plan storyboard/mj-s3-modern.json).",
+ "note": "Pictures under the reading (player/art.js). 8 Dec 2026: art direction in STYLE.md — one hand per stave (Stave One: Atkinson Grimshaw), one palette per stave, details and far shots under the narration. gemini-2.5-flash-image with one real Grimshaw / Wright of Derby painting as style reference; cropped 7.5% at the edges. Counting-house (cues 8-143): Grimshaw, with the cast portraits. Walk home (cues 144-162): Henry Pether. Marley's Ghost (cues 166-318): Henry Pether. Stave Two (8 Dec): Pether (bedroom, cues 1-58 and 270-272), Webster (road, school, Fan, 59-143), Frith (Fezziwig, 144-198), Millais (Belle, 199-269); cast portraits in art/ref/. Stave Two (8 Dec, later): the Webster, Frith and Millais pictures recoloured with Samuel Palmer's light and colour (Nano Banana 2.1 edits, compositions kept): Ian, \"the continual brown drab is not helpful\". Pether's bedroom left as it was. 9 Dec 2026: Stave One switched to modern dress (present-day London), Midjourney, art/modern/m1-*.jpg, same cues and phrases as the period plan; period pictures kept in art/ for reference. Plan: storyboard/mj-s1-modern.json. 9 Dec 2026: Stave Two switched to modern dress (art/modern/m2-*.jpg): the past as the old man's own decades — 1960s boyhood, 1970s office party, Belle 1990, her family now. Plan: storyboard/mj-s2-modern.json. 9 Dec 2026: Stave Four in moonlit nocturne (Grimshaw), dress drifting back towards the Victorian city (art/modern/m4-*.jpg; plan storyboard/mj-s4-nocturne.json). 9 Dec 2026: Stave Three painterly, modern dress, in the manner of Sargent (art/modern/m3-*.jpg; plan storyboard/mj-s3-modern.json). 9 Dec 2026: Stave Five fine oil in the manner of James Tissot, London 1843, period dress (art/modern/m5-*.jpg; plan storyboard/mj-s5-oil.json). The pictures travel from modern film (One) back to 1843 (Five).",
  "episodes": {
   "1": [
    {
@@ -1293,6 +1293,169 @@
     "from": 290,
     "images": [
      "modern/m4-bedpost.jpg"
+    ]
+   }
+  ],
+  "5": [
+   {
+    "from": 1,
+    "images": [
+     "modern/m5-bedpost.jpg"
+    ]
+   },
+   {
+    "from": 11,
+    "images": [
+     "modern/m5-garments.jpg"
+    ]
+   },
+   {
+    "from": 13,
+    "images": [
+     "modern/m5-stockings.jpg"
+    ],
+    "at": "making a perfect Laocoön"
+   },
+   {
+    "from": 15,
+    "images": [
+     "modern/m5-frisked.jpg"
+    ]
+   },
+   {
+    "from": 23,
+    "images": [
+     "modern/m5-bells.jpg"
+    ]
+   },
+   {
+    "from": 24,
+    "images": [
+     "modern/m5-window.jpg"
+    ]
+   },
+   {
+    "from": 26,
+    "images": [
+     "modern/m5-boy.jpg"
+    ],
+    "at": "calling downward to a boy"
+   },
+   {
+    "from": 45,
+    "images": [
+     "modern/m5-turkey.jpg"
+    ]
+   },
+   {
+    "from": 53,
+    "images": [
+     "modern/m5-shot.jpg"
+    ]
+   },
+   {
+    "from": 57,
+    "images": [
+     "modern/m5-knocker.jpg"
+    ]
+   },
+   {
+    "from": 65,
+    "images": [
+     "modern/m5-cab.jpg"
+    ]
+   },
+   {
+    "from": 66,
+    "images": [
+     "modern/m5-shaving.jpg"
+    ]
+   },
+   {
+    "from": 69,
+    "images": [
+     "modern/m5-best.jpg"
+    ]
+   },
+   {
+    "from": 72,
+    "images": [
+     "modern/m5-portly.jpg"
+    ]
+   },
+   {
+    "from": 81,
+    "images": [
+     "modern/m5-whisper.jpg"
+    ],
+    "at": "My dear Mr. Scrooge, are you serious"
+   },
+   {
+    "from": 93,
+    "images": [
+     "modern/m5-church.jpg"
+    ]
+   },
+   {
+    "from": 94,
+    "images": [
+     "modern/m5-fred-door.jpg"
+    ]
+   },
+   {
+    "from": 104,
+    "images": [
+     "modern/m5-round-door.jpg"
+    ]
+   },
+   {
+    "from": 107,
+    "images": [
+     "modern/m5-niece.jpg"
+    ]
+   },
+   {
+    "from": 112,
+    "images": [
+     "modern/m5-party.jpg"
+    ]
+   },
+   {
+    "from": 114,
+    "images": [
+     "modern/m5-nine.jpg"
+    ]
+   },
+   {
+    "from": 115,
+    "images": [
+     "modern/m5-late.jpg"
+    ]
+   },
+   {
+    "from": 131,
+    "images": [
+     "modern/m5-dig.jpg"
+    ],
+    "at": "leaping from his stool"
+   },
+   {
+    "from": 135,
+    "images": [
+     "modern/m5-clap.jpg"
+    ],
+    "at": "as he clapped him on the back"
+   },
+   {
+    "from": 137,
+    "images": [
+     "modern/m5-second-father.jpg"
+    ]
+   },
+   {
+    "from": 138,
+    "images": [
+     "modern/m5-every-one.jpg"
     ]
    }
   ]

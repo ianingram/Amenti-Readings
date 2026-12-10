@@ -64,3 +64,6 @@ BigSoundBank (CC0), mixed in snd/build_s4.py.
 - bed-exchange-v1.mp3: Hall des Capucins 2562; outside talks 2970 and restaurant talk 3542 in grains, low-passed (no words, checked with a transcriber); concrete footsteps 1318; coin spinning 2697.
 - bed-rag-shop-v1.mp3: fireplace 0030; drops of water 1384; creaking 1051.
 - hinge-creak-v1.mp3: creaking metallic door 0616.
+
+## 9 Dec 2026: moved to the Media Door
+Per the Two Doors rule, the Carol's pictures (art/modern/m1–m5) and every sound file it plays now live on the Media Door (Cloudflare R2), at https://amenti-media.ingram-ian.workers.dev/m/a-christmas-carol/<name>. art.json, sound.json (files.base) and the cue sheets point there; the GitHub copies were removed. The few files left in sound/ are unused leftovers. The licences above still apply.

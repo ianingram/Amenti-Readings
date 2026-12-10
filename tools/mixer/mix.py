@@ -494,7 +494,9 @@ class Mix:
                 else:
                     ok = tau < s.dur - 1.0 / SR
                     if not ok.all():
-                        z = a + int(np.argmin(ok)) if not ok[0] else a
+                        # [10 Dec 2026] was `a + argmin(ok) if not ok[0] else a`: the condition was inverted, so a
+                        # source ending inside a block lost that whole block (up to 1 s): every line's last words
+                        z = (a + int(np.argmin(ok))) if ok[0] else a
                         x = ts[a:z]; tau = tau[:z - a]
                         if z <= a: continue
                 pos = tau * SR

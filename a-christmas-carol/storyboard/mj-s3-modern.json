@@ -39,7 +39,7 @@
    "at": "Heaped up on the floor",
    "batch": 1,
    "head": "heapeduponthefloorofagreenhollyhungroomagreatthron",
-   "prompt": "Heaped up on the floor of a green holly-hung room a great throne of turkeys, geese, hams, mince pies, plum puddings, oranges, cakes and steaming bowls of punch; seated on it a jolly giant twice the height of a man with long dark brown curls, a genial ruddy face and sparkling eyes, in a loose deep green robe bordered with white fur, a holly wreath set with shining icicles on his head, bare feet, an empty rusty scabbard at his waist, holding a glowing golden torch shaped like a horn of plenty, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Heaped up on the floor of a green holly-hung room a great throne of turkeys, geese, hams, mince pies, plum puddings, oranges, cakes and steaming bowls of punch; seated on it a towering, larger-than-life jolly man with long dark brown curls, a genial ruddy face and sparkling eyes, in a loose deep green robe bordered with white fur, a holly wreath set with shining icicles on his head, bare feet, an empty rusty scabbard at his waist, holding a glowing golden torch shaped like a horn of plenty, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
   },
   {
    "slot": "timid",
@@ -47,15 +47,15 @@
    "at": null,
    "batch": 1,
    "head": "meetingthespiritathinbentcleanshavenoldmanofsevent",
-   "prompt": "Meeting the Spirit: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown entering a blazing holly-hung room timidly and hanging his head before the jolly green-robed giant with a holly wreath and a glowing golden torch, who beams down at him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Meeting the Spirit: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown entering a blazing holly-hung room timidly and hanging his head before the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, who beams down at him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
   },
   {
    "slot": "spirit",
    "cue": 15,
    "at": null,
    "batch": 1,
-   "head": "portraitofachristmasspiritfullfigureportraitofajol",
-   "prompt": "Portrait of a Christmas spirit: Full figure portrait of a jolly giant twice the height of a man with long dark brown curls, a genial ruddy face and sparkling eyes, in a loose deep green robe bordered with white fur, a holly wreath set with shining icicles on his head, bare feet, an empty rusty scabbard at his waist, holding a glowing golden torch shaped like a horn of plenty, standing in a room hung with holly before a roaring fire, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "head": "portraitofachristmasspiritfullfigureportraitofatow",
+   "prompt": "Portrait of a Christmas spirit: Full figure portrait of a towering, larger-than-life jolly man with long dark brown curls, a genial ruddy face and sparkling eyes, in a loose deep green robe bordered with white fur, a holly wreath set with shining icicles on his head, bare feet, an empty rusty scabbard at his waist, holding a glowing golden torch shaped like a horn of plenty, standing in a room hung with holly before a roaring fire, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
   },
   {
    "slot": "robe",
@@ -118,8 +118,8 @@
    "cue": 40,
    "at": "carrying their dinners",
    "batch": 3,
-   "head": "abakerydoorwayinabakerydoorwayonasnowystreetthejol",
-   "prompt": "A bakery doorway: In a bakery doorway on a snowy street the jolly green-robed giant with a holly wreath and a glowing golden torch sprinkling a shimmer of golden light from his torch over the covered dishes of poor families hurrying past; a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "head": "abakerydoorwayinabakerydoorwayonasnowystreetthetow",
+   "prompt": "A bakery doorway: In a bakery doorway on a snowy street the towering jolly green-robed spirit with a holly wreath and a glowing golden torch sprinkling a shimmer of golden light from his torch over the covered dishes of poor families hurrying past; a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
   },
   {
    "slot": "ovens",
@@ -135,7 +135,7 @@
    "at": null,
    "batch": 3,
    "head": "bythebakeryovensathinbentcleanshavenoldmanofsevent",
-   "prompt": "By the bakery ovens: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown looking up with wonder at the jolly green-robed giant with a holly wreath and a glowing golden torch on a quiet snowy street, golden sparks drifting from the torch, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "prompt": "By the bakery ovens: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown looking up with wonder at the towering jolly green-robed spirit with a holly wreath and a glowing golden torch on a quiet snowy street, golden sparks drifting from the torch, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
   },
   {
    "slot": "argue",
@@ -143,15 +143,15 @@
    "at": null,
    "batch": 3,
    "head": "onastreetofshutshopsonahushedsnowystreetofshutshop",
-   "prompt": "On a street of shut shops: On a hushed snowy street of shut shops a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown arguing earnestly with the jolly green-robed giant with a holly wreath and a glowing golden torch, who looks down at him gravely, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
+   "prompt": "On a street of shut shops: On a hushed snowy street of shut shops a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown arguing earnestly with the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, who looks down at him gravely, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snow, cold blue daylight with warm lit windows"
   },
   {
    "slot": "suburbs",
    "cue": 71,
    "at": null,
    "batch": 3,
-   "head": "intothebackstreetsthejollygreenrobedgiantwithaholl",
-   "prompt": "Into the back streets: the jolly green-robed giant with a holly wreath and a glowing golden torch stooping gracefully under a low roof as he and a thin white-haired old man in a dark dressing gown pass unseen through a narrow street of small terraced houses in the snow, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
+   "head": "intothebackstreetsthetoweringjollygreenrobedspirit",
+   "prompt": "Into the back streets: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch stooping gracefully under a low roof as he and a thin white-haired old man in a dark dressing gown pass unseen through a narrow street of small terraced houses in the snow, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
   },
   {
    "slot": "threshold",
@@ -159,7 +159,7 @@
    "at": null,
    "batch": 3,
    "head": "ashabbydoorsteponthedoorstepofasmallshabbyterraced",
-   "prompt": "A shabby doorstep: On the doorstep of a small shabby terraced house the jolly green-robed giant with a holly wreath and a glowing golden torch smiling and sprinkling golden light from his torch over the door; a thin white-haired old man in a dark dressing gown holding his robe, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
+   "prompt": "A shabby doorstep: On the doorstep of a small shabby terraced house the towering jolly green-robed spirit with a holly wreath and a glowing golden torch smiling and sprinkling golden light from his torch over the door; a thin white-haired old man in a dark dressing gown holding his robe, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
   },
   {
    "slot": "cloth",
@@ -279,7 +279,7 @@
    "at": null,
    "batch": 5,
    "head": "thespiritsrebukeathinbentcleanshavenoldmanofsevent",
-   "prompt": "The Spirit's rebuke: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown hanging his head in grief and shame, the jolly green-robed giant with a holly wreath and a glowing golden torch looking down on him sternly, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "The Spirit's rebuke: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown hanging his head in grief and shame, the towering jolly green-robed spirit with a holly wreath and a glowing golden torch looking down on him sternly, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
   },
   {
    "slot": "founder",
@@ -310,8 +310,8 @@
    "cue": 153,
    "at": null,
    "batch": 6,
-   "head": "overthesnowyeveningstreetthejollygreenrobedgiantwi",
-   "prompt": "Over the snowy evening street: the jolly green-robed giant with a holly wreath and a glowing golden torch floating along a snowy evening street pouring bright golden sparks over everyone below, people on their way to parties laughing, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
+   "head": "overthesnowyeveningstreetthetoweringjollygreenrobe",
+   "prompt": "Over the snowy evening street: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch floating along a snowy evening street pouring bright golden sparks over everyone below, people on their way to parties laughing, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, snowy dusk, deep blue with glowing amber windows"
   },
   {
    "slot": "moor",
@@ -383,7 +383,7 @@
    "at": null,
    "batch": 7,
    "head": "theharpatthepartyaveryprettyyoungwomanwithadimpled",
-   "prompt": "The harp at the party: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth playing a small harp by the fire at a Christmas party, friends singing; in the shadows a thin white-haired old man in a dark dressing gown listening, softened, the jolly green-robed giant with a holly wreath and a glowing golden torch beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "The harp at the party: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth playing a small harp by the fire at a Christmas party, friends singing; in the shadows a thin white-haired old man in a dark dressing gown listening, softened, the towering jolly green-robed spirit with a holly wreath and a glowing golden torch beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
   },
   {
    "slot": "buff",
@@ -399,7 +399,7 @@
    "at": null,
    "batch": 8,
    "head": "parlourgamesaveryprettyyoungwomanwithadimpledsurpr",
-   "prompt": "Parlour games: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth in a large armchair with a footstool playing parlour games at a Christmas party; close behind her chair a thin white-haired old man in a dark dressing gown joining in eagerly though no one hears him, the jolly green-robed giant with a holly wreath and a glowing golden torch beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
+   "prompt": "Parlour games: a very pretty young woman with a dimpled, surprised-looking face and a ripe little mouth in a large armchair with a footstool playing parlour games at a Christmas party; close behind her chair a thin white-haired old man in a dark dressing gown joining in eagerly though no one hears him, the towering jolly green-robed spirit with a holly wreath and a glowing golden torch beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, rich glowing firelight, deep greens and warm amber"
   },
   {
    "slot": "yes-no",
@@ -422,24 +422,24 @@
    "cue": 227,
    "at": null,
    "batch": 8,
-   "head": "ahospitalwardatchristmasthejollygreenrobedgiantwit",
-   "prompt": "A hospital ward at Christmas: the jolly green-robed giant with a holly wreath and a glowing golden torch standing by the beds of patients in a hospital ward at Christmas, the patients cheerful; a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "ahospitalwardatchristmasthetoweringjollygreenrobed",
+   "prompt": "A hospital ward at Christmas: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch standing by the beds of patients in a hospital ward at Christmas, the patients cheerful; a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
   },
   {
    "slot": "refuge",
    "cue": 227,
    "at": "In almshouse",
    "batch": 8,
-   "head": "anightshelterthejollygreenrobedgiantwithahollywrea",
-   "prompt": "A night shelter: the jolly green-robed giant with a holly wreath and a glowing golden torch leaving his golden blessing in a night shelter where homeless people sit with mugs of tea; a thin white-haired old man in a dark dressing gown watching, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "anightshelterthetoweringjollygreenrobedspiritwitha",
+   "prompt": "A night shelter: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch leaving his golden blessing in a night shelter where homeless people sit with mugs of tea; a thin white-haired old man in a dark dressing gown watching, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
   },
   {
    "slot": "grey",
    "cue": 228,
    "at": null,
    "batch": 8,
-   "head": "thespiritgrownoldthejollygreenrobedgiantwithaholly",
-   "prompt": "The Spirit grown old: the jolly green-robed giant with a holly wreath and a glowing golden torch, his long curls now turned grey and his face older, standing with a thin white-haired old man in a dark dressing gown in an open square at night after a children's party, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "thespiritgrownoldthetoweringjollygreenrobedspiritw",
+   "prompt": "The Spirit grown old: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, his long curls now turned grey and his face older, standing with a thin white-haired old man in a dark dressing gown in an open square at night after a children's party, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
   },
   {
    "slot": "chimes",
@@ -455,7 +455,7 @@
    "at": null,
    "batch": 9,
    "head": "somethingundertherobeathinbentcleanshavenoldmanofs",
-   "prompt": "Something under the robe: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown staring at something strange half hidden in the deep green folds of the robe of the jolly green-robed giant with a holly wreath and a glowing golden torch, who looks sorrowful, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "prompt": "Something under the robe: a thin bent clean-shaven old man of seventy with white hair, a sharp pointed nose and hollow cheeks in an old dark dressing gown staring at something strange half hidden in the deep green folds of the robe of the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, who looks sorrowful, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
   },
   {
    "slot": "children",
@@ -463,7 +463,7 @@
    "at": null,
    "batch": 9,
    "head": "twochildrenfromtherobefromthefoldsofthegreenrobeof",
-   "prompt": "Two children from the robe: From the folds of the green robe of the jolly green-robed giant with a holly wreath and a glowing golden torch, now old and grey, two ragged hollow-eyed children appear, a boy and a girl, kneeling and clinging to the hem; a thin white-haired old man in a dark dressing gown starting back appalled, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "prompt": "Two children from the robe: From the folds of the green robe of the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, now old and grey, two ragged hollow-eyed children appear, a boy and a girl, kneeling and clinging to the hem; a thin white-haired old man in a dark dressing gown starting back appalled, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
   },
   {
    "slot": "want",
@@ -478,8 +478,8 @@
    "cue": 251,
    "at": null,
    "batch": 9,
-   "head": "pointingtowardsthecitythejollygreenrobedgiantwitha",
-   "prompt": "Pointing towards the city: the jolly green-robed giant with a holly wreath and a glowing golden torch, old and grey, stretching out his hand towards the lights of the city at night, the two ragged children clinging to his robe, a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
+   "head": "pointingtowardsthecitythetoweringjollygreenrobedsp",
+   "prompt": "Pointing towards the city: the towering jolly green-robed spirit with a holly wreath and a glowing golden torch, old and grey, stretching out his hand towards the lights of the city at night, the two ragged children clinging to his robe, a thin white-haired old man in a dark dressing gown beside him, loose painterly oil painting with bold visible brushstrokes in the manner of John Singer Sargent, present-day London, Christmas, night, dark blues and greens with one warm light"
   },
   {
    "slot": "twelve",

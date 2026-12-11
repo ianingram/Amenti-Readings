@@ -1,0 +1,141 @@
+{
+ "note": "Ch II The Mail (10 Dec 2026): chapter by chapter, a painter per scene chosen by its tone (Ian). No style reference. 15 pictures over ~13.5 min.",
+ "tail": " --ar 16:9 --no text, letters, words, signature, watermark, frame, border, photograph",
+ "slots": [
+  {
+   "slot": "ch02-road",
+   "ep": 2,
+   "cue": 3,
+   "at": null,
+   "painter": "Atkinson Grimshaw",
+   "prompt": "Shooters Hill at night: the heavy Dover mail coach of 1775 with four horses and glowing lamps lumbering up a steep road of deep shining mud, passengers walking beside it in the mire, wet road reflecting the lamps, a cold moon behind cloud, oil painting in the manner of Atkinson Grimshaw, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-horses",
+   "ep": 2,
+   "cue": 4,
+   "at": null,
+   "painter": "Théodore Géricault",
+   "prompt": "Four exhausted coach horses with drooping heads floundering and stumbling up a hill in thick mud at night, straining in the harness, steam rising off their backs, lamplight on wet flanks, oil painting in the manner of Théodore Géricault, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-mist",
+   "ep": 2,
+   "cue": 7,
+   "at": null,
+   "painter": "J. M. W. Turner",
+   "prompt": "A steaming mist rising out of the hollows and creeping up a dark hillside at night like an evil spirit, the faint glow of coach lamps swallowed in it, swirling vapour and darkness, oil painting in the manner of J. M. W. Turner, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-wrapped",
+   "ep": 2,
+   "cue": 8,
+   "at": null,
+   "painter": "William Hogarth",
+   "prompt": "Three travellers wrapped to the cheekbones and over the ears in mufflers and greatcoats, in jack-boots, plodding uphill in mud beside a coach at night, each eyeing the others with suspicion, lamplight, oil painting in the manner of William Hogarth, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-guard",
+   "ep": 2,
+   "cue": 10,
+   "at": null,
+   "painter": "Joseph Wright of Derby",
+   "prompt": "At night a burly guard in a caped greatcoat and tricorn standing on his perch at the back of the mail coach, beating his feet, one hand on the open arm-chest before him full of a blunderbuss, horse-pistols and a cutlass, lit by a single coach lamp, deep darkness around, oil painting in the manner of Joseph Wright of Derby, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-struggle",
+   "ep": 2,
+   "cue": 22,
+   "at": null,
+   "painter": "Atkinson Grimshaw",
+   "prompt": "the heavy Dover mail coach of 1775 with four horses and glowing lamps struggling on up a misty hill at night, the coachman whipping the horses, three muffled passengers in jack-boots squashing through the mud close beside it, mist and darkness ahead, wet reflections, oil painting in the manner of Atkinson Grimshaw, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-kingsname",
+   "ep": 2,
+   "cue": 31,
+   "at": null,
+   "painter": "Joseph Wright of Derby",
+   "prompt": "On a hilltop at night a burly guard in a caped greatcoat and tricorn standing on his perch at the back of the mail coach cocking his blunderbuss and shouting a challenge into the dark, the coach lamp lighting his face, three muffled passengers frozen on the coach step, oil painting in the manner of Joseph Wright of Derby, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-stillness",
+   "ep": 2,
+   "cue": 34,
+   "at": null,
+   "painter": "James McNeill Whistler",
+   "prompt": "A nocturne: a halted mail coach on a hilltop in fog at night, its two lamps glowing faintly, horses standing still and panting, everything silent and held in blue-grey mist, oil painting in the manner of James McNeill Whistler, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch02-voice",
+   "ep": 2,
+   "cue": 39,
+   "at": null,
+   "painter": "Henry Fuseli",
+   "prompt": "Out of thick eddying mist at night a ghostly horseman looms, only half seen, a pale shape of horse and rider emerging from the darkness toward a halted coach, eerie and dreamlike, oil painting in the manner of Henry Fuseli, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch02-rider",
+   "ep": 2,
+   "cue": 71,
+   "at": null,
+   "painter": "Caspar David Friedrich",
+   "prompt": "The figures of a horse and rider coming slowly through eddying mist to the side of a halted mail coach at night, a neat elderly English banker of sixty in a brown greatcoat and a sleek close flaxen wig, clean-shaven standing alone in the road waiting, the guard watching from the roof, oil painting in the manner of Caspar David Friedrich, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch02-note",
+   "ep": 2,
+   "cue": 78,
+   "at": null,
+   "painter": "Joseph Wright of Derby",
+   "prompt": "a neat elderly English banker of sixty in a brown greatcoat and a sleek close flaxen wig, clean-shaven reading a small folded note by the light of a coach lamp at night, his face lit warm in the dark, a stocky English messenger with spiky rusty hair, muffled to the hat-brim in a mud-splashed greatcoat leaning down from his horse beside him, oil painting in the manner of Joseph Wright of Derby, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch02-blazing",
+   "ep": 2,
+   "cue": 80,
+   "at": null,
+   "painter": "William Hogarth",
+   "prompt": "a stocky English messenger with spiky rusty hair, muffled to the hat-brim in a mud-splashed greatcoat starting in his saddle with a startled comic face, his spiky rusty hair sticking up, beside a coach at night, the burly guard and coachman exchanging puzzled looks, lamplight, oil painting in the manner of William Hogarth, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch02-descent",
+   "ep": 2,
+   "cue": 85,
+   "at": null,
+   "painter": "J. M. W. Turner",
+   "prompt": "the heavy Dover mail coach of 1775 with four horses and glowing lamps lumbering away down a hill into heavier wreaths of mist at night, its lamps fading into the swirling vapour, the guard a dark shape on the back, oil painting in the manner of J. M. W. Turner, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch02-alone",
+   "ep": 2,
+   "cue": 96,
+   "at": null,
+   "painter": "Francisco Goya",
+   "prompt": "a stocky English messenger with spiky rusty hair, muffled to the hat-brim in a mud-splashed greatcoat alone in the mist and darkness on a hill road, dismounted, wiping the mud from his face, the bridle over his heavily splashed arm, his spent horse steaming beside him, oil painting in the manner of Francisco Goya, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch02-muttering",
+   "ep": 2,
+   "cue": 99,
+   "at": null,
+   "painter": "Thomas Rowlandson",
+   "prompt": "a stocky English messenger with spiky rusty hair, muffled to the hat-brim in a mud-splashed greatcoat walking his tired mare down a dark muddy hill road at night, scratching his spiky rusty hair under his hat and muttering to himself, a comic puzzled frown, oil painting in the manner of Thomas Rowlandson, England, November 1775, period dress",
+   "paste": 2
+  }
+ ]
+}

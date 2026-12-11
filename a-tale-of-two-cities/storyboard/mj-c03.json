@@ -1,0 +1,126 @@
+{
+ "note": "Ch III The Night Shadows (11 Dec 2026): a painter per scene. 15 pictures over ~10.8 min.",
+ "tail": " --ar 16:9 --no text, letters, words, signature, watermark, frame, border, photograph",
+ "slots": [
+  {
+   "slot": "ch03-city",
+   "ep": 3,
+   "cue": 3,
+   "painter": "Gustave Doré",
+   "prompt": "London by night in 1775: a great dark city of crowded rooftops, chimneys and steeples under a heavy sky, a few lone windows lit, every house holding its own secret, oil painting in the manner of Gustave Doré, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-window",
+   "ep": 3,
+   "cue": 3,
+   "painter": "Vilhelm Hammershøi",
+   "prompt": "A single person seen from behind at a candlelit window in a dark quiet room at night, alone with a secret, still and silent, the city dark beyond the glass, oil painting in the manner of Vilhelm Hammershøi, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-churchyard",
+   "ep": 3,
+   "cue": 3,
+   "painter": "Samuel Palmer",
+   "prompt": "An old London churchyard by moonlight, leaning gravestones under great dark trees, a city of the dead beside the sleeping city, visionary moonlit glow, oil painting in the manner of Samuel Palmer, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-alehouse",
+   "ep": 3,
+   "cue": 5,
+   "painter": "Jan Steen",
+   "prompt": "a stocky English messenger with stiff spiky dark hair raggedly bald on the crown, in a mud-splashed greatcoat on horseback at the lit door of a roadside ale-house at night, drinking from a tankard handed up by the landlord, his hat cocked over his eyes, merry drinkers inside, oil painting in the manner of Jan Steen, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-scratch",
+   "ep": 3,
+   "cue": 9,
+   "painter": "Frans Hals",
+   "prompt": "a stocky English messenger with stiff spiky dark hair raggedly bald on the crown, in a mud-splashed greatcoat taking off his hat to scratch his head in puzzlement, his spiky hair standing up, a broad blunt nose and suspicious close-set eyes, on horseback at night, oil painting in the manner of Frans Hals, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-shadows",
+   "ep": 3,
+   "cue": 10,
+   "painter": "Albert Pinkham Ryder",
+   "prompt": "A lone horseman on a dark country road at night, his mare shying at strange shapes the shadows make in the hedges, a pale moon in ragged cloud, eerie and dreamlike, oil painting in the manner of Albert Pinkham Ryder, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-inside",
+   "ep": 3,
+   "cue": 11,
+   "painter": "Honoré Daumier",
+   "prompt": "Inside a jolting mail coach at night: three travellers dozing in a cramped dim compartment, a neat elderly English banker of sixty in a brown greatcoat and a sleek close flaxen wig, clean-shaven in the corner with his arm drawn through the leather strap, swaying, oil painting in the manner of Honoré Daumier, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-vaults",
+   "ep": 3,
+   "cue": 12,
+   "painter": "Giovanni Battista Piranesi",
+   "prompt": "A dream of vast underground bank vaults, endless stone arches, iron doors and strong rooms full of chests and ledgers, a small figure with a lantern among them, dramatic shadows, oil painting in the manner of Giovanni Battista Piranesi, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch03-faces",
+   "ep": 3,
+   "cue": 13,
+   "painter": "Odilon Redon",
+   "prompt": "A dream of many pale floating faces of the same haggard man of forty-five, drifting in darkness, some proud, some defiant, some sunken and wasted, mysterious and luminous, oil painting in the manner of Odilon Redon, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch03-buried",
+   "ep": 3,
+   "cue": 15,
+   "painter": "Jusepe de Ribera",
+   "prompt": "A dream face: a gaunt hollow-faced man of forty-five with prematurely white hair, buried and forgotten staring out of utter darkness with hollow cheeks and haunted eyes, earth on his face, tenebrist light, oil painting in the manner of Jusepe de Ribera, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch03-dig",
+   "ep": 3,
+   "cue": 31,
+   "painter": "Henry Fuseli",
+   "prompt": "A nightmare: a neat elderly English banker of sixty in a brown greatcoat and a sleek close flaxen wig, clean-shaven digging frantically with a spade and a great iron key in black earth at night, dragging out a gaunt hollow-faced man of forty-five with prematurely white hair, buried and forgotten with earth hanging about his face and hair, ghostly dream light, oil painting in the manner of Henry Fuseli, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch03-window-rain",
+   "ep": 3,
+   "cue": 32,
+   "painter": "Jean-Baptiste-Camille Corot",
+   "prompt": "Seen from a moving coach window at night: mist and rain, a moving patch of lamplight on the wet roadside hedge, the hedge retreating into silvery grey darkness, oil painting in the manner of Jean-Baptiste-Camille Corot, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch03-sleepers",
+   "ep": 3,
+   "cue": 37,
+   "painter": "Georges de La Tour",
+   "prompt": "a neat elderly English banker of sixty in a brown greatcoat and a sleek close flaxen wig, clean-shaven awake in a dark coach compartment lit by a single lamp, pulling up the window, gazing at two slumbering passengers wrapped in their cloaks, oil painting in the manner of Georges de La Tour, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch03-daylight",
+   "ep": 3,
+   "cue": 42,
+   "painter": "Thomas Gainsborough",
+   "prompt": "a neat elderly English banker of sixty in a brown greatcoat and a sleek close flaxen wig, clean-shaven starting awake in a mail coach as cold grey dawn light floods in at the window, the night shadows gone, his face weary and amazed, oil painting in the manner of Thomas Gainsborough, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch03-sunrise",
+   "ep": 3,
+   "cue": 43,
+   "painter": "John Constable",
+   "prompt": "Sunrise over the English countryside in November: a ridge of ploughed land with a plough left upon it, beyond a quiet coppice wood of burning red and golden yellow leaves, glittering wet earth, low golden sun, a mail coach on the road, oil painting in the manner of John Constable, England, November 1775, period dress",
+   "paste": 2
+  }
+ ]
+}

@@ -4,12 +4,12 @@ the Andalusian Bb–A close, the tambourine and the solo violin are gone; Englis
 The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
-  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
   half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211d.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261212e.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
@@ -228,12 +228,22 @@ VOXDIR = '/tmp/song-vox/'; VOXURL = 'https://amenti-media.ingram-ian.workers.dev
 VOX = [(12, 'c1a-0'), (16, 'c2-0'), (18, 'c2-1'), (22, 'c3-0'), (24, 'c3-1'),          # verse 1
        (36, 'c4-0'), (38, 'c4-1'), (42, 'c1b-0'), (46, 'c3-0'), (48, 'c3-1'),         # verse 2
        (68, 'c1a-0'), (76, 'c1b-0')]                                                   # the last chorus
+# 12 Dec 2026 (Ian: a few lines to introduce the story, some in the middle, some at the end):
+# Dickens over the establishing shots before the beat; Lorry (Newton) and the buried man (Nostradamus)
+# trade the dream's questions over the bridge, one line a bar; Lorry greets the sunrise in the outro.
+# (time in seconds, cut) — sheets tools/sampler/tc-song-intro.json, tc-song-dream.json
+VOX_S = [(1.5, 'i1'), (8.9, 'i2'), (23.2, 'i3')]
+VOX += [(60, 'd1'), (61, 'd2'), (62, 'd3'), (63, 'd4'), (64, 'd5'), (65, 'd6'), (85, 'e1')]
 os.makedirs(VOXDIR, exist_ok=True)
 st['vox'] = np.zeros(N, np.float32)
 for bar_, k in VOX:
     f = VOXDIR + 'song-%s.wav' % k
     if not os.path.exists(f): subprocess.run(['curl', '-s', '--retry', '3', '-o', f, VOXURL + 'song-%s.wav' % k], check=True)
     x = hp(load(f), 110); put(st['vox'], x, T0 + bar_ * BAR - 0.02)
+for t_, k in VOX_S:
+    f = VOXDIR + 'song-%s.wav' % k
+    if not os.path.exists(f): subprocess.run(['curl', '-s', '--retry', '3', '-o', f, VOXURL + 'song-%s.wav' % k], check=True)
+    put(st['vox'], hp(load(f), 110), t_)
 vx = st['vox']; e = np.abs(vx); k = int(0.05 * SR)
 c = np.concatenate([[0], np.cumsum(e, dtype=np.float64)]); e = ((c[k:] - c[:-k]) / k).astype(np.float32); e = np.concatenate([e, np.zeros(N - len(e), np.float32)])
 e = sg.lfilter([1 - 0.9995], [1, -0.9995], (e > 0.01).astype(np.float32)).astype(np.float32)

@@ -106,3 +106,6 @@ Score (`build-moods.py`, VSCO 2 CE, CC0): **score-terror.mp3** (the Terror: C mi
 
 ## 9 Dec 2026: moved to the Media Door
 This production's pictures and sound now live on the Media Door (Cloudflare R2) at https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/<the same path as before inside a-tale-of-two-cities/>. The GitHub copies were removed (they remain in history). Licences above still apply.
+
+## 11 Dec 2026: the title song
+`build-song.py` replaces the suite on the Amenti Studios page with a song (Ian: a breakbeat, 4/4, a chord progression, a verse and a chorus): intro · verse · chorus · verse · chorus · bridge (the Terror, half-time) · last chorus · outro (D major), D minor, 88 bpm. Kick and hats synthesised; side drum, tambourine, cymbals, timpani, strings and upright piano from VSCO 2 CE (CC0). The chorus hook is "Recalled to Life". The old suite is kept on the Media Door as site/sound/theme-two-cities-2026-11-15.mp3.

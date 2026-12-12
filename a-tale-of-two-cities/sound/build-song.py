@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""A Tale of Two Cities: the title song for the Amenti Studios page · 11 Dec 2026.
+Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
+a chord progression, a verse and a chorus. So this is a song, not a suite:
+  intro 8 bars · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  half-time) · last chorus 16 · outro 6 (Carton's farewell, D major)
+D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
+The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
+third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
+Writes theme-two-cities.mp3 and prints where each section starts (the page's scenes follow it).
+usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
+import sys, os, glob, re, subprocess
+import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUTDIR = (sys.argv[1] if len(sys.argv) > 1 else HERE).rstrip('/') + '/'
+JR = os.path.join(HERE, '..', '..', 'dracula', 'sound', 'build-journey.py')
+SR = 44100
+sys.argv = [sys.argv[0], OUTDIR]
+exec(open(JR).read().split('# ── the form')[0])
+rng = np.random.default_rng(1775)
+
+# ── the piano: VSCO Upright, one sample every 4 semitones (file i = key 21 + 2i)
+PIANO = {}
+for f in glob.glob(V + 'Keys/Upright Piano/Player_dyn*_rr1_*.wav'):
+    m = re.search(r'dyn(\d)_rr1_(\d+)', f); PIANO.setdefault(int(m.group(1)), {})[21 + 2 * int(m.group(2))] = f
+def piano(m, dur, dyn=2):
+    b = PIANO[dyn]; k = min(b, key=lambda x: abs(x - m)); x = load(b[k], m - k)
+    n = min(len(x), int(dur * SR)); y = x[:n].copy(); r = min(int(0.25 * SR), n // 2); y[-r:] *= np.linspace(1, 0, r); return y
+
+# ── the kit
+def kick(g=1.0):
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    f = 44 + 120 * np.exp(-t * 32); ph = 2 * np.pi * np.cumsum(f) / SR
+    x = np.sin(ph) * np.exp(-t * 9.0) + 0.35 * np.exp(-t * 400) * rng.standard_normal(n)
+    return (np.tanh(1.6 * x) * g).astype(np.float32)
+SN = [load(V + 'Percussion/Snare2-HitSN_v%d_rr%d_Sum.wav' % (v, r)) for v in (5, 7, 9) for r in (1, 2)]
+def snare(g=1.0, k=0):
+    s = SN[k % len(SN)]; n = int(0.35 * SR); t = np.arange(n) / SR
+    body = np.zeros(n, np.float32); m = min(n, len(s)); body[:m] = s[:m] / (np.abs(s).max() + 1e-9)
+    crack = hp(rng.standard_normal(n).astype(np.float32), 1800) * np.exp(-t * 22) * 0.55
+    tone = np.sin(2 * np.pi * 185 * t) * np.exp(-t * 28) * 0.4
+    return ((body * 0.8 + crack + tone) * g).astype(np.float32)
+def hat(g=1.0, open_=False):
+    n = int((0.45 if open_ else 0.08) * SR); t = np.arange(n) / SR
+    x = hp(hp(rng.standard_normal(n).astype(np.float32), 7000), 7000) * np.exp(-t * (9 if open_ else 70))
+    return (x * g).astype(np.float32)
+def crash(g=0.5): return load(V + 'Percussion/cymbal-crash1_mf_rr%d.wav' % (1 + int(rng.integers(2)))) * g
+def tamb(g=0.3, k=0):
+    fs = sorted(glob.glob(V + 'Percussion/Tamb1-Hit*.wav')); return load(fs[k % len(fs)]) * g
+def roll(d, g=0.5):
+    fs = sorted(glob.glob(V + 'Percussion/Snare2-rollSN*.wav')); x = load(fs[0]); n = int(d * SR)
+    y = np.zeros(n, np.float32); m = min(n, len(x)); y[:m] = x[:m]; return y * np.linspace(0.1, 1, n) ** 1.5 * g
+TIMP = (V + 'Percussion/Timpani/Timpani1_Hit_v3_rr1_Sum.wav', 41.5)
+def timp(m, g): return load(TIMP[0], m - TIMP[1]) * g
+
+# ── harmony
+NOTE = {'C': 0, 'C#': 1, 'D': 2, 'Eb': 3, 'E': 4, 'F': 5, 'F#': 6, 'G': 7, 'Ab': 8, 'A': 9, 'Bb': 10, 'B': 11}
+QUAL = {'': (0, 4, 7), 'm': (0, 3, 7), 'sus': (0, 5, 7), '7': (0, 4, 7, 10)}
+def parse(c):
+    r = c[:2] if len(c) > 1 and c[1] in '#b' else c[:1]; return NOTE[r], QUAL[c[len(r):]]
+def voicing(prev, root, q, lo=55, hi=76):
+    pcs = [(root + i) % 12 for i in q]; cands = [m for m in range(lo, hi + 1) if m % 12 in pcs]
+    if prev is None: prev = [60, 64, 67, 72]
+    out = []
+    for p in prev:
+        out.append(min((m for m in cands if m not in out), key=lambda m: abs(m - p) + (0.6 if m % 12 in [x % 12 for x in out] else 0)))
+    for pc in pcs[:3]:
+        if pc not in [m % 12 for m in out]:
+            i = max(range(len(out)), key=lambda i: [x % 12 for x in out].count(out[i] % 12))
+            out[i] = min((m for m in cands if m % 12 == pc), key=lambda m: abs(m - out[i]))
+    return sorted(out)
+
+# ── the form: (name, chords one per bar, drums, strings level, melody)
+def motif(b, root, minor=False, beats=(1.5, 1, 1, 4.5)):
+    third = 3 if minor else 4; out = []; t = 0.0
+    for m, d in zip((root - 5, root, root + 2, root + third), beats): out.append((b, t, m, d)); t += d
+    return out
+def ph(b, notes):                 # notes: (beat, midi, beats) within bar b onward
+    return [(b, t, m, d) for (t, m, d) in notes]
+VA = [[(0, 69, 1), (1, 74, 1), (2, 76, .5), (2.5, 77, 1.5)], [(0, 77, 1), (1, 74, 1), (2, 70, 2)],
+      [(0, 72, 1), (1, 69, .5), (1.5, 72, .5), (2, 77, 2)], [(0, 76, 1), (1, 74, .5), (1.5, 72, .5), (2, 76, 2)]]
+VB = [[(0, 69, 1), (1, 74, 1), (2, 77, 1), (3, 81, 1)], [(0, 79, 1.5), (1.5, 77, .5), (2, 74, 2)],
+      [(0, 70, 1), (1, 74, 1), (2, 79, 1), (3, 77, 1)], [(0, 76, 2), (2, 73, 2)]]
+def verse_mel(b0):
+    out = []
+    for k, phrase in enumerate((VA, VB, VA, VB)):
+        for i, bar in enumerate(phrase): out += ph(b0 + 4 * k + i, bar)
+    return out
+def chorus_mel(b0):
+    return (motif(b0, 77) + motif(b0 + 2, 74, True)
+            + [(b0 + 4, 0, 72, 1.5), (b0 + 4, 1.5, 77, 1), (b0 + 4, 2.5, 79, 1), (b0 + 4, 3.5, 81, 2.5), (b0 + 5, 2, 84, 2),
+               (b0 + 6, 0, 82, 2), (b0 + 6, 2, 81, 1), (b0 + 6, 3, 79, 1), (b0 + 7, 0, 81, 2), (b0 + 7, 2, 76, 2)])
+VERSE = 'Dm Bb F C Dm Bb Gm A Dm Bb F C Dm Bb Gm A'.split()
+CHORUS = 'F C Dm Bb F C Bb A'.split()
+FORM = [
+    ('intro',  'Dm Bb F C Dm Bb Gm A'.split(), 'none',  0.55),
+    ('verse',  VERSE,  'break', 0.45),
+    ('chorus', CHORUS, 'full',  1.0),
+    ('verse',  VERSE,  'break2', 0.5),
+    ('chorus', CHORUS, 'full',  1.0),
+    ('bridge', 'Gm Dm A Dm Bb Gm A A'.split(), 'half', 0.8),
+    ('chorus', CHORUS + CHORUS, 'full2', 1.1),
+    ('outro',  'D G D A D D'.split(), 'none', 0.9),
+]
+BPM = 88; BEAT = 60 / BPM; BAR = 4 * BEAT; S16 = BEAT / 4; SWING = 0.12 * S16; T0 = 0.2
+NB = sum(len(c) for _, c, _, _ in FORM); L = T0 + NB * BAR + 6.0; N = int(L * SR)
+st = {k: np.zeros(N, np.float32) for k in ('drums', 'bass', 'piano', 'pad', 'lead', 'fx')}
+def at(b, step=0, beat=None):
+    if beat is not None: return T0 + b * BAR + beat * BEAT
+    return T0 + b * BAR + step * S16 + (SWING if step % 2 else 0)
+
+def drums(kind, b, i, n):
+    d = st['drums']; last = i == n - 1; fill = (i % 4 == 3)
+    if kind in ('break', 'break2', 'full', 'full2'):
+        K = [0, 10] + ([3] if i % 2 else [7]) ; S = [4, 12]; G = [7, 9, 15] if i % 2 == 0 else [6, 14]
+        for s in K: put(d, kick(1.0 if s == 0 else 0.8), at(b, s))
+        for s in S: put(d, snare(0.9, b + s), at(b, s))
+        for s in G: put(d, snare(0.22, b + s + 1), at(b, s))
+        for s in range(0, 16, 2): put(d, hat(0.32 if s % 4 else 0.42), at(b, s))
+        if kind in ('break2', 'full', 'full2'):
+            for s in range(1, 16, 2): put(d, hat(0.16), at(b, s))
+        if kind in ('full', 'full2'):
+            put(d, tamb(0.35, b), at(b, 4)); put(d, tamb(0.35, b + 1), at(b, 12))
+            if i % 4 == 0: put(d, crash(0.45), at(b, 0))
+        if i % 4 == 1: put(d, hat(0.3, True), at(b, 14))
+        if fill and not last:
+            for s, g in ((13, .35), (14, .5), (15, .65)): put(d, snare(g, b + s), at(b, s))
+        if last: put(d, roll(2 * BEAT, 0.55), at(b, 8))
+    elif kind == 'half':                                   # the Terror: half-time, a timpani tolling
+        put(d, kick(1.0), at(b, 0)); put(d, kick(0.7), at(b, 11)); put(d, snare(1.0, b), at(b, 8))
+        for s in range(0, 16, 4): put(d, hat(0.22), at(b, s))
+        if last: put(d, roll(4 * BEAT, 0.7), at(b, 0))
+
+def bass(kind, b, root):
+    r = 38 + (root - 2) % 12                                # D2..C#3
+    f = 440 * 2 ** ((r - 69) / 12)
+    def note(dur, g):
+        n = int(dur * SR); t = np.arange(n) / SR
+        x = np.sin(2 * np.pi * f * t) + 0.25 * np.sin(4 * np.pi * f * t) + 0.12 * sg.sawtooth(2 * np.pi * f * t)
+        env = np.minimum(1, t / 0.008) * np.exp(-t * 1.2); r_ = min(int(0.03 * SR), n // 3); env[-r_:] *= np.linspace(1, 0, r_)
+        return lp((x * env).astype(np.float32), 420) * g
+    if kind in ('break', 'break2', 'full', 'full2'):
+        for s, d_, g in ((0, 5, 1.0), (6, 2, .6), (10, 4, .85), (14, 2, .6)): put(st['bass'], note(d_ * S16, g), at(b, s))
+    elif kind == 'half':
+        put(st['bass'], note(BAR * 0.95, 1.0), at(b, 0))
+
+prev = None; b = 0; MARKS = []; lead = []
+for name, chords, kind, lvl in FORM:
+    MARKS.append((name, T0 + b * BAR)); n = len(chords)
+    if name == 'verse': lead += [(x[0] + b, x[1], x[2], x[3], 'piano' if len(MARKS) < 3 else 'solo') for x in verse_mel(0)]
+    if name == 'chorus':
+        for r in range(n // 8): lead += [(x[0] + b + 8 * r, x[1], x[2], x[3], 'vln') for x in chorus_mel(0)]
+    if name == 'intro': lead += [(x[0] + b + 4, x[1], x[2], x[3], 'piano') for x in motif(0, 74, True)]
+    if name == 'bridge': lead += [(x[0] + b, x[1], x[2], x[3], 'vln') for x in motif(0, 67, True) + motif(4, 70)]
+    if name == 'outro': lead += [(x[0] + b, x[1], x[2], x[3], 'vln') for x in motif(0, 74, False, (1.5, 1, 1, 8.5))]
+    for i, c in enumerate(chords):
+        root, q = parse(c); v = voicing(prev, root, q); prev = v; t = at(b)
+        # strings: a held chord, cello on the root, swelling
+        if not (name == 'intro' and i < 4):
+            for j, m in enumerate(v): put(st['pad'], held('vla_sus' if j == 0 else 'vln_sus', m, BAR + 0.5, xf=0.3), t - 0.04, 0.32 * lvl)
+            put(st['pad'], held('vc_sus', 48 + (root - 0) % 12 if (48 + root % 12) <= 55 else 36 + root % 12, BAR + 0.5, xf=0.3), t - 0.04, 0.4 * lvl)
+        # piano: the chord, syncopated in the verses, on the beat in the chorus
+        pv = [m - 12 for m in v[:3]] + [v[-1]]
+        hits = {'none': [(0, 4)], 'break': [(0, 1.5), (1.5, 1), (2.5, 1.5)], 'break2': [(0, 1.5), (1.5, 1), (2.5, .5), (3, 1)],
+                'full': [(0, 1), (1, 1), (2, 1), (3, 1)], 'full2': [(0, 1), (1, 1), (2, 1), (3, .5), (3.5, .5)], 'half': [(0, 4)]}[kind]
+        for (bt, d_) in hits:
+            for m in pv: put(st['piano'], piano(m, d_ * BEAT + 0.3, 2 if kind != 'none' else 1), at(b, beat=bt), 0.22)
+        put(st['piano'], piano(36 + root % 12 if root % 12 >= 2 else 48 + root % 12, BAR, 1), t, 0.16)
+        drums(kind, b, i, n); bass(kind, b, root)
+        if kind == 'half' and i % 2 == 0: put(st['fx'], timp(38 + (root - 2) % 12, 0.8), t)
+        b += 1
+    if name in ('chorus',): put(st['fx'], load(V + 'Percussion/susCymb1-cresc-Short_v1.wav') * 0.0, 0)
+# a cymbal swell into each chorus and the bridge
+for name, t in MARKS:
+    if name in ('chorus', 'bridge') and t > 4:
+        x = load(sorted(glob.glob(V + 'Percussion/susCymb1-cresc-Median*.wav'))[0]); put(st['fx'], x * 0.35, t - len(x) / SR + 0.05)
+for (bb, bt, m, d_, inst) in lead:
+    t = at(bb, beat=bt)
+    if inst == 'piano': put(st['lead'], piano(m, d_ * BEAT + 0.4, 3), t, 0.5)
+    elif inst == 'solo':
+        x = held('solo', m, d_ * BEAT + 0.3, xf=0.2); a = int(0.04 * SR); x[:a] *= np.linspace(0, 1, a); put(st['lead'], x, t, 0.42)
+    else:
+        for o, g in ((0, 0.5), (-12, 0.3)):
+            x = held('vln_sus' if o == 0 else 'vla_sus', m + o, d_ * BEAT + 0.35, xf=0.25); a = int(0.06 * SR); x[:a] *= np.linspace(0, 1, a)
+            put(st['lead'], x, t, g)
+
+# ── the mix
+def norm(x, db): return rms_db(x, db) if np.any(x) else x
+mix = {'drums': (norm(hp(st['drums'], 30), -17), 0.0), 'bass': (norm(st['bass'], -21), 0.0),
+       'piano': (norm(st['piano'], -24), -0.3), 'pad': (norm(st['pad'], -22), 0.3),
+       'lead': (norm(st['lead'], -20), -0.1), 'fx': (norm(st['fx'], -30), 0.15)}
+Lc, Rc = np.zeros(N, np.float32), np.zeros(N, np.float32)
+for k, (x, pan) in mix.items():
+    if k in ('pad', 'lead', 'piano'): x = reverb(x, 2.6, 0.32 if k != 'piano' else 0.22, seed=len(k))
+    if k == 'drums': x = reverb(x, 0.8, 0.12, seed=9)
+    p = (pan + 1) * np.pi / 4; Lc += x * np.cos(p); Rc += x * np.sin(p)
+out = np.stack([Lc, Rc], 1)
+SEC = {'intro': 0.95, 'verse': 0.74, 'chorus': 1.12, 'bridge': 0.9, 'outro': 1.0}   # the chorus lifts over the verse
+gain = np.ones(N, np.float32); ramp = int(BAR * SR)
+for k, (name, t) in enumerate(MARKS):
+    i = int(t * SR); j = int(MARKS[k + 1][1] * SR) if k + 1 < len(MARKS) else N
+    gain[i:j] = SEC[name]
+gain = np.convolve(gain, np.ones(ramp, np.float32) / ramp, mode='same').astype(np.float32); out *= gain[:, None]
+f = np.ones(N, np.float32); r = int(6 * SR); f[-r:] = np.linspace(1, 0, r) ** 1.5; out *= f[:, None]
+out = rms_db(out, -19.5); out = limit(out, -1.5, -6.0)
+tmp = OUTDIR + 'theme-two-cities.tmp.wav'; wv.write(tmp, SR, (np.clip(out, -1, 1) * 32767).astype(np.int16))
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'highpass=f=28', '-c:a', 'libmp3lame', '-b:a', '192k',
+                '-metadata', 'title=A Tale of Two Cities: title song', OUTDIR + 'theme-two-cities.mp3'], check=True)
+os.remove(tmp)
+for name, t in MARKS: print('%-7s %6.1f s' % (name, t))
+print('theme-two-cities.mp3 %.1f s' % L)

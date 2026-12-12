@@ -4,12 +4,12 @@ the Andalusian Bb–A close, the tambourine and the solo violin are gone; Englis
 The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
-  intro 8 bars · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  intro 12 bars (v3: the beat waits 4 bars longer) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
   half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211b.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211c.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
@@ -95,7 +95,7 @@ def chorus_mel(b0):
 VERSE = 'Dm Bb F C Dm Bb Gm C Dm Bb F C Gm Bb F C'.split()
 CHORUS = 'F C Dm Bb F C Bb C'.split()
 FORM = [
-    ('intro',  'Dm Bb F C Dm Bb Gm C'.split(), 'none',  0.55),
+    ('intro',  'Dm Bb F C Dm Bb Gm C Dm Bb F C'.split(), 'none',  0.55),
     ('verse',  VERSE,  'break', 0.45),
     ('chorus', CHORUS, 'full',  1.0),
     ('verse',  VERSE,  'break2', 0.5),
@@ -151,7 +151,7 @@ for name, chords, kind, lvl in FORM:
     if name == 'verse': lead += [(x[0] + b, x[1], x[2], x[3], 'piano') for x in verse_mel(0)]
     if name == 'chorus':
         for r in range(n // 8): lead += [(x[0] + b + 8 * r, x[1], x[2], x[3], 'vln') for x in chorus_mel(0)]
-    if name == 'intro': lead += [(x[0] + b + 4, x[1], x[2], x[3], 'piano') for x in motif(0, 74, True)]
+    if name == 'intro': lead += [(x[0] + b + 4, x[1], x[2], x[3], 'piano') for x in motif(0, 74, True)] + [(x[0] + b + 8, x[1], x[2], x[3], 'vln') for x in motif(0, 77)]
     if name == 'bridge': lead += [(x[0] + b, x[1], x[2], x[3], 'vln') for x in motif(0, 67, True) + motif(4, 70)]
     if name == 'outro': lead += [(x[0] + b, x[1], x[2], x[3], 'vln') for x in motif(0, 77, False, (1.5, 1, 1, 8.5))]
     for i, c in enumerate(chords):

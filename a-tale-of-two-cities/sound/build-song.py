@@ -7,7 +7,7 @@ a chord progression, a verse and a chorus. So this is a song, not a suite:
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv

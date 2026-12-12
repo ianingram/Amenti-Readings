@@ -194,5 +194,32 @@
    "prompt": "A dim bare garret under a Paris roof, firewood stacked, light from one small dormer door half open, and a white-haired man sitting with his back to the door, bent over a shoemakers bench, a finished oil painting on canvas with visible brushstrokes, in the manner of Gerard Dou, Paris, 1775, period dress, warm smoky red and umber light",
    "paste": 4
   }
+ ],
+ "recomposed": [
+  {
+   "slot": "ch05-cask",
+   "painter": "Eugène Delacroix",
+   "prompt": "Seen low from the gutter of a narrow Paris street: a big wooden wine barrel lying broken open on the cobbles in the foreground, wine streaming toward the viewer, a surging ragged crowd rushing in from all sides, tall dark houses leaning overhead, dramatic diagonal composition"
+  },
+  {
+   "slot": "ch05-kneeling",
+   "painter": "Caravaggio",
+   "prompt": "Close and low: poor men, women and children kneeling at the gutter to catch spilled wine in cupped hands and bits of broken pottery, one hard shaft of light falling on their hands and faces, everything else in deep shadow"
+  },
+  {
+   "slot": "ch05-dance",
+   "painter": "Francisco Goya",
+   "prompt": "A whirling ring of poor men and women dancing hand in hand in a narrow Paris street, skirts and rags flying, children leaping, tall dark houses on both sides, a strip of grey sky above, energetic and wild"
+  },
+  {
+   "slot": "ch05-stain",
+   "painter": "Jean-Léon Gérôme",
+   "prompt": "a tall gaunt joker in a long squalid bag of a nightcap large in the foreground, one long finger raised to a wall, grinning, the poor crowd behind him soft and dim, wine dark on the cobbles, a narrow Paris street"
+  },
+  {
+   "slot": "ch05-crevice",
+   "painter": "Rembrandt van Rijn",
+   "prompt": "Seen from behind: three working men in blue caps pressed close together at a plank wall at the top of a black staircase, their faces lit only by a thin bright line of light coming through a crack in the boards, deep surrounding darkness, secret and tense"
+  }
  ]
 }

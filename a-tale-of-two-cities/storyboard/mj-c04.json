@@ -1,0 +1,190 @@
+{
+ "note": "Ch IV The Preparation (12 Dec 2026): a painter per scene, 23 pictures over ~29 min.",
+ "tail": " --ar 16:9 --no text, letters, words, signature, watermark, frame, border, photograph",
+ "slots": [
+  {
+   "slot": "ch04-arrival",
+   "ep": 4,
+   "cue": 3,
+   "painter": "James Pollard",
+   "prompt": "The yard of the Royal George inn at Dover in the forenoon: a mud-splashed mail coach just arrived, the head drawer opening the coach door with a flourish, ostlers taking the steaming horses, grey sea light, oil painting in the manner of James Pollard, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-concord",
+   "ep": 4,
+   "cue": 8,
+   "painter": "Jan Steen",
+   "prompt": "A bustling old inn passage: a chamberlain, two porters, maids and the landlord all hurrying, carrying a valise and hot water up the stairs, pulling off a travellers boots, warm and comic, oil painting in the manner of Jan Steen, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-breakfast",
+   "ep": 4,
+   "cue": 10,
+   "painter": "Jean-Siméon Chardin",
+   "prompt": "A quiet old inn coffee-room in the forenoon: a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes alone at a breakfast table drawn up before the fire, the light from the fire on him, still and orderly, oil painting in the manner of Jean-Siméon Chardin, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-portrait",
+   "ep": 4,
+   "cue": 11,
+   "painter": "Joshua Reynolds",
+   "prompt": "Portrait of a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes, sitting very upright with a hand on each knee, a loud gold watch chain under his flapped waistcoat, fine white linen and stockings, as if sitting for his portrait, oil painting in the manner of Joshua Reynolds, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-dozing",
+   "ep": 4,
+   "cue": 12,
+   "painter": "Johann Zoffany",
+   "prompt": "a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes dropped off to sleep in his chair before the coffee-room fire, his chin sunk on his white linen, a breakfast tray arriving, oil painting in the manner of Johann Zoffany, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-waiter",
+   "ep": 4,
+   "cue": 25,
+   "painter": "Pietro Longhi",
+   "prompt": "a young inn waiter in a white apron with a napkin over his arm stepping backward from a breakfast table with his mouth and both eyes rounded in astonishment, shifting his napkin from one arm to the other, a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes calmly at his breakfast, oil painting in the manner of Pietro Longhi, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-beach",
+   "ep": 4,
+   "cue": 26,
+   "painter": "Richard Parkes Bonington",
+   "prompt": "The little narrow crooked town of Dover in 1775 hidden under the white chalk cliffs, a stony beach, a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes small, strolling on the shore, fresh luminous sea light, oil painting in the manner of Richard Parkes Bonington, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-sea",
+   "ep": 4,
+   "cue": 26,
+   "painter": "Gustave Courbet",
+   "prompt": "The sea at Dover thundering at the town and the chalk cliffs, a wild desert of heaps of waves and stones tumbling about, grey sky, fishing boats drawn up, oil painting in the manner of Gustave Courbet, England, November 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch04-coast",
+   "ep": 4,
+   "cue": 27,
+   "painter": "Eugène Boudin",
+   "prompt": "Late afternoon at Dover: across the grey Channel the faint line of the French coast showing through the clearing air, then mist gathering again, a few figures on the shore, wide sky, oil painting in the manner of Eugène Boudin, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-claret",
+   "ep": 4,
+   "cue": 28,
+   "painter": "Godfried Schalcken",
+   "prompt": "Evening in a dark inn coffee-room: a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes sitting before the red coals of the fire with a glass and a bottle of claret, candlelight, his face glowing, oil painting in the manner of Godfried Schalcken, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-wheels",
+   "ep": 4,
+   "cue": 29,
+   "painter": "Adolph Menzel",
+   "prompt": "A narrow Dover street at night, a travelling chaise rattling in with its lamps lit, the inn windows glowing, a waiter at the door with a candle, oil painting in the manner of Adolph Menzel, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-darkroom",
+   "ep": 4,
+   "cue": 35,
+   "painter": "Rembrandt van Rijn",
+   "prompt": "A large dark sombre inn room furnished in black horsehair, heavy dark tables, two tall candles reflected in the polished wood as if buried in deep graves of black mahogany, a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes entering, picking his way over a worn carpet, oil painting in the manner of Rembrandt van Rijn, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-lucie",
+   "ep": 4,
+   "cue": 36,
+   "painter": "Élisabeth Vigée Le Brun",
+   "prompt": "Portrait of a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak, standing by a table between two tall candles, holding a straw travelling hat by its ribbon, her forehead lifted in a singular questioning look, dark room behind her, oil painting in the manner of Élisabeth Vigée Le Brun, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-bow",
+   "ep": 4,
+   "cue": 39,
+   "painter": "Jean-Baptiste Greuze",
+   "prompt": "a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes making a formal old-fashioned bow and kissing the hand of a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak, in a dark candlelit inn room, a little grave and courtly, oil painting in the manner of Jean-Baptiste Greuze, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-stranger",
+   "ep": 4,
+   "cue": 59,
+   "painter": "Angelica Kauffman",
+   "prompt": "Close portrait of a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak, her young forehead lifted in a puzzled, intent expression, looking at an old gentleman as if she half remembers him, candlelight, oil painting in the manner of Angelica Kauffman, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-memory",
+   "ep": 4,
+   "cue": 76,
+   "painter": "George Romney",
+   "prompt": "A memory: a young English gentleman in a brown coat carrying a small golden-haired girl of two in his arms on the deck of a sailing packet crossing the Channel, grey sea, tender, oil painting in the manner of George Romney, England, November 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch04-wrist",
+   "ep": 4,
+   "cue": 81,
+   "painter": "Jacques-Louis David",
+   "prompt": "a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak starting from her chair and catching the wrist of a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes with both her hands, her face white and imploring, candlelight, a dark room, oil painting in the manner of Jacques-Louis David, England, November 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch04-goldenhair",
+   "ep": 4,
+   "cue": 99,
+   "painter": "Dante Gabriel Rossetti",
+   "prompt": "a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak kneeling before an old gentleman, her flowing golden hair falling over her shoulders, her face upturned, a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes looking down on her with admiring pity, candlelight, oil painting in the manner of Dante Gabriel Rossetti, England, November 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch04-ghost",
+   "ep": 4,
+   "cue": 103,
+   "painter": "Henry Fuseli",
+   "prompt": "a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak pale and awe-struck in candlelight, whispering as if in a dream, and behind her in the shadows the faint ghostly figure of a gaunt white-haired old man, oil painting in the manner of Henry Fuseli, England, November 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch04-insensible",
+   "ep": 4,
+   "cue": 112,
+   "painter": "Eugène Delacroix",
+   "prompt": "a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak sitting perfectly still in her chair, insensible, her eyes open and fixed, her hands still clasping the arm of a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes who looks round in alarm, candlelight, oil painting in the manner of Eugène Delacroix, England, November 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch04-pross",
+   "ep": 4,
+   "cue": 113,
+   "painter": "James Gillray",
+   "prompt": "a tall wild-looking red-faced Englishwoman with red hair, in a tight old-fashioned dress and an enormous tall bonnet like a grenadier cap rushing into a dark candlelit inn room ahead of the inn servants and sending a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes flying back against the wall with one strong hand on his chest, comic and fierce, oil painting in the manner of James Gillray, England, November 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch04-tending",
+   "ep": 4,
+   "cue": 119,
+   "painter": "Johannes Vermeer",
+   "prompt": "a tall wild-looking red-faced Englishwoman with red hair, in a tight old-fashioned dress and an enormous tall bonnet like a grenadier cap tenderly laying a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak on a sofa, chafing her hands and spreading her golden hair aside over her shoulders with great care, soft window light, oil painting in the manner of Johannes Vermeer, England, November 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch04-inbrown",
+   "ep": 4,
+   "cue": 126,
+   "painter": "William Powell Frith",
+   "prompt": "a tall wild-looking red-faced Englishwoman with red hair, in a tight old-fashioned dress and an enormous tall bonnet like a grenadier cap turning indignantly on a neat elderly English banker of sixty in a brown suit with large square cuffs and a sleek close flaxen wig, clean-shaven, bright eyes and scolding him, while a slight pretty English girl of seventeen with a quantity of long golden hair and blue eyes, in a dark blue riding cloak lies pale on a sofa and astonished inn servants crowd the doorway, oil painting in the manner of William Powell Frith, England, November 1775, period dress",
+   "paste": 3
+  }
+ ]
+}

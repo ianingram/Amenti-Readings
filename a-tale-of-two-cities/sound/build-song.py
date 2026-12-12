@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""A Tale of Two Cities: the title song for the Amenti Studios page · 11 Dec 2026.
+"""A Tale of Two Cities: the title song (v2, 11 Dec: Ian heard it as Spanish; the A-major turnarounds,
+the Andalusian Bb–A close, the tambourine and the solo violin are gone; English hymn-like moves to C and F)
+The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
   intro 8 bars · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
-  half-time) · last chorus 16 · outro 6 (Carton's farewell, D major)
+  half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211b.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
@@ -80,7 +82,7 @@ def ph(b, notes):                 # notes: (beat, midi, beats) within bar b onwa
 VA = [[(0, 69, 1), (1, 74, 1), (2, 76, .5), (2.5, 77, 1.5)], [(0, 77, 1), (1, 74, 1), (2, 70, 2)],
       [(0, 72, 1), (1, 69, .5), (1.5, 72, .5), (2, 77, 2)], [(0, 76, 1), (1, 74, .5), (1.5, 72, .5), (2, 76, 2)]]
 VB = [[(0, 69, 1), (1, 74, 1), (2, 77, 1), (3, 81, 1)], [(0, 79, 1.5), (1.5, 77, .5), (2, 74, 2)],
-      [(0, 70, 1), (1, 74, 1), (2, 79, 1), (3, 77, 1)], [(0, 76, 2), (2, 73, 2)]]
+      [(0, 70, 1), (1, 74, 1), (2, 79, 1), (3, 77, 1)], [(0, 76, 2), (2, 72, 2)]]
 def verse_mel(b0):
     out = []
     for k, phrase in enumerate((VA, VB, VA, VB)):
@@ -89,18 +91,18 @@ def verse_mel(b0):
 def chorus_mel(b0):
     return (motif(b0, 77) + motif(b0 + 2, 74, True)
             + [(b0 + 4, 0, 72, 1.5), (b0 + 4, 1.5, 77, 1), (b0 + 4, 2.5, 79, 1), (b0 + 4, 3.5, 81, 2.5), (b0 + 5, 2, 84, 2),
-               (b0 + 6, 0, 82, 2), (b0 + 6, 2, 81, 1), (b0 + 6, 3, 79, 1), (b0 + 7, 0, 81, 2), (b0 + 7, 2, 76, 2)])
-VERSE = 'Dm Bb F C Dm Bb Gm A Dm Bb F C Dm Bb Gm A'.split()
-CHORUS = 'F C Dm Bb F C Bb A'.split()
+               (b0 + 6, 0, 82, 2), (b0 + 6, 2, 81, 1), (b0 + 6, 3, 79, 1), (b0 + 7, 0, 79, 2), (b0 + 7, 2, 76, 2)])
+VERSE = 'Dm Bb F C Dm Bb Gm C Dm Bb F C Gm Bb F C'.split()
+CHORUS = 'F C Dm Bb F C Bb C'.split()
 FORM = [
-    ('intro',  'Dm Bb F C Dm Bb Gm A'.split(), 'none',  0.55),
+    ('intro',  'Dm Bb F C Dm Bb Gm C'.split(), 'none',  0.55),
     ('verse',  VERSE,  'break', 0.45),
     ('chorus', CHORUS, 'full',  1.0),
     ('verse',  VERSE,  'break2', 0.5),
     ('chorus', CHORUS, 'full',  1.0),
-    ('bridge', 'Gm Dm A Dm Bb Gm A A'.split(), 'half', 0.8),
+    ('bridge', 'Gm Dm Bb F Gm Dm C C'.split(), 'half', 0.8),
     ('chorus', CHORUS + CHORUS, 'full2', 1.1),
-    ('outro',  'D G D A D D'.split(), 'none', 0.9),
+    ('outro',  'F Bb F C F F'.split(), 'none', 0.9),
 ]
 BPM = 88; BEAT = 60 / BPM; BAR = 4 * BEAT; S16 = BEAT / 4; SWING = 0.12 * S16; T0 = 0.2
 NB = sum(len(c) for _, c, _, _ in FORM); L = T0 + NB * BAR + 6.0; N = int(L * SR)
@@ -120,7 +122,6 @@ def drums(kind, b, i, n):
         if kind in ('break2', 'full', 'full2'):
             for s in range(1, 16, 2): put(d, hat(0.16), at(b, s))
         if kind in ('full', 'full2'):
-            put(d, tamb(0.35, b), at(b, 4)); put(d, tamb(0.35, b + 1), at(b, 12))
             if i % 4 == 0: put(d, crash(0.45), at(b, 0))
         if i % 4 == 1: put(d, hat(0.3, True), at(b, 14))
         if fill and not last:
@@ -147,12 +148,12 @@ def bass(kind, b, root):
 prev = None; b = 0; MARKS = []; lead = []
 for name, chords, kind, lvl in FORM:
     MARKS.append((name, T0 + b * BAR)); n = len(chords)
-    if name == 'verse': lead += [(x[0] + b, x[1], x[2], x[3], 'piano' if len(MARKS) < 3 else 'solo') for x in verse_mel(0)]
+    if name == 'verse': lead += [(x[0] + b, x[1], x[2], x[3], 'piano') for x in verse_mel(0)]
     if name == 'chorus':
         for r in range(n // 8): lead += [(x[0] + b + 8 * r, x[1], x[2], x[3], 'vln') for x in chorus_mel(0)]
     if name == 'intro': lead += [(x[0] + b + 4, x[1], x[2], x[3], 'piano') for x in motif(0, 74, True)]
     if name == 'bridge': lead += [(x[0] + b, x[1], x[2], x[3], 'vln') for x in motif(0, 67, True) + motif(4, 70)]
-    if name == 'outro': lead += [(x[0] + b, x[1], x[2], x[3], 'vln') for x in motif(0, 74, False, (1.5, 1, 1, 8.5))]
+    if name == 'outro': lead += [(x[0] + b, x[1], x[2], x[3], 'vln') for x in motif(0, 77, False, (1.5, 1, 1, 8.5))]
     for i, c in enumerate(chords):
         root, q = parse(c); v = voicing(prev, root, q); prev = v; t = at(b)
         # strings: a held chord, cello on the root, swelling

@@ -4,12 +4,12 @@ the Andalusian Bb–A close, the tambourine and the solo violin are gone; Englis
 The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
-  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro; v6: a classical guitar solo in place of chorus 2; v7: the solo gentler, no river at the start, winter of despair a bar later) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro; v6: a classical guitar solo in place of chorus 2; v7: the solo gentler, no river at the start, winter of despair a bar later; v8: no fountain under France) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
   half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261212g.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261212h.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
@@ -227,7 +227,7 @@ for i, c in enumerate('Dm C Bb A Dm C Bb A'.split()):
 SFXDIR = '/tmp/song-sfx/'; SFXURL = 'https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/'
 SFX = [(1.5, 'church-one', None, -26),                                               # London and Paris (v7: no river; Ian found the water distracting)
        (8.4, 'fleet-street', 8.2, -26), (10.0, 'clock-hour', None, -27),             # London
-       (16.6, 'paris-fountain', 8.1, -26),                                           # France
+       (16.6, 'versailles', 8.1, -28),                                               # France (v8: a Paris crowd and horses far off, no fountain)
        (24.7, 'village-evening', 8.2, -26), (27.0, 'owl', None, -26),                # a sleeping town
        (32.9, 'escort-road', 11.0, -27), (38.4, 'chateau-dawn', 5.4, -28),           # the open road, the countryside
        (43.8, 'horse-snort', None, -24), (45.5, 'whip-crack', None, -25),            # the highway

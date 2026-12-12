@@ -1,0 +1,69 @@
+{
+ "note": "Ch I repaints (12 Dec 2026): the seven leftover watercolours and two of the one-hand oils, a painter per scene, to match Ch II-III. 'replaces' names the picture now in art.json.",
+ "tail": " --ar 16:9 --no text, letters, words, signature, watermark, frame, border, photograph, hanged body, gore",
+ "slots": [
+  {
+   "slot": "ch01-panorama",
+   "replaces": "ch01-a-wc-1.jpg",
+   "cue": 3,
+   "painter": "Canaletto",
+   "prompt": "A grand clear view of two great river cities in 1775: London with the dome of St Pauls and its church spires along the Thames on one side, Paris with the towers of Notre-Dame along the Seine on the other, tall ships and barges on the water, crisp luminous daylight, oil painting in the manner of Canaletto, period dress"
+  },
+  {
+   "slot": "ch01-ship",
+   "replaces": "ch01-w4-1.jpg",
+   "cue": 6,
+   "painter": "Willem van de Velde the Younger",
+   "prompt": "A British merchant ship under full sail on a grey heaving Atlantic, carrying letters from the American colonies to England in 1775, gulls, a break of light in the clouds, oil painting in the manner of Willem van de Velde the Younger, period dress"
+  },
+  {
+   "slot": "ch01-woods",
+   "replaces": "ch01-e-wc-1.jpg",
+   "cue": 7,
+   "painter": "Jacob van Ruisdael",
+   "prompt": "An ancient dark forest near Paris with great old trees, one marked by a woodman with a blaze on its trunk, beside a poor peasant farmhouse where heavy rough carts stand under a rotting shed, splashed with mud, pigs rooting and hens roosting on them, brooding clouds, oil painting in the manner of Jacob van Ruisdael, period dress"
+  },
+  {
+   "slot": "ch01-nighttown",
+   "replaces": "ch01-w6-1.jpg",
+   "cue": 8,
+   "painter": "William Hogarth",
+   "prompt": "A London street at night in 1775 with no order or protection: armed burglars climbing in at a window, a frightened family peering from above, a drunken watchman asleep in his box with his lantern, shuttered houses, mud, oil painting in the manner of William Hogarth, period dress"
+  },
+  {
+   "slot": "ch01-highwaymen",
+   "replaces": "ch01-f-wc-1.jpg",
+   "cue": 8,
+   "painter": "George Morland",
+   "prompt": "Two masked highwaymen on horseback holding up a stagecoach on a lonely heath road, the coachman with raised hands, a frightened passenger at the window, grey English sky, 1775, oil painting in the manner of George Morland, period dress"
+  },
+  {
+   "slot": "ch01-newgate",
+   "replaces": "ch01-w7-1.jpg",
+   "cue": 12,
+   "painter": "Hubert Robert",
+   "prompt": "The vast stone courtyard of old Newgate prison in 1775: ragged prisoners brawling with the turnkeys, soldiers on the steps raising blunderbusses, smoke drifting, high walls and iron gates, shafts of pale light, oil painting in the manner of Hubert Robert, period dress"
+  },
+  {
+   "slot": "ch01-lastroad",
+   "replaces": "ch01-h-wc-1.jpg",
+   "cue": 13,
+   "painter": "John Crome",
+   "prompt": "An empty English high road across wide open heathland at dusk in late November, one coach far off with its lamps just lit, a vast cloudy sky with the last light low in the west, oil painting in the manner of John Crome, period dress"
+  },
+  {
+   "slot": "ch01-winter",
+   "replaces": "ch01-owinter-1.jpg",
+   "cue": 4,
+   "painter": "Hendrick Avercamp",
+   "prompt": "A snowy town street in hard winter: a poor family huddled round a small brazier, ragged and cold, while beyond them warm glowing shop windows and well-dressed people in furs pass by, snow falling, 1775, oil painting in the manner of Hendrick Avercamp, period dress"
+  },
+  {
+   "slot": "ch01-heaven",
+   "replaces": "ch01-oheaven-1.jpg",
+   "cue": 4,
+   "painter": "William Hogarth",
+   "prompt": "An English parish church with a tall spire under a stormy sunset sky, and beyond it on a hill a great crowd streaming along the road toward the empty gallows at Tyburn, carts, smoke, 1775, oil painting in the manner of William Hogarth, period dress"
+  }
+ ]
+}

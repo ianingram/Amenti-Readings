@@ -4,12 +4,12 @@ the Andalusian Bb–A close, the tambourine and the solo violin are gone; Englis
 The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
-  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro; v6: a classical guitar solo in place of chorus 2) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro; v6: a classical guitar solo in place of chorus 2; v7: the solo gentler, no river at the start, winter of despair a bar later) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
   half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261212f.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261212g.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
@@ -99,7 +99,7 @@ FORM = [
     ('verse',  VERSE,  'break', 0.45),
     ('chorus', CHORUS, 'full',  1.0),
     ('verse',  VERSE,  'break2', 0.5),
-    ('solo',   'Dm C Bb A Dm C Bb A'.split(), 'break2', 0.4),   # v6: a classical Spanish guitar solo in place of chorus 2
+    ('solo',   'Dm C Bb A Dm C Bb A'.split(), 'break', 0.7),   # v6: a classical Spanish guitar solo in place of chorus 2
     ('bridge', 'Gm Dm Bb F Gm Dm C C'.split(), 'half', 0.8),
     ('chorus', CHORUS + CHORUS, 'full2', 1.1),
     ('outro',  'F Bb F C F F'.split(), 'none', 0.9),
@@ -213,18 +213,19 @@ sb = [i for i, (nm, _) in enumerate(MARKS) if nm == 'solo'][0]
 b0 = round((MARKS[sb][1] - T0) / BAR)
 for i, c in enumerate('Dm C Bb A Dm C Bb A'.split()):
     bb = b0 + i
-    # rasgueado: a full strum on 1, a rolled flourish into beat 3, a light strum on the "and" of 4
-    for (bt, gain, spread, down) in ((0, 0.55, 0.018, True), (1.75, 0.3, 0.012, True), (2, 0.6, 0.02, False), (3.5, 0.3, 0.012, True)):
-        notes = GV[c] if down else GV[c][::-1]
-        for j, m in enumerate(notes): put(st['gtr'], gtr(m, BEAT * 1.6, gain), at(bb, beat=bt) + j * spread)
-    for (bt, m, d_) in SOLO[i]:
-        put(st['gtr'], gtr(m, d_ * BEAT + 0.25, 1.0), at(bb, beat=bt))
+    # v7 (Ian: "the guitar solo is too much"): fingerpicked, not strummed: bass on 1 and 3, the chord picked in eighths
+    v_ = GV[c]
+    for bt, m, g in ((0, v_[0], .5), (.5, v_[-3], .28), (1, v_[-2], .28), (1.5, v_[-1], .28), (2, v_[1], .42), (2.5, v_[-3], .25), (3, v_[-2], .25), (3.5, v_[-1], .25)):
+        put(st['gtr'], gtr(m, BEAT * 1.4, g), at(bb, beat=bt))
+    mel = [x for x in SOLO[i] if x[2] >= 0.5]                      # v7: the sixteenth-note runs are dropped
+    for (bt, m, d_) in mel:
+        put(st['gtr'], gtr(m, d_ * BEAT + 0.4, 0.8), at(bb, beat=bt))
 
 # ── the sound effects: the book's own rooms and one-shots (site/sound/ on the door), placed on the
 # intro's pictures, as the other title tracks carry theirs (11 Dec 2026, Ian: "the sound effects carry
 # a lot of the weight"). (seconds, file, seconds long or None for a one-shot, level dB)
 SFXDIR = '/tmp/song-sfx/'; SFXURL = 'https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/'
-SFX = [(0.2, 'seine-dawn', 8.2, -26), (1.5, 'church-one', None, -24),                 # London and Paris
+SFX = [(1.5, 'church-one', None, -26),                                               # London and Paris (v7: no river; Ian found the water distracting)
        (8.4, 'fleet-street', 8.2, -26), (10.0, 'clock-hour', None, -27),             # London
        (16.6, 'paris-fountain', 8.1, -26),                                           # France
        (24.7, 'village-evening', 8.2, -26), (27.0, 'owl', None, -26),                # a sleeping town
@@ -260,8 +261,8 @@ for t, name, dur, db in SFX:
 # rendered by the voice-sampler Action (tools/sampler/tc-song-couplets.json, 11 Dec 2026), cut into
 # pairs of lines, each pair starting on a downbeat. On the door at site/sound/song-vox/.
 VOXDIR = '/tmp/song-vox/'; VOXURL = 'https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/song-vox/'
-VOX = [(12, 'c1a-0'), (16, 'c2-0'), (18, 'c2-1'), (22, 'c3-0'), (24, 'c3-1'),          # verse 1
-       (36, 'c4-0'), (38, 'c4-1'), (42, 'c1b-0'), (46, 'c3-0'), (48, 'c3-1'),         # verse 2
+VOX = [(12, 'c1a-0'), (16, 'c2-0'), (18, 'c2-1'), (22, 'c3-0'), (25, 'c3-1'),          # verse 1
+       (36, 'c4-0'), (38, 'c4-1'), (42, 'c1b-0'), (46, 'c3-0'), (49, 'c3-1'),         # verse 2
        (68, 'c1a-0'), (76, 'c1b-0')]                                                   # the last chorus
 # 12 Dec 2026 (Ian: a few lines to introduce the story, some in the middle, some at the end):
 # Dickens over the establishing shots before the beat; Lorry (Newton) and the buried man (Nostradamus)
@@ -292,7 +293,7 @@ mix = {'drums': (norm(hp(st['drums'], 30), -17), 0.0), 'bass': (norm(st['bass'],
        'piano': (norm(st['piano'], -24), -0.3), 'pad': (norm(st['pad'], -22), 0.3),
        'lead': (norm(st['lead'], -20), -0.1), 'fx': (norm(st['fx'], -30), 0.15),
        'vox': (norm(st['vox'], -19), 0.0), 'sfx': (st['sfx'] * 1.0, 0.0),
-       'gtr': (norm(st['gtr'], -19), -0.2)}
+       'gtr': (norm(st['gtr'], -23), -0.2)}
 Lc, Rc = np.zeros(N, np.float32), np.zeros(N, np.float32)
 for k, (x, pan) in mix.items():
     if k in ('pad', 'lead', 'piano'): x = reverb(x, 2.6, 0.32 if k != 'piano' else 0.22, seed=len(k))
@@ -301,7 +302,7 @@ for k, (x, pan) in mix.items():
     if k == 'drums': x = reverb(x, 0.8, 0.12, seed=9)
     p = (pan + 1) * np.pi / 4; Lc += x * np.cos(p); Rc += x * np.sin(p)
 out = np.stack([Lc, Rc], 1)
-SEC = {'intro': 0.95, 'verse': 0.74, 'chorus': 1.12, 'solo': 1.0, 'bridge': 0.9, 'outro': 1.0}   # the chorus lifts over the verse
+SEC = {'intro': 0.95, 'verse': 0.74, 'chorus': 1.12, 'solo': 0.82, 'bridge': 0.9, 'outro': 1.0}   # the chorus lifts over the verse
 gain = np.ones(N, np.float32); ramp = int(BAR * SR)
 for k, (name, t) in enumerate(MARKS):
     i = int(t * SR); j = int(MARKS[k + 1][1] * SR) if k + 1 < len(MARKS) else N

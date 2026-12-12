@@ -131,7 +131,8 @@
    {
     "from": 3,
     "images": [
-     "ch02-road-1.jpg"
+     "ch02-road-1.jpg",
+     "ch02-road-2.jpg"
     ]
    },
    {
@@ -143,19 +144,22 @@
    {
     "from": 7,
     "images": [
-     "ch02-mist-1.jpg"
+     "ch02-mist-1.jpg",
+     "ch02-mist-2.jpg"
     ]
    },
    {
     "from": 8,
     "images": [
-     "ch02-wrapped-1.jpg"
+     "ch02-wrapped-1.jpg",
+     "ch02-wrapped-2.jpg"
     ]
    },
    {
     "from": 10,
     "images": [
-     "ch02-guard-1.jpg"
+     "ch02-guard-1.jpg",
+     "ch02-guard-2.jpg"
     ]
    },
    {
@@ -167,13 +171,15 @@
    {
     "from": 31,
     "images": [
-     "ch02-kingsname-1.jpg"
+     "ch02-kingsname-1.jpg",
+     "ch02-kingsname-2.jpg"
     ]
    },
    {
     "from": 34,
     "images": [
-     "ch02-stillness-1.jpg"
+     "ch02-stillness-1.jpg",
+     "ch02-stillness-2.jpg"
     ]
    },
    {
@@ -203,7 +209,8 @@
    {
     "from": 85,
     "images": [
-     "ch02-descent-1.jpg"
+     "ch02-descent-1.jpg",
+     "ch02-descent-2.jpg"
     ]
    },
    {
@@ -216,6 +223,88 @@
     "from": 97,
     "images": [
      "ch02-muttering-1.jpg"
+    ]
+   }
+  ],
+  "3": [
+   {
+    "from": 3,
+    "images": [
+     "ch03-city-1.jpg",
+     "ch03-window-1.jpg",
+     "ch03-churchyard-1.jpg"
+    ]
+   },
+   {
+    "from": 5,
+    "images": [
+     "ch03-alehouse-1.jpg"
+    ]
+   },
+   {
+    "from": 9,
+    "images": [
+     "ch03-scratch-1.jpg"
+    ]
+   },
+   {
+    "from": 10,
+    "images": [
+     "ch03-shadows-1.jpg"
+    ]
+   },
+   {
+    "from": 11,
+    "images": [
+     "ch03-inside-1.jpg"
+    ]
+   },
+   {
+    "from": 12,
+    "images": [
+     "ch03-vaults-1.jpg"
+    ]
+   },
+   {
+    "from": 13,
+    "images": [
+     "ch03-faces-1.jpg"
+    ]
+   },
+   {
+    "from": 15,
+    "images": [
+     "ch03-buried-1.jpg"
+    ]
+   },
+   {
+    "from": 31,
+    "images": [
+     "ch03-dig-1.jpg"
+    ]
+   },
+   {
+    "from": 32,
+    "images": [
+     "ch03-rain-1.jpg"
+    ]
+   },
+   {
+    "from": 37,
+    "images": [
+     "ch03-sleepers-1.jpg"
+    ]
+   },
+   {
+    "from": 42,
+    "images": [
+     "ch03-daylight-1.jpg"
+    ]
+   },
+   {
+    "from": 43,
+    "images": [
+     "ch03-sunrise-1.jpg"
     ]
    }
   ]

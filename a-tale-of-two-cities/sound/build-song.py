@@ -4,12 +4,12 @@ the Andalusian Bb–A close, the tambourine and the solo violin are gone; Englis
 The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
-  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro; v6: a classical guitar solo in place of chorus 2) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
   half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261212e.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261212f.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
@@ -99,7 +99,7 @@ FORM = [
     ('verse',  VERSE,  'break', 0.45),
     ('chorus', CHORUS, 'full',  1.0),
     ('verse',  VERSE,  'break2', 0.5),
-    ('chorus', CHORUS, 'full',  1.0),
+    ('solo',   'Dm C Bb A Dm C Bb A'.split(), 'break2', 0.4),   # v6: a classical Spanish guitar solo in place of chorus 2
     ('bridge', 'Gm Dm Bb F Gm Dm C C'.split(), 'half', 0.8),
     ('chorus', CHORUS + CHORUS, 'full2', 1.1),
     ('outro',  'F Bb F C F F'.split(), 'none', 0.9),
@@ -164,7 +164,7 @@ for name, chords, kind, lvl in FORM:
         pv = [m - 12 for m in v[:3]] + [v[-1]]
         hits = {'none': [(0, 4)], 'break': [(0, 1.5), (1.5, 1), (2.5, 1.5)], 'break2': [(0, 1.5), (1.5, 1), (2.5, .5), (3, 1)],
                 'full': [(0, 1), (1, 1), (2, 1), (3, 1)], 'full2': [(0, 1), (1, 1), (2, 1), (3, .5), (3.5, .5)], 'half': [(0, 4)]}[kind]
-        for (bt, d_) in hits:
+        for (bt, d_) in (hits if name != 'solo' else []):
             for m in pv: put(st['piano'], piano(m, d_ * BEAT + 0.3, 2 if kind != 'none' else 1), at(b, beat=bt), 0.22)
         put(st['piano'], piano(36 + root % 12 if root % 12 >= 2 else 48 + root % 12, BAR, 1), t, 0.16)
         drums(kind, b, i, n); bass(kind, b, root)
@@ -173,7 +173,7 @@ for name, chords, kind, lvl in FORM:
     if name in ('chorus',): put(st['fx'], load(V + 'Percussion/susCymb1-cresc-Short_v1.wav') * 0.0, 0)
 # a cymbal swell into each chorus and the bridge
 for name, t in MARKS:
-    if name in ('chorus', 'bridge') and t > 4:
+    if name in ('chorus', 'bridge', 'solo') and t > 4:
         x = load(sorted(glob.glob(V + 'Percussion/susCymb1-cresc-Median*.wav'))[0]); put(st['fx'], x * 0.35, t - len(x) / SR + 0.05)
 for (bb, bt, m, d_, inst) in lead:
     t = at(bb, beat=bt)
@@ -184,6 +184,41 @@ for (bb, bt, m, d_, inst) in lead:
         for o, g in ((0, 0.5), (-12, 0.3)):
             x = held('vln_sus' if o == 0 else 'vla_sus', m + o, d_ * BEAT + 0.35, xf=0.25); a = int(0.06 * SR); x[:a] *= np.linspace(0, 1, a)
             put(st['lead'], x, t, g)
+
+# ── the guitar (v6, 12 Dec 2026, Ian: "a solo, some guitar, classical, Spanish style"): nylon-string samples
+# from tonejs-instruments (Nicholas Brosowsky, CC BY 3.0, github.com/nbrosowsky/tonejs-instruments).
+# Rasgueado strums and a picado line over the Andalusian descent, Dm C Bb A, where chorus 2 was.
+GDIR = '/tmp/tji/samples/guitar-nylon/'
+if not os.path.isdir(GDIR):
+    subprocess.run('cd /tmp && rm -rf tji && git clone -q --depth 1 --filter=blob:none --no-checkout https://github.com/nbrosowsky/tonejs-instruments.git tji && cd tji && git sparse-checkout set --no-cone /samples/guitar-nylon/ && git checkout -q', shell=True, check=True)
+PC = {'C': 0, 'Cs': 1, 'D': 2, 'Ds': 3, 'E': 4, 'F': 5, 'Fs': 6, 'G': 7, 'Gs': 8, 'A': 9, 'As': 10, 'B': 11}
+GTR = {}
+for f in glob.glob(GDIR + '*.wav'):
+    m = re.match(r'([A-G]s?)(\d)\.wav$', os.path.basename(f))
+    if m: GTR[12 * (int(m.group(2)) + 1) + PC[m.group(1)]] = f
+def gtr(m, dur, g=1.0):
+    k = min(GTR, key=lambda x: abs(x - m)); x = load(GTR[k], m - k)
+    n = min(len(x), int(dur * SR)); y = x[:n].copy(); r = min(int(0.06 * SR), n // 3); y[-r:] *= np.linspace(1, 0, r); return y * g
+GV = {'Dm': [50, 57, 62, 65], 'C': [48, 52, 55, 60, 64], 'Bb': [46, 53, 58, 62, 65], 'A': [45, 52, 57, 61, 64]}
+SOLO = [[(0, 74, .5), (.5, 76, .5), (1, 77, .5), (1.5, 81, .5), (2, 79, .5), (2.5, 77, .5), (3, 76, .5), (3.5, 74, .5)],
+        [(0, 76, .5), (.5, 79, .5), (1, 84, .5), (1.5, 79, .5), (2, 76, .5), (2.5, 74, .5), (3, 74, .25), (3.25, 72, .25), (3.5, 70, .25), (3.75, 69, .25)],
+        [(0, 74, .5), (.5, 77, .5), (1, 82, .5), (1.5, 81, .5), (2, 79, .5), (2.5, 77, .5), (3, 74, .5), (3.5, 77, .5)],
+        [(0, 76, 2)] + [(2 + .25 * i, m, .25) for i, m in enumerate((77, 76, 74, 73, 74, 76, 77, 79))],
+        [(0, 81, 1.5), (1.5, 79, .5), (2, 77, 1), (3, 76, 1)],
+        [(0, 79, .5), (.5, 77, .5), (1, 76, .5), (1.5, 74, .5), (2, 72, .5), (2.5, 74, .5), (3, 76, .5), (3.5, 79, .5)],
+        [(0, 77, 1.5), (1.5, 74, .5)] + [(2 + .25 * i, m, .25) for i, m in enumerate((70, 72, 74, 77, 76, 74, 72, 70))],
+        [(0, 69, .5), (.5, 73, .5), (1, 76, .5), (1.5, 81, .5), (2, 81, 2)]]
+st['gtr'] = np.zeros(N, np.float32)
+sb = [i for i, (nm, _) in enumerate(MARKS) if nm == 'solo'][0]
+b0 = round((MARKS[sb][1] - T0) / BAR)
+for i, c in enumerate('Dm C Bb A Dm C Bb A'.split()):
+    bb = b0 + i
+    # rasgueado: a full strum on 1, a rolled flourish into beat 3, a light strum on the "and" of 4
+    for (bt, gain, spread, down) in ((0, 0.55, 0.018, True), (1.75, 0.3, 0.012, True), (2, 0.6, 0.02, False), (3.5, 0.3, 0.012, True)):
+        notes = GV[c] if down else GV[c][::-1]
+        for j, m in enumerate(notes): put(st['gtr'], gtr(m, BEAT * 1.6, gain), at(bb, beat=bt) + j * spread)
+    for (bt, m, d_) in SOLO[i]:
+        put(st['gtr'], gtr(m, d_ * BEAT + 0.25, 1.0), at(bb, beat=bt))
 
 # ── the sound effects: the book's own rooms and one-shots (site/sound/ on the door), placed on the
 # intro's pictures, as the other title tracks carry theirs (11 Dec 2026, Ian: "the sound effects carry
@@ -256,15 +291,17 @@ def norm(x, db): return rms_db(x, db) if np.any(x) else x
 mix = {'drums': (norm(hp(st['drums'], 30), -17), 0.0), 'bass': (norm(st['bass'], -21), 0.0),
        'piano': (norm(st['piano'], -24), -0.3), 'pad': (norm(st['pad'], -22), 0.3),
        'lead': (norm(st['lead'], -20), -0.1), 'fx': (norm(st['fx'], -30), 0.15),
-       'vox': (norm(st['vox'], -19), 0.0), 'sfx': (st['sfx'] * 1.0, 0.0)}
+       'vox': (norm(st['vox'], -19), 0.0), 'sfx': (st['sfx'] * 1.0, 0.0),
+       'gtr': (norm(st['gtr'], -19), -0.2)}
 Lc, Rc = np.zeros(N, np.float32), np.zeros(N, np.float32)
 for k, (x, pan) in mix.items():
     if k in ('pad', 'lead', 'piano'): x = reverb(x, 2.6, 0.32 if k != 'piano' else 0.22, seed=len(k))
     if k == 'vox': x = reverb(x, 1.4, 0.14, seed=11)
+    if k == 'gtr': x = reverb(x, 1.8, 0.2, seed=13)
     if k == 'drums': x = reverb(x, 0.8, 0.12, seed=9)
     p = (pan + 1) * np.pi / 4; Lc += x * np.cos(p); Rc += x * np.sin(p)
 out = np.stack([Lc, Rc], 1)
-SEC = {'intro': 0.95, 'verse': 0.74, 'chorus': 1.12, 'bridge': 0.9, 'outro': 1.0}   # the chorus lifts over the verse
+SEC = {'intro': 0.95, 'verse': 0.74, 'chorus': 1.12, 'solo': 1.0, 'bridge': 0.9, 'outro': 1.0}   # the chorus lifts over the verse
 gain = np.ones(N, np.float32); ramp = int(BAR * SR)
 for k, (name, t) in enumerate(MARKS):
     i = int(t * SR); j = int(MARKS[k + 1][1] * SR) if k + 1 < len(MARKS) else N

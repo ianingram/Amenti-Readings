@@ -4,12 +4,12 @@ the Andalusian Bb–A close, the tambourine and the solo violin are gone; Englis
 The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
-  intro 12 bars (v3: the beat waits 4 bars longer) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
   half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
 third, rising), on the violins. Strings, piano, timpani, cymbals: VSCO 2 CE (CC0).
-Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211c.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
+Writes theme-two-cities.mp3 (on the door as theme-two-cities-song-20261211d.mp3: door names are never reused) and prints where each section starts (the page's scenes follow it).
 usage: build-song.py [out dir]   (needs VSCO 2 CE at /tmp/vsco)"""
 import sys, os, glob, re, subprocess
 import numpy as np, scipy.signal as sg, scipy.io.wavfile as wv
@@ -185,14 +185,72 @@ for (bb, bt, m, d_, inst) in lead:
             x = held('vln_sus' if o == 0 else 'vla_sus', m + o, d_ * BEAT + 0.35, xf=0.25); a = int(0.06 * SR); x[:a] *= np.linspace(0, 1, a)
             put(st['lead'], x, t, g)
 
+# ── the sound effects: the book's own rooms and one-shots (site/sound/ on the door), placed on the
+# intro's pictures, as the other title tracks carry theirs (11 Dec 2026, Ian: "the sound effects carry
+# a lot of the weight"). (seconds, file, seconds long or None for a one-shot, level dB)
+SFXDIR = '/tmp/song-sfx/'; SFXURL = 'https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/'
+SFX = [(0.2, 'seine-dawn', 8.2, -26), (1.5, 'church-one', None, -24),                 # London and Paris
+       (8.4, 'fleet-street', 8.2, -26), (10.0, 'clock-hour', None, -27),             # London
+       (16.6, 'paris-fountain', 8.1, -26),                                           # France
+       (24.7, 'village-evening', 8.2, -26), (27.0, 'owl', None, -26),                # a sleeping town
+       (32.9, 'escort-road', 11.0, -27), (38.4, 'chateau-dawn', 5.4, -28),           # the open road, the countryside
+       (43.8, 'horse-snort', None, -24), (45.5, 'whip-crack', None, -25),            # the highway
+       (49.3, 'coach-night', 5.4, -26), (54.7, 'horses-stable', 5.4, -27), (56.0, 'coin', None, -24),   # the Dover road, the ale-house
+       (60.2, 'coach-night', 11.0, -25), (61.5, 'whip-crack', None, -24), (66.5, 'horse-snort', None, -23),   # Shooter's Hill, the team
+       (71.1, 'after-rain', 11.0, -27), (77.0, 'creak', None, -24), (82.5, 'owl', None, -25),            # the mist, the guard, the voice
+       (87.5, 'pocket-watch', None, -26),
+       (98.4, 'fleet-street', 5.4, -28), (104.0, 'hand-bell', None, -25), (109.5, 'church-one', None, -25),
+       (114.7, 'winter-street', 5.4, -27), (120.2, 'clock-two', None, -26), (125.6, 'churchyard', 5.4, -27),
+       (131.1, 'owl', None, -25), (136.6, 'coach-night', 5.4, -27), (142.0, 'steps-echo', 5.4, -26),
+       (153.0, 'whip-crack', None, -24), (158.4, 'coach-night', 5.4, -26),
+       (163.8, 'cell', 5.4, -26), (164.5, 'chains', None, -25), (169.6, 'spade', None, -22), (172.3, 'spade', None, -23),
+       (174.7, 'rain-drops', 5.4, -25), (176.0, 'thunder-far', None, -22), (180.2, 'prison', 5.4, -27),
+       (185.6, 'storm', 5.4, -30), (191.1, 'horse-snort', None, -24), (196.6, 'coach-night', 5.4, -27),
+       (202.2, 'church-one', None, -24), (207.5, 'escort-road', 5.4, -27), (218.4, 'horses-stable', 5.4, -29),
+       (223.8, 'chateau-dawn', 22.0, -25)]                                                        # daylight, the sunrise
+os.makedirs(SFXDIR, exist_ok=True)
+st['sfx'] = np.zeros(N, np.float32)
+for t, name, dur, db in SFX:
+    f = SFXDIR + name + '.mp3'
+    if not os.path.exists(f): subprocess.run(['curl', '-s', '--retry', '3', '-o', f, SFXURL + name + '.mp3'], check=True)
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    x = np.frombuffer(raw, np.float32).copy()
+    if dur:
+        off = int(min(len(x) * 0.3, 20 * SR)); x = x[off: off + int(dur * SR)]
+        fi = int(min(1.2, dur / 4) * SR); x[:fi] *= np.linspace(0, 1, fi); x[-fi:] *= np.linspace(1, 0, fi)
+    x = rms_db(x, db) if dur else x * (10 ** (db / 20) / (np.abs(x).max() + 1e-9)) * 4
+    put(st['sfx'], x, t)
+
+# ── the voice: Dickens (the ledger's narrator, Zubenelgenubi) reads four couplets from Chapter I;
+# rendered by the voice-sampler Action (tools/sampler/tc-song-couplets.json, 11 Dec 2026), cut into
+# pairs of lines, each pair starting on a downbeat. On the door at site/sound/song-vox/.
+VOXDIR = '/tmp/song-vox/'; VOXURL = 'https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/song-vox/'
+VOX = [(12, 'c1a-0'), (16, 'c2-0'), (18, 'c2-1'), (22, 'c3-0'), (24, 'c3-1'),          # verse 1
+       (36, 'c4-0'), (38, 'c4-1'), (42, 'c1b-0'), (46, 'c3-0'), (48, 'c3-1'),         # verse 2
+       (68, 'c1a-0'), (76, 'c1b-0')]                                                   # the last chorus
+os.makedirs(VOXDIR, exist_ok=True)
+st['vox'] = np.zeros(N, np.float32)
+for bar_, k in VOX:
+    f = VOXDIR + 'song-%s.wav' % k
+    if not os.path.exists(f): subprocess.run(['curl', '-s', '--retry', '3', '-o', f, VOXURL + 'song-%s.wav' % k], check=True)
+    x = hp(load(f), 110); put(st['vox'], x, T0 + bar_ * BAR - 0.02)
+vx = st['vox']; e = np.abs(vx); k = int(0.05 * SR)
+c = np.concatenate([[0], np.cumsum(e, dtype=np.float64)]); e = ((c[k:] - c[:-k]) / k).astype(np.float32); e = np.concatenate([e, np.zeros(N - len(e), np.float32)])
+e = sg.lfilter([1 - 0.9995], [1, -0.9995], (e > 0.01).astype(np.float32)).astype(np.float32)
+DUCK = 1 - 0.45 * np.clip(e * 3, 0, 1)                              # the music steps back under the voice
+for kk in ('piano', 'pad', 'lead', 'fx'): st[kk] *= DUCK
+st['drums'] *= 1 - 0.2 * np.clip(e * 3, 0, 1)
+
 # ── the mix
 def norm(x, db): return rms_db(x, db) if np.any(x) else x
 mix = {'drums': (norm(hp(st['drums'], 30), -17), 0.0), 'bass': (norm(st['bass'], -21), 0.0),
        'piano': (norm(st['piano'], -24), -0.3), 'pad': (norm(st['pad'], -22), 0.3),
-       'lead': (norm(st['lead'], -20), -0.1), 'fx': (norm(st['fx'], -30), 0.15)}
+       'lead': (norm(st['lead'], -20), -0.1), 'fx': (norm(st['fx'], -30), 0.15),
+       'vox': (norm(st['vox'], -19), 0.0), 'sfx': (st['sfx'] * 1.0, 0.0)}
 Lc, Rc = np.zeros(N, np.float32), np.zeros(N, np.float32)
 for k, (x, pan) in mix.items():
     if k in ('pad', 'lead', 'piano'): x = reverb(x, 2.6, 0.32 if k != 'piano' else 0.22, seed=len(k))
+    if k == 'vox': x = reverb(x, 1.4, 0.14, seed=11)
     if k == 'drums': x = reverb(x, 0.8, 0.12, seed=9)
     p = (pan + 1) * np.pi / 4; Lc += x * np.cos(p); Rc += x * np.sin(p)
 out = np.stack([Lc, Rc], 1)
@@ -201,7 +259,7 @@ gain = np.ones(N, np.float32); ramp = int(BAR * SR)
 for k, (name, t) in enumerate(MARKS):
     i = int(t * SR); j = int(MARKS[k + 1][1] * SR) if k + 1 < len(MARKS) else N
     gain[i:j] = SEC[name]
-gain = np.convolve(gain, np.ones(ramp, np.float32) / ramp, mode='same').astype(np.float32); out *= gain[:, None]
+c = np.concatenate([[0], np.cumsum(gain, dtype=np.float64)]); g2 = (c[ramp:] - c[:-ramp]) / ramp; gain = np.concatenate([np.full(ramp // 2, g2[0]), g2, np.full(N - len(g2) - ramp // 2, g2[-1])]).astype(np.float32); out *= gain[:, None]
 f = np.ones(N, np.float32); r = int(6 * SR); f[-r:] = np.linspace(1, 0, r) ** 1.5; out *= f[:, None]
 out = rms_db(out, -19.5); out = limit(out, -1.5, -6.0)
 tmp = OUTDIR + 'theme-two-cities.tmp.wav'; wv.write(tmp, SR, (np.clip(out, -1, 1) * 32767).astype(np.int16))

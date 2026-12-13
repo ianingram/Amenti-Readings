@@ -1,0 +1,222 @@
+{
+ "note": "Book II round 2: chapters V-VIII (ep11-14)",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch11-drinking",
+   "ep": 11,
+   "cue": 6,
+   "prompt": "A London lawyers chambers in 1780 late at night, a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands sprawled on a sofa with a wet towel on his head, a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat hunched at a paper-strewn table working through briefs by candlelight, punch bowls and bottles everywhere, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch11-wakened",
+   "ep": 11,
+   "cue": 15,
+   "prompt": "A tavern room before dawn, a drawer stirring the fire to wake a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat who has slept in his clothes on a chair, grey light at the window, empty bottles, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch11-chambers",
+   "ep": 11,
+   "cue": 20,
+   "prompt": "A dingy room in the Temple lined with books and littered with papers, a blazing fire, a kettle steaming on the hob, a table shining with wine, brandy, rum, sugar and lemons in the midst of the wreck of papers, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste-Simeon Chardin"
+  },
+  {
+   "slot": "ch11-towels",
+   "ep": 11,
+   "cue": 27,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat with wet towels folded on his head, sitting at a table covered in legal papers, sullen and haggard, dipping his pen, candlelight on his face, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Henry Fuseli"
+  },
+  {
+   "slot": "ch11-lion",
+   "ep": 11,
+   "cue": 36,
+   "prompt": "The lion and the jackal: a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands lying on his back on a sofa taking papers handed to him by a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat, who stands with towels on his head, firelight between them, comic and sad, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch11-staircase",
+   "ep": 11,
+   "cue": 88,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat going down a dark staircase at dawn, a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands at the top holding a candle, cold daylight looking in through grimy windows, ashes and dust, a finished oil painting on canvas with visible brushstrokes, in the manner of Rembrandt"
+  },
+  {
+   "slot": "ch11-terrace",
+   "ep": 11,
+   "cue": 89,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat standing alone on a silent terrace of the Temple at dawn, gazing out over the river with tears in his eyes, a mirage of gardens and fountains faint in the mist beyond him, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Caspar David Friedrich"
+  },
+  {
+   "slot": "ch11-sunrise",
+   "ep": 11,
+   "cue": 90,
+   "prompt": "A sad sunrise over the roofs and chimneys of London in 1780, a lone figure in a black gown falling asleep on a heap of a bed in a high neglected room, pale light, a finished oil painting on canvas with visible brushstrokes, in the manner of John Constable"
+  },
+  {
+   "slot": "ch12-sohocorner",
+   "ep": 12,
+   "cue": 5,
+   "prompt": "A quiet street corner near Soho Square in London in 1780, a large old stiff brick house with a plane-tree in the yard behind, sunny Sunday afternoon, a forge and quiet lodgings, a few strollers, a finished oil painting on canvas with visible brushstrokes, in the manner of Canaletto"
+  },
+  {
+   "slot": "ch12-giant",
+   "ep": 12,
+   "cue": 7,
+   "prompt": "A dim old London hallway with a golden arm of a giant goldbeaters sign jutting from the wall, a stiff staircase, a little quiet courtyard beyond with a plane-tree, peaceful Sunday light, a finished oil painting on canvas with visible brushstrokes, in the manner of Johannes Vermeer"
+  },
+  {
+   "slot": "ch12-rooms",
+   "ep": 12,
+   "cue": 20,
+   "prompt": "Three bright rooms in a London house in 1780 with their doors open one into another, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven standing alone in the summer light looking at the pretty things Lucie has made, a sewing table, flowers, a lonely bench with shoemaking tools in the corner, a finished oil painting on canvas with visible brushstrokes, in the manner of Johannes Vermeer"
+  },
+  {
+   "slot": "ch12-pross",
+   "ep": 12,
+   "cue": 59,
+   "prompt": "a tall wild red-faced Englishwoman of forty with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress standing hands on hips in a London parlour and talking fiercely to a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven, who listens with patient amusement, summer light from a window, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch12-bonnet",
+   "ep": 12,
+   "cue": 121,
+   "prompt": "a tall wild red-faced Englishwoman of forty with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress taking the bonnet off a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown at the top of a stair and smoothing her golden hair with fierce tenderness, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat watching fondly behind, warm afternoon light, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste Greuze"
+  },
+  {
+   "slot": "ch12-planetree",
+   "ep": 12,
+   "cue": 124,
+   "prompt": "A summer evening in a little London garden under a great plane-tree, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat, a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat sitting round a small table with wine, the air heavy and oppressive before a storm, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Gainsborough"
+  },
+  {
+   "slot": "ch12-raindrops",
+   "ep": 12,
+   "cue": 145,
+   "prompt": "Under a plane-tree as the first large raindrops fall, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat rising suddenly with his hand to his head, pale and shaken, his daughter alarmed, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat turning to him, a darkening sky, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Henry Fuseli"
+  },
+  {
+   "slot": "ch12-window",
+   "ep": 12,
+   "cue": 148,
+   "prompt": "A sultry night at an open window in Soho, a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat and a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat sitting in the dark looking out at the coming storm, the street below loud with echoing footsteps, a finished oil painting on canvas with visible brushstrokes, in the manner of Joseph Wright of Derby"
+  },
+  {
+   "slot": "ch12-storm",
+   "ep": 12,
+   "cue": 175,
+   "prompt": "A great thunderstorm over the rooftops of Soho in 1780, lightning splitting the sky, rain roaring, a single window lit with figures watching, a finished oil painting on canvas with bold visible brushstrokes, in the manner of J. M. W. Turner"
+  },
+  {
+   "slot": "ch12-lantern",
+   "ep": 12,
+   "cue": 176,
+   "prompt": "After the storm at one in the morning, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat high-booted and holding a lantern, escorting a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven home through the empty wet streets of London, the dome of Saint Pauls against clearing sky, a finished oil painting on canvas with visible brushstrokes, in the manner of Atkinson Grimshaw"
+  },
+  {
+   "slot": "ch13-chocolate",
+   "ep": 13,
+   "cue": 3,
+   "prompt": "In a gorgeous gilded Paris salon in 1780, a fat powdered great lord in silk receiving his morning chocolate from four servants blazing with gold lace, one carrying the pot, one the cup, one the napkin, mirrors and chandeliers, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Honore Fragonard"
+  },
+  {
+   "slot": "ch13-reception",
+   "ep": 13,
+   "cue": 10,
+   "prompt": "A crowded reception in the gilded rooms of a great lords hotel in Paris in 1780, perfectly dressed courtiers, abbes and ladies in powdered hair and silks bowing and flattering, chandeliers and mirrors, a finished oil painting on canvas with visible brushstrokes, in the manner of Antoine Watteau"
+  },
+  {
+   "slot": "ch13-slaves",
+   "ep": 13,
+   "cue": 19,
+   "prompt": "A fat powdered great lord in silk passing affably through a gilded salon, bowing courtiers in silk and lace pressing forward on either side, a whisper here, a wave of the hand there, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Honore Fragonard"
+  },
+  {
+   "slot": "ch13-marquis",
+   "ep": 13,
+   "cue": 25,
+   "prompt": "a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows standing apart at a gilded reception in Paris, a hat under his arm and his snuff-box in his hand, a cold cruel look as he takes his leave, courtiers behind, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jacques-Louis David"
+  },
+  {
+   "slot": "ch13-carriage",
+   "ep": 13,
+   "cue": 27,
+   "prompt": "A grand carriage drawn by galloping horses dashing recklessly through narrow Paris streets in 1780, poor people scattering and snatching children out of the way, a cobbled street, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Eugene Delacroix"
+  },
+  {
+   "slot": "ch13-fountain",
+   "ep": 13,
+   "cue": 37,
+   "prompt": "A crowd gathered round a small public fountain in a Paris square, a tall man in a nightcap kneeling over a small bundle on the cobbles, a halted grand carriage, horses rearing, people staring at the nobleman inside, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jacques-Louis David"
+  },
+  {
+   "slot": "ch13-watching",
+   "ep": 13,
+   "cue": 41,
+   "prompt": "a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows leaning from the window of his carriage looking at the poor crowd of Paris as if they were rats, the crowd silent and watchful, sullen faces, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Francisco Goya"
+  },
+  {
+   "slot": "ch13-defarge",
+   "ep": 13,
+   "cue": 48,
+   "prompt": "a bull-necked martial-looking Frenchman of thirty with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up arriving and taking a tall gaunt ragged Frenchman in a nightcap by the shoulder as the man sobs against him, at a public fountain, a crowd watching, grey light, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste Greuze"
+  },
+  {
+   "slot": "ch13-coin",
+   "ep": 13,
+   "cue": 61,
+   "prompt": "a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows tossing a gold coin out of his carriage window onto the cobbles, and a coin flying back in through the window at him, a crowd at a fountain, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Francisco Goya"
+  },
+  {
+   "slot": "ch13-knitting",
+   "ep": 13,
+   "cue": 65,
+   "prompt": "A stout dark Frenchwoman with a steady face sitting knitting by a fountain in a Paris street, looking the haughty marquis full in the face as his carriage pulls away, a finished oil painting on canvas with visible brushstrokes, in the manner of Gustave Courbet"
+  },
+  {
+   "slot": "ch14-landscape",
+   "ep": 14,
+   "cue": 3,
+   "prompt": "A beautiful French landscape at evening in 1780 with the corn bright but thin, patches of poor rye and peas, a dusty road climbing a steep hill, low golden sun, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Francois Millet"
+  },
+  {
+   "slot": "ch14-hill",
+   "ep": 14,
+   "cue": 4,
+   "prompt": "A heavy French travelling carriage drawn by four post-horses with two postilions toiling up a steep hill at sunset, the red glow of the setting sun on the haughty face inside, dust, a finished oil painting on canvas with visible brushstrokes, in the manner of George Stubbs"
+  },
+  {
+   "slot": "ch14-village",
+   "ep": 14,
+   "cue": 11,
+   "prompt": "A poor French village street at dusk in 1780 with a poor fountain, a tannery, a tavern and a post-house, gaunt villagers gathered at the fountain, a church tower and a castle on the hill above, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Francois Millet"
+  },
+  {
+   "slot": "ch14-roadmender",
+   "ep": 14,
+   "cue": 14,
+   "prompt": "a small sinewy French road-mender in a blue cap and rags cap in hand before a halted grand carriage in a poor French village, pointing up the hill, submissive faces of the villagers around him, a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows looking down from the carriage, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste Greuze"
+  },
+  {
+   "slot": "ch14-burialground",
+   "ep": 14,
+   "cue": 53,
+   "prompt": "A poor little burial-ground on a steep French hillside at twilight, a rough wooden Cross with a gaunt carved figure of Christ, a carriage passing on the road, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Francois Millet"
+  },
+  {
+   "slot": "ch14-petition",
+   "ep": 14,
+   "cue": 66,
+   "prompt": "A young ragged French widow who looks old, kneeling in the road and clasping her hands up toward a passing carriage at dusk, a little burial-ground behind her, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jean-Baptiste Greuze"
+  },
+  {
+   "slot": "ch14-night",
+   "ep": 14,
+   "cue": 71,
+   "prompt": "A dusty ragged toil-worn group of French villagers at their little fountain under the stars on a warm summer night, a few lights in the cottages, a dark castle on the hill above, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Francois Millet"
+  },
+  {
+   "slot": "ch14-chateau",
+   "ep": 14,
+   "cue": 72,
+   "prompt": "A great stone chateau with a high-roofed house and many over-hanging trees in deep shadow at night, a carriage drawing up at the steps, torches, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Hubert Robert"
+  }
+ ]
+}

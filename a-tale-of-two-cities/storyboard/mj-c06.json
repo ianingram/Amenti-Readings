@@ -1,0 +1,190 @@
+{
+ "note": "Ch VI The Shoemaker (12 Dec 2026): painter matched to each scene's energy; 23 pictures over ~27 min; the end of Book the First.",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch06-goodday",
+   "ep": 6,
+   "cue": 4,
+   "painter": "Rembrandt van Rijn",
+   "prompt": "a bull-necked Frenchman of thirty with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up standing in the low doorway of a bare dim garret, looking down at a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock who sits bent low on a shoemakers bench, deep shadow, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Rembrandt van Rijn, Paris, 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch06-eyes",
+   "ep": 6,
+   "cue": 10,
+   "painter": "Jusepe de Ribera",
+   "prompt": "Close portrait of a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock, lifting a pair of haggard, staring eyes for a moment from his work, his face dropping again, light from one side, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jusepe de Ribera, Paris, 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch06-silence",
+   "ep": 6,
+   "cue": 11,
+   "painter": "Vilhelm Hammershøi",
+   "prompt": "A bare silent Paris garret, grey walls, a small half-open door, a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock a small hunched figure at a low shoemakers bench, stillness and dust, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Vilhelm Hammershøi, Paris, 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch06-ray",
+   "ep": 6,
+   "cue": 21,
+   "painter": "Caravaggio",
+   "prompt": "A broad ray of light falling through a half-open door into a dark garret, striking a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock bent over an unfinished shoe at his bench, leather scraps and tools about his feet, everything else black, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Caravaggio, Paris, 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch06-bench",
+   "ep": 6,
+   "cue": 21,
+   "painter": "Jean-Siméon Chardin",
+   "prompt": "Still life of an old shoemakers bench in a ray of light: a worn lasting-iron, an awl, waxed thread, scraps of leather and one unfinished small ladys shoe, quiet and humble, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jean-Siméon Chardin, Paris, 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch06-hand",
+   "ep": 6,
+   "cue": 22,
+   "painter": "Joseph Wright of Derby",
+   "prompt": "a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock putting up a thin hand between his eyes and the light, the bones of the hand glowing almost transparent in the bright ray, darkness around, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Joseph Wright of Derby, Paris, 1775, period dress",
+   "paste": 1
+  },
+  {
+   "slot": "ch06-shoe",
+   "ep": 6,
+   "cue": 37,
+   "painter": "Gerard ter Borch",
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven holding up a small ladys walking-shoe and turning it in his hands to look at it, a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock watching vacantly from his bench, soft light, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Gerard ter Borch, Paris, 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch06-northtower",
+   "ep": 6,
+   "cue": 50,
+   "painter": "Giovanni Battista Piranesi",
+   "prompt": "A memory: a stone cell high in the North Tower of the Bastille, massive walls, a barred slit of a window, a shoemakers bench under it, endless gloom, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Giovanni Battista Piranesi, Paris, 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch06-struggle",
+   "ep": 6,
+   "cue": 66,
+   "painter": "Titian",
+   "prompt": "Portrait of a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock looking fixedly from one face to another, some long-obliterated light of intelligence struggling up through the darkness of his face, rich broken brushwork, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Titian, Paris, 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch06-spirit",
+   "ep": 6,
+   "cue": 71,
+   "painter": "John William Waterhouse",
+   "prompt": "a slight pretty English girl of seventeen with long golden curls, in a dark blue riding cloak standing like a spirit very near the bench of a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock who bends over his work unaware of her, her hands raised, her face full of pity, dim garret light, a finished oil painting on canvas with bold visible brushstrokes, in the manner of John William Waterhouse, Paris, 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch06-fearful",
+   "ep": 6,
+   "cue": 74,
+   "painter": "Théodore Géricault",
+   "prompt": "Close portrait of a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock staring at someone with a fearful, bewildered look, his lips trying to form words with no sound, a haunted face, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Théodore Géricault, Paris, 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch06-tears",
+   "ep": 6,
+   "cue": 76,
+   "painter": "Ary Scheffer",
+   "prompt": "a slight pretty English girl of seventeen with long golden curls, in a dark blue riding cloak with tears streaming down her face, kissing her two hands toward an old prisoner and clasping them on her breast, soft dim light, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Ary Scheffer, Paris, 1775, period dress",
+   "paste": 2
+  },
+  {
+   "slot": "ch06-curl",
+   "ep": 6,
+   "cue": 82,
+   "painter": "John Everett Millais",
+   "prompt": "a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock sitting on a bench beside a slight pretty English girl of seventeen with long golden curls, in a dark blue riding cloak and lifting one long golden curl from her neck in his trembling fingers, staring at it in wonder, a finished oil painting on canvas with bold visible brushstrokes, in the manner of John Everett Millais, Paris, 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch06-memory",
+   "ep": 6,
+   "cue": 87,
+   "painter": "Jean-Honoré Fragonard",
+   "prompt": "A tender memory in soft golden light: a young French doctor of thirty in a dark coat, and his young English wife with golden hair resting her head on his shoulder, at night by a lamp, before he is summoned away, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jean-Honoré Fragonard, Paris, 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch06-frenzy",
+   "ep": 6,
+   "cue": 95,
+   "painter": "Francisco Goya",
+   "prompt": "a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock tearing at his white hair in a frenzy, his face wild, in a dark garret, raw and tragic, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Francisco Goya, Paris, 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch06-prodigal",
+   "ep": 6,
+   "cue": 99,
+   "painter": "Rembrandt van Rijn",
+   "prompt": "a slight pretty English girl of seventeen with long golden curls, in a dark blue riding cloak kneeling before a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock with his cold white head bowed and mingled with her radiant golden hair, which seems to warm and light it, in the manner of The Return of the Prodigal Son, deep golden shadow, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Rembrandt van Rijn, Paris, 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch06-cradle",
+   "ep": 6,
+   "cue": 103,
+   "painter": "Anthony van Dyck",
+   "prompt": "a slight pretty English girl of seventeen with long golden curls, in a dark blue riding cloak holding a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock in her arms and rocking him on her breast like a child, his face sunk against her, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a bull-necked Frenchman of thirty with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up watching from the shadows, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Anthony van Dyck, Paris, 1775, period dress",
+   "paste": 3
+  },
+  {
+   "slot": "ch06-vigil",
+   "ep": 6,
+   "cue": 121,
+   "painter": "Georges de La Tour",
+   "prompt": "Night in a dark garret: a slight pretty English girl of seventeen with long golden curls, in a dark blue riding cloak lying with her head on the hard floor close beside her sleeping father, watching him, one small lamp burning low, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Georges de La Tour, Paris, 1775, period dress",
+   "paste": 4
+  },
+  {
+   "slot": "ch06-descent",
+   "ep": 6,
+   "cue": 125,
+   "painter": "Gustave Doré",
+   "prompt": "A procession going down a deep dark Paris staircase at night: a bull-necked Frenchman of thirty with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up first with a lamp, a gaunt white-haired old prisoner with a ragged short white beard, hollow cheeks and very bright haggard eyes, in a yellowed linen shirt and a canvas frock wrapped in a cloak leaning on a slight pretty English girl of seventeen with long golden curls, in a dark blue riding cloak, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven last, black stairwell plunging down, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Gustave Doré, Paris, 1775, period dress",
+   "paste": 4
+  },
+  {
+   "slot": "ch06-courtyard",
+   "ep": 6,
+   "cue": 133,
+   "painter": "Adolph Menzel",
+   "prompt": "A dark empty Paris courtyard at night, a travelling coach waiting with its lamps lit, an old man in a cloak being helped in, and in a doorway a stout woman leaning against the door-post, knitting, seeing nothing, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Adolph Menzel, Paris, 1775, period dress",
+   "paste": 4
+  },
+  {
+   "slot": "ch06-lamps",
+   "ep": 6,
+   "cue": 137,
+   "painter": "Atkinson Grimshaw",
+   "prompt": "A coach clattering away through narrow Paris streets at night under feeble swinging oil lamps on ropes, wet cobbles shining, tall dark houses, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Atkinson Grimshaw, Paris, 1775, period dress",
+   "paste": 4
+  },
+  {
+   "slot": "ch06-barrier",
+   "ep": 6,
+   "cue": 139,
+   "painter": "Jean-Louis-Ernest Meissonier",
+   "prompt": "The city barrier of Paris at night: soldiers with military lanterns crowding round a travelling coach, an officer reading papers, a bull-necked Frenchman of thirty with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up talking low to him, guardhouse and gate, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jean-Louis-Ernest Meissonier, Paris, 1775, period dress",
+   "paste": 4
+  },
+  {
+   "slot": "ch06-stars",
+   "ep": 6,
+   "cue": 147,
+   "painter": "Caspar David Friedrich",
+   "prompt": "A small coach on a long road leaving Paris far behind, under a vast arch of eternal stars in a deep night sky, the city glow faint on the horizon, solemn and hopeful, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Caspar David Friedrich, Paris, 1775, period dress",
+   "paste": 4
+  }
+ ]
+}

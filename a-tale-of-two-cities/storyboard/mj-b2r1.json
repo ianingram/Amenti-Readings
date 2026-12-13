@@ -1,0 +1,258 @@
+{
+ "note": "Book II round 1: chapters I-IV (ep07-10)",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch07-tellsons",
+   "ep": 7,
+   "cue": 4,
+   "prompt": "Tellsons Bank beside the stone arch of Temple Bar in London in 1780, a small dark ugly old-fashioned bank front squeezed between timber houses, Fleet Street busy with carriages, hackney coaches and walkers under a grey sky, wide street view, a finished oil painting on canvas with visible brushstrokes, in the manner of Canaletto"
+  },
+  {
+   "slot": "ch07-hutches",
+   "ep": 7,
+   "cue": 10,
+   "prompt": "Inside a cramped dark old London bank in 1780, the oldest of clerks in powdered wigs bent over great ledgers in dim wooden cupboards and hutches, dusty light from one small barred window, a low angle across the counters, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste-Simeon Chardin"
+  },
+  {
+   "slot": "ch07-alley",
+   "ep": 7,
+   "cue": 12,
+   "prompt": "Hanging-sword-alley in Whitefriars London on a windy March morning in 1780, a narrow grimy lane of crooked timber houses, washing flapping, a single lamp, grey dawn light, looking down the alley, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch07-boot",
+   "ep": 7,
+   "cue": 20,
+   "prompt": "A poor two-room London lodging at dawn, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat sitting up in bed under a patchwork counterpane throwing a muddy boot across the room at a meek tidy woman in a plain grey gown and white cap who kneels praying in a corner, his sharp-faced boy of twelve with the same spiky black hair watching in his shirt, comic and grim, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch07-breakfast",
+   "ep": 7,
+   "cue": 52,
+   "prompt": "A bare London lodging at breakfast, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat red-eyed and grim worrying his bread at a small deal table, a meek tidy woman in a plain grey gown and white cap with folded hands saying grace, his sharp-faced boy of twelve with the same spiky black hair grinning, morning light through a single dirty pane, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch07-stool",
+   "ep": 7,
+   "cue": 55,
+   "prompt": "Early morning on Fleet Street in 1780, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat walking to work in a battered three-cornered hat, his sharp-faced boy of twelve with the same spiky black hair trotting beside him carrying a wooden stool cut down from a broken chair, smoke and chimneys, crowds of clerks, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch07-encamped",
+   "ep": 7,
+   "cue": 56,
+   "prompt": "a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat sitting on a low wooden stool with straw at his feet outside the door of a dark old bank by the stone arch of Temple Bar, touching his three-cornered hat to elderly bankers passing in, his sharp-faced boy of twelve with the same spiky black hair beside him, carriages and mud of Fleet Street, a finished oil painting on canvas with visible brushstrokes, in the manner of Paul Sandby"
+  },
+  {
+   "slot": "ch07-porter",
+   "ep": 7,
+   "cue": 58,
+   "prompt": "A clerk in a wig putting his head out of a dark bank doorway calling for a porter, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat springing up from his stool, Temple Bar arch behind, bustle of Fleet Street, a lively street moment, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch07-rust",
+   "ep": 7,
+   "cue": 61,
+   "prompt": "Close view of his sharp-faced boy of twelve with the same spiky black hair sitting alone on a wooden stool in the straw outside a London bank, frowning and puzzled, watching his father walk off down the street, dim morning light, Temple Bar arch behind, a finished oil painting on canvas with visible brushstrokes, in the manner of Francis Wheatley"
+  },
+  {
+   "slot": "ch08-clerk",
+   "ep": 8,
+   "cue": 12,
+   "prompt": "Inside a dim old London bank, the oldest of clerks with surprised spectacles folding and sealing a note at a high desk, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat standing before him holding his three-cornered hat, candlelight on dark wood, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste-Simeon Chardin"
+  },
+  {
+   "slot": "ch08-newgate",
+   "ep": 8,
+   "cue": 44,
+   "prompt": "The street outside Newgate Prison and the Old Bailey courthouse in London in 1780, grim massive stone walls, a tainted jostling crowd pushing toward the court, low grey sky, wide street view, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Gustave Dore"
+  },
+  {
+   "slot": "ch08-squeeze",
+   "ep": 8,
+   "cue": 48,
+   "prompt": "a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat squeezing himself through a narrow grudging door into a packed London courtroom in 1780, a doorkeeper scowling, a crush of spectators beyond, warm stale light, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch08-court",
+   "ep": 8,
+   "cue": 63,
+   "prompt": "The packed Old Bailey courtroom in 1780 seen from the public gallery, wigged barristers at a green-covered table, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven sitting among them, crowded benches of staring spectators, tall windows, daylight and dust, wide view, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson and Augustus Pugin"
+  },
+  {
+   "slot": "ch08-judge",
+   "ep": 8,
+   "cue": 71,
+   "prompt": "an old English judge in scarlet robes and a full-bottomed white wig entering the high bench of a crowded London courtroom, everyone rising and settling, scarlet against dark oak panelling, a stir in the crowd, low angle, a finished oil painting on canvas with bold visible brushstrokes, in the manner of John Singleton Copley"
+  },
+  {
+   "slot": "ch08-dock",
+   "ep": 8,
+   "cue": 73,
+   "prompt": "a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat standing quietly in the prisoners dock of the Old Bailey in 1780, his hands resting on the ledge before him, scattered herbs and vinegar on the ledge, calm and composed, a crowd of faces staring at him, a finished oil painting on canvas with visible brushstrokes, in the manner of Joseph Wright of Derby"
+  },
+  {
+   "slot": "ch08-mirror",
+   "ep": 8,
+   "cue": 77,
+   "prompt": "Over the prisoners dock of an old courtroom a large tilted mirror throws light down upon a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat, his reflection pale in the glass, shadowy courtroom beyond, eerie light, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Joseph Wright of Derby"
+  },
+  {
+   "slot": "ch08-witnesses",
+   "ep": 8,
+   "cue": 79,
+   "prompt": "In the corner of a crowded courtroom, a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown pressed close to her father a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat, her hand drawn through his arm, her face full of dread and pity fixed on the prisoner, everyone looking at them, a finished oil painting on canvas with visible brushstrokes, in the manner of George Romney"
+  },
+  {
+   "slot": "ch08-jerry",
+   "ep": 8,
+   "cue": 82,
+   "prompt": "a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat in the crowd of a courtroom sucking the rust off his fingers, leaning to whisper to a coarse spectator beside him, close view of their faces, wigs and gowns blurred behind, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch08-lifeinhand",
+   "ep": 8,
+   "cue": 88,
+   "prompt": "an old English judge in scarlet robes and a full-bottomed white wig leaning back in his high seat and looking steadily at the prisoner in the dock below, the whole court silent, scarlet and shadow, a long diagonal across the courtroom, a finished oil painting on canvas with bold visible brushstrokes, in the manner of John Singleton Copley"
+  },
+  {
+   "slot": "ch09-attorney",
+   "ep": 9,
+   "cue": 3,
+   "prompt": "The Attorney-General in a powdered wig and black silk gown standing to address the jury in the Old Bailey, one arm raised, jurors in a wooden box listening, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat in the dock in shadow behind, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch09-blueflies",
+   "ep": 9,
+   "cue": 4,
+   "prompt": "A buzzing crowd in the public gallery of an old courtroom leaning forward and whispering toward the prisoners dock, a sea of eager cruel faces, close crowded view, a finished oil painting on canvas with bold visible brushstrokes, in the manner of James Ensor"
+  },
+  {
+   "slot": "ch09-barsad",
+   "ep": 9,
+   "cue": 6,
+   "prompt": "A sly handsome spy in a fine coat in the witness box of the Old Bailey swearing his testimony, one hand raised, smug and shifty, a stout barrister glaring at him, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch09-lorry",
+   "ep": 9,
+   "cue": 21,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven standing in the witness box of a crowded courtroom, troubled, looking across at the prisoner in the dock, wigged barristers below, cool grey daylight, a finished oil painting on canvas with visible brushstrokes, in the manner of Johann Zoffany"
+  },
+  {
+   "slot": "ch09-lucierises",
+   "ep": 9,
+   "cue": 44,
+   "prompt": "a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown standing up in a crowded courtroom to give evidence, her father a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat rising with her and keeping her hand in his arm, all eyes on her, soft light falling on her golden curls, a finished oil painting on canvas with visible brushstrokes, in the manner of George Romney"
+  },
+  {
+   "slot": "ch09-packet",
+   "ep": 9,
+   "cue": 66,
+   "prompt": "Night on the deck of a small sailing packet crossing the Channel in 1775, a frail white-haired old man lying on a makeshift bed near the cabin steps, a young girl with golden curls kneeling beside him, a kind young gentleman with dark hair tied back helping to shield him from the wind, a lamp swinging, dark sea, a finished oil painting on canvas with bold visible brushstrokes, in the manner of J. M. W. Turner"
+  },
+  {
+   "slot": "ch09-blank",
+   "ep": 9,
+   "cue": 101,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat in the witness box, quiet and grave, a far-off haunted look in his eyes as he says his mind is a blank, the courtroom hushed, dim light, close view of his face, a finished oil painting on canvas with visible brushstrokes, in the manner of Rembrandt"
+  },
+  {
+   "slot": "ch09-likeness",
+   "ep": 9,
+   "cue": 111,
+   "prompt": "Two young men in a London courtroom looked at side by side: a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat in the dock and a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat who has taken off his wig, the two strikingly alike in feature, spectators gaping between them, a finished oil painting on canvas with visible brushstrokes, in the manner of Joseph Wright of Derby"
+  },
+  {
+   "slot": "ch09-stryver",
+   "ep": 9,
+   "cue": 112,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands on his feet addressing the jury with great energy, fists on the table, papers flying, red-faced and loud, jurors listening, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch09-ceiling",
+   "ep": 9,
+   "cue": 115,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat lounging back on the barristers bench with his hands in his pockets looking up at the ceiling of the courtroom, idle and careless, while the court bustles around him, a finished oil painting on canvas with visible brushstrokes, in the manner of Henry Raeburn"
+  },
+  {
+   "slot": "ch09-faint",
+   "ep": 9,
+   "cue": 117,
+   "prompt": "In a crowded courtroom a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown has fainted, her head dropped on the breast of her father a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat, people turning, a young barrister with untidy dark hair calling out for help, a sudden stir, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jean-Baptiste Greuze"
+  },
+  {
+   "slot": "ch09-pies",
+   "ep": 9,
+   "cue": 141,
+   "prompt": "The dim crowded stone passages below the Old Bailey, rough men eating mutton pies and drinking ale, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat dozing on a bench, lanterns and smoky gloom, a finished oil painting on canvas with visible brushstrokes, in the manner of Adriaen Brouwer"
+  },
+  {
+   "slot": "ch09-acquitted",
+   "ep": 9,
+   "cue": 153,
+   "prompt": "A crowd pouring out of the Old Bailey at night with a great noise like a flood, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat pushed along among them, torches and lanterns, the dark mass of Newgate behind, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Gustave Dore"
+  },
+  {
+   "slot": "ch10-passages",
+   "ep": 10,
+   "cue": 3,
+   "prompt": "The dimly lighted stone passages of the Old Bailey at night, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat, a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat standing together around the newly released young man, a single lamp, the last of the crowd straining away, a finished oil painting on canvas with visible brushstrokes, in the manner of Rembrandt"
+  },
+  {
+   "slot": "ch10-goldenthread",
+   "ep": 10,
+   "cue": 5,
+   "prompt": "a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown gently taking the arm of her father a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat, whose face darkens with a black brooding, she charming him back with a tender look, warm lamplight on them both in a dark passage, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste Greuze"
+  },
+  {
+   "slot": "ch10-stryverthanks",
+   "ep": 10,
+   "cue": 6,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands squaring himself at a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat in a lamp-lit passage, loud and pleased with himself, the young man thanking him warmly, an elderly banker squeezed out of the group, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch10-frozenlook",
+   "ep": 10,
+   "cue": 28,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat frozen in a very curious look at the young man before him, an intent look deepening into a frown of dislike, distrust and fear, his daughter at his side, deep shadows, close view, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Francisco Goya"
+  },
+  {
+   "slot": "ch10-double",
+   "ep": 10,
+   "cue": 36,
+   "prompt": "Two young men alone in a dark stone passage at night, a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat leaning against the wall watching a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat, the lamps nearly out, their faces alike in feature and unlike in manner, a finished oil painting on canvas with visible brushstrokes, in the manner of Joseph Wright of Derby"
+  },
+  {
+   "slot": "ch10-sedan",
+   "ep": 10,
+   "cue": 60,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven bustling into a sedan chair by lamplight outside the Old Bailey and being carried off by two chairmen, a young barrister smelling of port wine watching him go, night street, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch10-tavern",
+   "ep": 10,
+   "cue": 68,
+   "prompt": "A little room in an old Fleet Street tavern at night, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat at a table with a good plain dinner and a bottle of wine, a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat sitting opposite with his own bottle of port, candles, dark panelling, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch10-glass",
+   "ep": 10,
+   "cue": 82,
+   "prompt": "In a candle-lit tavern room a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat flinging his wine glass over his shoulder against the wall where it shivers to pieces, looking his companion full in the face, a dramatic moment, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Francisco Goya"
+  },
+  {
+   "slot": "ch10-looking",
+   "ep": 10,
+   "cue": 125,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat alone in a tavern room late at night, standing with a candle before a small mirror on the wall, looking hard at his own face, bitter and sad, deep shadow, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Rembrandt"
+  },
+  {
+   "slot": "ch10-asleep",
+   "ep": 10,
+   "cue": 126,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat fallen asleep on his arms at a tavern table, his hair straggling over the table among empty bottles, a guttering candle dripping a long winding-sheet of wax upon him, a finished oil painting on canvas with visible brushstrokes, in the manner of Joseph Wright of Derby"
+  }
+ ]
+}

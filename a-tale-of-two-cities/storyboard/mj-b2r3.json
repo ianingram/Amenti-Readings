@@ -1,0 +1,162 @@
+{
+ "note": "Book II round 3: chapters IX-XII (ep15-18)",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch15-courtyard",
+   "ep": 15,
+   "cue": 3,
+   "prompt": "A heavy mass of stone chateau at night with a large stone courtyard and two stone sweeps of stair meeting at a terrace, stone urns, stone flowers, stone lions and carved stone human faces everywhere, a single torch, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Giovanni Battista Piranesi"
+  },
+  {
+   "slot": "ch15-steps",
+   "ep": 15,
+   "cue": 4,
+   "prompt": "a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows climbing a broad flight of shallow stone steps at night behind a servant carrying a flaming torch, the darkness disturbed, an owl in the stable roof, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Joseph Wright of Derby"
+  },
+  {
+   "slot": "ch15-hall",
+   "ep": 15,
+   "cue": 5,
+   "prompt": "A grim stone hall of a French chateau hung with old boar-spears, swords and hunting knives, riding whips on the wall, a torch throwing long shadows, a finished oil painting on canvas with visible brushstrokes, in the manner of Hubert Robert"
+  },
+  {
+   "slot": "ch15-supper",
+   "ep": 15,
+   "cue": 7,
+   "prompt": "A round tower room in a French chateau laid for supper for two, a small lofty room with its window open to the night, the blind slats against the blackness, gilt chairs and candles, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste-Simeon Chardin"
+  },
+  {
+   "slot": "ch15-nephew",
+   "ep": 15,
+   "cue": 83,
+   "prompt": "a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat and a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows facing each other across a candle-lit supper table in a round tower room of a chateau, the uncle smiling coldly, the nephew grave and earnest, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jacques-Louis David"
+  },
+  {
+   "slot": "ch15-uncle",
+   "ep": 15,
+   "cue": 124,
+   "prompt": "Close view of a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows standing very still by a candle, every fine line of his white face cruelly and craftily compressed, a cold smile, deep shadow, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Jacques-Louis David"
+  },
+  {
+   "slot": "ch15-bedroom",
+   "ep": 15,
+   "cue": 174,
+   "prompt": "a haughty French marquis of sixty, handsomely dressed in pale silk and lace, with a face like a fine pale mask, thin pinched nostrils and straight dark brows in a loose chamber-robe pacing his rich bedroom in a French chateau on a hot still night, a great curtained bed, candlelight, tapestries, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Honore Fragonard"
+  },
+  {
+   "slot": "ch15-stonefaces",
+   "ep": 15,
+   "cue": 181,
+   "prompt": "Carved stone faces of lions and men on the walls of a dark chateau staring blindly into the black night, dead darkness over the landscape, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Giovanni Battista Piranesi"
+  },
+  {
+   "slot": "ch15-dawn",
+   "ep": 15,
+   "cue": 183,
+   "prompt": "Dawn over a French chateau and its village, the sun touching the tops of still trees and pouring over the hill, the chateau fountain glowing, the stone faces reddening, a finished oil painting on canvas with visible brushstrokes, in the manner of Claude Lorrain"
+  },
+  {
+   "slot": "ch15-bell",
+   "ep": 15,
+   "cue": 186,
+   "prompt": "Morning at a French chateau, servants running across the stone courtyard in alarm, the great bell of the chateau ringing in its tower, horses saddled in haste, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Hubert Robert"
+  },
+  {
+   "slot": "ch15-villagers",
+   "ep": 15,
+   "cue": 188,
+   "prompt": "All the poor people of a French village standing about their little fountain in the morning whispering low, a small sinewy French road-mender in a blue cap and rags among them, a great chateau on the hill above, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Francois Millet"
+  },
+  {
+   "slot": "ch16-teacher",
+   "ep": 16,
+   "cue": 3,
+   "prompt": "a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat teaching French literature to a young English scholar at a table in a sunny Cambridge study in 1781, books, an open window onto a college quad, a finished oil painting on canvas with visible brushstrokes, in the manner of Arthur Devis"
+  },
+  {
+   "slot": "ch16-armchair",
+   "ep": 16,
+   "cue": 9,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat reading in his armchair by a window in a quiet London room on a summer evening, healthy and composed, books around him, golden light, a finished oil painting on canvas with visible brushstrokes, in the manner of Johannes Vermeer"
+  },
+  {
+   "slot": "ch16-confession",
+   "ep": 16,
+   "cue": 55,
+   "prompt": "a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat sitting before a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat in a quiet study and speaking earnestly of his love, the doctor turning his face away and raising his hand, summer evening light, a finished oil painting on canvas with visible brushstrokes, in the manner of Jean-Baptiste Greuze"
+  },
+  {
+   "slot": "ch16-armsofchair",
+   "ep": 16,
+   "cue": 66,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat resting his hands on the arms of his chair and looking down at the floor, troubled, a young man waiting before him, dim evening light in a London study, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Rembrandt"
+  },
+  {
+   "slot": "ch16-promise",
+   "ep": 16,
+   "cue": 94,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat taking the hand of a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat and giving him his promise, both standing, grave and moved, warm lamplight in a London study, a finished oil painting on canvas with visible brushstrokes, in the manner of Joshua Reynolds"
+  },
+  {
+   "slot": "ch16-hammer",
+   "ep": 16,
+   "cue": 118,
+   "prompt": "Lucie with long golden curls coming home at night to a dark London house and hearing a low hammering sound from her fathers bedroom, standing frightened at the door with a candle, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Joseph Wright of Derby"
+  },
+  {
+   "slot": "ch17-doubletides",
+   "ep": 17,
+   "cue": 6,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat at dawn after a long night of work, hollow-eyed, wet towels at his feet, piles of papers, candles burnt down, grey window light, a finished oil painting on canvas with bold visible brushstrokes, in the manner of Henry Fuseli"
+  },
+  {
+   "slot": "ch17-stryverhome",
+   "ep": 17,
+   "cue": 39,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands standing with his back to a blazing fire in his lawyers chambers lecturing a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat who slouches in an armchair with a glass of punch, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch17-doll",
+   "ep": 17,
+   "cue": 68,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat drinking a bumper of punch and looking at a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands over the rim of the glass with a sardonic face, firelight, bottles, the night late, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch17-marry",
+   "ep": 17,
+   "cue": 84,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands pointing a heavy finger at a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat across the punch table, advising him to marry and provide for himself, Carton staring into the fire, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch18-shouldering",
+   "ep": 18,
+   "cue": 6,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands shouldering his way along Fleet Street in 1781 in fine summer weather, swinging his cane, the crowd squeezed against the walls by his bulk, Temple Bar ahead, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch18-toobig",
+   "ep": 18,
+   "cue": 11,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands bursting into the cramped dark back room of an old London bank, much too big for the space, old clerks in distant corners looking at him as if squeezed against the wall, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven rising from his desk, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  },
+  {
+   "slot": "ch18-advice",
+   "ep": 18,
+   "cue": 97,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven at his desk in a dark old bank leaning forward and quietly advising a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands, who sits back astonished with his hands on his knees, a finished oil painting on canvas with visible brushstrokes, in the manner of Johann Zoffany"
+  },
+  {
+   "slot": "ch18-burstout",
+   "ep": 18,
+   "cue": 112,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands bursting out of the door of an old London bank in a temper, the air rushing after him, two ancient clerks bowing behind the counter, Fleet Street beyond, a finished oil painting on canvas with visible brushstrokes, in the manner of Thomas Rowlandson"
+  },
+  {
+   "slot": "ch18-books",
+   "ep": 18,
+   "cue": 121,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands at night among a mass of books and papers spread over his chambers, pretending to be busy, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven at the door with his hat in hand, candlelight, a finished oil painting on canvas with visible brushstrokes, in the manner of William Hogarth"
+  }
+ ]
+}

@@ -1,0 +1,228 @@
+{
+ "note": "Book II round 6: chapters XXI-XXIV (ep27-30), establishing shot first in each",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, severed heads, corpses, hanging, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch27-echoes",
+   "ep": 27,
+   "cue": 1,
+   "prompt": "The quiet Soho street corner in 1789 at dusk years later, the brick house under its plane-tree grown taller, lamplight in an upper window, footsteps of passers echoing in the empty corner, wide establishing view, figures small, a finished oil painting in the manner of Thomas Girtin, broad watery washes, soft dusk, quiet massive buildings"
+  },
+  {
+   "slot": "ch27-littlelucie",
+   "ep": 27,
+   "cue": 5,
+   "prompt": "a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown, a little older, sewing by a window in a warm London parlour while a small golden-haired girl of three plays at her feet, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat reading nearby, golden lamplight, a finished oil painting in the manner of Jean-Baptiste Greuze, pearly flesh tones, tender domestic gestures, warm grey shadows"
+  },
+  {
+   "slot": "ch27-cartonvisit",
+   "ep": 27,
+   "cue": 11,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat, older and quieter, sitting by the fire in the Darnay parlour with a small golden-haired child on his knee, Lucie watching from the doorway, warm firelight, a finished oil painting in the manner of David Wilkie, warm candle glow, finely observed faces, small Dutch-style interior"
+  },
+  {
+   "slot": "ch27-midjuly",
+   "ep": 27,
+   "cue": 25,
+   "prompt": "A sultry night in mid-July 1789 in a London parlour, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven come in late from the bank sitting by a dark window with Lucie and her husband, a storm gathering outside, anxious faces, a finished oil painting in the manner of Joseph Wright of Derby, lamplight against deep night, tense glowing faces"
+  },
+  {
+   "slot": "ch27-saintantoine",
+   "ep": 27,
+   "cue": 53,
+   "prompt": "The poor quarter of Saint Antoine in Paris on the morning of 14 July 1789, a vast dusky mass of ragged people heaving through the streets, gleams of light on raised blades, smoke over the rooftops, wide establishing view, figures small, a finished oil painting in the manner of Eugene Delacroix, turbulent brushwork, smoke and dust, surging crowd, hot reds"
+  },
+  {
+   "slot": "ch27-whirlpool",
+   "ep": 27,
+   "cue": 55,
+   "prompt": "a bull-necked martial-looking Frenchman of thirty-five with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up at the centre of a roaring crowd outside his wine-shop in Saint Antoine, handing out muskets and powder, a stout dark Frenchwoman of forty with a steady watchful face, heavy rings and a red rose in her head-dress beside him with an axe and a pistol, smoke and shouting, a finished oil painting in the manner of Jacques-Louis David, heroic sculptural figures, hard light, dramatic gestures"
+  },
+  {
+   "slot": "ch27-bastille",
+   "ep": 27,
+   "cue": 69,
+   "prompt": "The storming of the Bastille on 14 July 1789, the eight great towers of the fortress wreathed in cannon smoke, the drawbridge, a vast crowd surging across the ditch, fire and smoke, wide establishing view, figures small, a finished oil painting in the manner of Jean-Pierre Houel, panoramic smoke-filled view, brown and golden haze, massed tiny figures"
+  },
+  {
+   "slot": "ch27-cannon",
+   "ep": 27,
+   "cue": 77,
+   "prompt": "a bull-necked martial-looking Frenchman of thirty-five with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up working a cannon in the thick of the fight before the walls of the Bastille, his face blackened with powder, the crowd pressing forward through the smoke, a finished oil painting in the manner of Theodore Gericault, heroic straining bodies, dark dramatic shadows, rough vigorous paint"
+  },
+  {
+   "slot": "ch27-surrender",
+   "ep": 27,
+   "cue": 87,
+   "prompt": "The surrender of the Bastille, a white flag on the walls, the drawbridge down, a tide of people pouring into the inner courtyard through the smoke, wide establishing view, figures small, a finished oil painting in the manner of Hubert Robert, golden smoky light, vast stone architecture, small rushing figures"
+  },
+  {
+   "slot": "ch27-vaults",
+   "ep": 27,
+   "cue": 105,
+   "prompt": "a bull-necked martial-looking Frenchman of thirty-five with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up with a torch leading three grim men down a cavernous stone stair into the dark vaults of the Bastille, a turnkey with keys ahead, gloomy dungeon passages, a finished oil painting in the manner of Giovanni Battista Piranesi, vast dark vaults, deep etched shadows, staircases into gloom"
+  },
+  {
+   "slot": "ch27-northtower",
+   "ep": 27,
+   "cue": 108,
+   "prompt": "A bare stone cell in the North Tower of the Bastille, a small heavily grated window high in the wall, a bull-necked martial-looking Frenchman of thirty-five with short black curly hair, in a coarse waistcoat with shirtsleeves rolled up searching the walls and chimney with a torch, initials carved in the stone, a finished oil painting in the manner of Rembrandt, one shaft of torchlight, deep warm shadow, heavy impasto"
+  },
+  {
+   "slot": "ch27-seaoffaces",
+   "ep": 27,
+   "cue": 141,
+   "prompt": "A vast ocean of fierce faces in the streets of Paris after the fall of the Bastille, the crowd bearing released prisoners shoulder high through the smoke, banners and pikes against a red evening sky, wide establishing view, figures small, a finished oil painting in the manner of Eugene Delacroix, turbulent brushwork, red smoky sky, surging crowd"
+  },
+  {
+   "slot": "ch28-haggard",
+   "ep": 28,
+   "cue": 1,
+   "prompt": "Saint Antoine a week after the Bastille fell, a haggard sunny street of tall poor houses hung with tricolour rags, people idling at the wine-shop corner, the broken towers of the fortress on the skyline, wide establishing view, figures small, a finished oil painting in the manner of Jean-Baptiste Greuze, muted warm light, tired figures, worn stone"
+  },
+  {
+   "slot": "ch28-madamewatching",
+   "ep": 28,
+   "cue": 4,
+   "prompt": "a stout dark Frenchwoman of forty with a steady watchful face, heavy rings and a red rose in her head-dress sitting with her arms folded at the door of her wine-shop in the morning heat, contemplating the street, a ragged crowd gathering, a finished oil painting in the manner of Gustave Courbet, dense dark palette-knife paint, solid real bodies, hard morning light"
+  },
+  {
+   "slot": "ch28-drum",
+   "ep": 28,
+   "cue": 38,
+   "prompt": "a short plump fierce Frenchwoman, the Vengeance, with a wild face and a drum beating a drum through a narrow Paris street, women running out of doorways with knives and sticks, a stout dark Frenchwoman of forty with a steady watchful face, heavy rings and a red rose in her head-dress striding ahead, a finished oil painting in the manner of Honore Daumier, heavy ink-like shadows, rough expressive outlines, massed moving figures"
+  },
+  {
+   "slot": "ch28-hoteldeville",
+   "ep": 28,
+   "cue": 40,
+   "prompt": "The Hotel de Ville in Paris in July 1789, an immense furious crowd filling the square before it, smoke and banners, the river beyond, wide establishing view, figures small, a finished oil painting in the manner of Jean-Baptiste Lallemand, clear panoramic light, grand architecture, teeming tiny figures"
+  },
+  {
+   "slot": "ch28-oldprisoner",
+   "ep": 28,
+   "cue": 47,
+   "prompt": "An old grey-haired prisoner in a ragged coat with a bundle of grass tied on his back, held among a jeering crowd on the steps of the Hotel de Ville, a ray of sun striking down on him, a finished oil painting in the manner of Francisco Goya, dark scraped blacks, harsh raking light, brutal rough brushwork"
+  },
+  {
+   "slot": "ch28-bakers",
+   "ep": 28,
+   "cue": 52,
+   "prompt": "Night in Saint Antoine, wailing women and starving children queuing in long lines outside the shuttered bakers shops, a few lanterns, a finished oil painting in the manner of Jean-Francois Millet, heavy dusk light, weary bowed figures, muted earth colours"
+  },
+  {
+   "slot": "ch28-suppers",
+   "ep": 28,
+   "cue": 53,
+   "prompt": "Poor families sharing scanty suppers of bread at their doors in a narrow Paris street at night, small fires and lanterns, talk of the day, a finished oil painting in the manner of Louis Le Nain, sober earth tones, grave still peasant faces, quiet dignity"
+  },
+  {
+   "slot": "ch28-sleeps",
+   "ep": 28,
+   "cue": 59,
+   "prompt": "Saint Antoine asleep at night, the street dark and empty, a drum resting against the wine-shop door, one window lit, a finished oil painting in the manner of Atkinson Grimshaw, cold moonlit blues, wet cobbles, amber window glow"
+  },
+  {
+   "slot": "ch29-changedvillage",
+   "ep": 29,
+   "cue": 1,
+   "prompt": "The poor French village with its fountain in 1789, now gaunter than ever, cottages falling to ruin, soldiers on the road, the great chateau still on its hill above, wide establishing view, figures small, a finished oil painting in the manner of Jean-Francois Millet, heavy grey light, bare earth, muted browns"
+  },
+  {
+   "slot": "ch29-roadmender",
+   "ep": 29,
+   "cue": 7,
+   "prompt": "a small sinewy French road-mender in a blue cap and rags hammering stones alone by a dusty country road on a hillside under rolling hail-clouds, bars of bright sky breaking through, a finished oil painting in the manner of Gustave Courbet, dense earthy paint, real labour, broad sky"
+  },
+  {
+   "slot": "ch29-stranger",
+   "ep": 29,
+   "cue": 44,
+   "prompt": "A shaggy-haired giant of a man in wooden shoes and a rough cap, travelling on foot, asleep by a heap of stones on a hillside, a small sinewy French road-mender in a blue cap and rags watching him beside the road, stormy sunlight, a finished oil painting in the manner of Jean-Francois Millet, heavy weighty figures, stormy evening light, muted earth colours"
+  },
+  {
+   "slot": "ch29-windnight",
+   "ep": 29,
+   "cue": 52,
+   "prompt": "A great dark French chateau among tossing trees at night, a rising wind, four rough shapes gliding across the park toward it, a finished oil painting in the manner of Caspar David Friedrich, cold silent darkness, black silhouettes of trees, faint moon"
+  },
+  {
+   "slot": "ch29-glowing",
+   "ep": 29,
+   "cue": 53,
+   "prompt": "A French chateau beginning to glow with a strange light from within its windows at night, flames licking up behind the stone faces, the trees lit red, a finished oil painting in the manner of Joseph Wright of Derby, fiery glow against deep night, sharp red light, black shadows"
+  },
+  {
+   "slot": "ch29-chateauburning",
+   "ep": 29,
+   "cue": 64,
+   "prompt": "A great French chateau burning at night, flames roaring from every window, a red-hot wind driving sparks across the park, the stone faces on the walls lit by fire, wide establishing view, figures small, a finished oil painting in the manner of J. M. W. Turner, dissolving fiery light, swirling smoke, molten reds and golds"
+  },
+  {
+   "slot": "ch29-villagelit",
+   "ep": 29,
+   "cue": 63,
+   "prompt": "A poor French village at night illuminated with candles in every window, villagers ringing the church bell and watching the chateau burn on the hill above, wide establishing view, figures small, a finished oil painting in the manner of Jean-Francois Millet, dark night, small warm candle lights, bowed watching figures"
+  },
+  {
+   "slot": "ch29-gabelle",
+   "ep": 29,
+   "cue": 67,
+   "prompt": "a frightened little French postmaster in a nightcap crouched on the steep roof of his house among the chimney stacks at night, a mob with torches in the street below, a distant chateau burning on the hill, a finished oil painting in the manner of Francisco Goya, dark scraped blacks, firelight, frantic rough brushwork"
+  },
+  {
+   "slot": "ch30-stormsea",
+   "ep": 30,
+   "cue": 1,
+   "prompt": "The firm earth shaken by an angry ocean: a vast stormy sea battering a rocky coast under black skies, lightning over France in 1792, wide establishing view, figures small, a finished oil painting in the manner of Claude-Joseph Vernet, towering waves, dramatic lightning, tiny ship in peril"
+  },
+  {
+   "slot": "ch30-tellsonsemigres",
+   "ep": 30,
+   "cue": 10,
+   "prompt": "The back room of an old London bank crowded with French emigre noblemen in faded finery, boasting and plotting in 1792, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven at his desk among them, a finished oil painting in the manner of William Powell Frith, crowded detail, clear light, many observed faces"
+  },
+  {
+   "slot": "ch30-lorrydarnay",
+   "ep": 30,
+   "cue": 11,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven at his desk in a dark old London bank on a misty afternoon, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat leaning on the desk and talking with him in a low voice, fog at the window, a finished oil painting in the manner of Johann Zoffany, crisp detail, soft grey window light, polished finish"
+  },
+  {
+   "slot": "ch30-stryveremigres",
+   "ep": 30,
+   "cue": 49,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands loud among a crowd of French emigres in a bank, holding forth with a heavy fist raised, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat listening with a hard face, a finished oil painting in the manner of Honore Daumier, heavy ink-like shadows, rough expressive caricature"
+  },
+  {
+   "slot": "ch30-letter",
+   "ep": 30,
+   "cue": 50,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven holding a soiled unopened letter addressed to Monsieur heretofore the Marquis, the emigres crowding to read the name, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat stepping forward, a finished oil painting in the manner of Rembrandt, warm shadow, light on hands and paper, heavy impasto"
+  },
+  {
+   "slot": "ch30-gabelleletter",
+   "ep": 30,
+   "cue": 98,
+   "prompt": "A prisoner writing a desperate letter by a sliver of light in the cell of the Abbaye prison in Paris, stone walls, straw, a barred window, a finished oil painting in the manner of Georges de La Tour, a single candle, smooth face glowing out of black"
+  },
+  {
+   "slot": "ch30-loadstone",
+   "ep": 30,
+   "cue": 109,
+   "prompt": "a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat walking to and fro alone in the Temple gardens at night, deep in thought, a letter in his hand, the river and the lights of London beyond, a finished oil painting in the manner of Caspar David Friedrich, solitary figure, cold still moonlight, vast silence"
+  },
+  {
+   "slot": "ch30-twoletters",
+   "ep": 30,
+   "cue": 136,
+   "prompt": "a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat sitting up late at night writing two letters by a single candle at a small desk, his face grave and resolved, the house asleep, a finished oil painting in the manner of Georges de La Tour, a single candle flame, smooth faces glowing out of black"
+  },
+  {
+   "slot": "ch30-dover",
+   "ep": 30,
+   "cue": 141,
+   "prompt": "A traveller in a dark cloak boarding the night packet boat at Dover in August 1792, the white cliffs pale in the moonlight, the dark sea toward France, a finished oil painting in the manner of J. M. W. Turner, luminous moonlit mist, dark sea, dissolving forms"
+  }
+ ]
+}

@@ -1,0 +1,186 @@
+{
+ "note": "Book III round 4: chapters XIII-XV (ep43-45), the end",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, guillotine blade, severed heads, corpses, executions, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch43-conciergeriedawn",
+   "ep": 43,
+   "cue": 1,
+   "prompt": "The black prison of the Conciergerie on the Seine on a dark winter morning in 1793, its towers lost in fog, the river grey and still, wide establishing view, figures small, a finished oil painting in the manner of Georges Michel, dark brooding sky, fog, sombre tones"
+  },
+  {
+   "slot": "ch43-doomed",
+   "ep": 43,
+   "cue": 3,
+   "prompt": "A dark vaulted prison hall in the Conciergerie crowded with the fifty-two condemned of the day, an old farmer-general, a young seamstress, nobles and peasants together, grey winter light from a high window, a finished oil painting in the manner of Hubert Robert, pale ghostly light, vaulted stone, solemn crowd"
+  },
+  {
+   "slot": "ch43-letter",
+   "ep": 43,
+   "cue": 9,
+   "prompt": "a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows and dark hair, pale from prison alone in a bare prison cell writing a long last letter by a single candle, his face calm and grave, a finished oil painting in the manner of Georges de La Tour, a single candle, smooth face glowing out of black"
+  },
+  {
+   "slot": "ch43-dream",
+   "ep": 43,
+   "cue": 13,
+   "prompt": "A dream vision of a happy family in a sunny English garden, a slight pretty young Englishwoman with long golden curls, in a plain dark dress and a little golden-haired English girl of seven under a plane-tree, a young man coming home to them, soft golden light, a finished oil painting in the manner of Thomas Gainsborough, feathery brushwork, golden dreamy light, soft greens"
+  },
+  {
+   "slot": "ch43-pacing",
+   "ep": 43,
+   "cue": 20,
+   "prompt": "a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows and dark hair, pale from prison walking to and fro in his cell with his arms folded on his breast, the clocks striking, a grey square of window light on the floor, a finished oil painting in the manner of Jacques-Louis David, cold severe light, bare stone, single sculptural figure"
+  },
+  {
+   "slot": "ch43-cartonarrives",
+   "ep": 43,
+   "cue": 43,
+   "prompt": "a careworn man of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven entering a bare prison cell and putting a finger to his lips, a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows and dark hair, pale from prison springing up in astonishment, a gaoler closing the door behind, a finished oil painting in the manner of Rembrandt, deep warm shadow, one shaft of light, heavy impasto"
+  },
+  {
+   "slot": "ch43-exchange",
+   "ep": 43,
+   "cue": 85,
+   "prompt": "Two men who look alike in a dim prison cell, a careworn man of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven holding a small cloth to the face of a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows and dark hair, pale from prison, who slumps senseless into a chair, a coat being exchanged, a finished oil painting in the manner of Georges de La Tour, single candle, smooth faces glowing out of black, hushed tension"
+  },
+  {
+   "slot": "ch43-darkroom",
+   "ep": 43,
+   "cue": 127,
+   "prompt": "a careworn man of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven standing by the wall in a dim corner of a large dark prison room among the condemned, a slight pale young seamstress coming up to him, dark winter light, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, dim light, tender melancholy"
+  },
+  {
+   "slot": "ch43-seamstress",
+   "ep": 43,
+   "cue": 128,
+   "prompt": "a slight pale French seamstress of twenty, gentle and frightened, with large patient eyes, in a plain grey dress looking up at a careworn man of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven with patient frightened eyes in a dark prison room, taking his hand, other condemned prisoners in shadow behind, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, dim cold light, tender melancholy"
+  },
+  {
+   "slot": "ch43-coach",
+   "ep": 43,
+   "cue": 166,
+   "prompt": "A travelling coach stopped at the barrier of Paris in the winter afternoon, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven showing papers to a guard, a pale unconscious man slumped inside beside a slight pretty young Englishwoman with long golden curls, in a plain dark dress and her child, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat staring blankly, a finished oil painting in the manner of Joseph Wright of Derby, low winter light, tense faces, deep shadow"
+  },
+  {
+   "slot": "ch43-road",
+   "ep": 43,
+   "cue": 177,
+   "prompt": "A travelling coach racing along a bare French country road at dusk in winter, ruinous buildings, tanneries and solitary farms flying past, an avenue of leafless trees, wide establishing view, figures small, a finished oil painting in the manner of Georges Michel, dark brooding sky, bare trees, sombre earth"
+  },
+  {
+   "slot": "ch44-saintantoinedark",
+   "ep": 44,
+   "cue": 1,
+   "prompt": "Saint Antoine on a dark winter morning in 1793, the narrow street empty, the shutters of the wine-shop closed, a drum leaning at a door, wide establishing view, figures small, a finished oil painting in the manner of Atkinson Grimshaw, cold blues, wet stone, faint amber light"
+  },
+  {
+   "slot": "ch44-council",
+   "ep": 44,
+   "cue": 3,
+   "prompt": "a stout dark Frenchwoman of forty-five with a steady cold face and black hair under a red cap, a rough robe holding a dark council in a corner of a Paris wine-shop with the Vengeance and a grim juryman, leaning in close, cold and determined, a single window, a finished oil painting in the manner of Honore Daumier, heavy ink-like shadows, sombre browns, menacing faces"
+  },
+  {
+   "slot": "ch44-madamewalks",
+   "ep": 44,
+   "cue": 85,
+   "prompt": "a stout dark Frenchwoman of forty-five with a steady cold face and black hair under a red cap, a rough robe walking with a firm stride through the Paris streets, a loaded pistol in her bosom and a sharpened dagger at her waist, her rough robe swinging, people stepping aside, a finished oil painting in the manner of Jacques-Louis David, cold hard light, severe sculptural figure, relentless"
+  },
+  {
+   "slot": "ch44-jerrygoes",
+   "ep": 44,
+   "cue": 89,
+   "prompt": "a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat and a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress in a bare Paris lodging, Miss Pross urgently sending him off with a message, a packed bag, cold light through the window, a finished oil painting in the manner of David Wilkie, clear interior light, expressive faces, small room"
+  },
+  {
+   "slot": "ch44-alone",
+   "ep": 44,
+   "cue": 155,
+   "prompt": "a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress alone in deserted Paris rooms bathing her red swollen eyes at a basin, half-imagined faces in the shadows behind her, a finished oil painting in the manner of Godfried Schalcken, candle and dim light, smooth glazes, dark surroundings"
+  },
+  {
+   "slot": "ch44-confrontation",
+   "ep": 44,
+   "cue": 160,
+   "prompt": "a stout dark Frenchwoman of forty-five with a steady cold face and black hair under a red cap, a rough robe and a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress facing each other across a bare Paris room, the Frenchwoman cold and scornful, the Englishwoman with her back to the door and her arms spread, each speaking her own language, a finished oil painting in the manner of Jacques-Louis David, cold hard light, two powerful figures, dramatic tension"
+  },
+  {
+   "slot": "ch44-struggle",
+   "ep": 44,
+   "cue": 210,
+   "prompt": "a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress seizing a stout dark Frenchwoman of forty-five with a steady cold face and black hair under a red cap, a rough robe round the waist in a fierce struggle in a bare Paris room, holding her with all her strength, a flash of smoke, no blood, a finished oil painting in the manner of Theodore Gericault, violent straining bodies, dark dramatic shadows, rough vigorous paint"
+  },
+  {
+   "slot": "ch44-keyriver",
+   "ep": 44,
+   "cue": 219,
+   "prompt": "a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress in a veiled bonnet crossing a Paris bridge and dropping a door key into the river, Notre Dame looming in the grey afternoon, a finished oil painting in the manner of J. M. W. Turner, misty grey light, dissolving river, vague cathedral"
+  },
+  {
+   "slot": "ch44-deaf",
+   "ep": 44,
+   "cue": 251,
+   "prompt": "a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress and a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat driving away in a small carriage through the Paris barrier in the afternoon, she staring ahead, he looking anxiously at her, a finished oil painting in the manner of Louis-Leopold Boilly, crisp clear light, precise street, lively small figures"
+  },
+  {
+   "slot": "ch45-tumbrils",
+   "ep": 45,
+   "cue": 1,
+   "prompt": "Six tumbrils rumbling through the narrow streets of Paris on a winter afternoon in 1793, crowds lining the way, the condemned standing in the carts, a guard of horsemen, wide establishing view, figures small, a finished oil painting in the manner of Pierre-Antoine Demachy, precise grey architecture, sombre winter light, small figures"
+  },
+  {
+   "slot": "ch45-furrow",
+   "ep": 45,
+   "cue": 9,
+   "prompt": "The long crooked furrow of the death-carts ploughing through the crowds of the rue Saint-Honore, faces at every window, women knitting on chairs, wide establishing view, figures small, a finished oil painting in the manner of Louis-Leopold Boilly, crisp detailed figures, cool grey light, crowded street"
+  },
+  {
+   "slot": "ch45-cartontumbril",
+   "ep": 45,
+   "cue": 11,
+   "prompt": "a careworn man of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven standing in a tumbril with his hands tied, calm and composed, the slight pale seamstress holding his hand beside him, faces of the crowd turned up to them, a finished oil painting in the manner of Paul Delaroche, theatrical stillness, polished detail, grave dramatic light"
+  },
+  {
+   "slot": "ch45-knitters",
+   "ep": 45,
+   "cue": 29,
+   "prompt": "A row of women sitting on chairs knitting beside the scaffold in the Place de la Revolution, one chair empty, the Vengeance calling out, the great crowd behind, wide establishing view, figures small, a finished oil painting in the manner of Honore Daumier, heavy ink-like shadows, massed crowd, ominous grey light"
+  },
+  {
+   "slot": "ch45-together",
+   "ep": 45,
+   "cue": 46,
+   "prompt": "a careworn man of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven lifting a slight pale French seamstress of twenty, gentle and frightened, with large patient eyes, in a plain grey dress down from the tumbril and holding her hand, both looking into each others eyes with calm courage, the crowd blurred behind, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, pale winter light, tender melancholy"
+  },
+  {
+   "slot": "ch45-kindface",
+   "ep": 45,
+   "cue": 58,
+   "prompt": "Close view of a slight pale French seamstress of twenty, gentle and frightened, with large patient eyes, in a plain grey dress gazing up into the kind strong face of a careworn man of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, her fear gone, a pale winter light on them both, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, luminous pale light, tender stillness"
+  },
+  {
+   "slot": "ch45-vision",
+   "ep": 45,
+   "cue": 71,
+   "prompt": "A prophetic vision of a beautiful new Paris rising from the abyss, a bright city under a clear sky, people walking free in sunlit streets, a river glittering, wide establishing view, figures small, a finished oil painting in the manner of Claude Lorrain, golden luminous light, serene ideal city, distant hazy figures"
+  },
+  {
+   "slot": "ch45-england",
+   "ep": 45,
+   "cue": 72,
+   "prompt": "A peaceful English home in later years, a slight pretty young Englishwoman with long golden curls, in a plain dark dress grown older with silver in her golden hair, a family gathered round, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat old and serene, a sunny garden, a finished oil painting in the manner of Thomas Gainsborough, feathery brushwork, golden afternoon light, soft greens"
+  },
+  {
+   "slot": "ch45-son",
+   "ep": 45,
+   "cue": 74,
+   "prompt": "A distinguished young lawyer bringing his golden-haired little son to a quiet place by the river in Paris, years later, telling him a story, the city at peace, soft evening light, wide establishing view, figures small, a finished oil painting in the manner of Jean-Baptiste-Camille Corot, silvery soft light, feathery trees, calm river"
+  },
+  {
+   "slot": "ch45-farbetter",
+   "ep": 45,
+   "cue": 75,
+   "prompt": "A single figure seen from behind against a vast luminous sky at sunset over the rooftops of Paris, an immense calm light breaking through the clouds, peace, wide establishing view, figures small, a finished oil painting in the manner of J. M. W. Turner, radiant dissolving golden light, vast sky, sublime calm"
+  }
+ ]
+}

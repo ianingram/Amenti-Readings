@@ -1,0 +1,78 @@
+{
+ "note": "Book II establishing shots, one opener for each chapter that lacked one (cue 1)",
+ "tail": " --ar 16:9 --no close-up, portrait, faces, photograph, photo, film still, cinematic, photorealistic, 3d render, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch08-oldbailey",
+   "ep": 8,
+   "cue": 1,
+   "prompt": "The Old Bailey courthouse and the grim walls of Newgate Prison in London on a raw grey morning in 1780, seen from far down the street, carts and early crowds tiny below, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Samuel Scott, silvery grey London light, crisp architecture, muted river tones"
+  },
+  {
+   "slot": "ch09-courtexterior",
+   "ep": 9,
+   "cue": 1,
+   "prompt": "The great stone front of the Old Bailey at midday in 1780 under a heavy summer sky, crowds massed at its doors, coaches waiting, the dome of Saint Pauls far behind, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Canaletto, clear precise architecture, luminous sky, tiny lively figures"
+  },
+  {
+   "slot": "ch10-nightcourt",
+   "ep": 10,
+   "cue": 1,
+   "prompt": "The Old Bailey at night after a trial in 1780, a few lanterns in the dark street, the crowd dispersing into fog, black walls of Newgate looming, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Atkinson Grimshaw, wet gaslit stone, cold moonlit blues, amber reflections"
+  },
+  {
+   "slot": "ch11-temple",
+   "ep": 11,
+   "cue": 1,
+   "prompt": "The Temple in London at night in 1780, old brick lawyers chambers round a dark courtyard, a single lit window high up, the Thames glinting beyond, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Thomas Girtin, broad watery washes, deep night blues, simple massive buildings"
+  },
+  {
+   "slot": "ch13-hotel",
+   "ep": 13,
+   "cue": 1,
+   "prompt": "A great Paris noblemans hotel in 1780 seen from its courtyard gates, gilded carriages arriving in a stream, footmen with torches, the façade blazing with candlelight against dusk, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Francesco Guardi, flickering brushwork, shimmering light, tiny animated figures"
+  },
+  {
+   "slot": "ch15-chateauhill",
+   "ep": 15,
+   "cue": 1,
+   "prompt": "A heavy stone chateau on a dark wooded hill above a poor French village at nightfall in 1780, the last red light behind it, a carriage winding up the road far below, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Claude-Joseph Vernet, luminous evening sky, dark silhouettes, glowing horizon"
+  },
+  {
+   "slot": "ch16-cambridge",
+   "ep": 16,
+   "cue": 1,
+   "prompt": "The colleges of Cambridge and the river Cam on a bright summer morning in 1781, punts and willows, a lone scholar crossing a bridge, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Paul Sandby, fresh clear watercolour-like light, neat architecture, gentle greens"
+  },
+  {
+   "slot": "ch17-templenight",
+   "ep": 17,
+   "cue": 1,
+   "prompt": "The Temple gardens and the river at night in 1781, chambers with a few lit windows, fog on the Thames, a solitary walker far off, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of J. M. W. Turner, dissolving misty light, moonlit fog, vague luminous forms"
+  },
+  {
+   "slot": "ch21-saintantoine",
+   "ep": 21,
+   "cue": 1,
+   "prompt": "The poor quarter of Saint Antoine in Paris at dawn in 1781, narrow crooked streets, a wine-shop on a corner, the dark towers of the Bastille rising over the rooftops, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Hubert Robert, golden hazy light, crumbling grand architecture, small figures"
+  },
+  {
+   "slot": "ch24-sohomorning",
+   "ep": 24,
+   "cue": 1,
+   "prompt": "A quiet street corner in Soho on a bright wedding morning in 1781, a tall plane-tree over a brick house, sunlight on the cobbles, a carriage waiting at the door, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Thomas Malton, precise sunny Georgian architecture, clear shadows, tiny figures"
+  },
+  {
+   "slot": "ch25-sohodawn",
+   "ep": 25,
+   "cue": 1,
+   "prompt": "A quiet Soho street corner at early dawn in 1781 after nine anxious days, pale light on the brick house and the plane-tree, the street empty, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of John Constable, fresh dewy light, broken flickering touches, clouded morning sky"
+  },
+  {
+   "slot": "ch26-homecoming",
+   "ep": 26,
+   "cue": 1,
+   "prompt": "A London street at sunset in 1781, a travelling carriage arriving at a brick house under a plane-tree, the newly married pair home again, warm evening light, wide establishing view, no close faces, figures small in the distance, a finished oil painting in the manner of Thomas Gainsborough, feathery brushwork, golden evening glow, soft green shadows"
+  }
+ ]
+}

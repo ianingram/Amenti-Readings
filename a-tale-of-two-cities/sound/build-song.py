@@ -4,7 +4,7 @@ the Andalusian Bb–A close, the tambourine and the solo violin are gone; Englis
 The title song for the Amenti Studios page · 11 Dec 2026.
 Ian: the old suite was "1234 all the way through"; he asked for a breakbeat in 4/4,
 a chord progression, a verse and a chorus. So this is a song, not a suite:
-  intro 12 bars (v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro; v6: a classical guitar solo in place of chorus 2; v7: the solo gentler, no river at the start, winter of despair a bar later; v8: no fountain under France; v9: no water anywhere, the first spoken line later; v10: "You are recalled to life!" in the last chorus; v11: the spoken lines four bars apart, no repeats) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
+  intro 12 bars (v12: the effects re-placed on the current pictures and louder where the story is loud; v3: the beat waits 4 bars longer; v4: Dickens speaks the opening couplets, and the book's sound effects sit under the pictures; v5: spoken lines in the intro, the bridge and the outro; v6: a classical guitar solo in place of chorus 2; v7: the solo gentler, no river at the start, winter of despair a bar later; v8: no fountain under France; v9: no water anywhere, the first spoken line later; v10: "You are recalled to life!" in the last chorus; v11: the spoken lines four bars apart, no repeats) · verse 16 · chorus 8 · verse 16 · chorus 8 · bridge 8 (the Terror,
   half-time) · last chorus 16 · outro 6 (Carton's farewell, F major)
 D minor, 88 bpm, a swung breakbeat (synthesised kick and hats, the VSCO side drum).
 The chorus hook is the book's own motif, "Recalled to Life" (fifth below, root, second,
@@ -226,37 +226,72 @@ for i, c in enumerate('Dm C Bb A Dm C Bb A'.split()):
 # a lot of the weight"). v9: no file with the fountain (#0913) or the watercourse: village-evening, chateau-dawn,
 # paris-fountain and seine-dawn are out. (seconds, file, seconds long or None for a one-shot, level dB)
 SFXDIR = '/tmp/song-sfx/'; SFXURL = 'https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/'
-SFX = [(1.5, 'church-one', None, -26),                                               # London and Paris (v7: no river; Ian found the water distracting)
-       (8.4, 'fleet-street', 8.2, -26), (10.0, 'clock-hour', None, -27),             # London
-       (16.6, 'versailles', 8.1, -28),                                               # France (v8: a Paris crowd and horses far off, no fountain)
-       (24.7, 'churchyard', 8.2, -29), (27.0, 'owl', None, -26),                # a sleeping town
-       (32.9, 'escort-road', 11.0, -27), (38.4, 'soho-corner', 5.4, -28),           # the open road, the countryside
-       (43.8, 'horse-snort', None, -24), (45.5, 'whip-crack', None, -25),            # the highway
-       (49.3, 'coach-night', 5.4, -26), (54.7, 'horses-stable', 5.4, -27), (56.0, 'coin', None, -24),   # the Dover road, the ale-house
-       (60.2, 'coach-night', 11.0, -25), (61.5, 'whip-crack', None, -24), (66.5, 'horse-snort', None, -23),   # Shooter's Hill, the team
-       (71.1, 'after-rain', 11.0, -27), (77.0, 'creak', None, -24), (82.5, 'owl', None, -25),            # the mist, the guard, the voice
-       (87.5, 'pocket-watch', None, -26),
-       (98.4, 'fleet-street', 5.4, -28), (104.0, 'hand-bell', None, -25), (109.5, 'church-one', None, -25),
-       (114.7, 'winter-street', 5.4, -27), (120.2, 'clock-two', None, -26), (125.6, 'churchyard', 5.4, -27),
-       (131.1, 'owl', None, -25), (136.6, 'coach-night', 5.4, -27), (142.0, 'steps-echo', 5.4, -26),
-       (153.0, 'whip-crack', None, -24), (158.4, 'coach-night', 5.4, -26),
-       (163.8, 'cell', 5.4, -26), (164.5, 'chains', None, -25), (169.6, 'spade', None, -22), (172.3, 'spade', None, -23),
-       (174.7, 'rain-drops', 5.4, -25), (176.0, 'thunder-far', None, -22), (180.2, 'prison', 5.4, -27),
-       (185.6, 'storm', 5.4, -30), (191.1, 'horse-snort', None, -24), (196.6, 'coach-night', 5.4, -27),
-       (202.2, 'church-one', None, -24), (207.5, 'escort-road', 5.4, -27), (218.4, 'horses-stable', 5.4, -29),
-       (223.8, 'soho-corner', 22.0, -27)]                                                        # daylight, the sunrise
+# v12 (14 Dec 2026, Ian: "the sound effects in the intro could be much better... the firing of muskets, the din
+# of the crowd, the sound of riot, thunder... the courtroom sounds could be more"). Re-placed on the pictures as
+# they now stand (Book II from 136.6 s), and louder where the story is loud. 'lib:' = the sound library on the
+# door (sounds/<kind>/<id>.mp3); plain names are site/sound/. (seconds, file, seconds long or None, level dB, pan)
+LIB = 'https://amenti-media.ingram-ian.workers.dev/m/sounds/'
+SFX = [(1.5, 'church-one', None, -24, 0), (3.6, 'church-one', None, -25, 0),               # London and Paris: four strokes (Ian)
+       (5.7, 'church-one', None, -25, 0), (7.8, 'church-one', None, -26, 0),
+       (8.4, 'lib:bed/fleet_street', 8.2, -23, 0), (10.0, 'clock-hour', None, -24, .3),        # London
+       (16.6, 'lib:bed/funeral_mob', 8.1, -25, 0),                                              # Saint Antoine: the din
+       (24.7, 'lib:bed/village', 8.2, -28, 0), (27.0, 'owl', None, -25, -.4),                   # a sleeping town
+       (32.9, 'lib:bed/holiday_street', 5.5, -24, 0), (33.5, 'lib:oneshot/horses_halt', None, -22, .3),   # best of times
+       (38.4, 'lib:bed/escort_road', 5.4, -26, 0),                                               # the open road
+       (43.8, 'lib:oneshot/bell_toll', None, -24, 0),                                            # the season of Light
+       (49.3, 'lib:bed/coach_night', 5.4, -23, 0), (50.6, 'whip-crack', None, -20, .4),          # the Dover road
+       (54.7, 'lib:bed/wind', 5.4, -24, 0), (55.2, 'lib:oneshot/thunder_far', None, -18, -.3),   # the season of Darkness
+       (60.2, 'lib:bed/tavern', 5.4, -23, 0), (62.0, 'lib:oneshot/glass_crash', None, -22, .4),  # the ale-house
+       (65.6, 'lib:oneshot/horse_neigh', None, -20, .3), (67.4, 'lib:oneshot/pistol_near', None, -13, -.2),  # stand and deliver
+       (71.1, 'lib:oneshot/horses_gallop', None, -18, 0), (73.6, 'lib:oneshot/musket_near', None, -13, .3),
+       (75.0, 'lib:oneshot/musket_far', None, -17, -.4),                                         # the highway
+       (76.6, 'lib:oneshot/horses_halt', None, -20, 0), (79.5, 'lib:oneshot/horse_snort', None, -21, .3),  # in the King's name
+       (82.0, 'lib:bed/street_fog', 5.4, -25, 0), (87.5, 'lib:oneshot/horses_gallop', None, -24, .5),       # the mist, the rider
+       (92.9, 'lib:bed/wind', 5.4, -28, 0),                                                      # stillness
+       (98.4, 'lib:bed/salon', 10.8, -27, 0), (109.3, 'lib:oneshot/chime', None, -24, .3),        # the two courts
+       (114.7, 'lib:bed/winter_street', 5.4, -26, 0), (116.0, 'clock-two', None, -25, .3),
+       (120.2, 'lib:oneshot/birds_day_2', None, -23, 0),                                         # the spring of hope
+       (125.6, 'lib:bed/churchyard', 5.4, -26, 0), (126.5, 'lib:oneshot/bell_toll', None, -24, 0),
+       (131.1, 'lib:bed/wind', 5.4, -24, 0),                                                     # the winter of despair
+       # the Old Bailey: the court full and humming, the buzz when the prisoner is brought in, a laugh, the hush
+       (136.6, 'lib:bed/court', 16.3, -19, 0), (137.2, 'lib:bed/funeral_mob', 6.0, -24, 0),
+       (142.0, 'lib:oneshot/mob', None, -18, 0), (146.0, 'lib:oneshot/crowd_giggle', None, -20, -.3),
+       (152.9, 'lib:oneshot/birds_dawn_1', None, -22, 0),                                        # the jackal at dawn
+       (158.4, 'lib:bed/soho', 5.4, -24, 0),                                                     # Soho
+       (163.8, 'lib:bed/storm', 5.5, -21, 0), (164.6, 'lib:oneshot/thunder_crash', None, -15, 0),  # the storm, hundreds of people
+       (169.3, 'lib:bed/salon', 5.4, -25, 0),                                                    # Monseigneur
+       (174.7, 'lib:oneshot/horses_gallop', None, -17, -.3), (175.4, 'whip-crack', None, -17, .3),
+       (177.6, 'lib:oneshot/roar', None, -21, 0),                                                # the carriage, the cry
+       (180.2, 'lib:bed/wind', 5.4, -25, 0), (185.6, 'lib:oneshot/bell_toll', None, -25, 0),      # the chateau, the stone faces
+       (191.1, 'lib:bed/tavern', 5.4, -27, 0),                                                   # knitting
+       (196.6, 'lib:oneshot/church_bells--dracula', None, -22, 0),                               # the golden thread
+       # the sea rises: the tocsin, drums, the roar of Saint Antoine
+       (202.0, 'lib:bed/rising', 5.6, -22, 0), (202.3, 'lib:oneshot/tocsin', None, -23, .4), (203.5, 'lib:oneshot/drum_beat', None, -23, -.3),
+       (204.5, 'lib:oneshot/roar', None, -20, 0),
+       (207.5, 'lib:bed/funeral_mob', 5.4, -32, 0),                                              # recalled to life (under the voice)
+       # the Bastille: cannon, volleys, the crowd breaking in
+       (212.9, 'lib:oneshot/cannonade', None, -19, 0), (213.3, 'lib:oneshot/volley', None, -16, -.4),
+       (214.6, 'lib:oneshot/musket_volley_far', None, -19, .4), (215.6, 'lib:oneshot/musket_near', None, -16, .2),
+       (216.0, 'lib:oneshot/roar', None, -18, 0), (216.8, 'lib:oneshot/alarm_bells', None, -25, -.3),
+       # fire rises
+       (218.4, 'lib:bed/chateau_fire', 5.4, -22, 0), (218.8, 'lib:oneshot/fire_roar', None, -20, 0), (221.0, 'lib:oneshot/chateau_bell', None, -25, .4),
+       # the storm at sea
+       (223.8, 'lib:bed/storm', 5.5, -22, 0), (224.2, 'lib:oneshot/thunder_crash', None, -18, 0), (225.5, 'lib:oneshot/wave_4', None, -22, -.3),
+       (229.3, 'lib:oneshot/wave_3', None, -25, 0), (230.5, 'lib:oneshot/birds_dawn_1', None, -28, .3)]    # Dover
 os.makedirs(SFXDIR, exist_ok=True)
 st['sfx'] = np.zeros(N, np.float32)
-for t, name, dur, db in SFX:
-    f = SFXDIR + name + '.mp3'
-    if not os.path.exists(f): subprocess.run(['curl', '-s', '--retry', '3', '-o', f, SFXURL + name + '.mp3'], check=True)
+st['sfxR'] = np.zeros(N, np.float32)
+for t, name, dur, db, pan in SFX:
+    f = SFXDIR + name.replace('lib:', 'lib-').replace('/', '-') + '.mp3'
+    url = LIB + name[4:] + '.mp3' if name.startswith('lib:') else SFXURL + name + '.mp3'
+    if not os.path.exists(f): subprocess.run(['curl', '-sf', '--retry', '3', '-o', f, url], check=True)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).copy()
     if dur:
         off = int(min(len(x) * 0.3, 20 * SR)); x = x[off: off + int(dur * SR)]
         fi = int(min(1.2, dur / 4) * SR); x[:fi] *= np.linspace(0, 1, fi); x[-fi:] *= np.linspace(1, 0, fi)
     x = rms_db(x, db) if dur else x * (10 ** (db / 20) / (np.abs(x).max() + 1e-9)) * 4
-    put(st['sfx'], x, t)
+    p_ = (pan + 1) * np.pi / 4; put(st['sfx'], x * np.cos(p_) * 1.414, t); put(st['sfxR'], x * np.sin(p_) * 1.414, t)
 
 # ── the voice: Dickens (the ledger's narrator, Zubenelgenubi) reads four couplets from Chapter I;
 # rendered by the voice-sampler Action (tools/sampler/tc-song-couplets.json, 11 Dec 2026), cut into
@@ -286,6 +321,7 @@ c = np.concatenate([[0], np.cumsum(e, dtype=np.float64)]); e = ((c[k:] - c[:-k])
 e = sg.lfilter([1 - 0.9995], [1, -0.9995], (e > 0.01).astype(np.float32)).astype(np.float32)
 DUCK = 1 - 0.45 * np.clip(e * 3, 0, 1)                              # the music steps back under the voice
 for kk in ('piano', 'pad', 'lead', 'fx'): st[kk] *= DUCK
+for kk in ('sfx', 'sfxR'): st[kk] *= 1 - 0.35 * np.clip(e * 3, 0, 1)
 st['drums'] *= 1 - 0.2 * np.clip(e * 3, 0, 1)
 
 # ── the mix
@@ -293,7 +329,7 @@ def norm(x, db): return rms_db(x, db) if np.any(x) else x
 mix = {'drums': (norm(hp(st['drums'], 30), -17), 0.0), 'bass': (norm(st['bass'], -21), 0.0),
        'piano': (norm(st['piano'], -24), -0.3), 'pad': (norm(st['pad'], -22), 0.3),
        'lead': (norm(st['lead'], -20), -0.1), 'fx': (norm(st['fx'], -30), 0.15),
-       'vox': (norm(st['vox'], -19), 0.0), 'sfx': (st['sfx'] * 1.0, 0.0),
+       'vox': (norm(st['vox'], -19), 0.0), 'sfx': (reverb(st['sfx'], 1.2, 0.12, seed=21), -1.0), 'sfxR': (reverb(st['sfxR'], 1.2, 0.12, seed=22), 1.0),
        'gtr': (norm(st['gtr'], -23), -0.2)}
 Lc, Rc = np.zeros(N, np.float32), np.zeros(N, np.float32)
 for k, (x, pan) in mix.items():
@@ -301,6 +337,7 @@ for k, (x, pan) in mix.items():
     if k == 'vox': x = reverb(x, 1.4, 0.14, seed=11)
     if k == 'gtr': x = reverb(x, 1.8, 0.2, seed=13)
     if k == 'drums': x = reverb(x, 0.8, 0.12, seed=9)
+    if k in ('sfx', 'sfxR'): x = x  # already roomed above
     p = (pan + 1) * np.pi / 4; Lc += x * np.cos(p); Rc += x * np.sin(p)
 out = np.stack([Lc, Rc], 1)
 SEC = {'intro': 0.95, 'verse': 0.74, 'chorus': 1.12, 'solo': 0.82, 'bridge': 0.9, 'outro': 1.0}   # the chorus lifts over the verse
@@ -310,7 +347,7 @@ for k, (name, t) in enumerate(MARKS):
     gain[i:j] = SEC[name]
 c = np.concatenate([[0], np.cumsum(gain, dtype=np.float64)]); g2 = (c[ramp:] - c[:-ramp]) / ramp; gain = np.concatenate([np.full(ramp // 2, g2[0]), g2, np.full(N - len(g2) - ramp // 2, g2[-1])]).astype(np.float32); out *= gain[:, None]
 f = np.ones(N, np.float32); r = int(6 * SR); f[-r:] = np.linspace(1, 0, r) ** 1.5; out *= f[:, None]
-out = rms_db(out, -19.5); out = limit(out, -1.5, -6.0)
+out = rms_db(out, -19.5); out = limit(out, -2.5, -6.0)   # v12: more headroom for the volleys and thunder
 tmp = OUTDIR + 'theme-two-cities.tmp.wav'; wv.write(tmp, SR, (np.clip(out, -1, 1) * 32767).astype(np.int16))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-af', 'highpass=f=28', '-c:a', 'libmp3lame', '-b:a', '192k',
                 '-metadata', 'title=A Tale of Two Cities: title song', OUTDIR + 'theme-two-cities.mp3'], check=True)

@@ -299,13 +299,13 @@ for t, name, dur, db, pan in SFX:
 VOXDIR = '/tmp/song-vox/'; VOXURL = 'https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/song-vox/'
 VOX = [(12, 'c1a-0'), (16, 'c2-0'), (20, 'c2-1'),                                     # verse 1 (v11: four bars apart, no repeats)
        (36, 'c4-0'), (40, 'c4-1'), (44, 'c3-0'), (48, 'c3-1'),                         # verse 2
-       (68, 'c1a-0'), (76, 'r1')]          # the last chorus: best of times, then "You are recalled to life!" (Lorry)
+       (68, 'c1a-0')]          # v13 (Ian): "You are recalled to life!" moves to the very end          # the last chorus: best of times, then "You are recalled to life!" (Lorry)
 # 12 Dec 2026 (Ian: a few lines to introduce the story, some in the middle, some at the end):
 # Dickens over the establishing shots before the beat; Lorry (Newton) and the buried man (Nostradamus)
 # trade the dream's questions over the bridge, one line a bar; Lorry greets the sunrise in the outro.
 # (time in seconds, cut) — sheets tools/sampler/tc-song-intro.json, tc-song-dream.json
 VOX_S = [(5.6, 'i1'), (11.6, 'i2'), (23.0, 'i3')]   # v9: the first line waits for the panorama to settle
-VOX += [(60, 'd1'), (61, 'd2'), (62, 'd3'), (63, 'd4'), (64, 'd5'), (65, 'd6'), (85, 'e1')]
+VOX += [(60, 'd1'), (61, 'd2'), (62, 'd3'), (63, 'd4'), (64, 'd5'), (65, 'd6'), (84, 'e1'), (87, 'r1')]   # v13: Lorry greets the day, then the last line
 os.makedirs(VOXDIR, exist_ok=True)
 st['vox'] = np.zeros(N, np.float32)
 for bar_, k in VOX:

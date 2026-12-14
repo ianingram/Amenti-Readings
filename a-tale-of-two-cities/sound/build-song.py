@@ -266,8 +266,9 @@ SFX = [(1.5, 'church-one', None, -24, 0), (3.6, 'church-one', None, -25, 0),    
        (163.8, 'lib:bed/storm_night', 5.5, -20, 0), (164.3, 'lib:oneshot/lightning_depths', None, -13, 0),  # the lightning, rolling thunder
        (169.3, 'lib:bed/versailles', 5.4, -25, 0),                                               # Monseigneur
        (174.7, 'lib:bed/coach_dusk', 5.0, -17, -.2), (175.4, 'lib:oneshot/whip_crack', None, -17, .3),
-       (177.6, 'lib:oneshot/scream_far', None, -21, .2),                                         # the carriage, the cry
-       (180.2, 'lib:bed/chateau_night', 5.4, -25, 0), (185.6, 'lib:oneshot/passing_bell', None, -25, 0),   # the chateau, the stone faces
+       (177.2, 'lib:oneshot/scream_far', None, -21, .2),                                         # the halt at the fountain, the cry
+       (179.8, 'lib:oneshot/coins--dracula', None, -19, .3),                                     # the coin tossed onto the street
+       (182.4, 'lib:bed/chateau_night', 3.2, -25, 0), (185.6, 'lib:oneshot/passing_bell', None, -25, 0),   # the chateau, the stone faces
        (191.1, 'lib:oneshot/voices_far_4', None, -27, 0),                                        # knitting
        (196.6, 'lib:oneshot/wedding_bells', None, -22, 0),                                       # the golden thread
        # the sea rises: the tocsin, drums, the roar of Saint Antoine

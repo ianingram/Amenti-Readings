@@ -231,59 +231,65 @@ SFXDIR = '/tmp/song-sfx/'; SFXURL = 'https://amenti-media.ingram-ian.workers.dev
 # they now stand (Book II from 136.6 s), and louder where the story is loud. 'lib:' = the sound library on the
 # door (sounds/<kind>/<id>.mp3); plain names are site/sound/. (seconds, file, seconds long or None, level dB, pan)
 LIB = 'https://amenti-media.ingram-ian.workers.dev/m/sounds/'
+# v14 (Ian: "we are using the same sounds repeatedly... the horses running, I heard the same sound twice";
+# better hooves, lightning with rolling thunder, and Dracula's seascapes are already on the door).
+# Every one-shot now plays once (the four opening bells excepted). 'door:' = any path on the Media Door.
+DOOR = 'https://amenti-media.ingram-ian.workers.dev/m/'
 SFX = [(1.5, 'church-one', None, -24, 0), (3.6, 'church-one', None, -25, 0),               # London and Paris: four strokes (Ian)
        (5.7, 'church-one', None, -25, 0), (7.8, 'church-one', None, -26, 0),
        (8.4, 'lib:bed/fleet_street', 8.2, -23, 0), (10.0, 'clock-hour', None, -24, .3),        # London
        (16.6, 'lib:bed/funeral_mob', 8.1, -25, 0),                                              # Saint Antoine: the din
        (24.7, 'lib:bed/village', 8.2, -28, 0), (27.0, 'owl', None, -25, -.4),                   # a sleeping town
        (32.9, 'lib:bed/holiday_street', 5.5, -24, 0), (33.5, 'lib:oneshot/horses_halt', None, -22, .3),   # best of times
-       (38.4, 'lib:bed/escort_road', 5.4, -26, 0),                                               # the open road
+       (38.4, 'lib:bed/escort_road', 5.4, -25, 0),                                               # the open road
        (43.8, 'lib:oneshot/bell_toll', None, -24, 0),                                            # the season of Light
-       (49.3, 'lib:bed/coach_night', 5.4, -23, 0), (50.6, 'whip-crack', None, -20, .4),          # the Dover road
+       (49.3, 'lib:bed/coach_night', 5.4, -22, 0), (50.6, 'whip-crack', None, -20, .4),          # the Dover road
        (54.7, 'lib:bed/wind', 5.4, -24, 0), (55.2, 'lib:oneshot/thunder_far', None, -18, -.3),   # the season of Darkness
        (60.2, 'lib:bed/tavern', 5.4, -23, 0), (62.0, 'lib:oneshot/glass_crash', None, -22, .4),  # the ale-house
        (65.6, 'lib:oneshot/horse_neigh', None, -20, .3), (67.4, 'lib:oneshot/pistol_near', None, -13, -.2),  # stand and deliver
-       (71.1, 'lib:oneshot/horses_gallop', None, -18, 0), (73.6, 'lib:oneshot/musket_near', None, -13, .3),
-       (75.0, 'lib:oneshot/musket_far', None, -17, -.4),                                         # the highway
-       (76.6, 'lib:oneshot/horses_halt', None, -20, 0), (79.5, 'lib:oneshot/horse_snort', None, -21, .3),  # in the King's name
-       (82.0, 'lib:bed/street_fog', 5.4, -25, 0), (87.5, 'lib:oneshot/horses_gallop', None, -24, .5),       # the mist, the rider
-       (92.9, 'lib:bed/wind', 5.4, -28, 0),                                                      # stillness
+       (71.1, 'lib:oneshot/tribunes_ride', None, -17, 0), (73.6, 'lib:oneshot/musket_near', None, -13, .3),
+       (75.0, 'lib:oneshot/musket_far', None, -17, -.4),                                         # the highway: riders, shots
+       (76.6, 'lib:oneshot/horse_walk_up', 5.4, -21, 0), (79.5, 'lib:oneshot/horse_snort', None, -21, .3),  # in the King's name
+       (82.0, 'lib:bed/street_fog', 5.4, -25, 0),                                                # a voice in the mist
+       (87.5, 'door:the-three-musketeers/site/sound/horse-trot', 5.4, -21, .4),                  # the rider through the mist
+       (92.9, 'lib:oneshot/trees_3', None, -26, 0),                                              # stillness
        (98.4, 'lib:bed/salon', 10.8, -27, 0), (109.3, 'lib:oneshot/chime', None, -24, .3),        # the two courts
        (114.7, 'lib:bed/winter_street', 5.4, -26, 0), (116.0, 'clock-two', None, -25, .3),
        (120.2, 'lib:oneshot/birds_day_2', None, -23, 0),                                         # the spring of hope
-       (125.6, 'lib:bed/churchyard', 5.4, -26, 0), (126.5, 'lib:oneshot/bell_toll', None, -24, 0),
-       (131.1, 'lib:bed/wind', 5.4, -24, 0),                                                     # the winter of despair
-       # the Old Bailey: the court full and humming, the buzz when the prisoner is brought in, a laugh, the hush
-       (136.6, 'lib:bed/court', 16.3, -19, 0), (137.2, 'lib:bed/funeral_mob', 6.0, -24, 0),
+       (125.6, 'lib:bed/churchyard', 5.4, -26, 0), (126.5, 'lib:oneshot/funeral_toll', None, -24, 0),
+       (131.1, 'lib:oneshot/trees_7', None, -23, 0),                                             # the winter of despair
+       # the Old Bailey: the court full and humming, the buzz when the prisoner is brought in, a laugh
+       (136.6, 'lib:bed/court', 16.3, -18, 0), (137.0, 'lib:oneshot/voices_far_2', None, -24, -.4),
        (142.0, 'lib:oneshot/mob', None, -18, 0), (146.0, 'lib:oneshot/crowd_giggle', None, -20, -.3),
-       (152.9, 'lib:oneshot/birds_dawn_1', None, -22, 0),                                        # the jackal at dawn
+       (152.9, 'lib:oneshot/birds_dawn_3', None, -22, 0),                                        # the jackal at dawn
        (158.4, 'lib:bed/soho', 5.4, -24, 0),                                                     # Soho
-       (163.8, 'lib:bed/storm', 5.5, -21, 0), (164.6, 'lib:oneshot/thunder_crash', None, -15, 0),  # the storm, hundreds of people
-       (169.3, 'lib:bed/salon', 5.4, -25, 0),                                                    # Monseigneur
-       (174.7, 'lib:oneshot/horses_gallop', None, -17, -.3), (175.4, 'whip-crack', None, -17, .3),
-       (177.6, 'lib:oneshot/roar', None, -21, 0),                                                # the carriage, the cry
-       (180.2, 'lib:bed/wind', 5.4, -25, 0), (185.6, 'lib:oneshot/bell_toll', None, -25, 0),      # the chateau, the stone faces
-       (191.1, 'lib:bed/tavern', 5.4, -27, 0),                                                   # knitting
-       (196.6, 'lib:oneshot/church_bells--dracula', None, -22, 0),                               # the golden thread
+       (163.8, 'lib:bed/storm_night', 5.5, -20, 0), (164.3, 'lib:oneshot/lightning_depths', None, -13, 0),  # the lightning, rolling thunder
+       (169.3, 'lib:bed/versailles', 5.4, -25, 0),                                               # Monseigneur
+       (174.7, 'lib:bed/coach_dusk', 5.0, -17, -.2), (175.4, 'lib:oneshot/whip_crack', None, -17, .3),
+       (177.6, 'lib:oneshot/scream_far', None, -21, .2),                                         # the carriage, the cry
+       (180.2, 'lib:bed/chateau_night', 5.4, -25, 0), (185.6, 'lib:oneshot/passing_bell', None, -25, 0),   # the chateau, the stone faces
+       (191.1, 'lib:oneshot/voices_far_4', None, -27, 0),                                        # knitting
+       (196.6, 'lib:oneshot/wedding_bells', None, -22, 0),                                       # the golden thread
        # the sea rises: the tocsin, drums, the roar of Saint Antoine
        (202.0, 'lib:bed/rising', 5.6, -22, 0), (202.3, 'lib:oneshot/tocsin', None, -23, .4), (203.5, 'lib:oneshot/drum_beat', None, -23, -.3),
        (204.5, 'lib:oneshot/roar', None, -20, 0),
-       (207.5, 'lib:bed/funeral_mob', 5.4, -32, 0),                                              # recalled to life (under the voice)
+       (207.5, 'lib:bed/carmagnole', 5.4, -26, 0),
        # the Bastille: cannon, volleys, the crowd breaking in
-       (212.9, 'lib:oneshot/cannonade', None, -19, 0), (213.3, 'lib:oneshot/volley', None, -16, -.4),
-       (214.6, 'lib:oneshot/musket_volley_far', None, -19, .4), (215.6, 'lib:oneshot/musket_near', None, -16, .2),
-       (216.0, 'lib:oneshot/roar', None, -18, 0), (216.8, 'lib:oneshot/alarm_bells', None, -25, -.3),
+       (212.9, 'lib:bed/bastille', 5.4, -20, 0), (213.0, 'lib:oneshot/cannonade', None, -19, 0), (213.3, 'lib:oneshot/volley', None, -16, -.4),
+       (214.6, 'lib:oneshot/musket_volley_far', None, -19, .4), (215.6, 'lib:oneshot/cannon_near', None, -16, .2),
+       (216.0, 'lib:oneshot/cheer--a-tale-of-two-cities', None, -18, 0), (216.8, 'lib:oneshot/alarm_bells', None, -25, -.3),
        # fire rises
        (218.4, 'lib:bed/chateau_fire', 5.4, -22, 0), (218.8, 'lib:oneshot/fire_roar', None, -20, 0), (221.0, 'lib:oneshot/chateau_bell', None, -25, .4),
-       # the storm at sea
-       (223.8, 'lib:bed/storm', 5.5, -22, 0), (224.2, 'lib:oneshot/thunder_crash', None, -18, 0), (225.5, 'lib:oneshot/wave_4', None, -22, -.3),
-       (229.3, 'lib:oneshot/wave_3', None, -25, 0), (230.5, 'lib:oneshot/birds_dawn_1', None, -28, .3)]    # Dover
+       # the storm at sea: the Demeter's gale (Dracula), thunder rolling
+       (223.8, 'lib:bed/demeter_gale', 5.5, -19, 0), (224.2, 'lib:oneshot/thunder_crash', None, -18, 0), (226.8, 'lib:oneshot/thunder', None, -22, -.4),
+       (229.3, 'lib:bed/dover_beach', 7.5, -23, 0), (230.8, 'lib:oneshot/gull_far_1', None, -26, .3),   # Dover
+       (236.8, 'lib:oneshot/birds_dawn_5', None, -28, 0)]                                         # you are recalled to life
 os.makedirs(SFXDIR, exist_ok=True)
 st['sfx'] = np.zeros(N, np.float32)
 st['sfxR'] = np.zeros(N, np.float32)
 for t, name, dur, db, pan in SFX:
-    f = SFXDIR + name.replace('lib:', 'lib-').replace('/', '-') + '.mp3'
-    url = LIB + name[4:] + '.mp3' if name.startswith('lib:') else SFXURL + name + '.mp3'
+    f = SFXDIR + name.replace(':', '-').replace('/', '-') + '.mp3'
+    url = LIB + name[4:] + '.mp3' if name.startswith('lib:') else DOOR + name[5:] + '.mp3' if name.startswith('door:') else SFXURL + name + '.mp3'
     if not os.path.exists(f): subprocess.run(['curl', '-sf', '--retry', '3', '-o', f, url], check=True)
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     x = np.frombuffer(raw, np.float32).copy()

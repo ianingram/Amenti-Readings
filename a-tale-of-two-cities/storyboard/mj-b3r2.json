@@ -1,0 +1,162 @@
+{
+ "note": "Book III round 2: chapters V-VIII (ep35-38)",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, severed heads, corpses, nudity, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch35-seasons",
+   "ep": 35,
+   "cue": 1,
+   "prompt": "A dark corner of Paris below the high blank wall of La Force prison through the changing seasons of 1793, snow on the cobbles, a little wood-sawyers shed against the wall, wide establishing view, figures small, a finished oil painting in the manner of Georges Michel, dark brooding sky, sombre earth tones, heavy cloud"
+  },
+  {
+   "slot": "ch35-waiting",
+   "ep": 35,
+   "cue": 11,
+   "prompt": "a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning standing alone in the snow at a street corner below the high wall of a Paris prison, looking up at a small upper window, a little golden-haired English girl of seven holding her hand, cold blue winter light, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, cold moonlike light, tender melancholy"
+  },
+  {
+   "slot": "ch35-allweathers",
+   "ep": 35,
+   "cue": 36,
+   "prompt": "a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning waiting at the same corner in the hot summer sun, wilted, looking up at the prison wall, the street dusty and empty, a finished oil painting in the manner of Louis-Leopold Boilly, crisp clear light, precise street, quiet figures"
+  },
+  {
+   "slot": "ch35-woodsawyer",
+   "ep": 35,
+   "cue": 38,
+   "prompt": "a small grinning French wood-sawyer in a red cap with a saw cutting firewood outside his tiny shop against a prison wall, grinning at a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning as she passes, a pile of sawn logs, grey light, a finished oil painting in the manner of Jean-Baptiste Greuze, muted warm light, expressive faces, worn surfaces"
+  },
+  {
+   "slot": "ch35-carmagnole",
+   "ep": 35,
+   "cue": 41,
+   "prompt": "Five hundred wild people dancing the Carmagnole through a narrow Paris street in 1793, men and women whirling arm in arm in a frenzy, red caps, a young woman in the middle of the storm of dancers, snow falling, wide establishing view, figures small, a finished oil painting in the manner of Francisco Goya, dark scraped blacks, whirling frantic figures, nightmarish energy"
+  },
+  {
+   "slot": "ch35-news",
+   "ep": 35,
+   "cue": 63,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat hurrying through a snowy Paris street at dusk to a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning, taking her hands with urgent news, the prison wall behind, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, cold dusk, tender gestures"
+  },
+  {
+   "slot": "ch35-redsky",
+   "ep": 35,
+   "cue": 71,
+   "prompt": "A murky red and yellow sky over the Seine at dusk in Paris, mist rising from the river, the bridges and towers dark against it, wide establishing view, figures small, a finished oil painting in the manner of J. M. W. Turner, dissolving smoky light, molten reds and yellows, misty river"
+  },
+  {
+   "slot": "ch36-conciergerie",
+   "ep": 36,
+   "cue": 1,
+   "prompt": "The Conciergerie and the Palais de Justice on the Seine in Paris in 1793, dark Gothic towers against a grey sky, a cart of prisoners on the quay, wide establishing view, figures small, a finished oil painting in the manner of Hubert Robert, grand dark architecture, low grey light, small figures"
+  },
+  {
+   "slot": "ch36-rollcall",
+   "ep": 36,
+   "cue": 9,
+   "prompt": "A gaoler with spectacles reading out the names of the condemned in a crowded vaulted prison hall in Paris, prisoners in faded finery embracing in farewell, a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat among them, a finished oil painting in the manner of Hubert Robert, pale ghostly light, vaulted stone, faded elegance"
+  },
+  {
+   "slot": "ch36-tribunal",
+   "ep": 36,
+   "cue": 13,
+   "prompt": "The Revolutionary Tribunal in Paris in 1793, judges in feathered hats on the bench, a jury of rough men in red caps, a packed gallery of women knitting, a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat standing in the dock, a finished oil painting in the manner of Jacques-Louis David, cold hard light, severe sculptural figures, crowded tension"
+  },
+  {
+   "slot": "ch36-doctortestifies",
+   "ep": 36,
+   "cue": 43,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat speaking passionately to the Revolutionary Tribunal, his white hair streaming, the gallery leaning forward, a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat in the dock behind him, a finished oil painting in the manner of Jacques-Louis David, heroic clarity, strong gestures, cold dramatic light"
+  },
+  {
+   "slot": "ch36-acquittal",
+   "ep": 36,
+   "cue": 45,
+   "prompt": "A wild jubilant crowd in the Paris Tribunal embracing a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat after his acquittal, men in red caps weeping and kissing him, hats thrown in the air, a finished oil painting in the manner of Louis-Leopold Boilly, crisp lively figures, warm clear light, crowded jubilation"
+  },
+  {
+   "slot": "ch36-chair",
+   "ep": 36,
+   "cue": 49,
+   "prompt": "a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat carried shoulder high through the streets of Paris in a great chair by a cheering crowd in red caps, a sea of faces and banners, the river beyond, a finished oil painting in the manner of Eugene Delacroix, turbulent brushwork, surging crowd, red and blue accents"
+  },
+  {
+   "slot": "ch36-reunion",
+   "ep": 36,
+   "cue": 51,
+   "prompt": "a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat holding a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning to his heart at the foot of a dark staircase in a Paris courtyard, her golden head turned from the brawling crowd, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat standing proud beside them, a finished oil painting in the manner of Jean-Baptiste Greuze, tender embracing figures, warm pearly light, deep shadow around"
+  },
+  {
+   "slot": "ch37-rue",
+   "ep": 37,
+   "cue": 1,
+   "prompt": "A narrow Paris street at night in 1793 with the names of inhabitants painted on every door by decree, a lantern hung outside each house, a patrol passing, wide establishing view, figures small, a finished oil painting in the manner of Atkinson Grimshaw, wet gaslit stone, cold blues, amber lantern glow"
+  },
+  {
+   "slot": "ch37-marketing",
+   "ep": 37,
+   "cue": 10,
+   "prompt": "a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress and a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat going out marketing in a crowded Paris street in 1793, she with a basket on her arm haggling fiercely with a French grocer, he carrying a bag, red caps all around, a finished oil painting in the manner of Louis-Leopold Boilly, crisp lively figures, clear daylight, comic street types"
+  },
+  {
+   "slot": "ch37-fireside",
+   "ep": 37,
+   "cue": 56,
+   "prompt": "a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning, a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat and a little golden-haired English girl of seven sitting together by a bright fire in a plain Paris lodging at night, at peace for a moment, warm firelight, a finished oil painting in the manner of David Wilkie, warm fire glow, finely observed faces, small homely interior"
+  },
+  {
+   "slot": "ch37-knock",
+   "ep": 37,
+   "cue": 79,
+   "prompt": "Four rough men in red caps with sabres and pistols bursting into a Paris lodging at night, a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair tied back, pale from prison, in a dark coat rising from the fire, a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning clutching her child, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat standing turned to stone with a lamp in his hand, a finished oil painting in the manner of Jacques-Louis David, cold hard light, severe dramatic figures, frozen moment"
+  },
+  {
+   "slot": "ch38-pontneuf",
+   "ep": 38,
+   "cue": 3,
+   "prompt": "The Pont-Neuf and the Seine in Paris on a winter evening in 1793, shops and stalls on the bridge, crowds hurrying, lamps being lit, wide establishing view, figures small, a finished oil painting in the manner of Nicolas-Jean-Baptiste Raguenet, precise topography, warm low light, bustling small figures"
+  },
+  {
+   "slot": "ch38-wineshop",
+   "ep": 38,
+   "cue": 5,
+   "prompt": "A smoky Paris wine-shop in 1793, men in red caps playing cards and dominoes, a patriot reading a newspaper aloud, a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress and a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat entering at the door, a finished oil painting in the manner of David Wilkie, smoky warm light, crowded tavern, finely observed faces"
+  },
+  {
+   "slot": "ch38-brother",
+   "ep": 38,
+   "cue": 7,
+   "prompt": "a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress throwing her arms round a sly man in a red cap and carmagnole jacket in a crowded Paris wine-shop, crying out Solomon, the man startled and furious, a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat staring, a finished oil painting in the manner of Honore Daumier, heavy ink-like shadows, comic expressive faces"
+  },
+  {
+   "slot": "ch38-carton",
+   "ep": 38,
+   "cue": 74,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat stepping out of the shadows in a dark Paris street to confront a sly spy in a red cap, a tall wild red-faced Englishwoman of forty-five with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress and a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat startled beside them, a single lamp, a finished oil painting in the manner of Joseph Wright of Derby, lamp light against night, glowing faces, deep shadow"
+  },
+  {
+   "slot": "ch38-lorryfire",
+   "ep": 38,
+   "cue": 96,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven sitting before a cheery little log fire in his room at Tellsons in Paris, looking into the flames, a dark window behind him, a finished oil painting in the manner of Jean-Baptiste-Simeon Chardin, soft fire glow, grainy quiet surface, stillness"
+  },
+  {
+   "slot": "ch38-cards",
+   "ep": 38,
+   "cue": 139,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat leaning back with a glass of brandy at a candle-lit table in a Paris room, coolly laying down his case against a sly handsome Englishman of fifty in a rough revolutionary carmagnole jacket and red cap, a hooked nose and a too-pleasant smile, who sits sweating, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven watching anxiously, a finished oil painting in the manner of Georges de La Tour, a single candle, smooth faces glowing out of black, card-game tension"
+  },
+  {
+   "slot": "ch38-jerrycards",
+   "ep": 38,
+   "cue": 217,
+   "prompt": "a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat standing up at a candle-lit table in a Paris room, triumphantly pointing at a sly spy in a red cap, a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat smiling coldly, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven astonished, a finished oil painting in the manner of David Wilkie, warm candle glow, comic expressive faces"
+  },
+  {
+   "slot": "ch38-proposal",
+   "ep": 38,
+   "cue": 232,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat and a sly handsome Englishman of fifty in a rough revolutionary carmagnole jacket and red cap, a hooked nose and a too-pleasant smile alone together in a dark Paris room by a single candle, Carton leaning forward with a quiet proposal, the spy listening, shadows enormous on the wall, a finished oil painting in the manner of Rembrandt, deep warm shadow, one candle, heavy impasto"
+  }
+ ]
+}

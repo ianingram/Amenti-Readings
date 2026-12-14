@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amenti Studios · Production Scorecard</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--fog:#eceae6;--fog2:#d9d5ce;--ink:#22201d;--muted:#6b665e;--acc:#7a1f2b;--paper:#f7f5f1}
+*{box-sizing:border-box}body{margin:0;background:var(--fog);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px 48px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:14px 0 2px;scrollbar-width:thin}
+.tabs button{flex:none;font:italic 13px "Libre Caslon Text",Georgia,serif;border:1px solid var(--fog2);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.plac{display:flex;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--fog2);border-left:4px solid var(--acc);border-radius:10px;padding:12px;margin-top:14px}
+.plac .img{width:220px;aspect-ratio:16/9;flex:none;border-radius:6px;background:#222 center/cover no-repeat}
+.plac .ini{width:220px;aspect-ratio:16/9;flex:none;border-radius:6px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font:400 56px "Libre Caslon Text",Georgia,serif;opacity:.92}
+.plac h1{font:400 26px/1.1 "Libre Caslon Text",Georgia,serif;margin:0}
+.plac .by{font:italic 13px "Libre Caslon Text",Georgia,serif;color:var(--muted);margin-top:4px}
+@media(max-width:560px){.plac{flex-direction:column;align-items:stretch}.plac .img,.plac .ini{width:100%}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:22px 0}
+.k{background:var(--paper);border:1px solid var(--fog2);border-radius:10px;padding:12px 16px}
+.k .l{font-size:12px;color:var(--muted)}.k .v{font:400 28px "Libre Caslon Text",Georgia,serif;color:var(--acc)}
+h2{font:400 22px "Libre Caslon Text",Georgia,serif;margin:30px 0 4px}.sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.tw{overflow-x:auto}
+table.s{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;font-size:13px;min-width:520px}
+table.s th{font-weight:500;color:var(--muted);text-align:center;padding:4px;vertical-align:bottom}
+table.s th .bn{display:block;font:italic 12px "Libre Caslon Text",Georgia,serif;color:var(--ink)}
+table.s td{text-align:center;border-radius:6px;padding:9px 2px;font-weight:500}
+table.s td small{display:block;font-weight:400;font-size:10px;opacity:.8}
+table.s td.l{text-align:left;background:transparent}table.s td.l small{color:var(--muted);font-size:11px;opacity:1}
+.hmw{overflow-x:auto}.hm{display:grid;gap:2px;font-size:11px;color:var(--muted);align-items:center}
+.hm .c{height:18px;border-radius:2px}.hm img,.hm .noimg{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:2px;display:block}.hm .noimg{background:var(--fog2)}
+.bk{font:italic 11px "Libre Caslon Text",Georgia,serif;color:var(--acc);white-space:nowrap;overflow:visible}
+#tip{font-size:12px;color:var(--muted);min-height:20px;margin-top:8px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:6px 0}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.job{display:flex;gap:14px;padding:10px 0;border-top:1px solid var(--fog2)}.job b{font:400 20px "Libre Caslon Text",Georgia,serif;color:var(--acc);min-width:22px}
+.foot{margin-top:28px;font-size:12px;color:var(--muted)}
+</style></head><body>
+<div class="wrap">
+<div class="tabs" id="tabs"></div>
+<div class="plac"><div id="pimg"></div><div><h1 id="ttl"></h1><div class="by" id="by"></div></div></div>
+<div class="kpis" id="kpis"></div>
+<h2>The phases</h2><p class="sub">Each phase is scored against a target measured from the cue sheets, sound plan and art list.</p>
+<div class="tw"><table class="s" id="sum"></table></div>
+<h2>Chapter by chapter</h2><p class="sub">Each column is a chapter, headed by its opening painting. Hover or tap for the details.</p>
+<div class="hmw"><div class="hm" id="hm"></div></div><div id="tip">&nbsp;</div>
+<div class="leg"><span><i style="background:#2f6b3a"></i>9–10</span><span><i style="background:#8fbf86"></i>7–8.9</span><span><i style="background:#e8c273"></i>4–6.9</span><span><i style="background:#c8473f"></i>under 4</span><span><i style="background:#d9d5ce"></i>not started</span></div>
+<h2>Next jobs</h2><p class="sub">Worst phases first.</p><div id="jobs"></div>
+<div class="foot">Amenti Studios · Ingram Manor LLC · measured STAMP · effects baked into recorded cues are not counted</div>
+</div>
+<script>
+const W=WORKS;
+const P=[['Voices','every speaker cast'],['Voice seams','no split sentences'],['Soundstage','a room under every scene'],['Sound effects','12 per hour'],['Score','a theme every chapter'],['Pictures','no stretch over 3 min'],['Openers','a place before a face']];
+const col=v=>v==null?['#d9d5ce','#6b665e']:v>=9?['#2f6b3a','#f1f8f1']:v>=7?['#8fbf86','#173d1f']:v>=4?['#e8c273','#4a3308']:['#c8473f','#fff4f2'];
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const wavg=(rows,i)=>{const r=rows.filter(d=>d[9][i]!=null),w=r.reduce((a,d)=>a+d[4],0);return r.length?Math.round(r.reduce((a,d)=>a+d[9][i]*d[4],0)/w*10)/10:null};
+const list=(a,f)=>a.slice(0,8).map(f).join(' · ')+(a.length>8?' · …':'');
+function render(w){
+ document.documentElement.style.setProperty('--acc',w.acc);document.title=w.title+' · Production Scorecard';
+ [...document.querySelectorAll('.tabs button')].forEach(b=>b.classList.toggle('on',b.dataset.id===w.id));
+ const pi=document.getElementById('pimg');pi.className=w.img?'img':'ini';pi.style.backgroundImage=w.img?`url(data:image/jpeg;base64,${w.img})`:'';pi.textContent=w.img?'':w.title.replace(/^(The|A) /,'')[0];
+ document.getElementById('ttl').textContent=w.title;document.getElementById('by').textContent=w.by+' · Amenti Studios production scorecard';
+ const D=w.D,tot=D.reduce((a,d)=>a+d[4],0);
+ const ov=Math.round(D.reduce((a,d)=>{const s=d[9].filter(x=>x!=null);return a+s.reduce((x,y)=>x+y,0)/s.length*d[4]},0)/tot*10)/10;
+ const painted=D.filter(d=>d[6]),pics=painted.reduce((a,d)=>a+d[6],0),gp=Math.max(0,...painted.map(d=>d[5]));
+ const K=document.getElementById('kpis');K.replaceChildren();
+ [['Overall, weighted by listening time',ov.toFixed(1)],[`${D.length} chapters`,(tot/60).toFixed(1)+' hours'],['Paintings placed',pics?pics+(painted.length<D.length?` · ${painted.length} of ${D.length} ch`:''):'not started'],['Longest stretch on one picture',painted.length?gp+' min':'—']]
+  .forEach(([l,v])=>{const k=el('div','k');k.append(el('div','l',l),el('div','v',v));K.appendChild(k)});
+ const T=document.getElementById('sum');T.replaceChildren();const G=w.groups;
+ const cg=el('colgroup');const c0=el('col');c0.style.width=G.length>3?'24%':'32%';cg.appendChild(c0);G.forEach(()=>cg.appendChild(el('col')));T.appendChild(cg);
+ const hr=el('tr');const h0=el('th','','Phase · target for 10');h0.style.textAlign='left';hr.appendChild(h0);
+ G.forEach(g=>{const th=el('th','',g[0]);if(g[1])th.appendChild(el('span','bn',g[1]));hr.appendChild(th)});T.appendChild(hr);
+ P.forEach((p,i)=>{const tr=el('tr');const l=el('td','l',p[0]);l.appendChild(el('small','',p[1]));tr.appendChild(l);
+  G.forEach((g,gi)=>{const ch=D.filter(d=>d[1]===gi),v=wavg(ch,i),n=ch.filter(d=>d[9][i]!=null).length;const td=el('td','',v==null?'not yet':v.toFixed(1));const [bg,fg]=col(v);td.style.background=bg;td.style.color=fg;
+   if(v!=null&&n<ch.length)td.appendChild(el('small','',`${n} of ${ch.length} done`));tr.appendChild(td)});T.appendChild(tr)});
+ const hm=document.getElementById('hm'),tip=document.getElementById('tip');hm.replaceChildren();tip.innerHTML='&nbsp;';
+ hm.style.gridTemplateColumns=`92px repeat(${D.length},minmax(${D.length>50?7:0}px,1fr))`;
+ hm.appendChild(el('div'));let last=-1;D.forEach(d=>{const h=el('div','bk');if(d[1]!==last&&G.length<=6){h.textContent=G[d[1]][0].replace(/^(Book the |Chapters )/,'').replace(/–.*/,'')}last=d[1];hm.appendChild(h)});
+ const say=(d,extra)=>{tip.textContent=d[2]+' · '+d[3]+' ('+d[4]+' min)'+(extra||'')};
+ hm.appendChild(el('div'));D.forEach((d,j)=>{let im;if(w.th[j]){im=el('img');im.src='data:image/jpeg;base64,'+w.th[j];im.alt=''}else im=el('div','noimg');
+  ['mouseenter','click'].forEach(ev=>im.addEventListener(ev,()=>say(d)));hm.appendChild(im)});
+ P.forEach((p,i)=>{hm.appendChild(el('div','',p[0]));D.forEach(d=>{const c=el('div','c'),v=d[9][i];c.style.background=col(v)[0];
+  ['mouseenter','click'].forEach(ev=>c.addEventListener(ev,()=>say(d,' — '+p[0]+' '+(v==null?'not started':v)+' · '+(d[6]?`longest stretch ${d[5]} min, ${d[6]} paintings, `:'')+`${d[7]} effects/h, ${d[8]} seams`)));hm.appendChild(c)})});
+ // next jobs, worst phase first
+ const J=[];const ph=P.map((p,i)=>wavg(D,i));
+ const seams=D.reduce((a,d)=>a+d[8],0);if(seams)J.push([ph[1],'Mend the voice seams',`${seams} paragraphs split mid-sentence, in ${D.filter(d=>d[8]).length} chapters.`]);
+ const st=D.filter(d=>d[9][2]<5);if(st.length)J.push([ph[2],'Give every scene a room',`${st.length} chapters mostly without a bed: `+list(st,d=>d[2].replace(/^Book the \w+ · /,''))]);
+ const fx=D.filter(d=>d[9][3]<7);if(fx.length)J.push([ph[3],'A sound-effects pass',`Effects run at ${(D.reduce((a,d)=>a+d[7]*d[4],0)/tot).toFixed(0)} an hour against 12; ${(n=>n===1?'one chapter has':n+' chapters have')(D.filter(d=>!d[7]).length)} none.`]);
+ const sc=D.filter(d=>!d[9][4]);if(sc.length)J.push([ph[4],'Score the silent chapters',`${sc.length} chapters with no theme: `+list(sc,d=>d[2].replace(/^Book the \w+ · /,''))]);
+ if(painted.length<D.length)J.push([painted.length?ph[5]-1:-1,painted.length?'Paint the rest':'Pictures not started',`${D.length-painted.length} of ${D.length} chapters have no paintings yet.`]);
+ const gaps=painted.filter(d=>d[5]>5).sort((a,b)=>b[5]-a[5]);if(gaps.length)J.push([ph[5],'Fill the long stretches',list(gaps,d=>`${d[2].replace(/^Book the \w+ · /,'')} ${d[5]} min`)]);
+ const op=D.filter(d=>d[9][6]===0);if(op.length)J.push([ph[6],op.length===1?'One opener':'Openers',list(op,d=>d[2].replace(/^Book the \w+ · /,''))+(op.length===1?' begins':' begin')+' on a figure rather than a place.']);
+ J.sort((a,b)=>a[0]-b[0]);const jb=document.getElementById('jobs');jb.replaceChildren();
+ (J.length?J.slice(0,5):[[0,'Nothing outstanding','Every phase meets its target.']]).forEach((j,i)=>{const r=el('div','job');const x=el('div');const t=el('div','',j[1]);t.style.fontWeight=500;const s=el('div','',j[2]);s.style.cssText='font-size:13px;color:var(--muted)';x.append(t,s);r.append(el('b','',i+1),x);jb.appendChild(r)});
+ try{localStorage.setItem('amenti-scorecard',w.id)}catch(e){}
+}
+const tabs=document.getElementById('tabs');W.forEach(w=>{const b=el('button','',w.title);b.dataset.id=w.id;b.onclick=()=>{render(w);};tabs.appendChild(b)});
+let start=W[0];try{start=W.find(w=>w.id===localStorage.getItem('amenti-scorecard'))||W[0]}catch(e){}render(start);
+</script></body></html>

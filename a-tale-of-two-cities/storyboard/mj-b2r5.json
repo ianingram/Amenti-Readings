@@ -1,0 +1,120 @@
+{
+ "note": "Book II round 5: print-wall redo (ch XIV) + chapters XVII-XX (ep23-26)",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch20-printwall1",
+   "ep": 20,
+   "cue": 23,
+   "prompt": "A crowd of Londoners in 1781 gathered in a narrow street before an enormous hand-coloured satirical print fifteen feet high pasted on a brick wall, the print showing a jeering mob round a hearse, people pointing and laughing, a finished oil painting in the manner of George Morland, earthy browns, rough loose handling, overcast English light"
+  },
+  {
+   "slot": "ch20-printwall2",
+   "ep": 20,
+   "cue": 49,
+   "prompt": "A great crowd in a London street in 1781 gazing up at a giant caricature print twenty feet wide hung across a shopfront, the print showing a rowdy mob riding a funeral coach, apprentices on shoulders, a lamplighter on his ladder, a finished oil painting in the manner of Francis Wheatley, fresh clear colour, airy street light, lively delicate figures"
+  },
+  {
+   "slot": "ch23-glory",
+   "ep": 23,
+   "cue": 3,
+   "prompt": "A glorious sunset over a quiet street corner in Soho in 1781, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat and a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown sitting together under a plane-tree in a little yard, golden light through the leaves, a finished oil painting in the manner of Thomas Gainsborough, feathery brushwork, golden evening light, soft green shadows"
+  },
+  {
+   "slot": "ch23-happy",
+   "ep": 23,
+   "cue": 8,
+   "prompt": "a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown sitting at the feet of her father a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat under a tree at dusk, her hand in his, both looking at the rising moon, tender and quiet, a finished oil painting in the manner of George Romney, loose silvery brushwork, pale twilight, simple broad masses"
+  },
+  {
+   "slot": "ch23-prisonmoon",
+   "ep": 23,
+   "cue": 26,
+   "prompt": "An old prisoner at the barred window of a stone cell looking up at the moon, pale moonlight falling across the floor, a lonely vision of a girl faint in the moonbeams, a finished oil painting in the manner of Caspar David Friedrich, still cold moonlight, solitary figure seen from behind, vast silence"
+  },
+  {
+   "slot": "ch23-asleep",
+   "ep": 23,
+   "cue": 51,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat asleep in bed by moonlight, his white hair spread on the pillow, a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown bending over him with a candle and laying her hand on his breast, a finished oil painting in the manner of Joseph Wright of Derby, a single candle against deep shadow, glowing faces"
+  },
+  {
+   "slot": "ch24-weddingday",
+   "ep": 24,
+   "cue": 3,
+   "prompt": "A bright wedding morning in a London house in 1781, a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown in a simple white gown with a tall wild red-faced Englishwoman of forty with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress fussing over her veil and a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven in his best brown coat smiling, sunlight through tall windows, a finished oil painting in the manner of Johann Zoffany, crisp detail, bright morning light, polished conversation-piece finish"
+  },
+  {
+   "slot": "ch24-pale",
+   "ep": 24,
+   "cue": 42,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat coming out of his study deadly pale beside a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat, the wedding party waiting in the hall, a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown turning to him in concern, a finished oil painting in the manner of Jean-Baptiste Greuze, pearly flesh tones, anxious tender gestures, warm grey shadows"
+  },
+  {
+   "slot": "ch24-church",
+   "ep": 24,
+   "cue": 44,
+   "prompt": "A small quiet wedding in an old London church in 1781, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat and a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown before the altar, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a tall wild red-faced Englishwoman of forty with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress standing by, light streaming through clear windows, a finished oil painting in the manner of William Powell Frith, crowded detail, clear daylight, many observed faces"
+  },
+  {
+   "slot": "ch24-carriage",
+   "ep": 24,
+   "cue": 48,
+   "prompt": "a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown in her wedding dress leaning from a carriage window to kiss her father a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat goodbye in a quiet Soho street, the carriage about to drive off, a finished oil painting in the manner of Francis Wheatley, fresh clear colour, airy street light, delicate figures"
+  },
+  {
+   "slot": "ch24-relapse",
+   "ep": 24,
+   "cue": 72,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat bent over a shoemakers bench in a dim corner of his room, busily working at a shoe, white hair falling forward, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven standing horrified at the door, a finished oil painting in the manner of Rembrandt, deep warm shadow, one shaft of light, heavy impasto"
+  },
+  {
+   "slot": "ch24-vigil",
+   "ep": 24,
+   "cue": 94,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven keeping watch late at night in a chair by a dying fire while an old man works at a shoemakers bench in the shadows, nine days of worry on his face, a finished oil painting in the manner of Georges de La Tour, a single candle, smooth faces glowing out of black"
+  },
+  {
+   "slot": "ch25-morning",
+   "ep": 25,
+   "cue": 4,
+   "prompt": "Early morning sunlight streaming into a London study, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat in his dressing-gown reading quietly by the window as if nothing had happened, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven waking stiffly in a chair, a finished oil painting in the manner of Johannes Vermeer, pure morning light from a side window, calm stillness, pearly colour"
+  },
+  {
+   "slot": "ch25-opinion",
+   "ep": 25,
+   "cue": 24,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat talking seriously at a breakfast table in a sunny London room, the banker leaning forward with a careful question, the doctor thoughtful, a finished oil painting in the manner of Arthur Devis, neat small figures, clear even light, tidy Georgian interior"
+  },
+  {
+   "slot": "ch25-chopper",
+   "ep": 25,
+   "cue": 124,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven at night by candlelight chopping a shoemakers bench to pieces with a chopper in a dim room, a tall wild red-faced Englishwoman of forty with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress holding the candle, both looking guilty as conspirators, a finished oil painting in the manner of Joseph Wright of Derby, one candle flame, deep shadows, glowing faces"
+  },
+  {
+   "slot": "ch25-burning",
+   "ep": 25,
+   "cue": 124,
+   "prompt": "a tall wild red-faced Englishwoman of forty with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress and a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven burning the broken pieces of a shoemakers bench in a kitchen fire at night and burying tools and leather in the garden by lantern, a finished oil painting in the manner of Godfried Schalcken, candle and fire glow, smooth glazes, dark surroundings"
+  },
+  {
+   "slot": "ch26-carton",
+   "ep": 26,
+   "cue": 3,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat arriving at a London house to congratulate a newly married pair, standing awkwardly in the doorway with his hat in hand, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat welcoming him, afternoon light, a finished oil painting in the manner of Henry Raeburn, bold square brushstrokes, strong side light"
+  },
+  {
+   "slot": "ch26-plea",
+   "ep": 26,
+   "cue": 35,
+   "prompt": "a young barrister of twenty-five with a long lean face, dark eyes and untidy dark hair falling loose, clean-shaven, in a loose black gown and loosened cravat and a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat standing together at a window in a London drawing room, Carton speaking earnestly with his hand on the sill, his face strange and sad, a finished oil painting in the manner of Henry Raeburn, bold square brushstrokes, strong side light, plain background"
+  },
+  {
+   "slot": "ch26-goldenhead",
+   "ep": 26,
+   "cue": 66,
+   "prompt": "Night in a London bedroom, a handsome young gentleman of twenty-five with a long lean face, high cheekbones, straight dark brows, dark eyes and dark hair neatly tied back, clean-shaven, in a dark coat and white cravat bending over a slight pretty young Englishwoman of twenty-two with long golden curls, in a pale blue silk gown and folding her in his arms, a single lamp, and through the window a lonely figure pacing the dark street below, a finished oil painting in the manner of Joseph Wright of Derby, lamp-glow against night, tender faces, deep blue shadows"
+  }
+ ]
+}

@@ -1,0 +1,204 @@
+{
+ "note": "Book III round 3: chapters IX-XII (ep39-42)",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, wounds, nudity, severed heads, corpses, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch39-tellsonsnight",
+   "ep": 39,
+   "cue": 1,
+   "prompt": "The old hotel of Tellsons Bank in the Saint Germain quarter of Paris at night in 1793, one window lit high in the dark facade, the courtyard gate shut, a sentry with a pike, wide establishing view, figures small, a finished oil painting in the manner of Hubert Robert, dark grand architecture, single lit window, small figures"
+  },
+  {
+   "slot": "ch39-nightroom",
+   "ep": 39,
+   "cue": 3,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat waiting in a dim Paris room at night while two men talk low in a dark adjoining room, a crack of candlelight under the door, a finished oil painting in the manner of Georges de La Tour, single candle, faces glowing out of black, tense stillness"
+  },
+  {
+   "slot": "ch39-jerryrepents",
+   "ep": 39,
+   "cue": 27,
+   "prompt": "a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat standing awkwardly with his battered hat in his hands, confessing with a sheepish face to a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven, a candle-lit Paris room, a finished oil painting in the manner of David Wilkie, warm candle glow, comic expressive faces, small interior"
+  },
+  {
+   "slot": "ch39-sob",
+   "ep": 39,
+   "cue": 63,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat sitting by a dying fire in a Paris room, his face in shadow and his hand over his eyes, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven looking at him in surprise, a finished oil painting in the manner of Rembrandt, deep warm shadow, one ember glow, heavy impasto"
+  },
+  {
+   "slot": "ch39-lamp",
+   "ep": 39,
+   "cue": 134,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat standing alone in the middle of a dark Paris street under a glimmering lamp at night, looking up, a resolute still figure, wet cobbles, a finished oil painting in the manner of Atkinson Grimshaw, wet gaslit stone, cold blues, one amber lamp"
+  },
+  {
+   "slot": "ch39-resurrection",
+   "ep": 39,
+   "cue": 152,
+   "prompt": "A lone man walking through the silent streets of Paris at night in 1793, lighted windows above, a church tower against the stars, the city asleep, wide establishing view, figures small, a finished oil painting in the manner of Caspar David Friedrich, solitary figure, cold starlight, vast silence"
+  },
+  {
+   "slot": "ch39-bridge",
+   "ep": 39,
+   "cue": 156,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat standing on a stone bridge over the Seine at dawn, listening to the water, the towers of Notre Dame pale in the mist, the river flowing strong and swift, a finished oil painting in the manner of J. M. W. Turner, dissolving dawn mist, luminous river light, vague towers"
+  },
+  {
+   "slot": "ch39-courtagain",
+   "ep": 39,
+   "cue": 164,
+   "prompt": "a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning in the crowded Revolutionary Tribunal turning a look of love and courage upon a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows and dark hair tied back, pale from prison, who is led in under guard, red caps and pikes all around, a finished oil painting in the manner of Jacques-Louis David, cold hard light, severe figures, tense crowded room"
+  },
+  {
+   "slot": "ch39-defargespeaks",
+   "ep": 39,
+   "cue": 184,
+   "prompt": "a bull-necked grim Frenchman of forty with short black curly hair, in a red cap of liberty standing in the witness place of the Revolutionary Tribunal holding up a paper, the judges in feathered hats leaning forward, the gallery hushed, a finished oil painting in the manner of Jacques-Louis David, cold dramatic light, heroic gesture, severe composition"
+  },
+  {
+   "slot": "ch39-silence",
+   "ep": 39,
+   "cue": 197,
+   "prompt": "A dead silence in the Revolutionary Tribunal, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat white and stricken, a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows and dark hair tied back, pale from prison looking lovingly at a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning, the whole court frozen as a paper is read aloud, a finished oil painting in the manner of Paul Delaroche, theatrical stillness, polished detail, dramatic light"
+  },
+  {
+   "slot": "ch40-bastille1767",
+   "ep": 40,
+   "cue": 1,
+   "prompt": "The Bastille in Paris on a winter night in 1767, its eight dark towers rising over the moat under a cold moon, snow on the parapets, a single lit slit window, wide establishing view, figures small, a finished oil painting in the manner of Hubert Robert, vast dark stone architecture, cold moonlight, small figures"
+  },
+  {
+   "slot": "ch40-writing",
+   "ep": 40,
+   "cue": 4,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat as a young prisoner writing secretly in a dark Bastille cell with a rusty iron point and soot, by a sliver of light from a high window, 1767, a finished oil painting in the manner of Georges de La Tour, a faint light in deep blackness, smooth grave face"
+  },
+  {
+   "slot": "ch40-summoned",
+   "ep": 40,
+   "cue": 5,
+   "prompt": "a young dark-eyed French doctor of thirty in a black coat and powdered hair, in 1757 walking by the Seine on a cloudy moonlit December night in 1757, a fast carriage pulling up beside him, two haughty French noblemen in rich travelling cloaks, twin brothers alike in face leaning out of the window, a finished oil painting in the manner of Atkinson Grimshaw, cold moonlit blues, wet stone, dark river"
+  },
+  {
+   "slot": "ch40-lonelyhouse",
+   "ep": 40,
+   "cue": 18,
+   "prompt": "A carriage driving through the night past the North Barrier of Paris toward a lonely house in the country, bare trees, a gate locked, moonlight on the fields, wide establishing view, figures small, a finished oil painting in the manner of Georges Michel, dark brooding sky, moonlit fields, sombre tones"
+  },
+  {
+   "slot": "ch40-patient",
+   "ep": 40,
+   "cue": 21,
+   "prompt": "a young dark-eyed French doctor of thirty in a black coat and powdered hair, in 1757 at the bedside of a feverish delirious young peasant woman in a dim upper room of a lonely house at night, a candle, the brothers watching from the doorway, restrained and tasteful, a finished oil painting in the manner of Henry Fuseli, theatrical candlelight, pale figures, dark dread"
+  },
+  {
+   "slot": "ch40-boy",
+   "ep": 40,
+   "cue": 43,
+   "prompt": "a young dark-eyed French doctor of thirty in a black coat and powdered hair, in 1757 kneeling on hay in a dark loft over a stable by lantern light beside a handsome peasant boy of seventeen lying with a cushion under his head, pale and dying, defiant eyes, no blood, a finished oil painting in the manner of Joseph Wright of Derby, lantern light in darkness, glowing faces, deep shadows"
+  },
+  {
+   "slot": "ch40-curse",
+   "ep": 40,
+   "cue": 70,
+   "prompt": "A dying peasant boy raising himself on the hay in a dark loft, lifting his right hand and pronouncing a curse upon a haughty nobleman standing in the doorway, a young dark-eyed French doctor of thirty in a black coat and powdered hair, in 1757 supporting him, lantern light, a finished oil painting in the manner of Francisco Goya, dark scraped blacks, harsh lantern light, fierce emotion"
+  },
+  {
+   "slot": "ch40-gold",
+   "ep": 40,
+   "cue": 99,
+   "prompt": "a young dark-eyed French doctor of thirty in a black coat and powdered hair, in 1757 at the door of his Paris house in the morning finding a little box with a rouleau of gold left on the step, looking at it with disgust, a finished oil painting in the manner of Jean-Baptiste-Simeon Chardin, soft grey morning light, quiet surface, still objects"
+  },
+  {
+   "slot": "ch40-marquise",
+   "ep": 40,
+   "cue": 102,
+   "prompt": "A young engaging noblewoman in a grey silk gown visiting a young dark-eyed French doctor of thirty in a black coat and powdered hair, in 1757 in his study in 1767, holding the hand of a little boy of three, she weeping and pleading, a finished oil painting in the manner of Jean-Baptiste Greuze, pearly flesh tones, tender sentimental gestures, warm grey shadows"
+  },
+  {
+   "slot": "ch40-seized",
+   "ep": 40,
+   "cue": 112,
+   "prompt": "a young dark-eyed French doctor of thirty in a black coat and powdered hair, in 1757 seized at night in a dark Paris street by men in black cloaks, a black muffler drawn over his mouth, a carriage waiting, snow falling, a finished oil painting in the manner of Francisco Goya, dark scraped blacks, menace, rough brushwork"
+  },
+  {
+   "slot": "ch40-verdict",
+   "ep": 40,
+   "cue": 115,
+   "prompt": "The packed Revolutionary Tribunal erupting in a roar of fury after a letter is read, red caps raised, fists in the air, the judges standing, wide establishing view, figures small, a finished oil painting in the manner of Eugene Delacroix, turbulent brushwork, furious crowd, hot reds"
+  },
+  {
+   "slot": "ch41-dusk",
+   "ep": 41,
+   "cue": 1,
+   "prompt": "The Seine at dusk after the sentence in 1793, the dark mass of the Conciergerie on the island, a red sun going down behind the bridges, a crowd dispersing on the quays, wide establishing view, figures small, a finished oil painting in the manner of Georges Michel, dark brooding dusk sky, silhouettes, sombre earth"
+  },
+  {
+   "slot": "ch41-stricken",
+   "ep": 41,
+   "cue": 3,
+   "prompt": "a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning fallen senseless in the crowded Tribunal at the sentence, women in red caps looking on, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat and a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven bending over her, the hall emptying, a finished oil painting in the manner of Paul Delaroche, theatrical stillness, polished detail, dramatic light"
+  },
+  {
+   "slot": "ch41-farewell",
+   "ep": 41,
+   "cue": 17,
+   "prompt": "a handsome gentleman of thirty with a long lean face, high cheekbones, straight dark brows and dark hair tied back, pale from prison holding a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning in his arms for the last time across a barrier in the empty Tribunal, a guard turning away, a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat kneeling, dusk light through high windows, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, dusky light, tender melancholy"
+  },
+  {
+   "slot": "ch41-carried",
+   "ep": 41,
+   "cue": 26,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat carrying the senseless a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning in his arms down a dark stair to a waiting coach in the dusk, a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven following with a lantern, a finished oil painting in the manner of Joseph Wright of Derby, lantern light, deep dusk, tender heroic figure"
+  },
+  {
+   "slot": "ch41-kiss",
+   "ep": 41,
+   "cue": 30,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat bending over a slight pretty young Englishwoman with long golden curls, in a plain dark dress like mourning lying senseless on a couch and kissing her forehead, a little golden-haired girl watching, a single candle, a finished oil painting in the manner of Pierre-Paul Prudhon, soft shadowy modelling, candle glow, tender melancholy"
+  },
+  {
+   "slot": "ch42-darkparis",
+   "ep": 42,
+   "cue": 1,
+   "prompt": "Paris at nightfall in the Terror, the streets emptying, the towers of the Conciergerie black against a last green sky, a lone figure crossing a bridge, wide establishing view, figures small, a finished oil painting in the manner of Georges Michel, dark brooding sky, silhouettes, sombre tones"
+  },
+  {
+   "slot": "ch42-chemist",
+   "ep": 42,
+   "cue": 13,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat in a small dim chemists shop in Paris at night, a little chemist in spectacles measuring powders into packets on the counter by candlelight, jars on the shelves, a finished oil painting in the manner of Jean-Baptiste-Simeon Chardin, soft candle glow, quiet humble objects, grainy surface"
+  },
+  {
+   "slot": "ch42-wineshopcarton",
+   "ep": 42,
+   "cue": 82,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat sitting alone with a glass at a table in a Paris wine-shop, reading a paper, while a bull-necked grim Frenchman of forty with short black curly hair, in a red cap of liberty, a stout dark Frenchwoman of forty-five with a steady cold face, knitting, a red cap on her black hair and a fierce short woman stare at him startled by his likeness to someone, a finished oil painting in the manner of Honore Daumier, heavy ink-like shadows, sombre browns, expressive faces"
+  },
+  {
+   "slot": "ch42-prisonwall",
+   "ep": 42,
+   "cue": 91,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat walking away in the shadow of a high Paris prison wall at night, swallowed by the dark, one lamp far off, a finished oil painting in the manner of Atkinson Grimshaw, cold moonlit blues, wet stone, tiny figure"
+  },
+  {
+   "slot": "ch42-lostdoctor",
+   "ep": 42,
+   "cue": 110,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat returning at night with a blank lost face, his white hair wild, searching about the room for his shoemakers bench, a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat and a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven watching in horror by the fire, a finished oil painting in the manner of Rembrandt, deep warm shadow, firelight, heavy impasto"
+  },
+  {
+   "slot": "ch42-plan",
+   "ep": 42,
+   "cue": 137,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat leaning across a table by candlelight, earnestly telling a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven his plan, pressing papers into his hand, the old man listening intently, a finished oil painting in the manner of Georges de La Tour, a single candle, smooth faces glowing out of black"
+  },
+  {
+   "slot": "ch42-farewellwindow",
+   "ep": 42,
+   "cue": 159,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat standing alone in a dark Paris street at night looking up at a lighted window, a womans silhouette behind the curtain, he blesses it and turns away, a finished oil painting in the manner of Caspar David Friedrich, solitary figure from behind, cold night, one lit window"
+  }
+ ]
+}

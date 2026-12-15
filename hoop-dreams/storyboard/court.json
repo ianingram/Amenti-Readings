@@ -1,0 +1,66 @@
+{
+ "book": "hoop-dreams",
+ "part": "Test players courtside",
+ "note": "Hoop Dreams app test profiles: two courtside shots each for Dante, Keisha, Tommy; faces from their picked portraits.",
+ "style": "A photorealistic sports photograph from a New York outdoor pickup basketball game, natural light, shot on a full-frame camera with a telephoto lens, shallow depth of field, real skin texture, candid action. Plain jerseys with no logos, numbers or text anywhere. One single photograph filling the whole frame edge to edge; no text, lettering, watermark, border or black bars.",
+ "refs": {
+  "dante": "https://ianingram.github.io/hoopdreams1/players/dante-rivera/avatar.jpg",
+  "keisha": "https://ianingram.github.io/hoopdreams1/players/keisha-monroe/avatar.jpg",
+  "tommy": "https://ianingram.github.io/hoopdreams1/players/tommy-nguyen/avatar.jpg"
+ },
+ "people": {
+  "dante": "Dante, a grown man of 26, point guard, light brown skin, short black fade, thin trimmed beard, plain black sleeveless jersey",
+  "keisha": "Keisha, a tall athletic woman of 24, power forward, deep brown skin, braids pulled back under a white headband, plain white sleeveless jersey",
+  "tommy": "Tommy, a grown man of 22, shooting guard, short black hair with a low fade, clean-shaven, plain bright yellow sleeveless jersey"
+ },
+ "beats": [
+  {
+   "tag": "hd-dante-1",
+   "who": [
+    "dante"
+   ],
+   "aspect": "4:3",
+   "text": "On an outdoor asphalt court in a Bronx park, Dante drives hard to the basket with the ball low in his right hand, a defender a step behind. Chain-link fence, brick apartment buildings and an elevated subway line behind. Golden-hour light, shot from courtside at knee height."
+  },
+  {
+   "tag": "hd-dante-2",
+   "who": [
+    "dante"
+   ],
+   "aspect": "4:3",
+   "text": "At the top of the key on a Bronx park court, Dante calls a play with one hand raised and the ball on his hip, teammates spread out around him. Summer morning, a few onlookers on benches behind the fence. Shot from the sideline."
+  },
+  {
+   "tag": "hd-keisha-1",
+   "who": [
+    "keisha"
+   ],
+   "aspect": "4:3",
+   "text": "On a waterfront basketball court in Brooklyn, Keisha grabs a rebound high above two other players under the rim, both hands on the ball. The East River and a suspension bridge behind. Bright afternoon sun, shot from the baseline."
+  },
+  {
+   "tag": "hd-keisha-2",
+   "who": [
+    "keisha"
+   ],
+   "aspect": "4:3",
+   "text": "On a Brooklyn waterfront court at sunset, Keisha laughs and talks to an opponent while backing them down in the post. The Manhattan skyline glows across the river. Shot from courtside."
+  },
+  {
+   "tag": "hd-tommy-1",
+   "who": [
+    "tommy"
+   ],
+   "aspect": "4:3",
+   "text": "On a park court in Queens, Tommy releases a three-pointer from the corner in perfect form, a defender closing out late. Leafy park trees and low houses behind, bright morning sun, shot from courtside."
+  },
+  {
+   "tag": "hd-tommy-2",
+   "who": [
+    "tommy"
+   ],
+   "aspect": "4:3",
+   "text": "On a Queens park court in late afternoon, Tommy is in a low defensive stance with arms wide, guarding a taller ball handler near half court. Long shadows on the asphalt. Shot from the sideline."
+  }
+ ]
+}

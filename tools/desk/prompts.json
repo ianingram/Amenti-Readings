@@ -1,6 +1,42 @@
 {
  "batches": [
   {
+   "title": "Hoop Dreams: five test players, faces first",
+   "note": "Hoop Dreams app (test profiles, New York). Portraits only; courtside shots come next using the picked faces. Send takes to the Door under Other (misc).",
+   "prompts": [
+    {
+     "tag": "HD1-0",
+     "where": "Blank canvas: marks where this batch begins",
+     "text": "HD1-0 a plain blank white canvas, nothing else --ar 1:1"
+    },
+    {
+     "tag": "HD1-DANTE",
+     "where": "Dante Rivera, point guard, the Bronx",
+     "text": "HD1-DANTE photorealistic sports portrait photograph, head and shoulders, a grown man of 26 from the Bronx of Puerto Rican descent, a point guard, light brown skin, short black fade with a sharp line-up, thin trimmed beard, confident half smile, plain black sleeveless basketball jersey, late afternoon light, blurred chain-link fence and city park behind him, shallow depth of field, 85mm lens, sharp focus on the face --ar 1:1 --no logos, brand names, text, letters, numbers, watermark, child, teenager"
+    },
+    {
+     "tag": "HD1-KEISHA",
+     "where": "Keisha Monroe, power forward, Brooklyn",
+     "text": "HD1-KEISHA photorealistic sports portrait photograph, head and shoulders, a tall athletic Black woman of 24 from Brooklyn, a power forward, deep brown skin, braids pulled back under a white headband, determined expression, plain white sleeveless basketball jersey, bright daylight, blurred waterfront and suspension bridge cables behind her, shallow depth of field, 85mm lens, sharp focus on the face --ar 1:1 --no logos, brand names, text, letters, numbers, watermark, child, teenager"
+    },
+    {
+     "tag": "HD1-MALIK",
+     "where": "Malik Okafor, small forward, Harlem",
+     "text": "HD1-MALIK photorealistic sports portrait photograph, head and shoulders, a tall lean grown man of 29 from Harlem of Nigerian descent, a small forward, dark skin, clean-shaven head, short full beard, calm focused expression, plain green sleeveless basketball jersey, warm evening light, blurred crowd and high fence behind him, shallow depth of field, 85mm lens, sharp focus on the face --ar 1:1 --no logos, brand names, text, letters, numbers, watermark, child, teenager"
+    },
+    {
+     "tag": "HD1-TOMMY",
+     "where": "Tommy Nguyen, shooting guard, Queens",
+     "text": "HD1-TOMMY photorealistic sports portrait photograph, head and shoulders, a grown man of 22 from Queens of Vietnamese descent, a shooting guard, short black hair with a low fade, clean-shaven, quietly confident look, plain yellow sleeveless basketball jersey, soft morning light, blurred park trees and fence behind him, shallow depth of field, 85mm lens, sharp focus on the face --ar 1:1 --no logos, brand names, text, letters, numbers, watermark, child, teenager"
+    },
+    {
+     "tag": "HD1-ANDRE",
+     "where": "Andre Kowalski, center, Greenwich Village",
+     "text": "HD1-ANDRE photorealistic sports portrait photograph, head and shoulders, a big broad-shouldered grown man of 31 from Manhattan of Polish descent, a center, fair skin, curly light-brown hair, short beard, friendly but tough expression, plain red sleeveless basketball jersey, overcast daylight, blurred fence and city storefronts behind him, shallow depth of field, 85mm lens, sharp focus on the face --ar 1:1 --no logos, brand names, text, letters, numbers, watermark, child, teenager"
+    }
+   ]
+  },
+  {
    "title": "The three women",
    "note": "XXVII cues 30–32",
    "prompts": [

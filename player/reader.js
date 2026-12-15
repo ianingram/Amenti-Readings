@@ -415,6 +415,18 @@
         cue._audioFailed = true;
         if (R.i === at && R.state === 'reading') R._next();
       };
+      /* 15 Dec 2026: tell sound.js where this recording's words fall, as the engine does for spoken
+         measures, so effects placed "at" words in a recorded cue land on them (they never fired before) */
+      var told = false;
+      a.addEventListener('playing', function () {
+        if (told || tok !== R._tok) return; told = true;
+        try {
+          var T = window.Amenti && window.Amenti.throttle, ctx = T && T.audioContext && T.audioContext();
+          if (ctx && isFinite(a.duration)) window.dispatchEvent(new CustomEvent('amenti:measure',
+            { detail: { text: cue.text, at: ctx.currentTime - (a.currentTime || 0), duration: a.duration } }));
+          window.dispatchEvent(new CustomEvent('amenti:voice-started'));
+        } catch (e) {}
+      });
       a.src = cue._blob || cue.audio;
       var p = a.play();
       if (p && typeof p['catch'] === 'function') p['catch'](function () { if (tok === R._tok && a.onerror) a.onerror(); });

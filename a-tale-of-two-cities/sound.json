@@ -1,6 +1,6 @@
 {
   "_file": "a-tale-of-two-cities/sound.json",
-  "_updated": "2026-11-15",
+  "_updated": "2026-12-15",
   "work": "a-tale-of-two-cities",
   "note": "All three books (14-15 Nov 2026): rooms, sounds on the words and score placed.",
   "files": {
@@ -113,7 +113,22 @@
       "saw": "saw.mp3",
       "snow_step": "snow-step.mp3",
       "clock_hour": "clock-hour.mp3",
-      "clock_two": "clock-two.mp3"
+      "clock_two": "clock-two.mp3",
+      "church_bells": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/church_bells--a-christmas-carol.mp3",
+      "trees_wind": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/trees_7.mp3",
+      "crowd_far": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/voices_far_1.mp3",
+      "flourish": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/flourish.mp3",
+      "sennet": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/sennet.mp3",
+      "rigging": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/rigging_1.mp3",
+      "wave": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/wave_2.mp3",
+      "ship_bell": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/bell_watch.mp3",
+      "drum_low": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/drum_low.mp3",
+      "trees_creak": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/trees_2.mp3",
+      "musket_far": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/musket_far.mp3",
+      "musket_near": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/musket_near.mp3",
+      "musket_volley_far": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/musket_volley_far.mp3",
+      "brawl": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/fight_brawl.mp3",
+      "funeral_toll": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/funeral_toll.mp3"
     },
     "score": {
       "overture_period": "score-period.mp3",
@@ -212,7 +227,22 @@
       "saw": 0.4,
       "snow_step": 0.5,
       "clock_hour": 0.45,
-      "clock_two": 0.45
+      "clock_two": 0.45,
+      "church_bells": 0.35,
+      "trees_wind": 0.4,
+      "crowd_far": 0.35,
+      "flourish": 0.4,
+      "sennet": 0.35,
+      "rigging": 0.4,
+      "wave": 0.4,
+      "ship_bell": 0.35,
+      "drum_low": 0.4,
+      "trees_creak": 0.4,
+      "musket_far": 0.5,
+      "musket_near": 0.55,
+      "musket_volley_far": 0.5,
+      "brawl": 0.4,
+      "funeral_toll": 0.3
     }
   },
   "beds": {

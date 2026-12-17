@@ -1,0 +1,101 @@
+{
+ "work": "romeo-and-juliet",
+ "base": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/",
+ "note": "Pictures under the reading (player/art.js). The look: romeo-and-juliet/STYLE.md (Ian, 17 Dec 2026: misty, sunlit Verona; later lighter haze). Midjourney 8.2 with the Verona plate; faces on V7 from the reference portraits (site/art/ref/). Act I Scene 1 is a recorded scene: pictures are placed on cues and follow its marks.",
+ "episodes": {
+  "1": [
+   {
+    "from": 1,
+    "images": [
+     "ep01-prologue-piazza-1.jpg"
+    ],
+    "caption": "In fair Verona",
+    "move": "panr"
+   },
+   {
+    "from": 7,
+    "images": [
+     "ep01-servants-enter-1.jpg"
+    ],
+    "caption": "A public place · morning"
+   },
+   {
+    "from": 16,
+    "images": [
+     "ep01-street-1.jpg"
+    ]
+   },
+   {
+    "from": 33,
+    "images": [
+     "ep01-thumb-1.jpg"
+    ]
+   },
+   {
+    "from": 50,
+    "images": [
+     "ep01-servants-fight-1.jpg"
+    ]
+   },
+   {
+    "from": 52,
+    "images": [
+     "ep01-benvolio-parts-1.jpg"
+    ]
+   },
+   {
+    "from": 56,
+    "images": [
+     "ep01-tybalt-1.jpg"
+    ]
+   },
+   {
+    "from": 57,
+    "images": [
+     "ep01-citizens-1.jpg"
+    ]
+   },
+   {
+    "from": 60,
+    "images": [
+     "ep01-capulet-sword-1.jpg"
+    ]
+   },
+   {
+    "from": 64,
+    "images": [
+     "ep01-montague-held-1.jpg"
+    ]
+   },
+   {
+    "from": 67,
+    "images": [
+     "ep01-prince-1.jpg"
+    ],
+    "caption": "The Prince"
+   },
+   {
+    "from": 69,
+    "images": [
+     "ep01-swords-cobbles-1.jpg",
+     "ep01-piazza-empties-1.jpg"
+    ]
+   },
+   {
+    "from": 73,
+    "images": [
+     "ep01-romeo-dawn-1.jpg",
+     "ep01-romeo-dawn-pines-1.jpg"
+    ],
+    "caption": "The sycamore grove · dawn"
+   },
+   {
+    "from": 79,
+    "images": [
+     "ep01-piazza-morning-1.jpg",
+     "ep01-street-cart-1.jpg"
+    ]
+   }
+  ]
+ }
+}

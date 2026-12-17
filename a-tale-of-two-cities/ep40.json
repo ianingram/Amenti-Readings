@@ -62,14 +62,26 @@
    "role": "Doctor Manette",
    "cast": "Nostradamus",
    "text": "“One cloudy moonlight night, in the third week of December (I think the\ntwenty-second of the month) in the year 1757, I was walking on a retired\npart of the quay by the Seine for the refreshment of the frosty air,\nat an hour’s distance from my place of residence in the Street of the\nSchool of Medicine, when a carriage came along behind me, driven very\nfast. As I stood aside to let that carriage pass, apprehensive that it\nmight otherwise run me down, a head was put out at the window, and a\nvoice called to the driver to stop.",
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch40-cue005-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch40-cue005-v1.mp3",
+   "sfx": [
+    {
+     "key": "horse_gallop",
+     "at": "a carriage came along behind me"
+    }
+   ]
   },
   {
    "n": 6,
    "para": 5,
    "role": "Doctor Manette",
    "cast": "Nostradamus",
-   "text": "“The carriage stopped as soon as the driver could rein in his horses,\nand the same voice called to me by my name. I answered. The carriage\nwas then so far in advance of me that two gentlemen had time to open the\ndoor and alight before I came up with it."
+   "text": "“The carriage stopped as soon as the driver could rein in his horses,\nand the same voice called to me by my name. I answered. The carriage\nwas then so far in advance of me that two gentlemen had time to open the\ndoor and alight before I came up with it.",
+   "sfx": [
+    {
+     "key": "horses_halt",
+     "at": "rein in his horses"
+    }
+   ]
   },
   {
    "n": 7,
@@ -139,7 +151,13 @@
    "para": 15,
    "role": "Doctor Manette",
    "cast": "Nostradamus",
-   "text": "“I could do nothing but comply, and I entered it in silence. They both\nentered after me--the last springing in, after putting up the steps. The\ncarriage turned about, and drove on at its former speed."
+   "text": "“I could do nothing but comply, and I entered it in silence. They both\nentered after me--the last springing in, after putting up the steps. The\ncarriage turned about, and drove on at its former speed.",
+   "sfx": [
+    {
+     "key": "whip_crack",
+     "at": "The carriage turned about"
+    }
+   ]
   },
   {
    "n": 17,
@@ -154,7 +172,13 @@
    "role": "Doctor Manette",
    "cast": "Nostradamus",
    "text": "“The carriage left the streets behind, passed the North Barrier, and\nemerged upon the country road. At two-thirds of a league from the\nBarrier--I did not estimate the distance at that time, but afterwards\nwhen I traversed it--it struck out of the main avenue, and presently\nstopped at a solitary house, We all three alighted, and walked, by\na damp soft footpath in a garden where a neglected fountain had\noverflowed, to the door of the house. It was not opened immediately, in\nanswer to the ringing of the bell, and one of my two conductors struck\nthe man who opened it, with his heavy riding glove, across the face.",
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch40-cue018-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch40-cue018-v1.mp3",
+   "sfx": [
+    {
+     "key": "hand_bell",
+     "at": "the ringing of the bell"
+    }
+   ]
   },
   {
    "n": 19,
@@ -168,7 +192,13 @@
    "para": 20,
    "role": "Doctor Manette",
    "cast": "Nostradamus",
-   "text": "“From the time of our alighting at the outer gate (which we found\nlocked, and which one of the brothers had opened to admit us, and had\nrelocked), I had heard cries proceeding from an upper chamber. I was\nconducted to this chamber straight, the cries growing louder as we\nascended the stairs, and I found a patient in a high fever of the brain,\nlying on a bed."
+   "text": "“From the time of our alighting at the outer gate (which we found\nlocked, and which one of the brothers had opened to admit us, and had\nrelocked), I had heard cries proceeding from an upper chamber. I was\nconducted to this chamber straight, the cries growing louder as we\nascended the stairs, and I found a patient in a high fever of the brain,\nlying on a bed.",
+   "sfx": [
+    {
+     "key": "steps_climb",
+     "at": "as we ascended the stairs"
+    }
+   ]
   },
   {
    "n": 21,
@@ -449,7 +479,13 @@
    "para": 62,
    "role": "Doctor Manette",
    "cast": "Nostradamus",
-   "text": "“‘You know, Doctor, that it is among the Rights of these Nobles to\nharness us common dogs to carts, and drive us. They so harnessed him and\ndrove him. You know that it is among their Rights to keep us in their\ngrounds all night, quieting the frogs, in order that their noble sleep\nmay not be disturbed. They kept him out in the unwholesome mists at\nnight, and ordered him back into his harness in the day. But he was\nnot persuaded. No! Taken out of harness one day at noon, to feed--if he\ncould find food--he sobbed twelve times, once for every stroke of the\nbell, and died on her bosom.’"
+   "text": "“‘You know, Doctor, that it is among the Rights of these Nobles to\nharness us common dogs to carts, and drive us. They so harnessed him and\ndrove him. You know that it is among their Rights to keep us in their\ngrounds all night, quieting the frogs, in order that their noble sleep\nmay not be disturbed. They kept him out in the unwholesome mists at\nnight, and ordered him back into his harness in the day. But he was\nnot persuaded. No! Taken out of harness one day at noon, to feed--if he\ncould find food--he sobbed twelve times, once for every stroke of the\nbell, and died on her bosom.’",
+   "sfx": [
+    {
+     "key": "toll",
+     "at": "once for every stroke of the bell"
+    }
+   ]
   },
   {
    "n": 61,
@@ -477,7 +513,13 @@
    "para": 66,
    "role": "Doctor Manette",
    "cast": "Nostradamus",
-   "text": "“‘She heard me, and ran in. I told her not to come near us till he was\ndead. He came in and first tossed me some pieces of money; then struck\nat me with a whip. But I, though a common dog, so struck at him as to\nmake him draw. Let him break into as many pieces as he will, the sword\nthat he stained with my common blood; he drew to defend himself--thrust\nat me with all his skill for his life.’"
+   "text": "“‘She heard me, and ran in. I told her not to come near us till he was\ndead. He came in and first tossed me some pieces of money; then struck\nat me with a whip. But I, though a common dog, so struck at him as to\nmake him draw. Let him break into as many pieces as he will, the sword\nthat he stained with my common blood; he drew to defend himself--thrust\nat me with all his skill for his life.’",
+   "sfx": [
+    {
+     "key": "whips",
+     "at": "struck at me with a whip"
+    }
+   ]
   },
   {
    "n": 65,
@@ -694,7 +736,13 @@
    "para": 99,
    "role": "Doctor Manette",
    "cast": "Nostradamus",
-   "text": "“He had before offered me money, which I had postponed taking. He now\ngave me a rouleau of gold. I took it from his hand, but laid it on\nthe table. I had considered the question, and had resolved to accept\nnothing."
+   "text": "“He had before offered me money, which I had postponed taking. He now\ngave me a rouleau of gold. I took it from his hand, but laid it on\nthe table. I had considered the question, and had resolved to accept\nnothing.",
+   "sfx": [
+    {
+     "key": "coin",
+     "at": "a rouleau of gold"
+    }
+   ]
   },
   {
    "n": 96,
@@ -799,7 +847,17 @@
    "para": 117,
    "role": "Doctor Manette",
    "cast": "Nostradamus",
-   "text": "“That night, the last night of the year, towards nine o’clock, a man in\na black dress rang at my gate, demanded to see me, and softly followed\nmy servant, Ernest Defarge, a youth, up-stairs. When my servant came\ninto the room where I sat with my wife--O my wife, beloved of my heart!\nMy fair young English wife!--we saw the man, who was supposed to be at\nthe gate, standing silent behind him."
+   "text": "“That night, the last night of the year, towards nine o’clock, a man in\na black dress rang at my gate, demanded to see me, and softly followed\nmy servant, Ernest Defarge, a youth, up-stairs. When my servant came\ninto the room where I sat with my wife--O my wife, beloved of my heart!\nMy fair young English wife!--we saw the man, who was supposed to be at\nthe gate, standing silent behind him.",
+   "sfx": [
+    {
+     "key": "door_bell",
+     "at": "rang at my gate"
+    },
+    {
+     "key": "clock_hour",
+     "at": "towards nine o’clock"
+    }
+   ]
   },
   {
    "n": 111,

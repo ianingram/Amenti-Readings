@@ -115,7 +115,13 @@
    "para": 7,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "The blue-flies buzzed again, and Mr. Attorney-General called Mr. Jarvis\nLorry."
+   "text": "The blue-flies buzzed again, and Mr. Attorney-General called Mr. Jarvis\nLorry.",
+   "sfx": [
+    {
+     "key": "court_murmur",
+     "at": "The blue-flies buzzed again"
+    }
+   ]
   },
   {
    "n": 9,
@@ -381,7 +387,13 @@
    "para": 45,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "To be confronted with such pity, and such earnest youth and beauty, was\nfar more trying to the accused than to be confronted with all the crowd.\nStanding, as it were, apart with her on the edge of his grave, not all\nthe staring curiosity that looked on, could, for the moment, nerve him\nto remain quite still. His hurried right hand parcelled out the herbs\nbefore him into imaginary beds of flowers in a garden; and his efforts\nto control and steady his breathing shook the lips from which the colour\nrushed to his heart. The buzz of the great flies was loud again."
+   "text": "To be confronted with such pity, and such earnest youth and beauty, was\nfar more trying to the accused than to be confronted with all the crowd.\nStanding, as it were, apart with her on the edge of his grave, not all\nthe staring curiosity that looked on, could, for the moment, nerve him\nto remain quite still. His hurried right hand parcelled out the herbs\nbefore him into imaginary beds of flowers in a garden; and his efforts\nto control and steady his breathing shook the lips from which the colour\nrushed to his heart. The buzz of the great flies was loud again.",
+   "sfx": [
+    {
+     "key": "court_murmur2",
+     "at": "The buzz of the great flies"
+    }
+   ]
   },
   {
    "n": 47,
@@ -1057,6 +1069,10 @@
     {
      "key": "steps_climb",
      "at": "stairs that led to"
+    },
+    {
+     "key": "steps_rush",
+     "at": "a loud murmur and a rapid tide"
     }
    ]
   },
@@ -1144,7 +1160,13 @@
    "cast": "Charles Dickens",
    "text": "He had no opportunity of saying, or so much as thinking, anything else,\nuntil he was clear of the Old Bailey; for, the crowd came pouring out\nwith a vehemence that nearly took him off his legs, and a loud buzz\nswept into the street as if the baffled blue-flies were dispersing in\nsearch of other carrion.",
    "bed": "fleet_street",
-   "state": 2
+   "state": 2,
+   "sfx": [
+    {
+     "key": "roar",
+     "at": "the crowd came pouring out"
+    }
+   ]
   }
  ]
 }

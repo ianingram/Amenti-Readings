@@ -123,7 +123,7 @@
 
     /* THE SILENT PROBE. Same shape the art loader uses: it either paints or
        it does not. No error, no placeholder, no broken-image icon. */
-    face: function (el, ledgerName, glyph, accent) {
+    face: function (el, ledgerName, glyph, accent, role, work) {
       /* THE LEDGER CANNOT CARRY THIS ALONE. Glyph is filled on 34 of 1,011
          rows and Accent on 33, so a bill that trusted those columns would
          show a blank square for almost every figure. The lozenge is the
@@ -133,12 +133,23 @@
       el.style.color = accent || '#d4a017';
       el.style.background = 'rgba(255,255,255,.04)';
       var key = P.slug(ledgerName);
-      var probe = new Image();
-      probe.onload = function () {
-        el.textContent = '';
-        el.style.backgroundImage = 'url("' + ART + key + '-card.jpg")';
-      };
-      probe.src = ART + key + '-card.jpg';
+      function card() {
+        var probe = new Image();
+        probe.onload = function () {
+          el.textContent = '';
+          el.style.backgroundImage = 'url("' + ART + key + '-card.jpg")';
+        };
+        probe.src = ART + key + '-card.jpg';
+      }
+      /* 16 Dec 2026, Ian: the cast as painted in the book comes first — <work>/art/cast/<role>.jpg —
+         and the Library of Legends card only where the book has no painting of the role. */
+      if (role && work) {
+        var painted = 'https://ianingram.github.io/Amenti-Readings/' + work + '/art/cast/' + P.slug(role) + '.jpg';
+        var pp = new Image();
+        pp.onload = function () { el.textContent = ''; el.style.backgroundImage = 'url("' + painted + '")'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center 25%'; };
+        pp.onerror = card;
+        pp.src = painted;
+      } else card();
     },
 
     open: function (sheetPath) {
@@ -194,7 +205,7 @@
         if (!n) flags.push('not in this episode');
         else flags.push(n + (n === 1 ? ' cue' : ' cues'));
         h.push('<div class="pb-row" data-role="' + esc(r.role) + '">');
-        h.push('<div class="pb-face" data-face="' + esc(r.cast) + '"></div>');
+        h.push('<div class="pb-face" data-face="' + esc(r.cast) + '" data-role="' + esc(r.role) + '"></div>');
         h.push('<div class="pb-mid">');
         h.push('<div class="pb-role">' + esc(prettyRole(r.role)) + '</div>');
         h.push('<div class="pb-as">as played by</div>');
@@ -226,7 +237,7 @@
         var name = f.getAttribute('data-face');
         var fig = (C.pool || []).filter(function (p) {
           return p.name.toLowerCase() === name.toLowerCase(); })[0];
-        P.face(f, name, fig && fig.glyph, fig && fig.accent);
+        P.face(f, name, fig && fig.glyph, fig && fig.accent, f.getAttribute('data-role'), P.sheet && P.sheet.work);
       });
 
       P.bind();

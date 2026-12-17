@@ -128,7 +128,21 @@
       "musket_near": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/musket_near.mp3",
       "musket_volley_far": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/musket_volley_far.mp3",
       "brawl": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/fight_brawl.mp3",
-      "funeral_toll": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/funeral_toll.mp3"
+      "funeral_toll": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/funeral_toll.mp3",
+      "gull_far": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/gull_far_2.mp3",
+      "toll": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/toll.mp3",
+      "stick_rap": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/stick_rap.mp3",
+      "birds_soho": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/birds_day_3.mp3",
+      "chime": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/chime.mp3",
+      "chair_creak": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/chair_creak.mp3",
+      "feet_street": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/feet_2.mp3",
+      "dusk_dogs": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/dusk_dogs.mp3",
+      "birds_night": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/birds_night_2.mp3",
+      "steps_approach": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/steps_approach.mp3",
+      "letter": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/letter.mp3",
+      "match": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/match.mp3",
+      "clock_strike": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/clock_strike.mp3",
+      "key_turn": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/key_turn.mp3"
     },
     "score": {
       "overture_period": "score-period.mp3",
@@ -242,7 +256,21 @@
       "musket_near": 0.55,
       "musket_volley_far": 0.5,
       "brawl": 0.4,
-      "funeral_toll": 0.3
+      "funeral_toll": 0.3,
+      "gull_far": 0.4,
+      "toll": 0.4,
+      "stick_rap": 0.4,
+      "birds_soho": 0.4,
+      "chime": 0.4,
+      "chair_creak": 0.4,
+      "feet_street": 0.4,
+      "dusk_dogs": 0.4,
+      "birds_night": 0.4,
+      "steps_approach": 0.4,
+      "letter": 0.4,
+      "match": 0.4,
+      "clock_strike": 0.4,
+      "key_turn": 0.4
     }
   },
   "beds": {

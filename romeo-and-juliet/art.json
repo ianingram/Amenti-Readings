@@ -7,10 +7,20 @@
    {
     "from": 1,
     "images": [
-     "ep01-prologue-piazza-1.jpg"
+     "ep01-prologue-piazza-1.jpg",
+     "ep01-prologue-grudge-1.jpg",
+     "ep01-prologue-civil-blood-1.jpg",
+     "ep01-prologue-street-1.jpg",
+     "ep01-prologue-overthrows-1.jpg"
     ],
     "caption": "In fair Verona",
-    "move": "panr"
+    "move": [
+     "panr",
+     "push",
+     "panl",
+     "rise",
+     "pull"
+    ]
    },
    {
     "from": 7,

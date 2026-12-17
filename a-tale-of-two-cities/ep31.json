@@ -30,7 +30,9 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "Book the Third--the Track of a Storm",
-   "sfx": "horses_halt"
+   "sfx": [
+    "horses_halt"
+   ]
   },
   {
    "n": 2,

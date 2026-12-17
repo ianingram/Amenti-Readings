@@ -46,7 +46,9 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "CHAPTER IV.",
-   "sfx": "steps_echo"
+   "sfx": [
+    "steps_echo"
+   ]
   },
   {
    "n": 2,

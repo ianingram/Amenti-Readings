@@ -34,7 +34,9 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "Book the Second--the Golden Thread",
-   "sfx": "door_bell"
+   "sfx": [
+    "door_bell"
+   ]
   },
   {
    "n": 2,

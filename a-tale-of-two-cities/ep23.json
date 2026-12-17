@@ -389,7 +389,13 @@
    "para": 41,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "All things, however, were in their places; all was quiet; and he lay\nasleep, his white hair picturesque on the untroubled pillow, and his\nhands lying quiet on the coverlet. She put her needless candle in the\nshadow at a distance, crept up to his bed, and put her lips to his;\nthen, leaned over him, and looked at him."
+   "text": "All things, however, were in their places; all was quiet; and he lay\nasleep, his white hair picturesque on the untroubled pillow, and his\nhands lying quiet on the coverlet. She put her needless candle in the\nshadow at a distance, crept up to his bed, and put her lips to his;\nthen, leaned over him, and looked at him.",
+   "sfx": [
+    {
+     "key": "match",
+     "at": "candle in the shadow"
+    }
+   ]
   },
   {
    "n": 52,
@@ -409,7 +415,13 @@
    "score": {
     "key": "tender",
     "xfade": 8
-   }
+   },
+   "sfx": [
+    {
+     "key": "birds_soho",
+     "at": "plane-tree moved upon his"
+    }
+   ]
   }
  ]
 }

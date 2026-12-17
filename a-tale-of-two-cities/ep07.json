@@ -93,7 +93,13 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "you were put into a species of Condemned Hold at the back,\nwhere you meditated on a misspent life, until the House came with its\nhands in its pockets, and you could hardly blink at it in the dismal\ntwilight. Your money came out of, or went into, wormy old wooden\ndrawers, particles of which flew up your nose and down your throat when\nthey were opened and shut. Your bank-notes had a musty odour, as if they\nwere fast decomposing into rags again. Your plate was stowed away among\nthe neighbouring cesspools, and evil communications corrupted its good\npolish in a day or two. Your deeds got into extemporised strong-rooms\nmade of kitchens and sculleries, and fretted all the fat out of their\nparchments into the banking-house air. Your lighter boxes of family\npapers went up-stairs into a Barmecide room, that always had a great\ndining-table in it and never had a dinner, and where, even in the year\none thousand seven hundred and eighty, the first letters written to you\nby your old love, or by your little children, were but newly released\nfrom the horror of being ogled through the windows, by the heads\nexposed on Temple Bar with an insensate brutality and ferocity worthy of\nAbyssinia or Ashantee.",
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch07-cue008-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch07-cue008-v1.mp3",
+   "sfx": [
+    {
+     "key": "stairs",
+     "at": "stairs into a Barmecide"
+    }
+   ]
   },
   {
    "n": 9,
@@ -409,7 +415,13 @@
    "cast": "Charles Dickens",
    "text": "Exceedingly red-eyed and grim, as if he had been up all night at a party\nwhich had taken anything but a convivial turn, Jerry Cruncher worried\nhis breakfast rather than ate it, growling over it like any four-footed\ninmate of a menagerie. Towards nine o’clock he smoothed his ruffled\naspect, and, presenting as respectable and business-like an exterior as\nhe could overlay his natural self with, issued forth to the occupation\nof the day.",
    "bed": "fleet_street",
-   "state": 1
+   "state": 1,
+   "sfx": [
+    {
+     "key": "clock_strike",
+     "at": "o’clock he smoothed his"
+    }
+   ]
   },
   {
    "n": 53,

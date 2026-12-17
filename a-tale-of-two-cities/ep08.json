@@ -539,7 +539,13 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "Everybody present, except the one wigged gentleman who looked at the\nceiling, stared at him. All the human breath in the place, rolled\nat him, like a sea, or a wind, or a fire. Eager faces strained round\npillars and corners, to get a sight of him; spectators in back rows\nstood up, not to miss a hair of him; people on the floor of the court,\nlaid their hands on the shoulders of the people before them, to help\nthemselves, at anybody’s cost, to a view of him--stood a-tiptoe, got\nupon ledges, stood upon next to nothing, to see every inch of him.\nConspicuous among these latter, like an animated bit of the spiked wall\nof Newgate, Jerry stood: aiming at the prisoner the beery breath of a\nwhet he had taken as he came along, and discharging it to mingle with\nthe waves of other beer, and gin, and tea, and coffee, and what not,\nthat flowed at him, and already broke upon the great windows behind him\nin an impure mist and rain.",
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch08-cue072-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch08-cue072-v1.mp3",
+   "sfx": [
+    {
+     "key": "crowd_far",
+     "at": "the people before them"
+    }
+   ]
   },
   {
    "n": 73,

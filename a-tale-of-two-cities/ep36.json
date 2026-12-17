@@ -265,7 +265,13 @@
    "para": 27,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "This answer had a happy effect upon the audience. Cries in exaltation\nof the well-known good physician rent the hall. So capriciously were\nthe people moved, that tears immediately rolled down several ferocious\ncountenances which had been glaring at the prisoner a moment before, as\nif with impatience to pluck him out into the streets and kill him."
+   "text": "This answer had a happy effect upon the audience. Cries in exaltation\nof the well-known good physician rent the hall. So capriciously were\nthe people moved, that tears immediately rolled down several ferocious\ncountenances which had been glaring at the prisoner a moment before, as\nif with impatience to pluck him out into the streets and kill him.",
+   "sfx": [
+    {
+     "key": "roar",
+     "at": "Cries in exaltation of"
+    }
+   ]
   },
   {
    "n": 33,

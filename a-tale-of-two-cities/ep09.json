@@ -79,7 +79,13 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "When the Attorney-General ceased, a buzz arose in the court as if\na cloud of great blue-flies were swarming about the prisoner, in\nanticipation of what he was soon to become. When toned down again, the\nunimpeachable patriot appeared in the witness-box.",
-   "state": 2
+   "state": 2,
+   "sfx": [
+    {
+     "key": "crowd_far",
+     "at": "buzz arose in the"
+    }
+   ]
   },
   {
    "n": 5,
@@ -1046,7 +1052,13 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "An hour and a half limped heavily away in the thief-and-rascal crowded\npassages below, even though assisted off with mutton pies and ale.\nThe hoarse messenger, uncomfortably seated on a form after taking that\nrefection, had dropped into a doze, when a loud murmur and a rapid tide\nof people setting up the stairs that led to the court, carried him along\nwith them.",
-   "state": 4
+   "state": 4,
+   "sfx": [
+    {
+     "key": "steps_climb",
+     "at": "stairs that led to"
+    }
+   ]
   },
   {
    "n": 142,

@@ -233,7 +233,13 @@
    "text": "They turned into the wine-shop, which was closed (for it was midnight),\nand where Madame Defarge immediately took her post at her desk, counted\nthe small moneys that had been taken during her absence, examined the\nstock, went through the entries in the book, made other entries of\nher own, checked the serving man in every possible way, and finally\ndismissed him to bed. Then she turned out the contents of the bowl\nof money for the second time, and began knotting them up in her\nhandkerchief, in a chain of separate knots, for safe keeping through the\nnight. All this while, Defarge, with his pipe in his mouth, walked\nup and down, complacently admiring, but never interfering; in which\ncondition, indeed, as to the business and his domestic affairs, he\nwalked up and down through life.",
    "bed": "wine_shop",
    "state": 2,
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch22-cue027-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch22-cue027-v1.mp3",
+   "sfx": [
+    {
+     "key": "owl",
+     "at": "midnight), and where Madame"
+    }
+   ]
   },
   {
    "n": 28,
@@ -613,7 +619,13 @@
    "cast": "Charles Dickens",
    "text": "Next noontide saw the admirable woman in her usual place in the\nwine-shop, knitting away assiduously. A rose lay beside her, and if she\nnow and then glanced at the flower, it was with no infraction of her\nusual preoccupied air. There were a few customers, drinking or not\ndrinking, standing or seated, sprinkled about. The day was very hot,\nand heaps of flies, who were extending their inquisitive and adventurous\nperquisitions into all the glutinous little glasses near madame, fell\ndead at the bottom. Their decease made no impression on the other flies\nout promenading, who looked at them in the coolest manner (as if they\nthemselves were elephants, or something as far removed), until they met\nthe same fate. Curious to consider how heedless flies are!--perhaps they\nthought as much at Court that sunny summer day.",
    "bed": "wine_shop",
-   "state": 1
+   "state": 1,
+   "sfx": [
+    {
+     "key": "chair_creak",
+     "at": "knitting away assiduously. A"
+    }
+   ]
   },
   {
    "n": 82,

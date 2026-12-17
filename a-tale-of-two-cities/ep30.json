@@ -631,7 +631,13 @@
    "para": 47,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "With those words, and a final snap of his fingers, Mr. Stryver\nshouldered himself into Fleet-street, amidst the general approbation of\nhis hearers. Mr. Lorry and Charles Darnay were left alone at the desk,\nin the general departure from the Bank."
+   "text": "With those words, and a final snap of his fingers, Mr. Stryver\nshouldered himself into Fleet-street, amidst the general approbation of\nhis hearers. Mr. Lorry and Charles Darnay were left alone at the desk,\nin the general departure from the Bank.",
+   "sfx": [
+    {
+     "key": "feet_street",
+     "at": "street, amidst the general"
+    }
+   ]
   },
   {
    "n": 86,

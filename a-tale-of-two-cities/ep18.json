@@ -889,7 +889,13 @@
     "key": "carton",
     "xfade": 8
    },
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch18-cue121-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch18-cue121-v1.mp3",
+   "sfx": [
+    {
+     "key": "clock_strike",
+     "at": "o’clock, Mr. Stryver, among"
+    }
+   ]
   },
   {
    "n": 122,

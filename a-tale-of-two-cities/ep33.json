@@ -179,7 +179,13 @@
    "para": 15,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "Defarge gave into his anxious hand, an open scrap of paper. It bore the\nwords in the Doctor’s writing:"
+   "text": "Defarge gave into his anxious hand, an open scrap of paper. It bore the\nwords in the Doctor’s writing:",
+   "sfx": [
+    {
+     "key": "letter",
+     "at": "scrap of paper. It"
+    }
+   ]
   },
   {
    "n": 20,
@@ -305,7 +311,13 @@
    "text": "They passed through the intervening streets as quickly as they might,\nascended the staircase of the new domicile, were admitted by Jerry,\nand found Lucie weeping, alone. She was thrown into a transport by the\ntidings Mr. Lorry gave her of her husband, and clasped the hand that\ndelivered his note--little thinking what it had been doing near him in\nthe night, and might, but for a chance, have done to him.",
    "bed": "garret",
    "state": 1,
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch33-cue036-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch33-cue036-v1.mp3",
+   "sfx": [
+    {
+     "key": "stairs",
+     "at": "staircase of the new"
+    }
+   ]
   },
   {
    "n": 37,

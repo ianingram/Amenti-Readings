@@ -124,7 +124,13 @@
    "para": 10,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "growled a red-cap, striking at the coverlet with the butt-end\nof his musket."
+   "text": "growled a red-cap, striking at the coverlet with the butt-end\nof his musket.",
+   "sfx": [
+    {
+     "key": "musket_far",
+     "at": "musket"
+    }
+   ]
   },
   {
    "n": 15,
@@ -224,7 +230,13 @@
    "para": 16,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "The escort were two mounted patriots in red caps and tri-coloured\ncockades, armed with national muskets and sabres, who rode one on either\nside of him."
+   "text": "The escort were two mounted patriots in red caps and tri-coloured\ncockades, armed with national muskets and sabres, who rode one on either\nside of him.",
+   "sfx": [
+    {
+     "key": "musket_near",
+     "at": "muskets and sabres, who"
+    }
+   ]
   },
   {
    "n": 29,

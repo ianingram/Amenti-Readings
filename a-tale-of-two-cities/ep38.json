@@ -75,7 +75,13 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "Slightly observant of the smoky lights; of the people, pipe in mouth,\nplaying with limp cards and yellow dominoes; of the one bare-breasted,\nbare-armed, soot-begrimed workman reading a journal aloud, and of\nthe others listening to him; of the weapons worn, or laid aside to be\nresumed; of the two or three customers fallen forward asleep, who in the\npopular high-shouldered shaggy black spencer looked, in that attitude,\nlike slumbering bears or dogs; the two outlandish customers approached\nthe counter, and showed what they wanted.",
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch38-cue005-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch38-cue005-v1.mp3",
+   "sfx": [
+    {
+     "key": "crowd_far",
+     "at": "the people, pipe in"
+    }
+   ]
   },
   {
    "n": 6,
@@ -244,7 +250,13 @@
    "para": 16,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "said Solomon, stopping at the dark street corner,"
+   "text": "said Solomon, stopping at the dark street corner,",
+   "sfx": [
+    {
+     "key": "feet_street",
+     "at": "street corner"
+    }
+   ]
   },
   {
    "n": 30,
@@ -722,7 +734,13 @@
    "para": 56,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "Mr. Lorry had just finished his dinner, and was sitting before a cheery\nlittle log or two of fire--perhaps looking into their blaze for the\npicture of that younger elderly gentleman from Tellson’s, who had looked\ninto the red coals at the Royal George at Dover, now a good many years\nago. He turned his head as they entered, and showed the surprise with\nwhich he saw a stranger."
+   "text": "Mr. Lorry had just finished his dinner, and was sitting before a cheery\nlittle log or two of fire--perhaps looking into their blaze for the\npicture of that younger elderly gentleman from Tellson’s, who had looked\ninto the red coals at the Royal George at Dover, now a good many years\nago. He turned his head as they entered, and showed the surprise with\nwhich he saw a stranger.",
+   "sfx": [
+    {
+     "key": "poke_fire",
+     "at": "log or two of"
+    }
+   ]
   },
   {
    "n": 97,
@@ -1002,7 +1020,13 @@
    "para": 76,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "It was put before him, and he drank off a glassful--drank off another\nglassful--pushed the bottle thoughtfully away."
+   "text": "It was put before him, and he drank off a glassful--drank off another\nglassful--pushed the bottle thoughtfully away.",
+   "sfx": [
+    {
+     "key": "wine_splash",
+     "at": "drank off a glassful--drank"
+    }
+   ]
   },
   {
    "n": 137,
@@ -1123,7 +1147,13 @@
    "para": 85,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "said Carton, taking the answer on himself,\nand looking at his watch,"
+   "text": "said Carton, taking the answer on himself,\nand looking at his watch,",
+   "sfx": [
+    {
+     "key": "pocket_watch",
+     "at": "looking at his watch"
+    }
+   ]
   },
   {
    "n": 154,
@@ -1459,7 +1489,13 @@
    "para": 108,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "Barsad leaned back in his chair, and stammered,"
+   "text": "Barsad leaned back in his chair, and stammered,",
+   "sfx": [
+    {
+     "key": "chair_creak",
+     "at": "leaned back in his"
+    }
+   ]
   },
   {
    "n": 202,

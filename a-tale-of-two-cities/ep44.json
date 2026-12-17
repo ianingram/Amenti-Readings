@@ -511,7 +511,13 @@
    "para": 28,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "The wood-sawyer said he would be proud and flattered to attend the\ncitizeness. The citizeness looking at him, he became embarrassed, evaded\nher glance as a small dog would have done, retreated among his wood, and\nhid his confusion over the handle of his saw."
+   "text": "The wood-sawyer said he would be proud and flattered to attend the\ncitizeness. The citizeness looking at him, he became embarrassed, evaded\nher glance as a small dog would have done, retreated among his wood, and\nhid his confusion over the handle of his saw.",
+   "sfx": [
+    {
+     "key": "saw",
+     "at": "his saw"
+    }
+   ]
   },
   {
    "n": 68,
@@ -616,7 +622,13 @@
    "para": 35,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "said\nThe Vengeance, calling after her, for she had already turned into the\nstreet,"
+   "text": "said\nThe Vengeance, calling after her, for she had already turned into the\nstreet,",
+   "sfx": [
+    {
+     "key": "feet_street",
+     "at": "street"
+    }
+   ]
   },
   {
    "n": 83,
@@ -1124,7 +1136,13 @@
    "para": 67,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "The having originated a precaution which was already in course of\nexecution, was a great relief to Miss Pross. The necessity of composing\nher appearance so that it should attract no special notice in the\nstreets, was another relief. She looked at her watch, and it was twenty\nminutes past two. She had no time to lose, but must get ready at once."
+   "text": "The having originated a precaution which was already in course of\nexecution, was a great relief to Miss Pross. The necessity of composing\nher appearance so that it should attract no special notice in the\nstreets, was another relief. She looked at her watch, and it was twenty\nminutes past two. She had no time to lose, but must get ready at once.",
+   "sfx": [
+    {
+     "key": "pocket_watch",
+     "at": "looked at her watch"
+    }
+   ]
   },
   {
    "n": 155,

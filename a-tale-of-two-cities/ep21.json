@@ -61,7 +61,13 @@
    "para": 3,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "This had been the third morning in succession, on which there had been\nearly drinking at the wine-shop of Monsieur Defarge. It had begun\non Monday, and here was Wednesday come. There had been more of early\nbrooding than drinking; for, many men had listened and whispered and\nslunk about there from the time of the opening of the door, who could\nnot have laid a piece of money on the counter to save their souls. These\nwere to the full as interested in the place, however, as if they could\nhave commanded whole barrels of wine; and they glided from seat to seat,\nand from corner to corner, swallowing talk in lieu of drink, with greedy\nlooks."
+   "text": "This had been the third morning in succession, on which there had been\nearly drinking at the wine-shop of Monsieur Defarge. It had begun\non Monday, and here was Wednesday come. There had been more of early\nbrooding than drinking; for, many men had listened and whispered and\nslunk about there from the time of the opening of the door, who could\nnot have laid a piece of money on the counter to save their souls. These\nwere to the full as interested in the place, however, as if they could\nhave commanded whole barrels of wine; and they glided from seat to seat,\nand from corner to corner, swallowing talk in lieu of drink, with greedy\nlooks.",
+   "sfx": [
+    {
+     "key": "coin",
+     "at": "piece of money on"
+    }
+   ]
   },
   {
    "n": 5,
@@ -204,7 +210,13 @@
    "cast": "Charles Dickens",
    "text": "Out of the wine-shop into the street, out of the street into a\ncourtyard, out of the courtyard up a steep staircase, out of the\nstaircase into a garret--formerly the garret where a white-haired man\nsat on a low bench, stooping forward and very busy, making shoes.",
    "bed": "garret",
-   "state": 1
+   "state": 1,
+   "sfx": [
+    {
+     "key": "stairs",
+     "at": "staircase, out of the"
+    }
+   ]
   },
   {
    "n": 25,
@@ -464,7 +476,13 @@
    "para": 39,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "He imitated the action of a man’s being impelled forward by the\nbutt-ends of muskets."
+   "text": "He imitated the action of a man’s being impelled forward by the\nbutt-ends of muskets.",
+   "sfx": [
+    {
+     "key": "musket_far",
+     "at": "muskets"
+    }
+   ]
   },
   {
    "n": 62,
@@ -775,7 +793,13 @@
    "para": 63,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "said the mender of roads. Whom Defarge escorted to the\ntop of the stairs, and, leaving seated there, returned."
+   "text": "said the mender of roads. Whom Defarge escorted to the\ntop of the stairs, and, leaving seated there, returned.",
+   "sfx": [
+    {
+     "key": "steps_climb",
+     "at": "stairs, and, leaving seated"
+    }
+   ]
   },
   {
    "n": 106,
@@ -1124,6 +1148,10 @@
     {
      "key": "cheer",
      "at": "Long live the King, Long live the Queen"
+    },
+    {
+     "key": "roar",
+     "at": "shouting and weeping and"
     }
    ],
    "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch21-cue153-v1.mp3"

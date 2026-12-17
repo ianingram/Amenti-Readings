@@ -289,14 +289,26 @@
    "role": "Narrator",
    "cast": "Charles Dickens",
    "text": "The lion then composed himself on his back on a sofa on one side of the\ndrinking-table, while the jackal sat at his own paper-bestrewn table\nproper, on the other side of it, with the bottles and glasses ready to\nhis hand. Both resorted to the drinking-table without stint, but each in\na different way; the lion for the most part reclining with his hands in\nhis waistband, looking at the fire, or occasionally flirting with some\nlighter document; the jackal, with knitted brows and intent face,\nso deep in his task, that his eyes did not even follow the hand he\nstretched out for his glass--which often groped about, for a minute or\nmore, before it found the glass for his lips. Two or three times, the\nmatter in hand became so knotty, that the jackal found it imperative on\nhim to get up, and steep his towels anew. From these pilgrimages to the\njug and basin, he returned with such eccentricities of damp headgear as\nno words can describe; which were made the more ludicrous by his anxious\ngravity.",
-   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch11-cue035-v1.mp3"
+   "audio": "https://amenti-media.ingram-ian.workers.dev/m/a-tale-of-two-cities/site/sound/tc-ch11-cue035-v1.mp3",
+   "sfx": [
+    {
+     "key": "blaze",
+     "at": "the fire, or occasionally"
+    }
+   ]
   },
   {
    "n": 36,
    "para": 30,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "At length the jackal had got together a compact repast for the lion, and\nproceeded to offer it to him. The lion took it with care and caution,\nmade his selections from it, and his remarks upon it, and the jackal\nassisted both. When the repast was fully discussed, the lion put his\nhands in his waistband again, and lay down to meditate. The jackal then\ninvigorated himself with a bumper for his throttle, and a fresh application\nto his head, and applied himself to the collection of a second meal;\nthis was administered to the lion in the same manner, and was not\ndisposed of until the clocks struck three in the morning."
+   "text": "At length the jackal had got together a compact repast for the lion, and\nproceeded to offer it to him. The lion took it with care and caution,\nmade his selections from it, and his remarks upon it, and the jackal\nassisted both. When the repast was fully discussed, the lion put his\nhands in his waistband again, and lay down to meditate. The jackal then\ninvigorated himself with a bumper for his throttle, and a fresh application\nto his head, and applied himself to the collection of a second meal;\nthis was administered to the lion in the same manner, and was not\ndisposed of until the clocks struck three in the morning.",
+   "sfx": [
+    {
+     "key": "clock_strike",
+     "at": "struck three in the"
+    }
+   ]
   },
   {
    "n": 37,

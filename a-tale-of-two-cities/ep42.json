@@ -136,7 +136,13 @@
    "para": 5,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "It was as late as seven o’clock when he awoke refreshed, and went out\ninto the streets again. As he passed along towards Saint Antoine, he\nstopped at a shop-window where there was a mirror, and slightly altered\nthe disordered arrangement of his loose cravat, and his coat-collar, and\nhis wild hair. This done, he went on direct to Defarge’s, and went in."
+   "text": "It was as late as seven o’clock when he awoke refreshed, and went out\ninto the streets again. As he passed along towards Saint Antoine, he\nstopped at a shop-window where there was a mirror, and slightly altered\nthe disordered arrangement of his loose cravat, and his coat-collar, and\nhis wild hair. This done, he went on direct to Defarge’s, and went in.",
+   "sfx": [
+    {
+     "key": "clock_two",
+     "at": "o’clock when he awoke"
+    }
+   ]
   },
   {
    "n": 14,
@@ -838,7 +844,13 @@
    "para": 54,
    "role": "Narrator",
    "cast": "Charles Dickens",
-   "text": "It was so clearly beyond hope to reason with him, or try to restore him,\nthat--as if by agreement--they each put a hand upon his shoulder, and\nsoothed him to sit down before the fire, with a promise that he should\nhave his work presently. He sank into the chair, and brooded over the\nembers, and shed tears. As if all that had happened since the garret\ntime were a momentary fancy, or a dream, Mr. Lorry saw him shrink into\nthe exact figure that Defarge had had in keeping."
+   "text": "It was so clearly beyond hope to reason with him, or try to restore him,\nthat--as if by agreement--they each put a hand upon his shoulder, and\nsoothed him to sit down before the fire, with a promise that he should\nhave his work presently. He sank into the chair, and brooded over the\nembers, and shed tears. As if all that had happened since the garret\ntime were a momentary fancy, or a dream, Mr. Lorry saw him shrink into\nthe exact figure that Defarge had had in keeping.",
+   "sfx": [
+    {
+     "key": "poke_fire",
+     "at": "the fire, with a"
+    }
+   ]
   },
   {
    "n": 111,

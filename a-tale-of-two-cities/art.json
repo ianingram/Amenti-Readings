@@ -41,10 +41,17 @@
    },
    {
     "from": 6,
+    "images": [
+     "ch01-prophet-1.jpg"
+    ]
+   },
+   {
+    "from": 6,
     "caption": "The Cock-lane ghost",
     "images": [
      "ch01-c-2.jpg"
-    ]
+    ],
+    "at": "Even the Cock-lane ghost"
    },
    {
     "from": 6,
@@ -78,6 +85,13 @@
     "at": "It is likely enough that, rooted in the woods"
    },
    {
+    "from": 7,
+    "images": [
+     "ch01-carts-1.jpg"
+    ],
+    "at": "in the rough outhouses"
+   },
+   {
     "from": 8,
     "caption": "In England, scarcely order and protection",
     "images": [
@@ -91,6 +105,13 @@
      "ch01-highwaymen-1.jpg"
     ],
     "at": "highway robberies"
+   },
+   {
+    "from": 10,
+    "images": [
+     "ch01-waylaid-1.jpg"
+    ],
+    "at": "the mail was waylaid by seven robbers"
    },
    {
     "from": 12,
@@ -107,6 +128,20 @@
      "ch01-newgate-1.jpg"
     ],
     "at": "prisoners in London gaols"
+   },
+   {
+    "from": 12,
+    "images": [
+     "ch01-diamonds-1.jpg"
+    ],
+    "at": "thieves snipped off diamond crosses"
+   },
+   {
+    "from": 12,
+    "images": [
+     "ch01-stgiles-1.jpg"
+    ],
+    "at": "musketeers went into St. Giles"
    },
    {
     "from": 13,
@@ -158,6 +193,12 @@
     ]
    },
    {
+    "from": 23,
+    "images": [
+     "ch02-skid-1.jpg"
+    ]
+   },
+   {
     "from": 31,
     "images": [
      "ch02-kingsname-1.jpg",
@@ -175,6 +216,18 @@
     "from": 39,
     "images": [
      "ch02-voice-1.jpg"
+    ]
+   },
+   {
+    "from": 50,
+    "images": [
+     "ch02-blunderbuss-1.jpg"
+    ]
+   },
+   {
+    "from": 63,
+    "images": [
+     "ch02-despatch-1.jpg"
     ]
    },
    {

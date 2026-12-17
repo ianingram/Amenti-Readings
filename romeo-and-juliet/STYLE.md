@@ -5,11 +5,11 @@ Verona, figures moving through haze and raking morning light; warm stone, cypres
 atmospheric, never crisp illustration.
 
 ## The fixed style sentence (every prompt)
-`oil painting, Italian Renaissance narrative painting, Carpaccio and Bellini, luminous morning daylight on warm stone, rich academic realism`
+`oil painting, Italian Renaissance narrative painting, Carpaccio and Bellini, clear luminous morning daylight on warm stone, a soft haze only far in the distance, rich academic realism`
 — at night: `… moonlit night, torchlight, deep shadow` in place of the daylight clause.
 
 ## Style plate (every prompt)
-`--sref https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/verona-2-morning.jpg` (the Studios hero). The haze and the
+`--sref https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/verona-2-morning.jpg --sw 50` (the Studios hero, at half pull). The haze and the
 light come from this plate; without it pictures go crisp and bright (session 55, V7 without the plate).
 
 ## Anchors (session 54, the look approved)
@@ -29,3 +29,14 @@ Montague blue, Capulet crimson. Verona, not Venice (no St Mark's, gondolas). No 
 
 ## Camera
 Mostly wide and medium-wide, figures within the city; close shots only for a handful of moments.
+
+## The haze (Ian, 17 Dec 2026: "the fog is becoming a bit over done, even though I like it")
+Session 56 (V7 + full-strength plate + "hazy … morning mist") drowned the people in fog. From here: the plate at `--sw 50`, the
+words ask for clear air with haze only far off, `--no fog, thick mist`. Keep the warmth and raking light; the mist stays behind.
+
+## Verona, not Venice
+"no Venice" alone does not hold: name Verona's places (Piazza delle Erbe, Torre dei Lamberti, the Arena, the Adige and Ponte
+Pietra, San Zeno) and add `Doge's Palace, St Mark's Basilica` to `--no`.
+
+## The paste board
+Claude artifact "Romeo and Juliet paste board" (https://claude.ai/artifact/77VLWndnQxtc2L1c8ABjHS): one Copy per paste, Sent ticks.

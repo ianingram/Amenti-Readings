@@ -1,4 +1,4 @@
-/* Amenti-Readings/player/art.js · 2026-12-16 · glows: lamps and windows flicker (art sheet "glows") · breaks: "pause" holds the voice for a clip · pictures fill their scene; a picture can start at a phrase */
+/* Amenti-Readings/player/art.js · 2026-12-17 · recorded scenes follow their marks · glows: lamps and windows flicker (art sheet "glows") · breaks: "pause" holds the voice for a clip · pictures fill their scene; a picture can start at a phrase */
 /* ===========================================================================
    AMENTI READINGS · art.js — the pictures under a reading
    ---------------------------------------------------------------------------
@@ -275,6 +275,18 @@
   /* how far through the current cue the voice is, 0..1 */
   function cueFrac(c) {
     var a = R._audio;
+    /* 17 Dec 2026 · a cue inside a RECORDED SCENE (head cue with "through" and "marks", R&J I.1) follows the scene's
+       marks: how far the scene's audio is between this cue's mark and the next one. Before, the scene's whole clock
+       was read against one cue, so a minute into the Prologue it stood at 6% and its five pictures never moved. */
+    var sc = R._sceneFor ? R._sceneFor(R.i) : null;
+    if (a && sc && sc.cue.marks && a.duration && isFinite(a.duration)) {
+      var mk = sc.cue.marks, m0 = null, m1 = a.duration;
+      for (var q = 0; q < mk.length; q++) {
+        if (mk[q][0] === c.n) m0 = mk[q][1];
+        else if (m0 !== null && mk[q][0] > c.n && mk[q][1] > m0) { m1 = mk[q][1]; break; }
+      }
+      if (m0 !== null && m1 > m0) return Math.max(0, Math.min(1, (a.currentTime - m0) / (m1 - m0)));
+    }
     if (a && c.audio && !c.through && a.duration && isFinite(a.duration) && a.duration > 0) return Math.min(1, a.currentTime / a.duration);
     var est = Math.max(1, cueAt.words / rate);
     return Math.min(0.97, (clock - cueAt.start) / est);

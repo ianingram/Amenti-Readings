@@ -74,3 +74,8 @@ Used alternately (keys `sword_draw_a`, `sword_draw_b`), so no two draws sound al
 the strikes are this production's clash, parry and beat; the air is BigSoundBank #0128 (CC0) and the swish, slowed and darkened
 for slow wide whips, quickened and brightened, close and nearly dry, for fast whips past the ear. Piazza reverb for III.1, the
 vault for V.3. The v1 fights stay on the door, unused.
+
+## The fights, v3 — the ring taken out (Ian, 16 Dec 2026: the clashes sounded like bells)
+Same choreography and sounds as v2. Each strike keeps its impact (~60 ms), then is choked (35 ms decay) and notched at its
+ringing partials (clash 446/586 Hz, parry 1.39/3.85 kHz, beat 521/1436 Hz); the room comes from the piazza or vault reverb.
+Builder `build_fights_v3.py`. Mercutio's passing bell is a separate sound and stays.

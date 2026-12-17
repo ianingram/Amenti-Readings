@@ -65,6 +65,10 @@
     {
      "key": "crowd_far",
      "at": "we were all going direct to Heaven"
+    },
+    {
+     "key": "laughter",
+     "at": "it was the age of foolishness"
     }
    ]
   },
@@ -155,6 +159,10 @@
     {
      "key": "horse_gallop",
      "at": "and highway robberies"
+    },
+    {
+     "key": "feet_mud",
+     "at": "families were publicly cautioned"
     }
    ]
   },
@@ -210,10 +218,6 @@
      "at": "stand and deliver on Turnham Green"
     },
     {
-     "key": "door_clang",
-     "at": "prisoners in London gaols"
-    },
-    {
      "key": "brawl",
      "at": "fought battles with their turnkeys"
     },
@@ -226,8 +230,16 @@
      "at": "the musketeers fired on the mob"
     },
     {
-     "key": "funeral_toll",
-     "at": "the hangman, ever busy"
+     "key": "chains",
+     "at": "prisoners in London gaols"
+    },
+    {
+     "key": "key_turn",
+     "at": "fought battles with their turnkeys"
+    },
+    {
+     "key": "coin",
+     "at": "snipped off diamond crosses"
     }
    ]
   },

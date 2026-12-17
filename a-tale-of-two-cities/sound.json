@@ -142,7 +142,13 @@
       "letter": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/letter.mp3",
       "match": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/match.mp3",
       "clock_strike": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/clock_strike.mp3",
-      "key_turn": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/key_turn.mp3"
+      "key_turn": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/key_turn.mp3",
+      "feet_mud": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/feet_4.mp3",
+      "bolts": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/bolts.mp3",
+      "whips": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/whips.mp3",
+      "horses_stable_lib": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/horses_stable.mp3",
+      "ride_off": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/tribunes_ride.mp3",
+      "mist_wind": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/trees_5.mp3"
     },
     "score": {
       "overture_period": "score-period.mp3",
@@ -270,7 +276,13 @@
       "letter": 0.4,
       "match": 0.4,
       "clock_strike": 0.4,
-      "key_turn": 0.4
+      "key_turn": 0.4,
+      "feet_mud": 0.4,
+      "bolts": 0.45,
+      "whips": 0.4,
+      "horses_stable_lib": 0.4,
+      "ride_off": 0.35,
+      "mist_wind": 0.35
     }
   },
   "beds": {

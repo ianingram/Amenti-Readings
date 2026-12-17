@@ -1,4 +1,4 @@
-/* Amenti-Readings/player/art.js · 2026-11-01 · breaks: "pause" holds the voice for a clip · pictures fill their scene; a picture can start at a phrase */
+/* Amenti-Readings/player/art.js · 2026-12-16 · glows: lamps and windows flicker (art sheet "glows") · breaks: "pause" holds the voice for a clip · pictures fill their scene; a picture can start at a phrase */
 /* ===========================================================================
    AMENTI READINGS · art.js — the pictures under a reading
    ---------------------------------------------------------------------------
@@ -146,6 +146,16 @@
       + '#amenti-art .art-l.kb0{animation:artkb0 30s linear forwards;}'
       + '#amenti-art .art-l.kb1{animation:artkb1 30s linear forwards;}'
       + '#amenti-art.hold .art-l{animation-play-state:paused;}'
+      /* 16 Dec 2026, Ian: lamps, candles and lit windows glow and flicker. The box is the painting's own
+         16:9 frame inside the layer (cover), so each glow sits on its lamp; it moves with the camera. */
+      + '#amenti-art .art-g{position:absolute;left:50%;top:50%;width:max(100cqw,177.78cqh);aspect-ratio:16/9;transform:translate(-50%,-50%);pointer-events:none;}'
+      + '#amenti-art .art-l{container-type:size;}'
+      + '#amenti-art .art-g i{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;mix-blend-mode:screen;'
+      + 'background:radial-gradient(circle,rgba(255,206,128,.55) 0%,rgba(255,160,70,.28) 30%,rgba(255,130,40,.10) 55%,rgba(255,120,30,0) 72%);'
+      + 'animation:artglow var(--gd,2.6s) ease-in-out var(--gl,0s) infinite alternate;}'
+      + '#amenti-art.hold .art-g i{animation-play-state:paused;}'
+      + '@keyframes artglow{0%{opacity:.62;transform:translate(-50%,-50%) scale(.96)}18%{opacity:.9}31%{opacity:.7}52%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}'
+      + '67%{opacity:.78}83%{opacity:.95}100%{opacity:.7;transform:translate(-50%,-50%) scale(.98)}}'
       + '@keyframes artkb0{from{transform:scale(1) translate(0,0)}to{transform:scale(1.07) translate(-1.2%,-.8%)}}'
       + '@keyframes artkb1{from{transform:scale(1.07) translate(1%,.6%)}to{transform:scale(1) translate(0,0)}}'
       /* 31 Oct, Ian: documentary camera moves, named per scene in art.json ("move") */
@@ -271,6 +281,7 @@
   }
 
   function isVid(u) { return /\.mp4(\?|$)/i.test(u); }
+  var glowNow = null;   /* the art sheet's "glows": { "<picture>": [[x%, y%, size%], ...] } */
   var loopVid = false;   /* set per scene with "loop": true for a clip meant to cycle (water, fire) */
   function showImage(u, cut, caption, move, dur) {
     var l = document.createElement('div'), vid = isVid(u);
@@ -284,6 +295,17 @@
       l.appendChild(v);
       try { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
     } else l.style.backgroundImage = 'url("' + u + '")';
+    var gp = !still && glowNow && glowNow[String(u).split('?')[0].split('/').pop()];
+    if (gp && gp.length) {
+      var g = document.createElement('div'); g.className = 'art-g';
+      gp.forEach(function (p) {
+        var d = document.createElement('i');
+        d.style.left = p[0] + '%'; d.style.top = p[1] + '%'; d.style.width = (p[2] || 6) + '%';
+        d.style.setProperty('--gd', (1.7 + Math.random() * 1.9).toFixed(2) + 's'); d.style.setProperty('--gl', (-Math.random() * 3).toFixed(2) + 's');
+        g.appendChild(d);
+      });
+      l.appendChild(g);
+    }
     stage.insertBefore(l, cap.previousSibling);   /* under the veil and the caption */
     var old = cur.layer; cur.layer = l;
     void l.offsetWidth; l.classList.add('in');
@@ -385,7 +407,7 @@
       var k0 = jump ? wantAt(sh, list, sc, n, frac) : 0;
       if (key === cur.key && k0 === cur.k) return;      /* jumped, but this picture is already the right one */
       cur.key = key; cur.scene = sc; cur.k = k0; cur.since = clock;
-      loopVid = !!sc.loop; showImage(url(work, art, sc.images[k0]), !!sc.cut && shown, key !== cur._capKey ? (sc.caption || '') : undefined, moveOf(sc, k0), holdOf(sh, list, sc));
+      loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[k0]), !!sc.cut && shown, key !== cur._capKey ? (sc.caption || '') : undefined, moveOf(sc, k0), holdOf(sh, list, sc));
       stage.classList.toggle('ride', !!sc.ride && !still); stage.classList.toggle('fast', sc.ride === 'fast' && !still);
       cur._capKey = key;
       if (!shown) { stage.classList.add('on'); shown = true; }
@@ -411,7 +433,7 @@
     var want = Math.min(N - 1, Math.floor(prog * N));
     if (want > cur.k && clock - cur.since >= (sc.hold || MIN_HOLD)) {
       cur.k += 1; cur.since = clock;         /* one step at a time: every picture is seen */
-      loopVid = !!sc.loop; showImage(url(work, art, sc.images[cur.k]), !!sc.cuts, undefined, moveOf(sc, cur.k), holdOf(sh, list, sc));
+      loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[cur.k]), !!sc.cuts, undefined, moveOf(sc, cur.k), holdOf(sh, list, sc));
       sc.images.slice(cur.k + 1, cur.k + 1 + (sc.hold ? 3 : 1)).forEach(function (f) { preload(url(work, art, f)); });
     }
   }

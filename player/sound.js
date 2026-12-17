@@ -563,7 +563,7 @@
         S._underCue = cue.n || i + 1;
       }
       var now = [], later = [];
-      (cue.sfx || []).forEach(function (e) {
+      [].concat(cue.sfx || []).forEach(function (e) {
         if (typeof e === 'string') now.push(e);
         else if (e && e.key && e.at) { var c2 = {}; for (var k2 in e) if (k2.charAt(0) !== '_') c2[k2] = e[k2]; later.push(c2); }
         else if (e && e.key) now.push(e.key);

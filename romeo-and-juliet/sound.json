@@ -1,6 +1,6 @@
 {
  "_file": "Amenti-Readings/romeo-and-juliet/sound.json",
- "_updated": "2026-12-10 04:25 UTC",
+ "_updated": "2026-12-17 Acts III–V sound pass (plan approved by Ian 17 Dec)",
  "work": "romeo-and-juliet",
  "note": "Verona: the fountain in the piazza by day; the Capulets’ feast on lute, recorder and tabor; the garden at night with crickets and the nightingale; the dawn the lovers would deny; the friar’s stone cell; Juliet’s still chamber; the vault. The lovers’ theme on solo violin over a harp; the church organ for the wedding and the dirges; the passing bell for every death. THE SWORDS ARE INSTRUMENTS: every blade is a tuned steel bar ringing in D (D, F, A, C), struck broad, parried tip to tip, wrung edge along edge, and every swing whistles through the air on a note of the key — and each fight is choreographed in time.",
  "files": {
@@ -12,7 +12,10 @@
    "dawn": "dawn.mp3",
    "cell": "cell.mp3",
    "chamber": "chamber.mp3",
-   "tomb": "tomb.mp3"
+   "tomb": "tomb.mp3",
+   "hearth": "https://amenti-media.ingram-ian.workers.dev/m/sounds/bed/hearth--dracula.mp3",
+   "rome_street": "https://amenti-media.ingram-ian.workers.dev/m/sounds/bed/rome_street.mp3",
+   "churchyard": "https://amenti-media.ingram-ian.workers.dev/m/sounds/bed/churchyard.mp3"
   },
   "oneshots": {
    "sword_clash": "sword-clash.mp3",
@@ -28,22 +31,76 @@
    "fight_paris": "fight-paris-v3.mp3",
    "sword_swish": "sword-swish.mp3",
    "sword_draw_a": "rj-sword-draw-a-v1.mp3",
-   "sword_draw_b": "rj-sword-draw-b-v1.mp3"
+   "sword_draw_b": "rj-sword-draw-b-v1.mp3",
+   "birds_dusk_1": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/birds_dusk_1.mp3",
+   "horse_gallop": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/horses_gallop.mp3",
+   "rope_1": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/rope_1.mp3",
+   "rope_3": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/rope_3.mp3",
+   "door_open": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/door_open.mp3",
+   "birds_night_2": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/birds_night_2.mp3",
+   "birds_dawn_1": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/birds_dawn_1.mp3",
+   "door_bang": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/door_bang.mp3",
+   "church_one": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/church_one.mp3",
+   "steps_stone": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/steps_stone--dracula.mp3",
+   "creak_7": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/creak_7.mp3",
+   "loss_heart": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/loss_heart.mp3",
+   "heart_last": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/heart_last.mp3",
+   "lute": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/lute.mp3",
+   "lament": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/lament.mp3",
+   "horses_halt": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/horses_halt.mp3",
+   "horse_neigh": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/horse_neigh.mp3",
+   "coins": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/coins--dracula.mp3",
+   "horses_start": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/horses_start.mp3",
+   "owl": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/owl.mp3",
+   "spade": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/spade.mp3",
+   "door_crash": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/door_crash.mp3",
+   "hand_bell": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/hand_bell.mp3",
+   "mob": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/mob.mp3"
   },
   "score": {
    "lovers": "score-lovers.mp3",
    "organ": "score-organ.mp3",
-   "dread": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-dread.mp3"
+   "dread": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-dread.mp3",
+   "pastoral_sour": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/pastoral_sour.mp3",
+   "vigil": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/vigil.mp3",
+   "flute_drift": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/flute_drift.mp3"
   },
   "levels": {
    "lovers": 0.45,
    "organ": 0.4,
-   "dread": 0.26
+   "dread": 0.26,
+   "pastoral_sour": 0.28,
+   "vigil": 0.35,
+   "flute_drift": 0.3
   },
   "sfx_levels": {
    "sword_draw_a": 0.85,
    "sword_draw_b": 0.85,
-   "passing_bell": 0.4
+   "passing_bell": 0.4,
+   "birds_dusk_1": 0.5,
+   "horse_gallop": 0.3,
+   "rope_1": 0.7,
+   "rope_3": 0.7,
+   "door_open": 0.5,
+   "birds_night_2": 0.55,
+   "birds_dawn_1": 0.6,
+   "door_bang": 0.6,
+   "church_one": 0.45,
+   "steps_stone": 0.6,
+   "creak_7": 0.7,
+   "loss_heart": 0.6,
+   "heart_last": 0.6,
+   "lute": 0.5,
+   "lament": 0.35,
+   "horses_halt": 0.55,
+   "horse_neigh": 0.5,
+   "coins": 0.6,
+   "horses_start": 0.5,
+   "owl": 0.5,
+   "spade": 0.45,
+   "door_crash": 0.6,
+   "hand_bell": 0.35,
+   "mob": 0.3
   }
  },
  "beds": {
@@ -53,7 +110,10 @@
   "dawn": {},
   "cell": {},
   "chamber": {},
-  "tomb": {}
+  "tomb": {},
+  "hearth": {},
+  "rome_street": {},
+  "churchyard": {}
  },
  "chapters": [
   {
@@ -143,73 +203,73 @@
    "n": 13,
    "bed": "chamber",
    "state": 1,
-   "score": null
+   "score": "lovers"
   },
   {
    "n": 14,
    "bed": "cell",
    "state": 1,
-   "score": null
+   "score": "dread"
   },
   {
    "n": 15,
    "bed": "chamber",
    "state": 1,
-   "score": null
+   "score": "pastoral_sour"
   },
   {
    "n": 16,
    "bed": "dawn",
    "state": 1,
-   "score": null
+   "score": "lovers"
   },
   {
    "n": 17,
    "bed": "cell",
    "state": 1,
-   "score": null
+   "score": "pastoral_sour"
   },
   {
    "n": 18,
-   "bed": "chamber",
+   "bed": "hearth",
    "state": 1,
-   "score": null
+   "score": "flute_drift"
   },
   {
    "n": 19,
    "bed": "chamber",
    "state": 1,
-   "score": null
+   "score": "vigil"
   },
   {
    "n": 20,
-   "bed": "chamber",
+   "bed": "hearth",
    "state": 1,
-   "score": null
+   "score": "flute_drift"
   },
   {
    "n": 21,
    "bed": "chamber",
    "state": 1,
-   "score": null
+   "score": "flute_drift"
   },
   {
    "n": 22,
-   "bed": "verona",
+   "bed": "rome_street",
    "state": 1,
-   "score": null
+   "score": "flute_drift"
   },
   {
    "n": 23,
    "bed": "cell",
    "state": 1,
-   "score": null
+   "score": "dread"
   },
   {
    "n": 24,
-   "bed": "tomb",
+   "bed": "churchyard",
    "state": 1,
-   "score": null
+   "score": "dread"
   }
  ]
 }

@@ -56,13 +56,25 @@
    "n": 5,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Balthasar."
+   "text": "Enter Balthasar.",
+   "sfx": [
+    {
+     "key": "horses_halt"
+    }
+   ]
   },
   {
    "n": 6,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "News from Verona! How now, Balthasar?\n\nDost thou not bring me letters from the Friar?\n\nHow doth my lady? Is my father well?\n\nHow fares my Juliet? That I ask again;\n\nFor nothing can be ill if she be well."
+   "text": "News from Verona! How now, Balthasar?\n\nDost thou not bring me letters from the Friar?\n\nHow doth my lady? Is my father well?\n\nHow fares my Juliet? That I ask again;\n\nFor nothing can be ill if she be well.",
+   "sfx": [
+    {
+     "key": "horse_neigh",
+     "at": "News from Verona!",
+     "offset": 0.6
+    }
+   ]
   },
   {
    "n": 7,
@@ -74,7 +86,12 @@
    "n": 8,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "Is it even so? Then I defy you, stars!\n\nThou know’st my lodging. Get me ink and paper,\n\nAnd hire post-horses. I will hence tonight."
+   "text": "Is it even so? Then I defy you, stars!\n\nThou know’st my lodging. Get me ink and paper,\n\nAnd hire post-horses. I will hence tonight.",
+   "score": {
+    "key": "dread",
+    "xfade": 4,
+    "at": "Then I defy you, stars!"
+   }
   },
   {
    "n": 9,
@@ -128,7 +145,14 @@
    "n": 17,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "Come hither, man. I see that thou art poor.\n\nHold, there is forty ducats. Let me have\n\nA dram of poison, such soon-speeding gear\n\nAs will disperse itself through all the veins,\n\nThat the life-weary taker may fall dead,\n\nAnd that the trunk may be discharg’d of breath\n\nAs violently as hasty powder fir’d\n\nDoth hurry from the fatal cannon’s womb."
+   "text": "Come hither, man. I see that thou art poor.\n\nHold, there is forty ducats. Let me have\n\nA dram of poison, such soon-speeding gear\n\nAs will disperse itself through all the veins,\n\nThat the life-weary taker may fall dead,\n\nAnd that the trunk may be discharg’d of breath\n\nAs violently as hasty powder fir’d\n\nDoth hurry from the fatal cannon’s womb.",
+   "sfx": [
+    {
+     "key": "coins",
+     "at": "there is forty ducats.",
+     "offset": 0.1
+    }
+   ]
   },
   {
    "n": 18,
@@ -170,7 +194,12 @@
    "n": 24,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exeunt.*]"
+   "text": "[*Exeunt.*]",
+   "sfx": [
+    {
+     "key": "horses_start"
+    }
+   ]
   }
  ]
 }

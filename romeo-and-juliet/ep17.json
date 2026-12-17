@@ -38,7 +38,12 @@
    "n": 2,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "SCENE I. Friar Lawrence’s Cell."
+   "text": "SCENE I. Friar Lawrence’s Cell.",
+   "sfx": [
+    {
+     "key": "church_one"
+    }
+   ]
   },
   {
    "n": 3,
@@ -206,7 +211,12 @@
    "n": 30,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exit.*]"
+   "text": "[*Exit.*]",
+   "sfx": [
+    {
+     "key": "steps_stone"
+    }
+   ]
   },
   {
    "n": 31,
@@ -242,7 +252,12 @@
    "n": 36,
    "role": "Friar Lawrence",
    "cast": "Francis of Assisi",
-   "text": "Hold then. Go home, be merry, give consent\n\nTo marry Paris. Wednesday is tomorrow;\n\nTomorrow night look that thou lie alone,\n\nLet not thy Nurse lie with thee in thy chamber.\n\nTake thou this vial, being then in bed,\n\nAnd this distilled liquor drink thou off,\n\nWhen presently through all thy veins shall run\n\nA cold and drowsy humour; for no pulse\n\nShall keep his native progress, but surcease.\n\nNo warmth, no breath shall testify thou livest,\n\nThe roses in thy lips and cheeks shall fade\n\nTo paly ashes; thy eyes’ windows fall,\n\nLike death when he shuts up the day of life.\n\nEach part depriv’d of supple government,\n\nShall stiff and stark and cold appear like death.\n\nAnd in this borrow’d likeness of shrunk death\n\nThou shalt continue two and forty hours,\n\nAnd then awake as from a pleasant sleep.\n\nNow when the bridegroom in the morning comes\n\nTo rouse thee from thy bed, there art thou dead.\n\nThen as the manner of our country is,\n\nIn thy best robes, uncover’d, on the bier,\n\nThou shalt be borne to that same ancient vault\n\nWhere all the kindred of the Capulets lie.\n\nIn the meantime, against thou shalt awake,\n\nShall Romeo by my letters know our drift,\n\nAnd hither shall he come, and he and I\n\nWill watch thy waking, and that very night\n\nShall Romeo bear thee hence to Mantua.\n\nAnd this shall free thee from this present shame,\n\nIf no inconstant toy nor womanish fear\n\nAbate thy valour in the acting it."
+   "text": "Hold then. Go home, be merry, give consent\n\nTo marry Paris. Wednesday is tomorrow;\n\nTomorrow night look that thou lie alone,\n\nLet not thy Nurse lie with thee in thy chamber.\n\nTake thou this vial, being then in bed,\n\nAnd this distilled liquor drink thou off,\n\nWhen presently through all thy veins shall run\n\nA cold and drowsy humour; for no pulse\n\nShall keep his native progress, but surcease.\n\nNo warmth, no breath shall testify thou livest,\n\nThe roses in thy lips and cheeks shall fade\n\nTo paly ashes; thy eyes’ windows fall,\n\nLike death when he shuts up the day of life.\n\nEach part depriv’d of supple government,\n\nShall stiff and stark and cold appear like death.\n\nAnd in this borrow’d likeness of shrunk death\n\nThou shalt continue two and forty hours,\n\nAnd then awake as from a pleasant sleep.\n\nNow when the bridegroom in the morning comes\n\nTo rouse thee from thy bed, there art thou dead.\n\nThen as the manner of our country is,\n\nIn thy best robes, uncover’d, on the bier,\n\nThou shalt be borne to that same ancient vault\n\nWhere all the kindred of the Capulets lie.\n\nIn the meantime, against thou shalt awake,\n\nShall Romeo by my letters know our drift,\n\nAnd hither shall he come, and he and I\n\nWill watch thy waking, and that very night\n\nShall Romeo bear thee hence to Mantua.\n\nAnd this shall free thee from this present shame,\n\nIf no inconstant toy nor womanish fear\n\nAbate thy valour in the acting it.",
+   "score": {
+    "key": "dread",
+    "xfade": 8,
+    "at": "Hold then. Go home, be merry"
+   }
   },
   {
    "n": 37,

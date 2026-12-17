@@ -40,7 +40,14 @@
    "n": 3,
    "role": "Friar John",
    "cast": "Amerigo Vespucci",
-   "text": "Holy Franciscan Friar! Brother, ho!"
+   "text": "Holy Franciscan Friar! Brother, ho!",
+   "sfx": [
+    {
+     "key": "door_open",
+     "at": "Brother, ho!",
+     "offset": 0.4
+    }
+   ]
   },
   {
    "n": 4,

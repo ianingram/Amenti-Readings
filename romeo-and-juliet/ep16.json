@@ -56,13 +56,25 @@
    "n": 3,
    "role": "Juliet",
    "cast": "Saint Joan of Arc",
-   "text": "Wilt thou be gone? It is not yet near day.\n\nIt was the nightingale, and not the lark,\n\nThat pierc’d the fearful hollow of thine ear;\n\nNightly she sings on yond pomegranate tree.\n\nBelieve me, love, it was the nightingale."
+   "text": "Wilt thou be gone? It is not yet near day.\n\nIt was the nightingale, and not the lark,\n\nThat pierc’d the fearful hollow of thine ear;\n\nNightly she sings on yond pomegranate tree.\n\nBelieve me, love, it was the nightingale.",
+   "sfx": [
+    {
+     "key": "birds_night_2",
+     "at": "It was the nightingale, and not the lark,"
+    }
+   ]
   },
   {
    "n": 4,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "It was the lark, the herald of the morn,\n\nNo nightingale. Look, love, what envious streaks\n\nDo lace the severing clouds in yonder east.\n\nNight’s candles are burnt out, and jocund day\n\nStands tiptoe on the misty mountain tops.\n\nI must be gone and live, or stay and die."
+   "text": "It was the lark, the herald of the morn,\n\nNo nightingale. Look, love, what envious streaks\n\nDo lace the severing clouds in yonder east.\n\nNight’s candles are burnt out, and jocund day\n\nStands tiptoe on the misty mountain tops.\n\nI must be gone and live, or stay and die.",
+   "sfx": [
+    {
+     "key": "birds_dawn_1",
+     "at": "It was the lark, the herald of the morn,"
+    }
+   ]
   },
   {
    "n": 5,
@@ -141,7 +153,12 @@
    "cast": "William Shakespeare",
    "text": "[*Descends.*]",
    "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-ep16-descends-16-v1.mp3",
-   "note": "retake after QA (9 Dec 2026)"
+   "note": "retake after QA (9 Dec 2026)",
+   "sfx": [
+    {
+     "key": "rope_3"
+    }
+   ]
   },
   {
    "n": 17,
@@ -447,7 +464,16 @@
    "n": 67,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exit.*]"
+   "text": "[*Exit.*]",
+   "sfx": [
+    {
+     "key": "door_bang"
+    }
+   ],
+   "score": {
+    "key": "dread",
+    "xfade": 6
+   }
   },
   {
    "n": 68,

@@ -86,7 +86,12 @@
    "n": 6,
    "role": "Nurse",
    "cast": "Sophia Loren",
-   "text": "O lamentable day!"
+   "text": "O lamentable day!",
+   "score": {
+    "key": null,
+    "xfade": 1.5,
+    "at": "O lamentable day!"
+   }
   },
   {
    "n": 7,
@@ -134,7 +139,14 @@
    "n": 14,
    "role": "Capulet",
    "cast": "Luciano Pavarotti",
-   "text": "Ha! Let me see her. Out alas! She’s cold,\n\nHer blood is settled and her joints are stiff.\n\nLife and these lips have long been separated.\n\nDeath lies on her like an untimely frost\n\nUpon the sweetest flower of all the field."
+   "text": "Ha! Let me see her. Out alas! She’s cold,\n\nHer blood is settled and her joints are stiff.\n\nLife and these lips have long been separated.\n\nDeath lies on her like an untimely frost\n\nUpon the sweetest flower of all the field.",
+   "sfx": [
+    {
+     "key": "lament",
+     "at": "Upon the sweetest flower of all the field.",
+     "offset": 0.4
+    }
+   ]
   },
   {
    "n": 15,

@@ -70,7 +70,14 @@
    "n": 6,
    "role": "Capulet",
    "cast": "Luciano Pavarotti",
-   "text": "Come, stir, stir, stir! The second cock hath crow’d,\n\nThe curfew bell hath rung, ’tis three o’clock.\n\nLook to the bak’d meats, good Angelica;\n\nSpare not for cost."
+   "text": "Come, stir, stir, stir! The second cock hath crow’d,\n\nThe curfew bell hath rung, ’tis three o’clock.\n\nLook to the bak’d meats, good Angelica;\n\nSpare not for cost.",
+   "sfx": [
+    {
+     "key": "church_one",
+     "at": "’tis three o’clock.",
+     "offset": 0.2
+    }
+   ]
   },
   {
    "n": 7,
@@ -106,7 +113,12 @@
    "n": 12,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Servants, with spits,\nlogs and baskets."
+   "text": "Enter Servants, with spits,\nlogs and baskets.",
+   "sfx": [
+    {
+     "key": "steps_stone"
+    }
+   ]
   },
   {
    "n": 13,
@@ -162,7 +174,12 @@
    "cast": "William Shakespeare",
    "text": "[*Play music.*]",
    "audio": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/sound/rj-ep20-play-music-21-v1.mp3",
-   "note": "retake after QA (9 Dec 2026)"
+   "note": "retake after QA (9 Dec 2026)",
+   "sfx": [
+    {
+     "key": "lute"
+    }
+   ]
   },
   {
    "n": 22,

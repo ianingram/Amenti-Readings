@@ -88,7 +88,14 @@
    "n": 3,
    "role": "Paris",
    "cast": "Titian",
-   "text": "Give me thy torch, boy. Hence and stand aloof.\n\nYet put it out, for I would not be seen.\n\nUnder yond yew tree lay thee all along,\n\nHolding thy ear close to the hollow ground;\n\nSo shall no foot upon the churchyard tread,\n\nBeing loose, unfirm, with digging up of graves,\n\nBut thou shalt hear it. Whistle then to me,\n\nAs signal that thou hear’st something approach.\n\nGive me those flowers. Do as I bid thee, go."
+   "text": "Give me thy torch, boy. Hence and stand aloof.\n\nYet put it out, for I would not be seen.\n\nUnder yond yew tree lay thee all along,\n\nHolding thy ear close to the hollow ground;\n\nSo shall no foot upon the churchyard tread,\n\nBeing loose, unfirm, with digging up of graves,\n\nBut thou shalt hear it. Whistle then to me,\n\nAs signal that thou hear’st something approach.\n\nGive me those flowers. Do as I bid thee, go.",
+   "sfx": [
+    {
+     "key": "owl",
+     "at": "Give me those flowers.",
+     "offset": 0.8
+    }
+   ]
   },
   {
    "n": 4,
@@ -136,7 +143,12 @@
    "n": 11,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Romeo and\nBalthasar with a torch, mattock, &c."
+   "text": "Enter Romeo and\nBalthasar with a torch, mattock, &c.",
+   "sfx": [
+    {
+     "key": "steps_stone"
+    }
+   ]
   },
   {
    "n": 12,
@@ -178,7 +190,16 @@
    "n": 18,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Breaking open the door of the monument.*]"
+   "text": "[*Breaking open the door of the monument.*]",
+   "sfx": [
+    {
+     "key": "spade"
+    },
+    {
+     "key": "door_crash"
+    }
+   ],
+   "bed": "tomb"
   },
   {
    "n": 19,
@@ -307,7 +328,12 @@
    "n": 35,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "How oft when men are at the point of death\n\nHave they been merry! Which their keepers call\n\nA lightning before death. O, how may I\n\nCall this a lightning? O my love, my wife,\n\nDeath that hath suck’d the honey of thy breath,\n\nHath had no power yet upon thy beauty.\n\nThou art not conquer’d. Beauty’s ensign yet\n\nIs crimson in thy lips and in thy cheeks,\n\nAnd death’s pale flag is not advanced there.\n\nTybalt, liest thou there in thy bloody sheet?\n\nO, what more favour can I do to thee\n\nThan with that hand that cut thy youth in twain\n\nTo sunder his that was thine enemy?\n\nForgive me, cousin. Ah, dear Juliet,\n\nWhy art thou yet so fair? Shall I believe\n\nThat unsubstantial death is amorous;\n\nAnd that the lean abhorred monster keeps\n\nThee here in dark to be his paramour?\n\nFor fear of that I still will stay with thee,\n\nAnd never from this palace of dim night\n\nDepart again. Here, here will I remain\n\nWith worms that are thy chambermaids. O, here\n\nWill I set up my everlasting rest;\n\nAnd shake the yoke of inauspicious stars\n\nFrom this world-wearied flesh. Eyes, look your last.\n\nArms, take your last embrace! And, lips, O you\n\nThe doors of breath, seal with a righteous kiss\n\nA dateless bargain to engrossing death.\n\nCome, bitter conduct, come, unsavoury guide.\n\nThou desperate pilot, now at once run on\n\nThe dashing rocks thy sea-sick weary bark.\n\nHere’s to my love!"
+   "text": "How oft when men are at the point of death\n\nHave they been merry! Which their keepers call\n\nA lightning before death. O, how may I\n\nCall this a lightning? O my love, my wife,\n\nDeath that hath suck’d the honey of thy breath,\n\nHath had no power yet upon thy beauty.\n\nThou art not conquer’d. Beauty’s ensign yet\n\nIs crimson in thy lips and in thy cheeks,\n\nAnd death’s pale flag is not advanced there.\n\nTybalt, liest thou there in thy bloody sheet?\n\nO, what more favour can I do to thee\n\nThan with that hand that cut thy youth in twain\n\nTo sunder his that was thine enemy?\n\nForgive me, cousin. Ah, dear Juliet,\n\nWhy art thou yet so fair? Shall I believe\n\nThat unsubstantial death is amorous;\n\nAnd that the lean abhorred monster keeps\n\nThee here in dark to be his paramour?\n\nFor fear of that I still will stay with thee,\n\nAnd never from this palace of dim night\n\nDepart again. Here, here will I remain\n\nWith worms that are thy chambermaids. O, here\n\nWill I set up my everlasting rest;\n\nAnd shake the yoke of inauspicious stars\n\nFrom this world-wearied flesh. Eyes, look your last.\n\nArms, take your last embrace! And, lips, O you\n\nThe doors of breath, seal with a righteous kiss\n\nA dateless bargain to engrossing death.\n\nCome, bitter conduct, come, unsavoury guide.\n\nThou desperate pilot, now at once run on\n\nThe dashing rocks thy sea-sick weary bark.\n\nHere’s to my love!",
+   "score": {
+    "key": "lovers",
+    "xfade": 8,
+    "at": "How oft when men are at the point of death"
+   }
   },
   {
    "n": 36,
@@ -338,7 +364,11 @@
    "n": 39,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter, at the other end of the Churchyard,\nFriar Lawrence, with a lantern, crow, and spade."
+   "text": "Enter, at the other end of the Churchyard,\nFriar Lawrence, with a lantern, crow, and spade.",
+   "score": {
+    "key": "dread",
+    "xfade": 6
+   }
   },
   {
    "n": 40,
@@ -508,7 +538,14 @@
    "n": 67,
    "role": "First Watch",
    "cast": "Giuseppe Garibaldi",
-   "text": "Lead, boy. Which way?"
+   "text": "Lead, boy. Which way?",
+   "sfx": [
+    {
+     "key": "hand_bell",
+     "at": "Lead, boy. Which way?",
+     "offset": 0.3
+    }
+   ]
   },
   {
    "n": 68,
@@ -641,7 +678,14 @@
    "n": 88,
    "role": "Prince Escalus",
    "cast": "Dante Alighieri",
-   "text": "What misadventure is so early up,\n\nThat calls our person from our morning’s rest?"
+   "text": "What misadventure is so early up,\n\nThat calls our person from our morning’s rest?",
+   "sfx": [
+    {
+     "key": "mob",
+     "at": "from our morning’s rest?",
+     "offset": 0.4
+    }
+   ]
   },
   {
    "n": 89,

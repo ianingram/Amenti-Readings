@@ -34,13 +34,25 @@
    "n": 2,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Juliet."
+   "text": "Enter Juliet.",
+   "sfx": [
+    {
+     "key": "birds_dusk_1"
+    }
+   ]
   },
   {
    "n": 3,
    "role": "Juliet",
    "cast": "Saint Joan of Arc",
-   "text": "Gallop apace, you fiery-footed steeds,\n\nTowards Phoebus’ lodging. Such a waggoner\n\nAs Phaeton would whip you to the west\n\nAnd bring in cloudy night immediately.\n\nSpread thy close curtain, love-performing night,\n\nThat runaway’s eyes may wink, and Romeo\n\nLeap to these arms, untalk’d of and unseen.\n\nLovers can see to do their amorous rites\n\nBy their own beauties: or, if love be blind,\n\nIt best agrees with night. Come, civil night,\n\nThou sober-suited matron, all in black,\n\nAnd learn me how to lose a winning match,\n\nPlay’d for a pair of stainless maidenhoods.\n\nHood my unmann’d blood, bating in my cheeks,\n\nWith thy black mantle, till strange love, grow bold,\n\nThink true love acted simple modesty.\n\nCome, night, come Romeo; come, thou day in night;\n\nFor thou wilt lie upon the wings of night\n\nWhiter than new snow upon a raven’s back.\n\nCome gentle night, come loving black-brow’d night,\n\nGive me my Romeo, and when I shall die,\n\nTake him and cut him out in little stars,\n\nAnd he will make the face of heaven so fine\n\nThat all the world will be in love with night,\n\nAnd pay no worship to the garish sun.\n\nO, I have bought the mansion of a love,\n\nBut not possess’d it; and though I am sold,\n\nNot yet enjoy’d. So tedious is this day\n\nAs is the night before some festival\n\nTo an impatient child that hath new robes\n\nAnd may not wear them. O, here comes my Nurse,\n\nAnd she brings news, and every tongue that speaks\n\nBut Romeo’s name speaks heavenly eloquence."
+   "text": "Gallop apace, you fiery-footed steeds,\n\nTowards Phoebus’ lodging. Such a waggoner\n\nAs Phaeton would whip you to the west\n\nAnd bring in cloudy night immediately.\n\nSpread thy close curtain, love-performing night,\n\nThat runaway’s eyes may wink, and Romeo\n\nLeap to these arms, untalk’d of and unseen.\n\nLovers can see to do their amorous rites\n\nBy their own beauties: or, if love be blind,\n\nIt best agrees with night. Come, civil night,\n\nThou sober-suited matron, all in black,\n\nAnd learn me how to lose a winning match,\n\nPlay’d for a pair of stainless maidenhoods.\n\nHood my unmann’d blood, bating in my cheeks,\n\nWith thy black mantle, till strange love, grow bold,\n\nThink true love acted simple modesty.\n\nCome, night, come Romeo; come, thou day in night;\n\nFor thou wilt lie upon the wings of night\n\nWhiter than new snow upon a raven’s back.\n\nCome gentle night, come loving black-brow’d night,\n\nGive me my Romeo, and when I shall die,\n\nTake him and cut him out in little stars,\n\nAnd he will make the face of heaven so fine\n\nThat all the world will be in love with night,\n\nAnd pay no worship to the garish sun.\n\nO, I have bought the mansion of a love,\n\nBut not possess’d it; and though I am sold,\n\nNot yet enjoy’d. So tedious is this day\n\nAs is the night before some festival\n\nTo an impatient child that hath new robes\n\nAnd may not wear them. O, here comes my Nurse,\n\nAnd she brings news, and every tongue that speaks\n\nBut Romeo’s name speaks heavenly eloquence.",
+   "sfx": [
+    {
+     "key": "horse_gallop",
+     "at": "you fiery-footed steeds",
+     "offset": 0.2
+    }
+   ]
   },
   {
    "n": 4,
@@ -64,7 +76,12 @@
    "n": 7,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Throws them down.*]"
+   "text": "[*Throws them down.*]",
+   "sfx": [
+    {
+     "key": "rope_1"
+    }
+   ]
   },
   {
    "n": 8,
@@ -76,7 +93,12 @@
    "n": 9,
    "role": "Nurse",
    "cast": "Sophia Loren",
-   "text": "Ah, well-a-day, he’s dead, he’s dead, he’s dead!\n\nWe are undone, lady, we are undone.\n\nAlack the day, he’s gone, he’s kill’d, he’s dead."
+   "text": "Ah, well-a-day, he’s dead, he’s dead, he’s dead!\n\nWe are undone, lady, we are undone.\n\nAlack the day, he’s gone, he’s kill’d, he’s dead.",
+   "score": {
+    "key": null,
+    "xfade": 1.5,
+    "at": "Ah, well-a-day, he’s dead"
+   }
   },
   {
    "n": 10,
@@ -124,7 +146,12 @@
    "n": 17,
    "role": "Nurse",
    "cast": "Sophia Loren",
-   "text": "Tybalt is gone, and Romeo banished,\n\nRomeo that kill’d him, he is banished."
+   "text": "Tybalt is gone, and Romeo banished,\n\nRomeo that kill’d him, he is banished.",
+   "score": {
+    "key": "dread",
+    "xfade": 6,
+    "at": "Romeo that kill’d him, he is banished."
+   }
   },
   {
    "n": 18,

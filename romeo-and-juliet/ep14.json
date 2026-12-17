@@ -254,7 +254,12 @@
    "n": 34,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Nurse."
+   "text": "Enter Nurse.",
+   "sfx": [
+    {
+     "key": "door_open"
+    }
+   ]
   },
   {
    "n": 35,
@@ -310,7 +315,12 @@
    "n": 43,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Drawing his sword.*]"
+   "text": "[*Drawing his sword.*]",
+   "sfx": [
+    {
+     "key": "sword_draw_b"
+    }
+   ]
   },
   {
    "n": 44,
@@ -352,7 +362,12 @@
    "n": 50,
    "role": "Friar Lawrence",
    "cast": "Francis of Assisi",
-   "text": "Go hence, good night, and here stands all your state:\n\nEither be gone before the watch be set,\n\nOr by the break of day disguis’d from hence.\n\nSojourn in Mantua. I’ll find out your man,\n\nAnd he shall signify from time to time\n\nEvery good hap to you that chances here.\n\nGive me thy hand; ’tis late; farewell; good night."
+   "text": "Go hence, good night, and here stands all your state:\n\nEither be gone before the watch be set,\n\nOr by the break of day disguis’d from hence.\n\nSojourn in Mantua. I’ll find out your man,\n\nAnd he shall signify from time to time\n\nEvery good hap to you that chances here.\n\nGive me thy hand; ’tis late; farewell; good night.",
+   "score": {
+    "key": "lovers",
+    "xfade": 6,
+    "at": "Go hence, good night"
+   }
   },
   {
    "n": 51,

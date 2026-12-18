@@ -1,0 +1,45 @@
+{
+ "book": "moon-racer",
+ "part": "Verona palazzo upstairs, round 2: Juliet's outfits, the sitter, the canvas",
+ "style": "An oil painting; three views of one person on a plain pale grey background for cutting out.",
+ "refs": {
+  "juliet": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/storyboard/ref/juliet-model.jpg"
+ },
+ "people": {
+  "juliet": "the model for Juliet, a young woman of about eighteen with dark hair"
+ },
+ "beats": [
+  {
+   "tag": "vp-jul-b",
+   "who": [
+    "juliet"
+   ],
+   "aspect": "16:9",
+   "text": "A character turnaround sheet: the same one person shown three times side by side at the same size, full length head to toe, standing on a plain flat pale grey background with no scenery and no shadows: on the left seen from the front, in the middle seen from the right side in profile, on the right seen from behind. Painted in the manner of an oil painting, natural light, realistic proportions, an adult. Dress of Verona in 1597, accurate to the period (Italian late-Renaissance costume, as painted by Veronese and Moroni), nothing modern. The model posing as Juliet, now in Capulet colours: a gown of crimson silk brocade with sleeves embroidered in gold, a jewelled girdle, her hair dressed with pearls under a fine gold net, standing still and composed. The same young woman with exactly the same face and hair as the reference."
+  },
+  {
+   "tag": "vp-jul-c",
+   "who": [
+    "juliet"
+   ],
+   "aspect": "16:9",
+   "text": "A character turnaround sheet: the same one person shown three times side by side at the same size, full length head to toe, standing on a plain flat pale grey background with no scenery and no shadows: on the left seen from the front, in the middle seen from the right side in profile, on the right seen from behind. Painted in the manner of an oil painting, natural light, realistic proportions, an adult. Dress of Verona in 1597, accurate to the period (Italian late-Renaissance costume, as painted by Veronese and Moroni), nothing modern. The model posing as Juliet, now in a gown of rose-pink silk with ribbons tied at the sleeves, a small white lace cap, a posy of flowers in her hand, standing still. The same young woman with exactly the same face and hair as the reference."
+  },
+  {
+   "tag": "vp-sitter",
+   "who": [
+    "juliet"
+   ],
+   "aspect": "16:9",
+   "text": "A character turnaround sheet: the same one person shown three times side by side at the same size, full length head to toe, on a plain flat pale grey background with no scenery and no shadows: on the left seen from the front, in the middle seen from the right side in profile, on the right seen from behind. Painted in the manner of an oil painting, natural light, realistic proportions, an adult. Dress of Verona in 1597, accurate to the period (Italian late-Renaissance costume, as painted by Veronese and Moroni), nothing modern. The model posing as Juliet for her portrait, in the same plain ivory silk gown with a sheer partlet and a single string of pearls, sitting very upright in a carved walnut armchair (the chair shown in each view), her hands folded in her lap, keeping very still. The same young woman with exactly the same face and hair as the reference."
+  },
+  {
+   "tag": "vp-canvas",
+   "who": [
+    "juliet"
+   ],
+   "aspect": "3:4",
+   "text": "An unfinished oil painting on canvas, upright, as it stands on a painter's easel in 1597, seen straight on and filling the whole frame edge to edge: a portrait of this young woman in plain ivory silk and pearls, seated beside a small table with a dish of grapes, figs and a split pomegranate and a carafe of red wine. Her face, hands and pearls are finished and luminous; the ivory gown is half laid in; the table and fruit are only blocked in with thin warm brown paint; the background is bare warm brown underpainting with a few chalk lines still visible. Venetian Renaissance technique, Titian and Veronese. The same young woman with exactly the same face and hair as the reference."
+  }
+ ]
+}

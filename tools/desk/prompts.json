@@ -248,6 +248,119 @@
      "text": "BK3SP-2 oil painting in the style of Vilhelm Hammershøi, the same Victorian study at dusk in 1893, an Edison cylinder phonograph with a long brass horn, wax cylinders in boxes and rubber ear tubes on the desk, a young woman in a high-collared dark dress with long sleeves and a floor-length skirt leaning toward a young clean-shaven doctor in a dark frock coat, pleading softly, he draws back with a horror-struck look, one lamp, deep shadow, medium close shot --ar 16:9 --no beard, moustache, disc record, gramophone, signature, text"
     }
    ]
+  },
+  {
+   "title": "Verona 1597: townsfolk",
+   "note": "Moon Racer · Verona street life (the figures still missing after sessions 62–64)",
+   "prompts": [
+    {
+     "tag": "VRT-0",
+     "where": "the blank canvas: where the group begins on the Midjourney screen",
+     "text": "plain blank white canvas --ar 1:2"
+    },
+    {
+     "tag": "VRT-1",
+     "where": "an old man",
+     "text": "VRT-1 full-length painted figure of an old Veronese man with a walking stick, 1597, long dark gown, skullcap, three-quarter view, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRT-2",
+     "where": "children",
+     "text": "VRT-2 full-length painted figure of two Veronese children running, 1597, simple tunics, barefoot, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRT-3",
+     "where": "a servant girl",
+     "text": "VRT-3 full-length painted figure of a Veronese servant girl carrying a water jug on her shoulder, 1597, apron, sleeves rolled, three-quarter view, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRT-4",
+     "where": "a young woman",
+     "text": "VRT-4 full-length painted figure of a young Veronese woman walking with a shawl over her head, 1597, plain dress in faded red, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRT-5",
+     "where": "a craftsman",
+     "text": "VRT-5 full-length painted figure of a Veronese craftsman in a leather apron carrying tools, 1597, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    }
+   ]
+  },
+  {
+   "title": "Verona 1597: merchants, clergy, the watch",
+   "note": "Moon Racer · Verona street life",
+   "prompts": [
+    {
+     "tag": "VRN-0",
+     "where": "the blank canvas: where the group begins on the Midjourney screen",
+     "text": "plain blank white canvas --ar 1:2"
+    },
+    {
+     "tag": "VRN-1",
+     "where": "a merchant",
+     "text": "VRN-1 full-length painted figure of a merchant in Verona, 1597, fur-trimmed gown, ledger under arm, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRN-2",
+     "where": "a friar",
+     "text": "VRN-2 full-length painted figure of a Franciscan friar walking, brown habit, rope belt, sandals, 1597, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRN-3",
+     "where": "a city guard",
+     "text": "VRN-3 full-length painted figure of a city guard of Verona, 1597, morion helmet, breastplate, halberd, standing watch, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRN-4",
+     "where": "a lady and her maid",
+     "text": "VRN-4 full-length painted figure of a young noblewoman and her maid walking together, Verona 1597, silk gown, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    },
+    {
+     "tag": "VRN-5",
+     "where": "a priest",
+     "text": "VRN-5 full-length painted figure of a parish priest in black cassock and biretta, Verona 1597, oil painting style, isolated on plain white background, no ground, no shadow --ar 1:2"
+    }
+   ]
+  },
+  {
+   "title": "Verona 1597: vendors and carts",
+   "note": "Moon Racer · Verona street life: the market and the streets",
+   "prompts": [
+    {
+     "tag": "VRV-0",
+     "where": "the blank canvas: where the group begins on the Midjourney screen",
+     "text": "plain blank white canvas --ar 3:2"
+    },
+    {
+     "tag": "VRV-1",
+     "where": "cloth stall",
+     "text": "VRV-1 painted cloth merchant’s stall, Verona 1597, bolts of red, blue and saffron cloth, merchant measuring a length, oil painting style, isolated on plain white background, no ground, no shadow --ar 3:2"
+    },
+    {
+     "tag": "VRV-2",
+     "where": "fishmonger",
+     "text": "VRV-2 painted fishmonger’s stall with river fish on straw, Verona 1597, oil painting style, isolated on plain white background, no ground, no shadow --ar 3:2"
+    },
+    {
+     "tag": "VRV-3",
+     "where": "flower seller",
+     "text": "VRV-3 painted flower and herb seller with baskets on the ground, Verona 1597, a woman kneeling among them, oil painting style, isolated on plain white background, no ground, no shadow --ar 3:2"
+    },
+    {
+     "tag": "VRV-4",
+     "where": "donkey cart",
+     "text": "VRV-4 painted side view of a two-wheeled market cart pulled by a donkey, crates of vegetables, Verona 1597, oil painting style, isolated on plain white background, no ground, no shadow --ar 3:2"
+    },
+    {
+     "tag": "VRV-5",
+     "where": "sedan chair",
+     "text": "VRV-5 painted side view of a sedan chair carried by two porters, a lady inside, Verona 1597, oil painting style, isolated on plain white background, no ground, no shadow --ar 3:2"
+    },
+    {
+     "tag": "VRV-6",
+     "where": "wheelbarrow",
+     "text": "VRV-6 painted side view of a porter pushing a wheelbarrow of firewood, Verona 1597, oil painting style, isolated on plain white background, no ground, no shadow --ar 3:2"
+    }
+   ]
   }
  ]
 }

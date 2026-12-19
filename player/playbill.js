@@ -143,12 +143,20 @@
       }
       /* 16 Dec 2026, Ian: the cast as painted in the book comes first — <work>/art/cast/<role>.jpg —
          and the Library of Legends card only where the book has no painting of the role. */
+      /* 19 Dec 2026: the books' art moved to the Media Door (9 Dec), so the painted face is looked
+         for there first (<work>/site/art/cast/<role>.jpg), then on GitHub Pages, then the card. */
       if (role && work) {
-        var painted = 'https://ianingram.github.io/Amenti-Readings/' + work + '/art/cast/' + P.slug(role) + '.jpg';
-        var pp = new Image();
-        pp.onload = function () { el.textContent = ''; el.style.backgroundImage = 'url("' + painted + '")'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center 25%'; };
-        pp.onerror = card;
-        pp.src = painted;
+        var tries = [
+          'https://amenti-media.ingram-ian.workers.dev/m/' + work + '/site/art/cast/' + P.slug(role) + '.jpg',
+          'https://ianingram.github.io/Amenti-Readings/' + work + '/art/cast/' + P.slug(role) + '.jpg'
+        ];
+        (function next(i) {
+          if (i >= tries.length) { card(); return; }
+          var painted = tries[i], pp = new Image();
+          pp.onload = function () { el.textContent = ''; el.style.backgroundImage = 'url("' + painted + '")'; el.style.backgroundSize = 'cover'; el.style.backgroundPosition = 'center 25%'; };
+          pp.onerror = function () { next(i + 1); };
+          pp.src = painted;
+        })(0);
       } else card();
     },
 

@@ -100,65 +100,136 @@
    {
     "from": 26,
     "images": [
-     "ep01-abram-mocked-1.jpg"
+     "ep01-c-montagues-come-1.jpg"
+    ]
+   },
+   {
+    "from": 28,
+    "images": [
+     "ep01-c-stand-up-1.jpg"
     ]
    },
    {
     "from": 33,
     "images": [
-     "ep01-thumb-1.jpg"
+     "ep01-c-thumb-1.jpg"
+    ]
+   },
+   {
+    "from": 34,
+    "images": [
+     "ep01-c-at-us-1.jpg"
+    ]
+   },
+   {
+    "from": 37,
+    "images": [
+     "ep01-c-law-1.jpg"
+    ]
+   },
+   {
+    "from": 42,
+    "images": [
+     "ep01-c-face-to-face-1.jpg"
+    ]
+   },
+   {
+    "from": 46,
+    "images": [
+     "ep01-c-kinsman-1.jpg"
     ]
    },
    {
     "from": 49,
     "images": [
-     "ep01-draw-1.jpg"
+     "ep01-c-draw-1.jpg"
     ]
    },
    {
-    "from": 50,
+    "from": 49,
+    "at": "Gregory, remember thy washing blow",
     "images": [
-     "ep01-servants-fight-1.jpg"
+     "ep01-c-clash-1.jpg",
+     "ep01-c-washing-blow-1.jpg",
+     "ep01-c-stall-falls-1.jpg",
+     "ep01-c-lunge-ots-1.jpg"
+    ],
+    "hold": 2.5,
+    "cut": true,
+    "cuts": true
+   },
+   {
+    "from": 51,
+    "images": [
+     "ep01-c-part-fools-1.jpg"
     ]
    },
    {
-    "from": 52,
+    "from": 54,
     "images": [
-     "ep01-benvolio-parts-1.jpg"
+     "ep01-c-tybalt-comes-1.jpg"
+    ]
+   },
+   {
+    "from": 55,
+    "images": [
+     "ep01-c-keep-peace-1.jpg"
     ]
    },
    {
     "from": 56,
     "images": [
-     "ep01-tybalt-1.jpg"
+     "ep01-c-hate-the-word-1.jpg"
     ]
    },
    {
-    "from": 57,
+    "from": 56,
+    "at": "As I hate hell",
     "images": [
-     "ep01-citizens-1.jpg"
+     "ep01-c-tybalt-lunge-1.jpg",
+     "ep01-c-benvolio-parry-1.jpg"
+    ],
+    "hold": 6,
+    "cuts": true
+   },
+   {
+    "from": 59,
+    "images": [
+     "ep01-c-clubs-1.jpg"
     ]
    },
    {
-    "from": 60,
+    "from": 61,
     "images": [
-     "ep01-capulet-sword-1.jpg"
+     "ep01-c-long-sword-1.jpg"
     ]
    },
    {
-    "from": 64,
+    "from": 63,
     "images": [
-     "ep01-montague-held-1.jpg"
+     "ep01-c-crutch-1.jpg"
     ]
+   },
+   {
+    "from": 65,
+    "images": [
+     "ep01-c-hold-me-not-1.jpg"
+    ]
+   },
+   {
+    "from": 66,
+    "at": "one foot",
+    "images": [
+     "ep01-c-melee-wide-1.jpg",
+     "ep01-c-melee-swords-1.jpg"
+    ],
+    "hold": 6
    },
    {
     "from": 67,
     "images": [
-     "ep01-prince-1.jpg",
-     "ep01-prince-rebuke-1.jpg",
-     "ep01-guards-swords-1.jpg"
-    ],
-    "caption": "The Prince"
+     "ep01-c-prince-rides-1.jpg"
+    ]
    },
    {
     "from": 69,

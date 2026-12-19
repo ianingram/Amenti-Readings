@@ -17,20 +17,13 @@ from PIL import Image
 
 W = 'romeo-and-juliet/'
 DOOR = 'https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/'
-MIN_HOLD, COLS, TW, TH = 9, 8, 320, 180
+MIN_HOLD, COLS, TW, TH = 9, 12, 240, 135
 out = sys.argv[1]
 thumbs = sys.argv[sys.argv.index('--thumbs') + 1] if '--thumbs' in sys.argv else '/tmp/board-rj-thumbs'
 trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
-T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board3.template.html')).read()
-T = (T.replace('<title>Book III Production Board</title>', '<title>Romeo and Juliet Production Board</title>')
-      .replace('Dracula · <em>Book III, The Hunt</em> — production board', 'Romeo and Juliet · <em>production board</em>')
-      .replace("let ch=17,", "let ch=1,")
-      .replace('>Ch ${c.roman}<span>', '>${c.roman}<span>')
-      .replace("' in Book III'", "' on the board'")
-      .replace('placeholder="Note: remove, swap, animate, wrong face…"', 'placeholder="Note: remove · add 5 here · add S93-2-1 after this · swap for… · anything"')
-      .replace("const body=Object.assign({},old,{note:v,ch:ch,", "const body=Object.assign({},old,{note:v,ep:ch,"))
+T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
 ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6'}
 
 
@@ -38,10 +31,9 @@ def scene(n):
     E = json.load(open(W + 'ep%02d.json' % n)); cues = E['cues']; head = cues[0]
     mk = {}
     for c, t in head.get('marks', []): mk.setdefault(c, t)
-    txt = {q['n']: q['text'] for q in cues}; who = {q['n']: q.get('role', '') for q in cues}
+    txt = {q['n']: q['text'] for q in cues}
     ns = [q['n'] for q in cues]
-    last = max(mk.values()) if mk else 0
-    end = last + 12
+    end = (max(mk.values()) if mk else 0) + 12
 
     def nxt_mark(c):
         for x in ns[ns.index(c) + 1:]:
@@ -52,70 +44,52 @@ def scene(n):
         t = mk.get(c, 0)
         if at and at in txt.get(c, ''):
             t += (txt[c].find(at) / max(len(txt[c]), 1)) * (nxt_mark(c) - t)
-        return t
-    sc = sorted(art['episodes'].get(str(n), []), key=lambda s: (s['from'], 'at' in s))
-    pics = []
-    for si, s in enumerate(sc):
-        s0 = time_of(s['from'], s.get('at'))
-        s1 = time_of(sc[si + 1]['from'], sc[si + 1].get('at')) if si + 1 < len(sc) else end
-        imgs = s.get('images', []); N = len(imgs); starts = []; prev = None
-        for k in range(N):
-            st = s0 + (k * s['hold'] if s.get('hold') else k * (s1 - s0) / max(N, 1))
-            if prev is not None and not s.get('hold'): st = max(st, prev + MIN_HOLD)
-            starts.append(st); prev = st
-        for k, f in enumerate(imgs):
-            st = starts[k]; en = min(starts[k + 1] if k + 1 < N else s1, s1)
-            on = max(0, round(en - st)) if st < s1 else 0
-            pics.append(dict(k=f'e{n}-{f}', file=f, url=DOOR + f, cue=s['from'], t=int(st), on=on, first=(k == 0),
-                             at=s.get('at', ''), cap=s.get('caption', '') if k == 0 else '', snd=[],
-                             who=who.get(s['from'], ''), line=txt.get(s['from'], '').replace('\n', ' ')[:260], mv=f.endswith('.mp4')))
-    return dict(n=n, roman=ROM.get(n, str(n)), pics=pics, mins=round(end / 60))
+        return round(t, 2)
+    spots, keys = [], set()
+    for s in sorted(art['episodes'].get(str(n), []), key=lambda s: (s['from'], 'at' in s)):
+        key = '%d|%s' % (s['from'], s.get('at', ''))
+        while key in keys: key += '#'
+        keys.add(key)
+        spots.append(dict(key=key, frm=s['from'], at=s.get('at', ''), s0=time_of(s['from'], s.get('at')), hold=s.get('hold'),
+                          cap=s.get('caption', ''), images=list(s.get('images', []))))
+    for sp in spots: sp['from'] = sp.pop('frm')
+    cl = [dict(n=q['n'], t=mk.get(q['n'], 0), who=q.get('role', ''), line=' '.join(q['text'].split())[:200]) for q in cues if q['n'] in mk]
+    return dict(n=n, roman=ROM.get(n, str(n)), end=round(end, 1), cues=cl, spots=spots)
 
 
-eps = sorted(int(k) for k in art['episodes'])
-chapters = [scene(n) for n in eps]
-# the tray: takes not placed
+eps_n = sorted(int(k) for k in art['episodes'])
+eps = [scene(n) for n in eps_n]
 used = {i for e in art['episodes'].values() for x in e for i in x['images']}
 door = json.load(GET('https://amenti-media.ingram-ian.workers.dev/list?prefix=romeo-and-juliet/site/art/'))
 door = door if isinstance(door, list) else door.get('objects', door.get('files', []))
 names = [(x.get('path') or x.get('key')) for x in door]
-spare = [p.split('/')[-1] for p in names if p.count('/') == 3 and p.split('/')[-1].startswith('ep') and p.split('/')[-1] not in used]
-tray = []
+spare = sorted(p.split('/')[-1] for p in names if p.count('/') == 3 and p.split('/')[-1].startswith('ep') and p.split('/')[-1] not in used)
+tray, src, tag = [], {}, {}
 for t in (json.load(open(trayf)) if trayf else []):
-    tray.append(dict(k='tray-' + t['tag'], file=t['tag'], url='', src=t['src'], cue='—', t=0, on=1, first=True, at='',
-                     cap=t.get('note', ''), snd=[], who='Not placed · ' + t['tag'], line=t.get('line', ''), mv=False))
-for f in sorted(spare):
-    tray.append(dict(k='tray-' + f, file=f, url=DOOR + f, cue='—', t=0, on=1, first=True, at='', cap='on the Door, not used',
-                     snd=[], who='Not placed', line='', mv=False))
-chapters.append(dict(n=99, roman='Tray · not placed', pics=tray, mins=0))
+    tray.append(dict(file=t['tag'], cap=t.get('note', ''))); src[t['tag']] = t['src']; tag[t['tag']] = t['tag']
+for f in spare: tray.append(dict(file=f, cap='on the Door, not used'))
+allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 
-def fetch(p):
-    key = p.get('src') or p['file']; out_ = os.path.join(thumbs, os.path.basename(key) + '.t.jpg')
+def fetch(f):
+    out_ = os.path.join(thumbs, os.path.basename(src.get(f, f)) + '.%d.jpg' % TW)
     if not (os.path.exists(out_) and os.path.getsize(out_)):
+        if f.endswith('.mp4'): return f, None
         try:
-            data = open(p['src'], 'rb').read() if p.get('src') else GET(p['url']).read()
+            data = open(src[f], 'rb').read() if f in src else GET(DOOR + f).read()
             Image.open(io.BytesIO(data)).convert('RGB').resize((TW, TH)).save(out_, quality=80)
         except Exception as e:
-            print('miss', key, e); return key, None
-    return key, out_
+            print('miss', f, e); return f, None
+    return f, out_
 
 
-allp = {(p.get('src') or p['file']): p for c in chapters for p in c['pics'] if not p['file'].endswith('.mp4')}
-with cf.ThreadPoolExecutor(16) as ex: got = dict(ex.map(fetch, allp.values()))
-for c in chapters:
-    keys = list(dict.fromkeys((p.get('src') or p['file']) for p in c['pics']))
-    rows = (len(keys) + COLS - 1) // COLS
-    sheet = Image.new('RGB', (COLS * TW, max(rows, 1) * TH)); pos = {}
-    for i, k in enumerate(keys):
-        pos[k] = i
-        if got.get(k): sheet.paste(Image.open(got[k]), ((i % COLS) * TW, (i // COLS) * TH))
-    b = io.BytesIO(); sheet.save(b, 'JPEG', quality=60)
-    c['sprite'] = 'data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode()
-    c['cols'], c['rows'] = COLS, max(rows, 1)
-    for p in c['pics']:
-        k = p.pop('src', None) or p['file']; p['ti'] = pos[k] if got.get(k) else -1
-        if not p['url']: p['url'] = '#'
-html = T.replace('/*__DATA__*/', 'const D=' + json.dumps({'chapters': chapters}, ensure_ascii=False, separators=(',', ':')) + ';')
+with cf.ThreadPoolExecutor(16) as ex: got = dict(ex.map(fetch, allf))
+rows = (len(allf) + COLS - 1) // COLS
+sheet = Image.new('RGB', (COLS * TW, rows * TH)); idx = {}
+for i, f in enumerate(allf):
+    if got.get(f): sheet.paste(Image.open(got[f]), ((i % COLS) * TW, (i // COLS) * TH)); idx[f] = i
+b = io.BytesIO(); sheet.save(b, 'JPEG', quality=58)
+D = dict(eps=eps, tray=tray, tag=tag, idx=idx, cols=COLS, rows=rows, sprite='data:image/jpeg;base64,' + base64.b64encode(b.getvalue()).decode())
+html = T.replace('/*__DATA__*/', 'const D=' + json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c') + ';')
 open(out, 'w').write(html)
-print('wrote', out, round(len(html) / 1e6, 1), 'MB;', sum(len(c['pics']) for c in chapters[:-1]), 'placed;', len(tray), 'in the tray')
+print('wrote', out, round(len(html) / 1e6, 1), 'MB;', sum(len(s['images']) for e in eps for s in e['spots']), 'placed;', len(tray), 'in the tray')

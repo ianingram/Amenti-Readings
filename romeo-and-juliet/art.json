@@ -25,15 +25,44 @@
    {
     "from": 7,
     "images": [
-     "ep01-servants-enter-2.jpg"
+     "ep01-market-above-1.jpg"
     ],
     "caption": "A public place · morning"
    },
    {
+    "from": 10,
+    "images": [
+     "ep01-market-servants-1.jpg"
+    ]
+   },
+   {
+    "from": 13,
+    "images": [
+     "ep01-market-fruit-1.jpg"
+    ]
+   },
+   {
     "from": 16,
     "images": [
-     "ep01-street-1.jpg",
-     "ep01-street-stall-1.jpg"
+     "ep01-market-cloth-1.jpg"
+    ]
+   },
+   {
+    "from": 18,
+    "images": [
+     "ep01-market-fountain-1.jpg"
+    ]
+   },
+   {
+    "from": 20,
+    "images": [
+     "ep01-market-wine-1.jpg"
+    ]
+   },
+   {
+    "from": 24,
+    "images": [
+     "ep01-market-long-1.jpg"
     ]
    },
    {
@@ -653,6 +682,85 @@
     "from": 65,
     "images": [
      "ep05-away-1.jpg"
+    ]
+   }
+  ],
+  "6": [
+   {
+    "from": 1,
+    "images": [
+     "ep06-verona-moon-1.jpg"
+    ],
+    "caption": "Capulet’s orchard wall · that night"
+   },
+   {
+    "from": 3,
+    "at": "And she steal love’s sweet bait",
+    "images": [
+     "ep06-juliet-window-1.jpg"
+    ]
+   },
+   {
+    "from": 3,
+    "at": "But passion lends them power",
+    "images": [
+     "ep06-moon-wall-1.jpg"
+    ]
+   },
+   {
+    "from": 7,
+    "images": [
+     "ep06-lane-1.jpg"
+    ]
+   },
+   {
+    "from": 8,
+    "images": [
+     "ep06-over-wall-1.jpg"
+    ]
+   },
+   {
+    "from": 10,
+    "images": [
+     "ep06-torch-1.jpg"
+    ]
+   },
+   {
+    "from": 13,
+    "images": [
+     "ep06-conjure-1.jpg"
+    ]
+   },
+   {
+    "from": 13,
+    "at": "I conjure thee by Rosaline’s bright eyes",
+    "images": [
+     "ep06-mock-1.jpg"
+    ]
+   },
+   {
+    "from": 16,
+    "images": [
+     "ep06-trees-1.jpg"
+    ]
+   },
+   {
+    "from": 17,
+    "at": "Romeo, good night",
+    "images": [
+     "ep06-goodnight-1.jpg"
+    ]
+   },
+   {
+    "from": 18,
+    "images": [
+     "ep06-walk-off-1.jpg"
+    ]
+   },
+   {
+    "from": 19,
+    "images": [
+     "ep06-hidden-1.jpg"
     ]
    }
   ]

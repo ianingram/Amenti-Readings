@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/tmp/rj1n/work')
 from bed import *
-v1=dec('/tmp/rj1n/work/v1b.wav',ch=2)
+v1=dec('/tmp/rj1n/work/v1c.wav',ch=2)
 import json as _j
 _tm=_j.load(open('/tmp/rj1n/work/tmap.json'))
 M=lambda t: float(np.interp(t,[a for a,b in _tm],[b for a,b in _tm]))
@@ -37,5 +37,5 @@ for at,seed in ((81.4,3),(179.6+sh,11)):
 out=v.copy(); d=int(0.011*SR); out[seg,0]+=bed; out[seg,1]+=np.r_[np.zeros(d),bed[:-d]]
 print('peak',np.max(np.abs(out)),'len',N/SR)
 out=np.clip(out,-0.99,0.99)
-out.astype(np.float32).tofile('/tmp/rj1n/work/v9.f32')
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/rj1n/work/v9.f32','-b:a','128k','/tmp/rj1n/work/scene-ep01-v9.mp3'],check=True)
+out.astype(np.float32).tofile('/tmp/rj1n/work/v10.f32')
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/rj1n/work/v10.f32','-b:a','128k','/tmp/rj1n/work/scene-ep01-v10.mp3'],check=True)

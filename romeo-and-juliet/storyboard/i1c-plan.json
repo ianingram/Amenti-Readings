@@ -1,0 +1,257 @@
+{
+ "scene": "Act I, Scene 1 · the confrontation (Abram and Balthasar to the Prince)",
+ "episode": 1,
+ "note": "Ian 19 Dec: 'lets make sure we get this confrontation right. lets repaint.' Cues 26-67 on scene-ep01-v5. Same camera language as the melon montage (over the shoulder, facing the pairs). Fight runs placed as scenes with hold and cuts: fight1 (cue 49, the servants' brawl, hold 2.5), fight2 (cue 56, Tybalt and Benvolio, hold 6), melee (cue 66, hold 6). Replaces abram-mocked, thumb, draw, servants-fight, benvolio-parts, tybalt, citizens, capulet-sword, montague-held, prince.",
+ "replaces": [
+  "ep01-abram-mocked-1.jpg",
+  "ep01-thumb-1.jpg",
+  "ep01-draw-1.jpg",
+  "ep01-servants-fight-1.jpg",
+  "ep01-benvolio-parts-1.jpg",
+  "ep01-tybalt-1.jpg",
+  "ep01-citizens-1.jpg",
+  "ep01-capulet-sword-1.jpg",
+  "ep01-montague-held-1.jpg",
+  "ep01-prince-1.jpg"
+ ],
+ "runs": {
+  "fight1": {
+   "hold": 2.5,
+   "cut": true,
+   "cuts": true
+  },
+  "fight2": {
+   "hold": 6,
+   "cuts": true
+  },
+  "melee": {
+   "hold": 6
+  }
+ },
+ "slots": [
+  [
+   "RJ-I1-CA",
+   1,
+   26,
+   null,
+   "ep01-c-montagues-come",
+   "ontagues come"
+  ],
+  [
+   "RJ-I1-CA",
+   2,
+   28,
+   null,
+   "ep01-c-stand-up",
+   "tand up"
+  ],
+  [
+   "RJ-I1-CA",
+   3,
+   33,
+   null,
+   "ep01-c-thumb",
+   "humb"
+  ],
+  [
+   "RJ-I1-CA",
+   4,
+   34,
+   null,
+   "ep01-c-at-us",
+   "t us"
+  ],
+  [
+   "RJ-I1-CA",
+   5,
+   37,
+   null,
+   "ep01-c-law",
+   "aw"
+  ],
+  [
+   "RJ-I1-CB",
+   1,
+   42,
+   null,
+   "ep01-c-face-to-face",
+   "ace to face"
+  ],
+  [
+   "RJ-I1-CB",
+   2,
+   46,
+   null,
+   "ep01-c-kinsman",
+   "insman"
+  ],
+  [
+   "RJ-I1-CB",
+   3,
+   49,
+   null,
+   "ep01-c-draw",
+   "raw"
+  ],
+  [
+   "RJ-I1-CB",
+   4,
+   49,
+   "Gregory, remember thy washing blow",
+   "ep01-c-clash",
+   "lash",
+   {
+    "run": "fight1"
+   }
+  ],
+  [
+   "RJ-I1-CB",
+   5,
+   49,
+   "Gregory, remember thy washing blow",
+   "ep01-c-washing-blow",
+   "ashing blow",
+   {
+    "run": "fight1"
+   }
+  ],
+  [
+   "RJ-I1-CC",
+   1,
+   49,
+   "Gregory, remember thy washing blow",
+   "ep01-c-stall-falls",
+   "tall falls",
+   {
+    "run": "fight1"
+   }
+  ],
+  [
+   "RJ-I1-CC",
+   2,
+   49,
+   "Gregory, remember thy washing blow",
+   "ep01-c-lunge-ots",
+   "unge ots",
+   {
+    "run": "fight1"
+   }
+  ],
+  [
+   "RJ-I1-CC",
+   3,
+   51,
+   null,
+   "ep01-c-part-fools",
+   "art fools"
+  ],
+  [
+   "RJ-I1-CC",
+   4,
+   54,
+   null,
+   "ep01-c-tybalt-comes",
+   "ybalt comes"
+  ],
+  [
+   "RJ-I1-CC",
+   5,
+   55,
+   null,
+   "ep01-c-keep-peace",
+   "eep peace"
+  ],
+  [
+   "RJ-I1-CD",
+   1,
+   56,
+   null,
+   "ep01-c-hate-the-word",
+   "ate the word"
+  ],
+  [
+   "RJ-I1-CD",
+   2,
+   56,
+   "As I hate hell",
+   "ep01-c-tybalt-lunge",
+   "ybalt lunge",
+   {
+    "run": "fight2"
+   }
+  ],
+  [
+   "RJ-I1-CD",
+   3,
+   56,
+   "As I hate hell",
+   "ep01-c-benvolio-parry",
+   "envolio parry",
+   {
+    "run": "fight2"
+   }
+  ],
+  [
+   "RJ-I1-CD",
+   4,
+   59,
+   null,
+   "ep01-c-clubs",
+   "lubs"
+  ],
+  [
+   "RJ-I1-CD",
+   5,
+   61,
+   null,
+   "ep01-c-long-sword",
+   "ong sword"
+  ],
+  [
+   "RJ-I1-CE",
+   1,
+   63,
+   null,
+   "ep01-c-crutch",
+   "rutch"
+  ],
+  [
+   "RJ-I1-CE",
+   2,
+   65,
+   null,
+   "ep01-c-hold-me-not",
+   "old me not"
+  ],
+  [
+   "RJ-I1-CE",
+   3,
+   66,
+   "one foot",
+   "ep01-c-melee-wide",
+   "elee wide",
+   {
+    "run": "melee"
+   }
+  ],
+  [
+   "RJ-I1-CE",
+   4,
+   66,
+   "one foot",
+   "ep01-c-melee-swords",
+   "elee swords",
+   {
+    "run": "melee"
+   }
+  ],
+  [
+   "RJ-I1-CE",
+   5,
+   67,
+   null,
+   "ep01-c-prince-rides",
+   "rince rides"
+  ]
+ ]
+}

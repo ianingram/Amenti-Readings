@@ -1,0 +1,11 @@
+{"scene": "Act I, Scene 1 · the opening as an establishing sequence", "episode": 1,
+ "note": "Ian 18 Dec: the servants' idle chatter (cues 7-25) is set, not story: long shots of the market, its crowd and sellers, the two servants walking through it. Replaces ep01-servants-enter-2 (cue 7) and ep01-street-1 / ep01-street-stall-1 (cue 16). Paste RJ-I1-G.",
+ "replaces": [[7, "ep01-servants-enter-2.jpg"], [16, "ep01-street-1.jpg"], [16, "ep01-street-stall-1.jpg"]],
+ "slots": [
+  ["RJ-I1-G", 1, 7, null, "ep01-market-above", "the market from above", "A public place · morning"],
+  ["RJ-I1-G", 2, 10, null, "ep01-market-servants", "the two servants in the crowd"],
+  ["RJ-I1-G", 3, 13, null, "ep01-market-fruit", "fruit sellers"],
+  ["RJ-I1-G", 4, 16, null, "ep01-market-cloth", "cloth and fish"],
+  ["RJ-I1-G", 5, 18, null, "ep01-market-fountain", "the fountain"],
+  ["RJ-I1-G", 6, 20, null, "ep01-market-wine", "the wine seller and the juggler"],
+  ["RJ-I1-G", 7, 24, null, "ep01-market-long", "the long view, the Montagues far off"]]}

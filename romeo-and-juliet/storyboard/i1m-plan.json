@@ -1,0 +1,121 @@
+{
+ "scene": "Act I, Scene 1 · the servants: sword montage and the melon",
+ "episode": 1,
+ "note": "Ian 19 Dec: when Sampson strikes, show him jesting with his sword in a montage ending with him slicing a large melon and throwing it to Gregory; they eat and talk; then 'thrust his maids to the wall'. Shots over the shoulders of both men and facing the pair as they advance. Recording scene-ep01-v4 has two eating pauses (9 s before cue 18, 3 s before cue 23). Replaces ep01-market-servants (cue 10), -fruit (13), -cloth (16), -fountain (18), -wine (20), -long (24) when placed.",
+ "replaces": [
+  [
+   10,
+   "ep01-market-servants-1.jpg"
+  ],
+  [
+   13,
+   "ep01-market-fruit-1.jpg"
+  ],
+  [
+   16,
+   "ep01-market-cloth-1.jpg"
+  ],
+  [
+   18,
+   "ep01-market-fountain-1.jpg"
+  ],
+  [
+   20,
+   "ep01-market-wine-1.jpg"
+  ],
+  [
+   24,
+   "ep01-market-long-1.jpg"
+  ]
+ ],
+ "slots": [
+  [
+   "RJ-I1-MA",
+   1,
+   10,
+   null,
+   "ep01-ots-advance",
+   "ots advance"
+  ],
+  [
+   "RJ-I1-MA",
+   2,
+   12,
+   null,
+   "ep01-draw-flourish",
+   "draw flourish"
+  ],
+  [
+   "RJ-I1-MA",
+   3,
+   15,
+   null,
+   "ep01-lunge-air",
+   "lunge air"
+  ],
+  [
+   "RJ-I1-MA",
+   4,
+   16,
+   null,
+   "ep01-over-melons",
+   "over melons"
+  ],
+  [
+   "RJ-I1-MA",
+   5,
+   17,
+   null,
+   "ep01-melon-split",
+   "melon split"
+  ],
+  [
+   "RJ-I1-MA",
+   6,
+   17,
+   "for the weakest goes to the wall",
+   "ep01-melon-toss",
+   "melon toss"
+  ],
+  [
+   "RJ-I1-MB",
+   1,
+   18,
+   null,
+   "ep01-eating-step",
+   "eating step"
+  ],
+  [
+   "RJ-I1-MB",
+   2,
+   20,
+   null,
+   "ep01-rind-blade",
+   "rind blade"
+  ],
+  [
+   "RJ-I1-MB",
+   3,
+   22,
+   null,
+   "ep01-seeds",
+   "seeds"
+  ],
+  [
+   "RJ-I1-MB",
+   4,
+   23,
+   null,
+   "ep01-chuckle",
+   "chuckle"
+  ],
+  [
+   "RJ-I1-MB",
+   5,
+   25,
+   "Draw thy tool",
+   "ep01-here-they-come",
+   "here they come"
+  ]
+ ]
+}

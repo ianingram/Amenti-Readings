@@ -10,7 +10,7 @@
      "ep01-prologue-piazza-1.jpg",
      "ep01-prologue-grudge-1.jpg",
      "ep01-prologue-civil-blood-1.jpg",
-     "ep01-prologue-street-1.jpg",
+     "ep01-benvolio-parts-1.jpg",
      "ep01-prologue-overthrows-1.jpg"
     ],
     "caption": "In fair Verona",
@@ -27,21 +27,14 @@
     "images": [
      "ep01-est-rooftops-1.jpg",
      "ep01-market-above-1.jpg",
-     "ep01-market-long-1.jpg"
+     "ep01-prologue-street-1.jpg",
+     "ep01-servants-enter-1.jpg"
     ],
     "caption": "A public place · morning",
     "move": [
      "panr",
      "push",
-     "push"
-    ]
-   },
-   {
-    "from": 8,
-    "images": [
-     "ep01-servants-enter-1.jpg"
-    ],
-    "move": [
+     "push",
      "push"
     ]
    },
@@ -60,7 +53,7 @@
    {
     "from": 15,
     "images": [
-     "ep01-lunge-air-2.jpg"
+     "ep01-lunge-air-1.jpg"
     ]
    },
    {
@@ -140,25 +133,22 @@
    {
     "from": 37,
     "images": [
+     "ep01-c-law-1.jpg",
      "ep01-c-law-2.jpg"
     ]
    },
    {
     "from": 42,
     "images": [
-     "ep01-c-face-to-face-3.jpg"
-    ]
-   },
-   {
-    "from": 46,
-    "images": [
+     "ep01-c-face-to-face-3.jpg",
      "ep01-c-kinsman-1.jpg"
     ]
    },
    {
     "from": 49,
     "images": [
-     "ep01-c-draw-1.jpg"
+     "ep01-c-draw-1.jpg",
+     "ep01-c-lunge-ots-1.jpg"
     ]
    },
    {
@@ -177,13 +167,14 @@
    {
     "from": 51,
     "images": [
-     "ep01-c-part-fools-1.jpg"
+     "ep01-c-part-fools-1.jpg",
+     "ep01-tybalt-1.jpg"
     ]
    },
    {
     "from": 54,
     "images": [
-     "ep01-c-tybalt-comes-1.jpg"
+     "ep01-c-tybalt-comes-2.jpg"
     ]
    },
    {
@@ -211,7 +202,8 @@
    {
     "from": 59,
     "images": [
-     "ep01-c-clubs-1.jpg"
+     "ep01-c-clubs-1.jpg",
+     "ep01-citizens-1.jpg"
     ]
    },
    {
@@ -229,20 +221,24 @@
    {
     "from": 65,
     "images": [
-     "ep01-c-hold-me-not-1.jpg"
+     "ep01-c-hold-me-not-1.jpg",
+     "ep01-s-rockets-tower-3.jpg"
     ]
    },
    {
     "from": 67,
     "images": [
+     "ep01-s-shells-up-1.jpg",
      "ep01-prince-1.jpg"
-    ]
+    ],
+    "hold": 5
    },
    {
     "from": 69,
     "images": [
-     "ep01-montague-family-1.jpg",
-     "ep01-swords-cobbles-1.jpg"
+     "ep01-swords-cobbles-1.jpg",
+     "ep01-piazza-morning-1.jpg",
+     "ep01-montague-family-1.jpg"
     ]
    },
    {

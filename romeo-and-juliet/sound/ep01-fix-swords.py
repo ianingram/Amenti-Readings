@@ -5,7 +5,7 @@ def dec(f,ch=2):
     return x.reshape(-1,ch).copy() if ch>1 else x.copy()
 v=dec('/tmp/rj1n/v1.mp3')
 # 1. take the ring out of the old sword sounds (tonal peaks that persist), only in the fight regions
-R=[(166.5,170.5),(228,265),(286,302),(322,327),(344,361)]
+R=[(166.5,170.5),(228,265),(286,302),(322,327),(344,348.6)]
 for a,b in R:
     i0,i1=int(a*SR),int(b*SR)
     for c in range(2):

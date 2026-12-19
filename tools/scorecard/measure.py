@@ -37,6 +37,7 @@ for w in sorted(os.listdir(R)):
         stage = round(10 * under / T, 1)
         # sfx and score
         fx = sum(nsfx(q.get("sfx")) + nsfx(q.get("under")) for q in cues) + nsfx(ch.get("sfx"))
+        fx += int(ch.get("baked_fx") or 0)  # effects baked into recorded narration, counted in sound.json
         fxh = fx / (T / 3600)
         sfx = round(min(10, 10 * fxh / 12), 1)
         score = 10 if (ch.get("score") or any(q.get("score") for q in cues)) else 0

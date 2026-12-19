@@ -21,6 +21,7 @@ light come from this plate; without it pictures go crisp and bright (session 55,
 ## Faces
 Reference portraits on the Media Door, `romeo-and-juliet/site/art/ref/`: `rj-ref-romeo.jpg`, `rj-ref-benvolio.jpg`,
 `rj-ref-tybalt.jpg`, `rj-ref-capulet.jpg`, `rj-ref-prince.jpg` (session 54, column 3, Ian's picks).
+Paris: `rj-ref-paris.jpg` (and `rj-ref-paris-b.jpg`), session 66/67 — written as "Count Paris, a handsome fair-haired young nobleman of about twenty-five in a pale silver-grey silk doublet with a short cape".
 Midjourney 8.2 has no `--oref`: a face rides on V7 (`--v 7 --oref <url>`) **with the plate** (`--sref`), or the picture stays
 on 8.2 with the person written out and kept far enough back that the eye is not critical.
 

@@ -1,4 +1,4 @@
-/* Amenti-Readings/player/art.js · 2026-12-17 · recorded scenes follow their marks · glows: lamps and windows flicker (art sheet "glows") · breaks: "pause" holds the voice for a clip · pictures fill their scene; a picture can start at a phrase */
+/* Amenti-Readings/player/art.js · 2026-12-19 · "durs": seconds per picture · recorded scenes follow their marks · glows: lamps and windows flicker (art sheet "glows") · breaks: "pause" holds the voice for a clip · pictures fill their scene; a picture can start at a phrase */
 /* ===========================================================================
    AMENTI READINGS · art.js — the pictures under a reading
    ---------------------------------------------------------------------------
@@ -436,6 +436,16 @@
     if (R.state !== 'reading') return;      /* paused: the clock has stopped, so the pictures hold */
     var N = sc.images.length;
     if (N < 2 || cur.k >= N - 1) return;     /* the last picture holds until the scene ends — never round again */
+    /* 19 Dec 2026, Ian's board ("8 sec", "3 sec"): "durs" gives picture k its own seconds on screen; a picture
+       without a number falls back to the even spread below. The last picture still holds to the scene's end. */
+    if (sc.durs && typeof sc.durs[cur.k] === 'number') {
+      if (clock - cur.since >= sc.durs[cur.k]) {
+        cur.k += 1; cur.since = clock;
+        loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[cur.k]), !!sc.cuts, undefined, moveOf(sc, cur.k), holdOf(sh, list, sc));
+        sc.images.slice(cur.k + 1, cur.k + 2).forEach(function (f) { preload(url(work, art, f)); });
+      }
+      return;
+    }
     /* how far through the scene the reading is, 0..1, in words */
     var W = words(sh), from = startOf(sh, sc), idx = list.indexOf(sc), nx = null;
     for (var q = idx + 1; q < list.length; q++) { nx = list[q]; break; }

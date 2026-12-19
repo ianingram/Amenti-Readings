@@ -50,7 +50,7 @@ def scene(n):
         key = '%d|%s' % (s['from'], s.get('at', ''))
         while key in keys: key += '#'
         keys.add(key)
-        spots.append(dict(key=key, frm=s['from'], at=s.get('at', ''), s0=time_of(s['from'], s.get('at')), hold=s.get('hold'),
+        spots.append(dict(key=key, frm=s['from'], at=s.get('at', ''), s0=time_of(s['from'], s.get('at')), hold=s.get('hold'), durs=s.get('durs'),
                           cap=s.get('caption', ''), images=list(s.get('images', []))))
     for sp in spots: sp['from'] = sp.pop('frm')
     cl = [dict(n=q['n'], t=mk.get(q['n'], 0), who=q.get('role', ''), line=' '.join(q['text'].split())[:200]) for q in cues if q['n'] in mk]

@@ -25,9 +25,25 @@
    {
     "from": 7,
     "images": [
-     "ep01-market-above-1.jpg"
+     "ep01-est-rooftops-1.jpg",
+     "ep01-market-above-1.jpg",
+     "ep01-market-long-1.jpg"
     ],
-    "caption": "A public place · morning"
+    "caption": "A public place · morning",
+    "move": [
+     "panr",
+     "push",
+     "push"
+    ]
+   },
+   {
+    "from": 8,
+    "images": [
+     "ep01-servants-enter-1.jpg"
+    ],
+    "move": [
+     "push"
+    ]
    },
    {
     "from": 10,

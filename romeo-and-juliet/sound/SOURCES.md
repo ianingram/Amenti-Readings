@@ -79,3 +79,8 @@ vault for V.3. The v1 fights stay on the door, unused.
 Same choreography and sounds as v2. Each strike keeps its impact (~60 ms), then is choked (35 ms decay) and notched at its
 ringing partials (clash 446/586 Hz, parry 1.39/3.85 kHz, beat 521/1436 Hz); the room comes from the piazza or vault reverb.
 Builder `build_fights_v3.py`. Mercutio's passing bell is a separate sound and stays.
+
+## I.1 rebuilt, 19 Dec 2026 — `scene-ep01-v6.mp3` (sandbox scripts kept here: `ep01-market-bed.py`, `ep01-fix-swords.py`, `ep01-mix.py`)
+Ian: too much whistling, one laugh repeating close to the mic; birds too loud and close; the sword draw at "Draw thy tool" was bad; the bell-like ("tinkerbell") sword rings; wanted the melon cut and the sword through the air heard.
+- **Market under the servants' opening**: talk without words, grains of BigSoundBank (CC0) outdoor markets 2728 2729 3378–3381, outside talks 2968–2970, walla 0684, crowds 3515 3516 (low-passed, pieces with whistles or bursts dropped); birds far off — sparrows 1068, morning birds 0222, blackbird 3503 — about 11 dB under the crowd, softened above 4 kHz; two distant group laughs built from 0490 and 0475. Two eating pauses (9 s, 3 s) cut in for the melon montage.
+- **Swords**: the ring taken out of the October clashes (long tonal partials removed in the fight passages only); the sword draws are Freesound CC0 *Sword Drawing 1.wav* by paulfabb (`rj-sword-draw-b-v1.mp3`); the sword through the air BigSoundBank 0128 and whooshes 1795–1798; the melon chop a zucchini on a board (2069) pitched down with a carrot crunch (1598).

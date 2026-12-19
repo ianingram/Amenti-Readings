@@ -147,7 +147,13 @@
       "para": 338,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "Scrooge entered timidly, and hung his head before this Spirit. He was\nnot the dogged Scrooge he had been; and though the Spirit’s eyes\nwere clear and kind, he did not like to meet them."
+      "text": "Scrooge entered timidly, and hung his head before this Spirit. He was\nnot the dogged Scrooge he had been; and though the Spirit’s eyes\nwere clear and kind, he did not like to meet them.",
+      "sfx": [
+        {
+          "key": "hinge_creak",
+          "at": "Scrooge entered timidly"
+        }
+      ]
     },
     {
       "n": 12,
@@ -625,14 +631,26 @@
       "para": 376,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“Here’s Martha, mother!” said a girl, appearing as she\nspoke."
+      "text": "“Here’s Martha, mother!” said a girl, appearing as she\nspoke.",
+      "sfx": [
+        {
+          "key": "cratchit_door",
+          "at": "appearing as she spoke"
+        }
+      ]
     },
     {
       "n": 78,
       "para": 377,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“Here’s Martha, mother!” cried the two young\nCratchits. “Hurrah! There’s such a goose, Martha!”"
+      "text": "“Here’s Martha, mother!” cried the two young\nCratchits. “Hurrah! There’s such a goose, Martha!”",
+      "sfx": [
+        {
+          "key": "children_laugh",
+          "at": "Hurrah!"
+        }
+      ]
     },
     {
       "n": 79,
@@ -674,14 +692,26 @@
       "para": 380,
       "role": "Mrs Cratchit",
       "cast": "Florence Nightingale",
-      "text": "“Sit ye down before the fire, my dear, and have a warm,\nLord bless ye!”"
+      "text": "“Sit ye down before the fire, my dear, and have a warm,\nLord bless ye!”",
+      "sfx": [
+        {
+          "key": "poke_fire",
+          "at": "before the fire"
+        }
+      ]
     },
     {
       "n": 85,
       "para": 381,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“No, no! There’s father coming,” cried the two young\nCratchits, who were everywhere at once. “Hide, Martha, hide!”"
+      "text": "“No, no! There’s father coming,” cried the two young\nCratchits, who were everywhere at once. “Hide, Martha, hide!”",
+      "sfx": [
+        {
+          "key": "steps_snow",
+          "at": "There’s father coming"
+        }
+      ]
     },
     {
       "n": 86,
@@ -861,7 +891,13 @@
       "para": 398,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
-      "text": "“A Merry Christmas to us all, my dears. God bless us!”"
+      "text": "“A Merry Christmas to us all, my dears. God bless us!”",
+      "sfx": [
+        {
+          "key": "cups_clink",
+          "at": "Merry Christmas to us all"
+        }
+      ]
     },
     {
       "n": 110,
@@ -1031,7 +1067,13 @@
       "para": 409,
       "role": "Bob Cratchit",
       "cast": "Charlie Chaplin",
-      "text": "“I’ll give you Mr.\nScrooge, the Founder of the Feast!”"
+      "text": "“I’ll give you Mr.\nScrooge, the Founder of the Feast!”",
+      "sfx": [
+        {
+          "key": "cups_clink",
+          "at": "the Founder of the Feast"
+        }
+      ]
     },
     {
       "n": 134,
@@ -1145,7 +1187,13 @@
       "para": 415,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "The children drank the toast after her. It was the first of their\nproceedings which had no heartiness. Tiny Tim drank it last of all, but\nhe didn’t care twopence for it. Scrooge was the Ogre of the\nfamily. The mention of his name cast a dark shadow on the party, which\nwas not dispelled for full five minutes."
+      "text": "The children drank the toast after her. It was the first of their\nproceedings which had no heartiness. Tiny Tim drank it last of all, but\nhe didn’t care twopence for it. Scrooge was the Ogre of the\nfamily. The mention of his name cast a dark shadow on the party, which\nwas not dispelled for full five minutes.",
+      "sfx": [
+        {
+          "key": "cups_clink",
+          "at": "The children drank the toast"
+        }
+      ]
     },
     {
       "n": 150,
@@ -1470,7 +1518,13 @@
       "para": 441,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "interrupted\nScrooge’s niece. Everybody else said the same, and they must be\nallowed to have been competent judges, because they had just had dinner;\nand, with the dessert upon the table, were clustered round the fire, by\nlamplight."
+      "text": "interrupted\nScrooge’s niece. Everybody else said the same, and they must be\nallowed to have been competent judges, because they had just had dinner;\nand, with the dessert upon the table, were clustered round the fire, by\nlamplight.",
+      "sfx": [
+        {
+          "key": "poke_fire",
+          "at": "clustered round the fire"
+        }
+      ]
     },
     {
       "n": 194,
@@ -1512,7 +1566,13 @@
       "para": 444,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "said Scrooge’s niece, clapping her\nhands."
+      "text": "said Scrooge’s niece, clapping her\nhands.",
+      "sfx": [
+        {
+          "key": "hand_clap",
+          "at": "clapping her hands"
+        }
+      ]
     },
     {
       "n": 200,
@@ -1649,7 +1709,13 @@
       "para": 457,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "Which it certainly was. Admiration was the universal sentiment, though\nsome objected that the reply to “Is it a bear?” ought to\nhave been “Yes;” inasmuch as an answer in the negative was\nsufficient to have diverted their thoughts from Mr. Scrooge, supposing\nthey had ever had any tendency that way."
+      "text": "Which it certainly was. Admiration was the universal sentiment, though\nsome objected that the reply to “Is it a bear?” ought to\nhave been “Yes;” inasmuch as an answer in the negative was\nsufficient to have diverted their thoughts from Mr. Scrooge, supposing\nthey had ever had any tendency that way.",
+      "sfx": [
+        {
+          "key": "applause_small",
+          "at": "Admiration was the universal sentiment"
+        }
+      ]
     },
     {
       "n": 219,
@@ -1670,14 +1736,26 @@
       "para": 458,
       "role": "Fred",
       "cast": "Oscar Wilde",
-      "text": "“and it would be ungrateful not to drink his health. Here is a\nglass of mulled wine ready to our hand at the moment; and I say, ‘Uncle\nScrooge!’ ”"
+      "text": "“and it would be ungrateful not to drink his health. Here is a\nglass of mulled wine ready to our hand at the moment; and I say, ‘Uncle\nScrooge!’ ”",
+      "sfx": [
+        {
+          "key": "glass_clink",
+          "at": "‘Uncle Scrooge!’"
+        }
+      ]
     },
     {
       "n": 222,
       "para": 459,
       "role": "Narrator",
       "cast": "Charles Dickens",
-      "text": "“Well! Uncle Scrooge!” they cried."
+      "text": "“Well! Uncle Scrooge!” they cried.",
+      "sfx": [
+        {
+          "key": "glasses_cheers",
+          "at": "they cried"
+        }
+      ]
     },
     {
       "n": 223,
@@ -1698,7 +1776,13 @@
       "para": 460,
       "role": "Fred",
       "cast": "Oscar Wilde",
-      "text": "“He wouldn’t take\nit from me, but may he have it, nevertheless. Uncle Scrooge!”"
+      "text": "“He wouldn’t take\nit from me, but may he have it, nevertheless. Uncle Scrooge!”",
+      "sfx": [
+        {
+          "key": "glass_clink",
+          "at": "Uncle Scrooge!"
+        }
+      ]
     },
     {
       "n": 226,

@@ -67,3 +67,13 @@ BigSoundBank (CC0), mixed in snd/build_s4.py.
 
 ## 9 Dec 2026: moved to the Media Door
 Per the Two Doors rule, the Carol's pictures (art/modern/m1–m5) and every sound file it plays now live on the Media Door (Cloudflare R2), at https://amenti-media.ingram-ian.workers.dev/m/a-christmas-carol/<name>. art.json, sound.json (files.base) and the cue sheets point there; the GitHub copies were removed. The few files left in sound/ are unused leftovers. The licences above still apply.
+
+## Stave Three effects pass (19 Dec 2026) — BigSoundBank, CC0 (https://bigsoundbank.com)
+- cratchit-door-v1 — 0377 "Opening and Closing Light Door" (first opening and closing), small room
+- children-laugh-v1 — 1660 "Laughter of Children", low-passed, set back
+- steps-snow-v1 — 0208 "Footstep in the Snow #1", outside the house, coming nearer
+- cups-clink-v1 — 1325, 1326 "Cheers, small wineglass" and 1328 "Cheers, red wine glass #1"
+- glass-clink-v1 — 2886 "Clink of glass, Toast #1"
+- glasses-cheers-v1 — 1328, 1329, 1330, 1331 "Cheers, red wine glass", 2887 "Clink of glass, Toast #2", 1336 "Cheers, champagne flute #2"
+- hand-clap-v1 — 1765 "Applause #1" (one person, the first five claps)
+- applause-small-v1 — 3518 "Applause from 40 People #2", low-passed, kept low

@@ -380,17 +380,15 @@
   ],
   "2": [
    {
-    "from": 1,
-    "images": [
-     "ep02-street-1.jpg"
-    ],
-    "caption": "A street · the same day"
-   },
-   {
     "from": 3,
     "images": [
+     "ep02-street-1.jpg",
      "ep02-walk-1.jpg"
-    ]
+    ],
+    "durs": [
+     7
+    ],
+    "caption": "A street · the same day"
    },
    {
     "from": 5,

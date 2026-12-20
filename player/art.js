@@ -418,7 +418,7 @@
     if (key !== cur.key || jump) {
       var k0 = jump ? wantAt(sh, list, sc, n, frac) : 0;
       if (key === cur.key && k0 === cur.k) return;      /* jumped, but this picture is already the right one */
-      cur.key = key; cur.scene = sc; cur.k = k0; cur.since = clock;
+      cur.key = key; cur.scene = sc; cur.k = k0; cur.since = clock; cur.p0 = null;
       loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[k0]), !!sc.cut && shown, key !== cur._capKey ? (sc.caption || '') : undefined, moveOf(sc, k0), holdOf(sh, list, sc));
       stage.classList.toggle('ride', !!sc.ride && !still); stage.classList.toggle('fast', sc.ride === 'fast' && !still);
       cur._capKey = key;
@@ -453,6 +453,14 @@
     var pos = (W.before[n] || 0) + frac * (W.count[n] || 0);
     var prog = to > from ? (pos - from) / (to - from) : 0;
     var want = Math.min(N - 1, Math.floor(prog * N));
+    /* 20 Dec: in a scene with "durs", the pictures after the timed ones share the rest of the scene evenly
+       (from where the reading was when the last timed picture ended), so none is lost and none hangs */
+    if (sc.durs) {
+      var nd = sc.durs.length;
+      if (cur.p0 == null) cur.p0 = prog;
+      var rest = N - nd, span = Math.max(1e-6, 1 - cur.p0);
+      want = Math.min(N - 1, nd + Math.floor(Math.max(0, prog - cur.p0) / span * rest));
+    }
     if (want > cur.k && clock - cur.since >= (sc.hold || MIN_HOLD)) {
       cur.k += 1; cur.since = clock;         /* one step at a time: every picture is seen */
       loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[cur.k]), !!sc.cuts, undefined, moveOf(sc, cur.k), holdOf(sh, list, sc));

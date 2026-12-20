@@ -101,7 +101,7 @@ function render(){
   sp.forEach((s,i)=>{
     const s1=i+1<sp.length?sp[i+1].s0:e.end, o=e.spots.find(x=>x.key===s.key)||{}, N=s.images.length;
     let prev=null; const st=[];
-    for(let j=0;j<N;j++){let x;if(o.durs&&j>0&&typeof o.durs[j-1]==='number'&&o.images&&o.images.join()===s.images.join())x=prev+o.durs[j-1];else{x=s.s0+(o.hold?j*o.hold:j*(s1-s.s0)/N);if(prev!=null&&!o.hold)x=Math.max(x,prev+MIN_HOLD)}st.push(x);prev=x}
+    if(o.durs){const nd=Math.min(o.durs.length,N-1);let x=s.s0;for(let j=0;j<=nd;j++){st.push(x);if(j<nd)x+=o.durs[j]}const rest=N-1-nd,t1=st[nd],span=(s1-t1)/(rest+1);for(let j=1;j<=rest;j++)st.push(t1+j*span)}else for(let j=0;j<N;j++){let x=s.s0+(o.hold?j*o.hold:j*(s1-s.s0)/N);if(prev!=null&&!o.hold)x=Math.max(x,prev+MIN_HOLD);st.push(x);prev=x}
     const c=e.cues.find(c=>c.n===s.from)||{};
     html+=`<section class="spot${e.spots.some(x=>x.key===s.key)?'':' new'}" data-key="${esc(s.key)}">
      <div class="hd"><span class="tc">cue <b>${s.from}</b> · <b>${mmss(s.s0)}</b>–${mmss(s1)} · ${Math.round(s1-s.s0)}s${o.hold?' · fast cuts '+o.hold+'s':''}${o.durs?' · timed: '+o.durs.join('s, ')+'s':''}</span>${o.cap?`<span class="cap">${esc(o.cap)}</span>`:''}${e.spots.some(x=>x.key===s.key)?'':'<span class="cap">new spot</span>'}</div>

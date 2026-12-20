@@ -144,10 +144,11 @@
       /* 19 Dec 2026: the books' art moved to the Media Door (9 Dec), so the painted face is looked
          for there first (<work>/site/art/cast/<role>.jpg), then on GitHub Pages, then the card. */
       if (role && work) {
-        var tries = [
+        var over = (P.faces && P.faces[P.slug(role)]) || null;   /* 20 Dec: <work>/faces.json can name a newer portrait (the door never overwrites) */
+        var tries = (over ? ['https://amenti-media.ingram-ian.workers.dev/m/' + work + '/site/art/cast/' + over] : []).concat([
           'https://amenti-media.ingram-ian.workers.dev/m/' + work + '/site/art/cast/' + P.slug(role) + '.jpg',
           'https://ianingram.github.io/Amenti-Readings/' + work + '/art/cast/' + P.slug(role) + '.jpg'
-        ];
+        ]);
         (function next(i) {
           if (i >= tries.length) { card(); return; }
           var painted = tries[i], pp = new Image();
@@ -163,7 +164,9 @@
       var load = sheetPath ? R.load(sheetPath) : Promise.resolve(R.sheet);
       return load.then(function () {
         P.sheet = R.sheet;
-        return C.sheet(R.sheet.work);
+        return fetch('https://ianingram.github.io/Amenti-Readings/' + R.sheet.work + '/faces.json?d=' + new Date().toISOString().slice(0, 13))
+          .then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; })
+          .then(function (f) { P.faces = f || {}; return C.sheet(R.sheet.work); });
       }).then(function (rows) { P.render(rows); });
     },
 

@@ -80,7 +80,7 @@ let ch=1, filt='all', q='', notes={}, db=null, saving={};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
-function readHash(){const m=/^#ch([1-4])$/.exec(location.hash);if(m)ch=+m[1];}
+function readHash(){const m=/^#ch(\d+)$/.exec(location.hash);if(m)ch=+m[1];}
 function tabs(){
   $('#tabs').innerHTML=D.chapters.map(c=>`<button role="tab" data-ch="${c.n}" aria-pressed="${c.n===ch}">Ch ${c.roman}<span>${c.pics.length} pictures · ${c.mins} min</span></button>`).join('');
   $('#tabs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ch=+b.dataset.ch;try{history.replaceState(null,'','#ch'+ch)}catch(e){location.hash='ch'+ch};tabs();render();window.scrollTo(0,0);});

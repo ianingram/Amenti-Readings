@@ -21,7 +21,7 @@ def fmt(v):
     if isinstance(v,dict): return (v.get('key') or 'off')+(' at “'+v['at']+'”' if v.get('at') else '')
     if isinstance(v,list): return '; '.join(fmt(x) for x in v)
     return str(v)
-ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI','XXII','XXIII','XXIV','XXV','XXVI','XXVII','XXVIII','XXIX','XXX']
+ROM=['']+'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI XVII XVIII XIX XX XXI XXII XXIII XXIV XXV XXVI XXVII XXVIII XXIX XXX XXXI XXXII XXXIII XXXIV XXXV XXXVI XXXVII XXXVIII XXXIX XL XLI XLII XLIII XLIV XLV'.split()
 def board(EP,idx):
     A=json.load(open(W/'art.json')); e=json.load(open(W/f'ep{EP:02d}.json')); cues={q['n']:q for q in e['cues']}
     T={};t=0

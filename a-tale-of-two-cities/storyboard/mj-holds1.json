@@ -1,0 +1,146 @@
+{
+ "note": "Long holds round 1: ch12, 18, 21, 25, 38, 40",
+ "tail": " --ar 16:9 --no photograph, photo, film still, cinematic, photorealistic, 3d render, blood, gore, wounds, nudity, severed heads, corpses, hanging body, text, letters, words, signature, watermark, frame, border",
+ "slots": [
+  {
+   "slot": "ch25-meditating",
+   "ep": 25,
+   "cue": 49,
+   "at": null,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat sitting deep in thought in an armchair by a sunlit window in a quiet London drawing room in 1781, chin on his hand, and a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven waiting patiently beside him without a word, a finished oil painting in the manner of Jean-Baptiste-Simeon Chardin, quiet morning light, still figures, soft warm palette"
+  },
+  {
+   "slot": "ch25-hands",
+   "ep": 25,
+   "cue": 85,
+   "at": null,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat clasping hands across a small breakfast table in a sunny London room in 1781, two old friends with grave kind faces, a finished oil painting in the manner of Thomas Gainsborough, soft feathery brushwork, warm summer light"
+  },
+  {
+   "slot": "ch25-shaded",
+   "ep": 25,
+   "cue": 100,
+   "at": null,
+   "prompt": "a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat sitting with his forehead shaded by his hand, deeply troubled, and a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven watching him anxiously, a London room in 1781, a small shoemaker bench just visible in a dim corner, a finished oil painting in the manner of David Wilkie, intimate genre scene, warm shadow"
+  },
+  {
+   "slot": "ch25-country",
+   "ep": 25,
+   "cue": 123,
+   "at": "the day in the country",
+   "prompt": "Two elderly English gentlemen, one in a brown suit and flaxen wig, the other with snow-white hair in a black coat, walking slowly along a sunny country lane between hedgerows and meadows outside London in 1781, wide establishing view, figures small, a finished oil painting in the manner of John Constable, fresh greens, luminous summer clouds"
+  },
+  {
+   "slot": "ch12-drawingroom",
+   "ep": 12,
+   "cue": 76,
+   "at": null,
+   "prompt": "a neat elderly English banker of sixty in a brown suit and a sleek close flaxen wig, clean-shaven and a tall wild red-faced Englishwoman of forty with a mass of fiery red hair under a tight odd bonnet, in a plain dark dress sitting together in friendly talk in a quiet sunny drawing room in Soho in 1780, plain pretty furniture, flowers in a jug, a finished oil painting in the manner of Johannes Vermeer, window light, calm interior"
+  },
+  {
+   "slot": "ch12-walking",
+   "ep": 12,
+   "cue": 114,
+   "at": null,
+   "prompt": "at night a dignified upright old physician with thick snow-white hair, clean-shaven, in a black coat walking slowly up and down a dim bedroom arm in arm with a slight pretty young Englishwoman with long golden curls, in a pale summer dress, her head against his shoulder, in 1780, a finished oil painting in the manner of Georges de La Tour, a single candle, deep shadow, tender and quiet"
+  },
+  {
+   "slot": "ch12-echoes",
+   "ep": 12,
+   "cue": 116,
+   "at": null,
+   "prompt": "A quiet street corner near Soho Square in London on a fine Sunday afternoon in 1780, old brick houses, a plane tree, long shadows, distant figures approaching along the empty street, wide establishing view, figures small, a finished oil painting in the manner of Canaletto, clear light, precise architecture"
+  },
+  {
+   "slot": "ch18-stryver",
+   "ep": 18,
+   "cue": 3,
+   "at": null,
+   "prompt": "a stout red-faced barrister with heavy jowls in a powdered wig and black gown with white bands, lounging smugly in his cluttered chambers in the Temple in London in 1781, feet up, law books and papers, a finished oil painting in the manner of William Hogarth, satirical, warm interior light"
+  },
+  {
+   "slot": "ch38-brandy",
+   "ep": 38,
+   "cue": 143,
+   "at": null,
+   "prompt": "a careworn barrister of forty with a long lean face, dark eyes and untidy dark hair, clean-shaven, in a dark travelling coat pouring a glass of brandy at a candle-lit table in a Paris room at night in 1793, calm and cold, a nervous spy in a red cap watching him across the table, a finished oil painting in the manner of Gerrit van Honthorst, candlelight on faces, deep darkness"
+  },
+  {
+   "slot": "ch38-fear",
+   "ep": 38,
+   "cue": 145,
+   "at": "that terrible woman",
+   "prompt": "a stout dark Frenchwoman of forty with a steady cold face, a red cap on her black hair, knitting steadily behind the counter of a dark Paris wine-shop and looking up ominously at a sly handsome Englishman of fifty in a rough revolutionary carmagnole jacket and red cap, with a hooked nose who talks to her, 1793, a finished oil painting in the manner of Francisco Goya, dark ominous browns, menace"
+  },
+  {
+   "slot": "ch38-faltering",
+   "ep": 38,
+   "cue": 162,
+   "at": null,
+   "prompt": "close view: a sly handsome Englishman of fifty in a rough revolutionary carmagnole jacket and red cap, with a hooked nose losing his composure, sweat on his brow, his smooth smile faltering, candlelight in a Paris room at night in 1793, a finished oil painting in the manner of Jean-Baptiste Greuze, expressive face, warm candlelight"
+  },
+  {
+   "slot": "ch38-goblin",
+   "ep": 38,
+   "cue": 188,
+   "at": null,
+   "prompt": "a rough London porter of forty with stiff spiky black hair standing up like iron spikes, small close-set eyes and an unshaven jaw, in a worn brown coat with his hair standing on end, his huge spiky goblin-like shadow thrown on the wall by a candle behind two gentlemen and a spy at a table in a Paris room at night in 1793, comic and eerie, a finished oil painting in the manner of Joseph Wright of Derby, candlelight, enormous shadow on the wall"
+  },
+  {
+   "slot": "ch21-fountain",
+   "ep": 21,
+   "cue": 83,
+   "at": null,
+   "prompt": "Peasant men and women whispering together at a stone village fountain in France at dusk in 1780, glancing up fearfully toward a grim prison on a crag above the village, wide establishing view, figures small, a finished oil painting in the manner of Jules Breton, dusk light, bowed figures, earth colours"
+  },
+  {
+   "slot": "ch21-gallows",
+   "ep": 21,
+   "cue": 93,
+   "at": null,
+   "prompt": "At grey dawn beside a stone village fountain in France in 1780, soldiers and workmen raising a tall bare timber gallows forty feet high, the village still asleep, no one hanging, wide establishing view, figures small, a finished oil painting in the manner of Francisco Goya, grey dawn, dark menace"
+  },
+  {
+   "slot": "ch21-shadow",
+   "ep": 21,
+   "cue": 99,
+   "at": "When I left the village",
+   "prompt": "A lone French peasant in a blue cap on a hilltop at sunset looking back at a village far below, the long black shadow of a tall bare gallows stretching across the roofs and the church, no one hanging, wide establishing view, figures small, a finished oil painting in the manner of Caspar David Friedrich, red sunset, long shadows, solitude"
+  },
+  {
+   "slot": "ch21-register",
+   "ep": 21,
+   "cue": 127,
+   "at": null,
+   "prompt": "close view: the strong hands of a stout dark Frenchwoman of forty with a steady cold face knitting by candlelight at a wine-shop counter in Paris in 1780, the rows of stitches like a secret code, a finished oil painting in the manner of Jean-Baptiste-Simeon Chardin, quiet still life light, warm shadow"
+  },
+  {
+   "slot": "ch40-barred",
+   "ep": 40,
+   "cue": 56,
+   "at": null,
+   "prompt": "a poor French peasant family in 1757 eating a little meat in fear in a dark cottage, the door barred and the shutters closed, gaunt watchful faces, a finished oil painting in the manner of Louis Le Nain, earthy browns, solemn stillness"
+  },
+  {
+   "slot": "ch40-pride",
+   "ep": 40,
+   "cue": 59,
+   "at": null,
+   "prompt": "in a dark loft over a stable by lantern light in 1757 a haughty French nobleman in a rich coat looking down coldly at a dying peasant boy of seventeen lying on hay with defiant eyes, a young dark-eyed French doctor of thirty in a black coat and powdered hair kneeling between them, no blood, a finished oil painting in the manner of Caravaggio, hard light, deep black shadow"
+  },
+  {
+   "slot": "ch40-road",
+   "ep": 40,
+   "cue": 62,
+   "at": "I saw her pass me on the road",
+   "prompt": "A noblemans grand carriage passing along a poplar-lined country road in France in 1757, a young peasant womans pale face at its window, a young peasant man standing helpless by the roadside, wide establishing view, figures small, a finished oil painting in the manner of Claude-Joseph Vernet, grey overcast light, long road"
+  },
+  {
+   "slot": "ch40-swords",
+   "ep": 40,
+   "cue": 65,
+   "at": null,
+   "prompt": "still life by lantern light: the broken pieces of a gentlemans sword and an old soldiers sword lying among trampled hay and straw on the floor of a stable loft in 1757, a finished oil painting in the manner of Francisco de Zurbaran, stark still life, deep darkness"
+  }
+ ]
+}

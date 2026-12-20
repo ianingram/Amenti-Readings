@@ -224,9 +224,9 @@
     "from": 65,
     "images": [
      "ep01-c-hold-me-not-1.jpg",
+     "ep01-s-shells-up-3.jpg",
      "ep01-s-rockets-tower-2.jpg",
-     "ep01-s-rockets-tower-3.jpg",
-     "ep01-s-shells-up-2.jpg"
+     "ep01-s-rockets-tower-3.jpg"
     ],
     "durs": [
      8,
@@ -241,18 +241,28 @@
      "ep01-s-shells-wide-4.jpg",
      "ep01-prince-1.jpg",
      "ep01-capulet-sword-1.jpg",
-     "ep01-swords-cobbles-1.jpg"
+     "ep01-swords-cobbles-1.jpg",
+     "ep01-prince-rebuke-1.jpg",
+     "ep01-piazza-empties-1.jpg"
     ],
     "durs": [
      5,
-     5
+     5,
+     15,
+     10,
+     10
     ]
    },
    {
     "from": 69,
     "images": [
      "ep01-piazza-morning-1.jpg",
-     "ep01-montague-family-1.jpg"
+     "ep01-montague-family-1.jpg",
+     "ep01-montague-held-1.jpg"
+    ],
+    "durs": [
+     15,
+     15
     ]
    },
    {

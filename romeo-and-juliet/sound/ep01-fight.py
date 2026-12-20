@@ -37,7 +37,7 @@ def voice(p):
     return y[on[0] * w:(on[-1] + 1) * w]
 # gaps after each line: quick in the quarrel, ripostes in the insults, room for the action where Shakespeare puts it
 GAP = {34: .35, 35: .25, 36: .3, 37: .2, 38: .15, 39: .4, 40: .25, 41: .3, 42: .3, 43: .2, 44: 1.2, 46: .3, 47: .25, 48: .12,
-       49: 6.0,                       # [They fight.]
+       49: 7.8,                       # [They fight.] (Ian: a beat more before "Part, fools!")
        51: 1.6,                       # [Beats down their swords.] Enter Tybalt
        54: .5, 55: .4,
        56: 8.0,                       # [They fight.] Enter citizens
@@ -222,20 +222,43 @@ def unbell(x):
     return x[:int(.4 * SR)].astype(np.float32)
 STR = [unbell(load(k)) for k in ('sword-clash', 'sword-parry', 'sword-beat')]
 cut_ = load('cutlass-clash'); on_ = [.33, .99]; STR += [unbell(cut_[int((o - .02) * SR):int((o + .5) * SR)]) for o in on_]
-SW = [load('sword-swish', 9000)] + [load(f'/../../rj1n/src/{k}', 9000) for k in ('0128', '1795', '1797')]
+SW = [load(f'/../../rj1n/src/{k}', 9000) for k in ('0128',)]
 drawA = load('/../../rj1n/src/rj-sword-draw-a-v1'); drawB = load('/../../rj1n/src/rj-sword-draw-b-v1')
+wood = load('b1025'); wood_on = [.11, .42, .74, 1.07, 1.39, 1.71, 2.03, 2.36, 2.68, 3.01]
 def hit(x, tt, db, pan=0.0):
     put(fx, x * 10 ** (db / 20), at(tt))
+# 20 Dec (Ian: "the same tinker bell sound… after 'remember thy washing blow'"): no ringing steel at all. Sword-and-buckler
+# fighting is heard as blows on the bucklers (wood and leather: dull thuds), blades scraping along each other (the real draws,
+# cut short), the air, and the real recorded clashes we have (courter, CC0), each cut to 0.4 s so nothing rings on.
+def tick_(x):
+    i = int(np.argmax(np.abs(x))); y = x[max(0, i - int(.003 * SR)):i + int(.06 * SR)].copy()
+    y *= np.exp(-np.arange(len(y)) / (.012 * SR)); return lp(y.astype(np.float32), 2600)
+TICK = []                                                     # the real clashes (Freesound, courter, CC0 — the fencing game's)
+for i_, ons in ((0, [.06, .21, .37, .5, .64, .99, 1.08, 1.51]), (1, [.06, .14, .55, .78, .99, 1.22, 1.44]), (2, [.03])):
+    xx = load('rj-game-clash-%d-v1' % i_)
+    for o in ons:
+        y = xx[int(max(0, o - .01) * SR):int((o + .26) * SR)].copy(); f_ = int(.16 * SR); y[-f_:] *= np.linspace(1, 0, f_) ** 2.5
+        for r_ in (.86, .95, 1.07, 1.17):                     # each clash at a different pitch: no one note rings through the fight
+            TICK.append(sg.resample_poly(y, 100, int(round(100 * r_))).astype(np.float32))
+drawA = drawA[:int(1.1 * SR)] * np.r_[np.ones(int(.8 * SR)), np.linspace(1, 0, int(1.1 * SR) - int(.8 * SR))]
+drawB = drawB[:int(1.2 * SR)] * np.r_[np.ones(int(.9 * SR)), np.linspace(1, 0, int(1.2 * SR) - int(.9 * SR))]
+woodx = load('b1025'); BUCK = []
+for o in wood_on[:8]:
+    y = woodx[int(o * SR):int((o + .22) * SR)]; BUCK.append(lp(load_semis(y, -4) if False else y, 2200))
+SCR = []
+for src_ in (drawA, drawB):
+    for k in range(4):
+        n = int(rng.uniform(.25, .55) * SR); o = int(rng.integers(0, max(1, len(src_) - n))); y = src_[o:o + n].copy()
+        f_ = int(.02 * SR); y[:f_] *= np.linspace(0, 1, f_); y[-f_ * 3:] *= np.linspace(1, 0, f_ * 3); SCR.append(lp(y, 5000))
 def fight(t0, t1, dens=1.0, db=-17):
     tt = t0
     while tt < t1:
         k = rng.random()
-        if k < .55: hit(STR[rng.integers(0, len(STR))] * rng.uniform(.7, 1), tt, db)
-        elif k < .8: hit(SW[rng.integers(0, len(SW))] * rng.uniform(.5, .9), tt, db - 4)
-        else:
-            for j in range(rng.integers(2, 4)): hit(STR[rng.integers(0, len(STR))] * rng.uniform(.6, .9), tt + j * rng.uniform(.12, .2), db - 1)
+        if k < .45: hit(TICK[rng.integers(0, len(TICK))] * rng.uniform(.6, 1), tt, db)
+        elif k < .65: hit(BUCK[rng.integers(0, len(BUCK))] * rng.uniform(.7, 1), tt, db + 1)
+        elif k < .78: hit(SCR[rng.integers(0, len(SCR))] * rng.uniform(.6, .9), tt, db - 2)
+        else: hit(SW[rng.integers(0, len(SW))] * rng.uniform(.5, .9), tt, db - 4)
         tt += rng.uniform(.35, 1.0) / dens
-wood = load('b1025'); wood_on = [.11, .42, .74, 1.07, 1.39, 1.71, 2.03, 2.36, 2.68, 3.01]
 axe = load('b0536')
 def club(tt, db):
     o = wood_on[rng.integers(0, len(wood_on))]; hit(wood[int(o * SR):int((o + .3) * SR)], tt, db)
@@ -251,7 +274,7 @@ tt = RIOT
 while tt < FAN - .5:
     club(tt, -18); tt += rng.uniform(.5, 1.6)
 for k_, tt in (('b2452', RIOT + 4), ('b2456', RIOT + 11), ('b2454', FAN - 6)): hit(load(k_), tt, -20)
-fxd = fx * duck(5)
+fxd = fx * duck(5); np.save("/tmp/fight/fx.npy", fx)
 # fireworks: from the first rocket (the board shows the rockets 8 s after Montague's line starts)
 fw = load('/../../cb/fw0831')[int(40 * SR):int(64 * SR)]
 ROCK = place[65] + 8.0

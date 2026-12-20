@@ -213,6 +213,8 @@ kt = np.array([a for a, _ in K]) - T0; kv = np.array([b for _, b in K])
 lvl = np.interp(np.arange(N) / SR, kt, kv)
 R_ON = np.interp(np.arange(N) / SR, kt, [0, 0, 0, 0, .7, 1, .6, .1, .1, 1, 1, 1, 1, .2, 0])
 crowd = tex * 10 ** ((-30.5 + lvl - 6 * sp) / 20) + riot * 10 ** ((-34 + lvl - 6 * sp) / 20) * R_ON
+ROCK_ = place[65] + 8.0; tq_ = np.arange(N) / SR + T0
+crowd *= 10 ** (np.interp(tq_, [ROCK_ - .5, ROCK_ + .5, FAN - .5, FAN], [0, -8, -8, 0]) / 20)   # the riot gives the rockets room
 fx = np.zeros(N, np.float32)
 def unbell(x):
     i = int(np.argmax(np.abs(x))); x = x[max(0, i - int(.004 * SR)):].copy(); n = len(x); tt = np.arange(n) / SR
@@ -280,11 +282,14 @@ fw = load('/../../cb/fw0831')[int(40 * SR):int(64 * SR)]
 ROCK = place[65] + 8.0
 fwl = np.zeros(N, np.float32); put(fwl, fw, at(ROCK))
 tq = np.arange(N) / SR + T0
-fwl *= np.interp(tq, [ROCK, ROCK + 1, FAN - .2, FAN + .3, FAN + FAN_LEN, FAN + FAN_LEN + 1, PRINCE - .5, PRINCE], [0, 1, 1, .35, .35, .8, .8, 0]) * 10 ** (-15 / 20)
+fwl *= np.interp(tq, [ROCK, ROCK + 1, FAN - .2, FAN + .3, FAN + FAN_LEN, FAN + FAN_LEN + 1, PRINCE - .5, PRINCE], [0, 1, 1, .45, .45, .8, .8, 0]) * 10 ** (1.5 / 20)   # Ian 20 Dec: the rockets must be heard overhead
+fwl = (np.tanh(fwl / .6) * .6).astype(np.float32)
 
 # ── 5. mix ────────────────────────────────────────────────────────────────────────────────────────────────────
 M = mus * duck(8) * 10 ** (-3 / 20) + drums * duck(7) * 10 ** (-4 / 20) + fan * 10 ** (-2 / 20)
 amb = crowd + fxd + fwl
+w_=slice(int(at(ROCK+1)*SR),int(at(FAN-1)*SR)); r_=lambda x: round(float(20*np.log10(np.sqrt(np.mean(x[w_]**2))+1e-9)),1)
+print('rockets window dB: fireworks',r_(fwl),'crowd',r_(crowd),'fx',r_(fxd),'music',r_(mus*duck(8)*10**(-3/20)),'drums',r_(drums*duck(7)*10**(-4/20)))
 d = int(.011 * SR)
 Lm = VL + M + amb; Rm = VR + M * .96 + np.r_[np.zeros(d), amb[:-d]]
 reg = np.stack([Lm, Rm], 1)

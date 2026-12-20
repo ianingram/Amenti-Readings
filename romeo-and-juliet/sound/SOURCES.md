@@ -86,3 +86,10 @@ Ian: too much whistling, one laugh repeating close to the mic; birds too loud an
 - **Swords**: the ring taken out of the October clashes (long tonal partials removed in the fight passages only); the sword draws are Freesound CC0 *Sword Drawing 1.wav* by paulfabb (`rj-sword-draw-b-v1.mp3`); the sword through the air BigSoundBank 0128 and whooshes 1795–1798; the melon chop a zucchini on a board (2069) pitched down with a carrot crunch (1598).
 
 | BigSoundBank 0831 "Fireworks" (Polinyà de Xúquer) | I.1 (v12): the Prince's rockets and shells over the brawl, 40–55.5 s, low-passed 5 kHz | CC0 |
+
+## I.1 brawl rebuilt, 20 Dec 2026 — `scene-ep01-v17.mp3` (`sound/ep01-fight.py`)
+Ian: a broken drum under the fight, no score, tinkerbell clashes, a fanfare that sounded like strings. Lines 34–65 re-voiced (voice-sampler, `tools/sampler/rj-i1-fight.json`).
+- Score: VSCO 2 Community Edition (CC0) — cello and viola spiccato, cello/viola sustains, timpani hits and rolls, snare hits, taps and rolls, bass drum, F horns, trumpets (the Prince's fanfare).
+- Real sword clashes: Freesound, courter, "Sword Clashes (Assorted)", CC0 (the fencing game's `rj-game-clash-*`). The synthesized `sword-clash/parry/beat/swish` are no longer used in I.1.
+- Draws and scrapes: `rj-sword-draw-a/b-v1` (Freesound CC0, credited above). Air: BigSoundBank 0128.
+- BigSoundBank (CC0): 1025 wooden blows (bucklers, clubs), 1643/1645/1647 plates, 0516 chairs, 2452/2454/2456 falls, 2980/2982/3382 protest crowds (shuffled grains, no words), 0831 fireworks.

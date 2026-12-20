@@ -2,62 +2,62 @@
  "scene": "I.2 A street: fill the long holds (Ian, 20 Dec); far first, closer as it develops",
  "slots": [
   [
-   "RJ-I2-A",
+   "RJ-I2-C",
    1,
    "street-far"
   ],
   [
-   "RJ-I2-A",
+   "RJ-I2-C",
    2,
    "paris"
   ],
   [
-   "RJ-I2-A",
+   "RJ-I2-C",
    3,
    "juliet-window"
   ],
   [
-   "RJ-I2-A",
+   "RJ-I2-C",
    4,
    "tomb"
   ],
   [
-   "RJ-I2-A",
+   "RJ-I2-C",
    5,
    "buds"
   ],
   [
-   "RJ-I2-A",
+   "RJ-I2-C",
    6,
    "cobbler"
   ],
   [
-   "RJ-I2-B",
+   "RJ-I2-D",
    1,
    "river-far"
   ],
   [
-   "RJ-I2-B",
+   "RJ-I2-D",
    2,
    "plantain"
   ],
   [
-   "RJ-I2-B",
+   "RJ-I2-D",
    3,
    "counting"
   ],
   [
-   "RJ-I2-B",
+   "RJ-I2-D",
    4,
    "swan-crow"
   ],
   [
-   "RJ-I2-B",
+   "RJ-I2-D",
    5,
    "lanterns"
   ],
   [
-   "RJ-I2-B",
+   "RJ-I2-D",
    6,
    "dusk-walk"
   ]
@@ -75,5 +75,6 @@
   "swan-crow": "a white swan gliding on the golden river Adig",
   "lanterns": "the great Capulet palazzo at dusk with servan",
   "dusk-walk": "Romeo the slender youth of seventeen with dar"
- }
+ },
+ "note": "20 Dec: first run copied the October RJ-I2-A/B prompts (the board's Copy looked up pastes by id and the old I.2 stave had the same ids) - renamed C and D"
 }

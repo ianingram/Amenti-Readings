@@ -321,6 +321,62 @@
    "batch": 4,
    "head": "midnightinanemptysquareathincleanshavenwhitehaired",
    "prompt": "Midnight in an empty square: a thin clean-shaven white-haired old man of seventy with a sharp nose, in a dark dressing gown alone in an empty open square at midnight lifting his eyes in dread as a tall solemn hooded phantom glides towards him like a mist along the ground, night, dark blues and greens, one warm light"
+  },
+  {
+   "slot": "rebuke",
+   "cue": 129,
+   "at": null,
+   "batch": "fill-19dec",
+   "head": "thespiritsrebukethetoweringgreenrobedspiritwithaho",
+   "prompt": "The Spirit's rebuke: the towering green-robed spirit with a holly wreath and golden torch standing over a thin white-haired old man in a dark dressing gown who bows his head trembling, eyes on the floor, in the shadows of a poor family's small room at Christmas, the family at their table unaware, rich firelight, deep greens and amber"
+  },
+  {
+   "slot": "founder",
+   "cue": 133,
+   "at": null,
+   "batch": "fill-19dec",
+   "head": "thefounderofthefeastathingentleclerkofthirtyfivewi",
+   "prompt": "The Founder of the Feast: a thin gentle clerk of thirty-five with short brown hair, in a darned jumper and a long white scarf raising a chipped tumbler and calling out a name, his wife, a thin mother of forty in a mended dress with ribbons, reddening and indignant beside him, children round a poor table, rich firelight, deep greens and amber"
+  },
+  {
+   "slot": "grudging",
+   "cue": 146,
+   "at": null,
+   "batch": "fill-19dec",
+   "head": "agrudgingtoastathinmotheroffortyinamendeddresswith",
+   "prompt": "A grudging toast: a thin mother of forty in a mended dress with ribbons raising her glass without a smile, her children drinking half-heartedly, a small pale boy of six with a little crutch sipping last of all, the warmth dimmed for a moment, rich firelight, deep greens and amber"
+  },
+  {
+   "slot": "rich-uncle",
+   "cue": 186,
+   "at": null,
+   "batch": "fill-19dec",
+   "head": "jokingabouttherichuncleahandsomewarmruddycheekedma",
+   "prompt": "Joking about the rich uncle: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair at a Christmas dinner table in mid-joke, his pretty young wife and her sisters shaking their heads, a thin white-haired old man in a dark dressing gown unseen in the shadows behind them beside the towering green-robed spirit with a holly wreath and golden torch, rich firelight, deep greens and amber"
+  },
+  {
+   "slot": "dessert",
+   "cue": 193,
+   "at": null,
+   "batch": "fill-19dec",
+   "head": "afterdinnerbylamplightamerrycompanyofyoungfriendsc",
+   "prompt": "After dinner by lamplight: a merry company of young friends clustered round the fire with dessert, nuts, oranges and glasses of wine on the table, in a bright warm London flat decorated for Christmas, rich firelight, deep greens and amber"
+  },
+  {
+   "slot": "topper",
+   "cue": 197,
+   "at": null,
+   "batch": "fill-19dec",
+   "head": "topperandtheplumpsisterashybachelorinavelvetjacket",
+   "prompt": "Topper and the plump sister: a shy bachelor in a velvet jacket gazing across the Christmas table at a plump young woman in a lace collar who blushes, friends teasing them both, rich firelight, deep greens and amber"
+  },
+  {
+   "slot": "yes-and-no",
+   "cue": 213,
+   "at": null,
+   "batch": "fill-19dec",
+   "head": "thegameofyesandnoahandsomewarmruddycheekedmanoftwe",
+   "prompt": "The game of Yes and No: a handsome warm ruddy-cheeked man of twenty-eight with dark curly hair sitting back grinning in an armchair while his friends fire questions at him, everyone leaning in, a thin white-haired old man in a dark dressing gown in the shadows guessing eagerly, rich firelight, deep greens and amber"
   }
  ]
 }

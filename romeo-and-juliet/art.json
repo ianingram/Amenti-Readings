@@ -382,10 +382,12 @@
    {
     "from": 3,
     "images": [
-     "ep02-street-1.jpg",
-     "ep02-walk-1.jpg"
+     "ep02-street-far-3.jpg",
+     "ep02-walk-1.jpg",
+     "ep02-paris-2.jpg"
     ],
     "durs": [
+     6,
      7
     ],
     "caption": "A street · the same day"
@@ -393,21 +395,24 @@
    {
     "from": 5,
     "images": [
-     "ep02-gate-1.jpg"
+     "ep02-gate-1.jpg",
+     "ep02-juliet-window-3.jpg"
     ]
    },
    {
     "from": 7,
     "at": "This night I hold an old accustom’d feast",
     "images": [
-     "ep02-feast-ready-1.jpg"
+     "ep02-feast-ready-1.jpg",
+     "ep02-courtyard-2.jpg"
     ]
    },
    {
     "from": 7,
     "at": "When well apparell’d April",
     "images": [
-     "ep02-april-1.jpg"
+     "ep02-april-1.jpg",
+     "ep02-buds-3.jpg"
     ]
    },
    {
@@ -418,15 +423,30 @@
     ]
    },
    {
+    "from": 7,
+    "at": "The earth hath swallow",
+    "images": [
+     "ep02-tomb-2.jpg"
+    ]
+   },
+   {
     "from": 11,
     "images": [
-     "ep02-cannot-read-1.jpg"
+     "ep02-cannot-read-1.jpg",
+     "ep02-cobbler-2.jpg"
     ]
    },
    {
     "from": 12,
     "images": [
+     "ep02-river-far-2.jpg",
      "ep02-bridge-1.jpg"
+    ]
+   },
+   {
+    "from": 14,
+    "images": [
+     "ep02-plantain-2.jpg"
     ]
    },
    {
@@ -438,19 +458,22 @@
    {
     "from": 19,
     "images": [
-     "ep02-can-you-read-1.jpg"
+     "ep02-can-you-read-1.jpg",
+     "ep02-hand-paper-3.jpg"
     ]
    },
    {
     "from": 26,
     "images": [
-     "ep02-reading-1.jpg"
+     "ep02-reading-1.jpg",
+     "ep02-reading-close-3.jpg"
     ]
    },
    {
     "from": 26,
     "at": "My fair niece Rosaline",
     "images": [
+     "ep02-fair-window-2.jpg",
      "ep02-rosaline-1.jpg"
     ]
    },
@@ -463,7 +486,8 @@
    {
     "from": 37,
     "images": [
-     "ep02-persuade-1.jpg"
+     "ep02-persuade-1.jpg",
+     "ep02-counting-2.jpg"
     ]
    },
    {
@@ -476,12 +500,14 @@
    {
     "from": 39,
     "images": [
+     "ep02-lanterns-4.jpg",
      "ep02-dusk-1.jpg"
     ]
    },
    {
     "from": 40,
     "images": [
+     "ep02-dusk-walk-1.jpg",
      "ep02-walk-off-1.jpg"
     ]
    }

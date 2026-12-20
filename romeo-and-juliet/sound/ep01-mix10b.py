@@ -1,6 +1,6 @@
 import sys; sys.path.insert(0,'/tmp/rj1n/work')
 from bed import *
-v1=dec('/tmp/rj1n/work/v1d.wav',ch=2)
+v1=dec('/tmp/rj1n/work/v1e.wav',ch=2)
 import json as _j
 _tm=_j.load(open('/tmp/rj1n/work/tmap.json'))
 M=lambda t: float(np.interp(t,[a for a,b in _tm],[b for a,b in _tm]))

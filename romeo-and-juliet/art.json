@@ -243,7 +243,8 @@
      "ep01-capulet-sword-1.jpg",
      "ep01-swords-cobbles-1.jpg",
      "ep01-prince-rebuke-1.jpg",
-     "ep01-piazza-empties-1.jpg"
+     "ep01-piazza-empties-1.jpg",
+     "ep01-piazza-morning-1.jpg"
     ],
     "durs": [
      5,
@@ -257,13 +258,11 @@
     "from": 69,
     "images": [
      "ep01-loggia-1.jpg",
-     "ep01-piazza-morning-1.jpg",
      "ep01-montague-family-1.jpg",
      "ep01-montague-held-1.jpg"
     ],
     "durs": [
      8,
-     15,
      15
     ]
    },
@@ -321,14 +320,18 @@
    {
     "from": 95,
     "images": [
-     "ep01-r-coz-2.jpg"
+     "ep01-r-coz-3.jpg",
+     "ep01-r-arcade-walk-2.jpg"
+    ],
+    "durs": [
+     2.1
     ]
    },
    {
     "from": 98,
     "images": [
      "ep01-arcade-1.jpg",
-     "ep01-r-coz-4.jpg"
+     "ep01-valley-1.jpg"
     ]
    },
    {
@@ -361,14 +364,17 @@
    {
     "from": 114,
     "images": [
-     "ep01-r-other-beauties-1.jpg",
-     "ep01-r-other-beauties-3.jpg"
+     "ep01-r-other-beauties-2.jpg",
+     "ep01-r-other-beauties-3.jpg",
+     "ep01-r-dians-wit-2.jpg"
     ]
    },
    {
     "from": 116,
     "images": [
-     "ep01-r-farewell-2.jpg"
+     "ep01-r-farewell-2.jpg",
+     "ep01-r-farewell-3.jpg",
+     "ep01-r-farewell-1.jpg"
     ]
    }
   ],

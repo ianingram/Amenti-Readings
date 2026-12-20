@@ -41,7 +41,8 @@
    {
     "from": 10,
     "images": [
-     "ep01-ots-advance-1.jpg"
+     "ep01-ots-advance-1.jpg",
+     "ep01-market-fruit-1.jpg"
     ]
    },
    {
@@ -78,7 +79,8 @@
    {
     "from": 18,
     "images": [
-     "ep01-eating-step-2.jpg"
+     "ep01-eating-step-2.jpg",
+     "ep01-eating-step-1.jpg"
     ]
    },
    {
@@ -223,10 +225,12 @@
     "images": [
      "ep01-c-hold-me-not-1.jpg",
      "ep01-s-rockets-tower-2.jpg",
-     "ep01-s-rockets-tower-3.jpg"
+     "ep01-s-rockets-tower-3.jpg",
+     "ep01-s-shells-up-2.jpg"
     ],
     "durs": [
      8,
+     3,
      3
     ]
    },
@@ -234,16 +238,19 @@
     "from": 67,
     "images": [
      "ep01-s-shells-up-1.jpg",
-     "ep01-prince-1.jpg"
+     "ep01-s-shells-wide-4.jpg",
+     "ep01-prince-1.jpg",
+     "ep01-capulet-sword-1.jpg",
+     "ep01-swords-cobbles-1.jpg"
     ],
     "durs": [
+     5,
      5
     ]
    },
    {
     "from": 69,
     "images": [
-     "ep01-swords-cobbles-1.jpg",
      "ep01-piazza-morning-1.jpg",
      "ep01-montague-family-1.jpg"
     ]

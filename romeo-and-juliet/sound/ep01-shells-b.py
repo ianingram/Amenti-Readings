@@ -1,5 +1,5 @@
 # R&J I.1 · 19 Dec 2026 (Ian's board: the Prince's guard fires rockets from the tower, shells burst over the crowd before he enters)
-# scene-ep01-v11b.mp3 -> scene-ep01-v13.mp3: real fireworks (BigSoundBank 0831, CC0, 40-55.5 s) from 384 s,
+# scene-ep01-v11b.mp3 -> scene-ep01-v14.mp3: real fireworks (BigSoundBank 0831, CC0, 40-55.5 s) from 384 s,
 # kept far off (low-passed), dipped under the fanfare (389.8-394.8), gone before the Prince speaks (400.1).
 import subprocess, numpy as np
 SR = 44100
@@ -13,5 +13,5 @@ g = np.interp(t, [AT, AT+1.0, 389.6, 390.2, 394.6, 395.2, 397.5, 399.5], [0, 1, 
 pk = np.abs(fw).max(); fw *= (10**(-15/20)/pk) * g[:, None]
 a = int(AT*SR); v[a:a+len(fw)] += fw
 print('peak', np.abs(v).max())
-np.clip(v, -0.99, 0.99).astype(np.float32).tofile('/tmp/rj1n/work/v13.f32')
-subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/rj1n/work/v13.f32','-b:a','128k','/tmp/rj1n/work/scene-ep01-v13.mp3'], check=True)
+np.clip(v, -0.99, 0.99).astype(np.float32).tofile('/tmp/rj1n/work/v14.f32')
+subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/rj1n/work/v14.f32','-b:a','128k','/tmp/rj1n/work/scene-ep01-v14.mp3'], check=True)

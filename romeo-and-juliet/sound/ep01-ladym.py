@@ -26,9 +26,12 @@ for d, g in ((0.024, .15), (0.037, .11), (0.083, .05)): k = int(d*SR); R[k:] += 
 s = np.stack([L, R], 1)
 def vdb(z):
     mm = z.mean(1); q = int(.05*SR); n_ = len(mm)//q; d_ = 20*np.log10(np.sqrt((mm[:n_*q]**2).reshape(n_, q).mean(1))+1e-9); return np.percentile(d_[d_ > d_.max()-20], 60)
-s *= 10**((vdb(ref) + 1.5 - vdb(s))/20)          # a touch above the old line: she has to carry over the fight
+s *= 10**((vdb(ref) + 4.5 - vdb(s))/20)          # well above the old line: she has to carry over the fight (Ian, Sulafat, 19 Dec)
 g = int(.015*SR); s[:g] *= np.linspace(0, 1, g)[:, None]; s[-g:] *= np.linspace(1, 0, g)[:, None]
-p0 = int(329.84*SR); v[p0:p0+len(s)] += s
+p0 = int(329.84*SR)
+t_ = np.arange(len(v))/SR; duck = np.interp(t_, [329.5, 329.84, 329.84+len(s)/SR, 329.84+len(s)/SR+0.6], [1, 10**(-7/20), 10**(-7/20), 1], left=1, right=1)
+v *= duck[:, None]                                 # the din drops under her line
+v[p0:p0+len(s)] += s
 print('take', round(len(s)/SR, 2), 's, ends', round(329.84+len(s)/SR, 2))
 v.astype(np.float32).tofile('/tmp/rj1n/work/v1d.f32')
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','/tmp/rj1n/work/v1d.f32','/tmp/rj1n/work/v1d.wav'], check=True)

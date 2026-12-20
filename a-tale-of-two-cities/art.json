@@ -1209,6 +1209,27 @@
     ]
    },
    {
+    "from": 76,
+    "images": [
+     "ch12-drawingroom-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 114,
+    "images": [
+     "ch12-walking-1.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 116,
+    "images": [
+     "ch12-echoes-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
     "from": 121,
     "images": [
      "ch12-bonnet-1.jpg"
@@ -1503,6 +1524,13 @@
   ],
   "18": [
    {
+    "from": 3,
+    "images": [
+     "ch18-stryver-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
     "from": 6,
     "images": [
      "ch18-shouldering-1.jpg"
@@ -1659,6 +1687,35 @@
     ]
    },
    {
+    "from": 83,
+    "images": [
+     "ch21-fountain-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 93,
+    "images": [
+     "ch21-gallows-4.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 99,
+    "images": [
+     "ch21-shadow-1.jpg"
+    ],
+    "move": "push",
+    "at": "When I left the village"
+   },
+   {
+    "from": 127,
+    "images": [
+     "ch21-register-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
     "from": 140,
     "images": [
      "ch21-garret-1.jpg"
@@ -1803,6 +1860,35 @@
     "images": [
      "ch25-opinion-1.jpg"
     ]
+   },
+   {
+    "from": 49,
+    "images": [
+     "ch25-meditating-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 85,
+    "images": [
+     "ch25-hands-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 100,
+    "images": [
+     "ch25-shaded-2.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 123,
+    "images": [
+     "ch25-country-3.jpg"
+    ],
+    "move": "push",
+    "at": "the day in the country"
    },
    {
     "from": 124,
@@ -2396,6 +2482,35 @@
     ]
    },
    {
+    "from": 143,
+    "images": [
+     "ch38-brandy-2.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 145,
+    "images": [
+     "ch38-fear-3.jpg"
+    ],
+    "move": "push",
+    "at": "that terrible woman"
+   },
+   {
+    "from": 162,
+    "images": [
+     "ch38-faltering-2.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 188,
+    "images": [
+     "ch38-goblin-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
     "from": 217,
     "images": [
      "ch38-jerrycards-1.jpg"
@@ -2506,6 +2621,35 @@
     "images": [
      "ch40-boy-1.jpg"
     ]
+   },
+   {
+    "from": 56,
+    "images": [
+     "ch40-barred-3.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 59,
+    "images": [
+     "ch40-pride-4.jpg"
+    ],
+    "move": "push"
+   },
+   {
+    "from": 62,
+    "images": [
+     "ch40-road-3.jpg"
+    ],
+    "move": "push",
+    "at": "I saw her pass me on the road"
+   },
+   {
+    "from": 65,
+    "images": [
+     "ch40-swords-1.jpg"
+    ],
+    "move": "push"
    },
    {
     "from": 70,

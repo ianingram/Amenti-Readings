@@ -214,7 +214,7 @@ lvl = np.interp(np.arange(N) / SR, kt, kv)
 R_ON = np.interp(np.arange(N) / SR, kt, [0, 0, 0, 0, .7, 1, .6, .1, .1, 1, 1, 1, 1, .2, 0])
 crowd = tex * 10 ** ((-30.5 + lvl - 6 * sp) / 20) + riot * 10 ** ((-34 + lvl - 6 * sp) / 20) * R_ON
 ROCK_ = place[65] + 8.0; tq_ = np.arange(N) / SR + T0
-crowd *= 10 ** (np.interp(tq_, [ROCK_ - .5, ROCK_ + .5, FAN - .5, FAN], [0, -8, -8, 0]) / 20)   # the riot gives the rockets room
+# (21 Dec: no fireworks — Ian: 'get rid of the crackling sounds'; the riot keeps its level)
 fx = np.zeros(N, np.float32)
 def unbell(x):
     i = int(np.argmax(np.abs(x))); x = x[max(0, i - int(.004 * SR)):].copy(); n = len(x); tt = np.arange(n) / SR
@@ -283,7 +283,7 @@ ROCK = place[65] + 8.0
 fwl = np.zeros(N, np.float32); put(fwl, fw, at(ROCK))
 tq = np.arange(N) / SR + T0
 fwl *= np.interp(tq, [ROCK, ROCK + 1, FAN - .2, FAN + .3, FAN + FAN_LEN, FAN + FAN_LEN + 1, PRINCE - .5, PRINCE], [0, 1, 1, .45, .45, .8, .8, 0]) * 10 ** (1.5 / 20)   # Ian 20 Dec: the rockets must be heard overhead
-fwl = (np.tanh(fwl / .6) * .6).astype(np.float32)
+fwl = (np.tanh(fwl / .6) * .6).astype(np.float32) * 0.0   # 21 Dec, Ian: 'get rid of the crackling sounds' — the fireworks are out
 
 # ── 5. mix ────────────────────────────────────────────────────────────────────────────────────────────────────
 M = mus * duck(8) * 10 ** (-3 / 20) + drums * duck(7) * 10 ** (-4 / 20) + fan * 10 ** (-2 / 20)

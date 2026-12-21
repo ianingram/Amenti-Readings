@@ -85,8 +85,8 @@
   +   'line-height:1.8;}'
   + '.pb-actions{text-align:center;margin-top:26px;display:flex;gap:10px;'
   +   'justify-content:center;flex-wrap:wrap;}'
-  + '.pb-go{border-color:var(--gold,#d4a017);color:var(--gold,#d4a017);padding:10px 22px;'
-  +   'font-size:10px;letter-spacing:.24em;}'
+  + '.pb-go{border:2px solid var(--gold,#d4a017);color:var(--gold,#d4a017);padding:18px 46px;'
+  +   'font-size:17px;letter-spacing:.22em;font-weight:600;border-radius:3px;}'   /* Ian 20 Dec: the start button was too small */
   + '.pb-go:hover{background:var(--gold,#d4a017);color:#000;}'
   + '.pb-top{margin:4px 0 24px;}'
   + '.pb-close{position:fixed;top:18px;right:22px;background:none;border:none;'

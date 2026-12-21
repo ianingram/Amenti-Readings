@@ -93,3 +93,9 @@ Ian: a broken drum under the fight, no score, tinkerbell clashes, a fanfare that
 - Real sword clashes: Freesound, courter, "Sword Clashes (Assorted)", CC0 (the fencing game's `rj-game-clash-*`). The synthesized `sword-clash/parry/beat/swish` are no longer used in I.1.
 - Draws and scrapes: `rj-sword-draw-a/b-v1` (Freesound CC0, credited above). Air: BigSoundBank 0128.
 - BigSoundBank (CC0): 1025 wooden blows (bucklers, clubs), 1643/1645/1647 plates, 0516 chairs, 2452/2454/2456 falls, 2980/2982/3382 protest crowds (shuffled grains, no words), 0831 fireworks.
+
+## The yard band, 20 Dec 2026 — I.1 `scene-ep01-v19.mp3`, I.2 `scene-ep02-v2.mp3` (`sound/band.py`, `ep01-band.py`, `ep02-band.py`)
+Ian: a low-fi score after the riot, 4/4 backbeat, light strings — a band in the yard below as Romeo and Benvolio walk; at the scene's end the band stops, talks, counts in and plays on into I.2.
+- The tune is ours, written for Ian's refrain ("It was the roar of the crowd…") and the approved verses; D minor, 92 bpm.
+- Instruments: VSCO 2 Community Edition (CC0) — solo violin, viola section, harp (played short, as a lute), contrabass pizzicato, tumba, conga, quinto, tambourine.
+- The musicians' talk and count-in: voice-sampler (`tools/sampler/rj-i1-band.json`) — First Musician (Orus), Second (Puck), Third (Achird). Their laugh: BigSoundBank 0490 and 0475 (CC0), as a small group, far off. Birds under the tail: as in I.1.

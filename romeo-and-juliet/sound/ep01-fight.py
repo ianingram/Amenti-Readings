@@ -47,8 +47,26 @@ GAP = {34: .35, 35: .25, 36: .3, 37: .2, 38: .15, 39: .4, 40: .25, 41: .3, 42: .
        66: 11.0}                      # the riot at its height, the rockets — then the fanfare
 T0 = mk[34]; t = T0; place = {}; lines = {}
 order = [n for n in sorted(take) if 34 <= n <= 66]
+def tighten(y, maxgap=0.1, tempo=1.25):
+    # 21 Dec, Ian: "Clubs, bills and partisans… down with the Capulets — this line is spoken too slowly": the pauses between
+    # the cries cut to a breath, then the whole line quickened (pitch kept). The time saved goes to the riot after it.
+    w = int(.01 * SR); e = 20 * np.log10(np.sqrt((y[:len(y) // w * w] ** 2).reshape(-1, w).mean(1)) + 1e-9); q = e < e.max() - 30
+    keep = np.ones(len(y), bool); i = 0; mg = int(maxgap / .01)
+    while i < len(q):
+        if q[i]:
+            j = i
+            while j < len(q) and q[j]: j += 1
+            if j - i > mg: keep[(i + mg // 2) * w:(j - mg // 2) * w] = False
+            i = j
+        else: i += 1
+    z = y[keep].astype(np.float32)
+    r = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', 'atempo=%.3f' % tempo, '-f', 'f32le', '-'],
+                       input=z.tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.float32).copy()
 for n in order:
-    y = voice(take[n]); lines[n] = y; place[n] = t; t += len(y) / SR + GAP.get(n, .3)
+    y = voice(take[n]); saved = 0.0
+    if n == 59: y0 = len(y); y = tighten(y); saved = (y0 - len(y)) / SR; print('cue 59: %.2f s -> %.2f s' % (y0 / SR, len(y) / SR))
+    lines[n] = y; place[n] = t; t += len(y) / SR + GAP.get(n, .3) + saved
 FAN = t                                                       # the fanfare starts here
 FAN_LEN = 5.2
 PRINCE = FAN + FAN_LEN + 3.0                                  # the Prince speaks (cue 68)

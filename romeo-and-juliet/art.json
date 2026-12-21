@@ -408,12 +408,14 @@
    {
     "from": 1,
     "images": [
+     "ep02-band-street-2.jpg",
      "ep02-street-far-3.jpg",
      "ep02-walk-1.jpg",
      "ep02-paris-2.jpg"
     ],
     "durs": [
-     14,
+     10,
+     6,
      7
     ],
     "caption": "A street · the same day"
@@ -430,6 +432,7 @@
     "at": "This night I hold an old accustom’d feast",
     "images": [
      "ep02-feast-ready-1.jpg",
+     "ep02-band-servants-1.jpg",
      "ep02-courtyard-2.jpg"
     ]
    },
@@ -453,6 +456,12 @@
     "at": "The earth hath swallow",
     "images": [
      "ep02-tomb-2.jpg"
+    ]
+   },
+   {
+    "from": 9,
+    "images": [
+     "ep02-band-finish-3.jpg"
     ]
    },
    {

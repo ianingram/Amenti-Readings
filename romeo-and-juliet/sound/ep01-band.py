@@ -79,17 +79,40 @@ TE = TC + 8 * BEAT                            # the band comes in
 fill = np.zeros(int(2 * SR), np.float32)
 for j, b in enumerate((6.5, 7, 7.5)):
     B.put(fill, B.perc('Quinto-HitN_v%d_rr1_Sum.wav' % (1 + j), 0, .3), (b - 6.5) * BEAT, .45)
-# in again, together: from the refrain (no pickup), two bars and a half, then we leave them behind
-L2 = 4 * BAR + 2
-st2 = B.score(['R', 'V'], TE, 0, L2, rng_seed=1600)
-dry2 = B.mixdown(st2, {'mel': 1.7, 'pad': 2.4, 'harp': .55, 'bass': 1.35, 'drum': 1.15})
+# in again, together: two bars of vamp, then the singer speaks the refrain in time over them, and we leave them behind
+SEQ2 = ['P', 'R', 'V']
+L2 = 14 * BAR + 2
+st2 = B.score(SEQ2, TE, 0, L2, rng_seed=1600)
+dry2 = B.mixdown(st2, {'mel': .9, 'pad': 2.4, 'harp': .55, 'bass': 1.35, 'drum': 1.15})
 band2 = B.place(np.r_[np.zeros(int(1.5 * BEAT * SR), np.float32), dry2], seed=11)
 fl = B.place(fill, seed=11)[:len(fill) + SR]
 band2[:len(fl)] += fl
-band2 *= 10 ** ((voice_db - 9.0 - rmsdb(band2.mean(1)[int(1.5 * BEAT * SR):int((1.5 * BEAT + 3 * BAR) * SR)])) / 20)   # in again, together: nearer
-t2 = np.arange(len(band2)) / SR - 1.5 * BEAT          # time from the downbeat
-FO0, FO1 = 1.5 * BAR, 3.4 * BAR
+band2 *= 10 ** ((voice_db - 9.0 - rmsdb(band2.mean(1)[int(1.5 * BEAT * SR):int((1.5 * BEAT + 3 * BAR) * SR)])) / 20)   # nearer
+t2 = np.arange(len(band2)) / SR - 1.5 * BEAT
+FO0, FO1 = 10.5 * BAR, 13.2 * BAR
 band2 *= (np.clip(1 - (t2 - FO0) / (FO1 - FO0), 0, 1) ** 2)[:, None]
+# the singer: each line of the refrain stretched so its strong words fall on the beats the tune gives them
+def splace(y, db):
+    # the singer is the one they all listen to: clearer than the talk, the yard still around him
+    y = hp(lp(y, 7000), 140); y = y / (10 ** (rmsdb(y) / 20)) * 10 ** (db / 20)
+    o = np.zeros((len(y) + int(1.6 * SR), 2), np.float32); o[:len(y)] += y[:, None] * .8
+    for d, gg, pan in ((.019, .3, -.5), (.033, .26, .6), (.052, .2, -.2), (.077, .15, .4)):
+        i = int(d * SR); z = lp(y, 4500) * gg; o[i:i + len(y), 0] += z * (1 - pan) / 2 * 1.4; o[i:i + len(y), 1] += z * (1 + pan) / 2 * 1.4
+    for ch, sd in ((0, 51), (1, 58)):
+        r_ = np.random.default_rng(sd); n = int(1.3 * SR); tt_ = np.arange(n) / SR
+        ir = lp(r_.standard_normal(n) * np.exp(-6.91 * tt_ / 1.3), 3500); ir /= np.sqrt(np.sum(ir ** 2))
+        wv_ = B.sg.fftconvolve(y, ir)[:len(o)] * .2; o[:len(wv_), ch] += wv_
+    return o
+RB = TE + 2 * BAR                             # the refrain's first downbeat
+SING = json.load(open('/tmp/band/singer.json'))
+for ln in SING:
+    r = ln['r']
+    y = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', ln['file'], '-af', 'atempo=%.4f' % (1 / r), '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'],
+                                     capture_output=True, check=True).stdout, np.float32).copy()
+    ev.append((RB + ln['b0'] * BEAT - ln['w0'] * r, splace(y, talk_db + 4.0)))
+# the band gives way a little under him
+tr = np.arange(len(band2)) / SR + TE - 1.5 * BEAT
+band2 *= (10 ** (-3.5 * np.clip(np.minimum((tr - (RB - 1.5)) / 1.0, (RB + 30 * BEAT - tr) / 1.5), 0, 1) / 20))[:, None]
 END = TE + FO1 + 1.2
 
 # ── assemble ──────────────────────────────────────────────────────────────────────────────────────────

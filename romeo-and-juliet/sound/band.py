@@ -44,7 +44,7 @@ V_MEL = [(62, 0, 1), (62, 1, .5), (64, 1.5, .5), (65, 2, 1), (64, 3, .5), (62, 3
 SECT = {  # name: (bars, chords, melody, who sings the tune)
     'R': (8, R_CH, R_MEL, 'violin'), 'R2': (8, R_CH, R_MEL, 'viola'),
     'V': (8, V_CH, V_MEL, 'violin'), 'V2': (8, V_CH, V_MEL, 'harp'),
-    'I': (4, I_CH, [], None), 'T': (2, [('Bb', 'A'), ('Dm', 'Dm')], [(70, 0, 1), (69, 1, 1), (64, 2, 2), (62, 4, 4)], 'violin')}
+    'I': (4, I_CH, [], None), 'P': (2, [('Dm', 'Dm'), ('Dm', 'Dm')], [], None), 'T': (2, [('Bb', 'A'), ('Dm', 'Dm')], [(70, 0, 1), (69, 1, 1), (64, 2, 2), (62, 4, 4)], 'violin')}
 
 def pc_to(pc, lo): return lo + ((pc - lo) % 12)
 def chord_notes(name):

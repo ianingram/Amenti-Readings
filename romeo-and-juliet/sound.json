@@ -55,7 +55,9 @@
    "spade": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/spade.mp3",
    "door_crash": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/door_crash.mp3",
    "hand_bell": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/hand_bell.mp3",
-   "mob": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/mob.mp3"
+   "mob": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/mob.mp3",
+   "dish_cover": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/dish_cover.mp3",
+   "door_close": "https://amenti-media.ingram-ian.workers.dev/m/sounds/oneshot/door_close--dracula.mp3"
   },
   "score": {
    "lovers": "score-lovers.mp3",
@@ -63,7 +65,11 @@
    "dread": "https://amenti-media.ingram-ian.workers.dev/m/dracula/site/sound/score-dread.mp3",
    "pastoral_sour": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/pastoral_sour.mp3",
    "vigil": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/vigil.mp3",
-   "flute_drift": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/flute_drift.mp3"
+   "flute_drift": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/flute_drift.mp3",
+   "mood_unease": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/mood_unease.mp3",
+   "pursuit": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/pursuit.mp3",
+   "mood_sorrow": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/mood_sorrow.mp3",
+   "terror": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/terror.mp3"
   },
   "levels": {
    "lovers": 0.45,
@@ -71,7 +77,11 @@
    "dread": 0.26,
    "pastoral_sour": 0.28,
    "vigil": 0.35,
-   "flute_drift": 0.3
+   "flute_drift": 0.3,
+   "mood_unease": 0.23,
+   "pursuit": 0.24,
+   "mood_sorrow": 0.23,
+   "terror": 0.22
   },
   "sfx_levels": {
    "sword_draw_a": 0.85,
@@ -100,7 +110,9 @@
    "spade": 0.45,
    "door_crash": 0.6,
    "hand_bell": 0.35,
-   "mob": 0.3
+   "mob": 0.3,
+   "dish_cover": 0.6,
+   "door_close": 0.75
   }
  },
  "beds": {

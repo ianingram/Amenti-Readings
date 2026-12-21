@@ -115,7 +115,12 @@
    "n": 10,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Capulet."
+   "text": "Enter Capulet.",
+   "sfx": [
+    {
+     "key": "door_open"
+    }
+   ]
   },
   {
    "n": 11,
@@ -184,7 +189,14 @@
    "n": 20,
    "role": "Capulet",
    "cast": "Luciano Pavarotti",
-   "text": "Ready to go, but never to return.\n\nO son, the night before thy wedding day\n\nHath death lain with thy bride. There she lies,\n\nFlower as she was, deflowered by him.\n\nDeath is my son-in-law, death is my heir;\n\nMy daughter he hath wedded. I will die\n\nAnd leave him all; life, living, all is death’s."
+   "text": "Ready to go, but never to return.\n\nO son, the night before thy wedding day\n\nHath death lain with thy bride. There she lies,\n\nFlower as she was, deflowered by him.\n\nDeath is my son-in-law, death is my heir;\n\nMy daughter he hath wedded. I will die\n\nAnd leave him all; life, living, all is death’s.",
+   "sfx": [
+    {
+     "key": "passing_bell",
+     "at": "Death is my son-in-law",
+     "offset": 0.3
+    }
+   ]
   },
   {
    "n": 21,
@@ -243,7 +255,12 @@
    "n": 29,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exeunt Capulet, Lady Capulet, Paris\nand Friar.*]"
+   "text": "[*Exeunt Capulet, Lady Capulet, Paris\nand Friar.*]",
+   "sfx": [
+    {
+     "key": "door_close"
+    }
+   ]
   },
   {
    "n": 30,
@@ -278,7 +295,12 @@
    },
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Peter."
+   "text": "Enter Peter.",
+   "sfx": [
+    {
+     "key": "door_open"
+    }
+   ]
   },
   {
    "n": 35,
@@ -422,7 +444,12 @@
    "n": 58,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exeunt.*]"
+   "text": "[*Exeunt.*]",
+   "sfx": [
+    {
+     "key": "door_close"
+    }
+   ]
   }
  ]
 }

@@ -64,7 +64,14 @@
    "n": 5,
    "role": "Capulet",
    "cast": "Luciano Pavarotti",
-   "text": "Sirrah, go hire me twenty cunning cooks."
+   "text": "Sirrah, go hire me twenty cunning cooks.",
+   "sfx": [
+    {
+     "key": "dish_cover",
+     "at": "twenty cunning cooks",
+     "offset": 0.3
+    }
+   ]
   },
   {
    "n": 6,
@@ -94,7 +101,12 @@
    "n": 10,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exit second Servant.*]"
+   "text": "[*Exit second Servant.*]",
+   "sfx": [
+    {
+     "key": "door_close"
+    }
+   ]
   },
   {
    "n": 11,
@@ -118,7 +130,12 @@
    "n": 14,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Juliet."
+   "text": "Enter Juliet.",
+   "sfx": [
+    {
+     "key": "door_open"
+    }
+   ]
   },
   {
    "n": 15,
@@ -178,7 +195,12 @@
    "n": 24,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "[*Exeunt Juliet and\nNurse.*]"
+   "text": "[*Exeunt Juliet and\nNurse.*]",
+   "sfx": [
+    {
+     "key": "door_close"
+    }
+   ]
   },
   {
    "n": 25,

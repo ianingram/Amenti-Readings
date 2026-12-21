@@ -126,7 +126,11 @@
    "n": 12,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Tybalt and others."
+   "text": "Enter Tybalt and others.",
+   "score": {
+    "key": "mood_unease",
+    "xfade": 6
+   }
   },
   {
    "n": 13,
@@ -329,7 +333,11 @@
    "n": 40,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "Draw, Benvolio; beat down their weapons.\n\nGentlemen, for shame, forbear this outrage,\n\nTybalt, Mercutio, the Prince expressly hath\n\nForbid this bandying in Verona streets.\n\nHold, Tybalt! Good Mercutio!"
+   "text": "Draw, Benvolio; beat down their weapons.\n\nGentlemen, for shame, forbear this outrage,\n\nTybalt, Mercutio, the Prince expressly hath\n\nForbid this bandying in Verona streets.\n\nHold, Tybalt! Good Mercutio!",
+   "score": {
+    "key": "pursuit",
+    "xfade": 2
+   }
   },
   {
    "n": 41,
@@ -343,7 +351,11 @@
    "n": 42,
    "role": "Mercutio",
    "cast": "Giacomo Casanova",
-   "text": "I am hurt.\n\nA plague o’ both your houses. I am sped.\n\nIs he gone, and hath nothing?"
+   "text": "I am hurt.\n\nA plague o’ both your houses. I am sped.\n\nIs he gone, and hath nothing?",
+   "score": {
+    "key": null,
+    "xfade": 3
+   }
   },
   {
    "n": 43,
@@ -403,7 +415,11 @@
    "n": 51,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "This gentleman, the Prince’s near ally,\n\nMy very friend, hath got his mortal hurt\n\nIn my behalf; my reputation stain’d\n\nWith Tybalt’s slander,—Tybalt, that an hour\n\nHath been my cousin. O sweet Juliet,\n\nThy beauty hath made me effeminate\n\nAnd in my temper soften’d valour’s steel."
+   "text": "This gentleman, the Prince’s near ally,\n\nMy very friend, hath got his mortal hurt\n\nIn my behalf; my reputation stain’d\n\nWith Tybalt’s slander,—Tybalt, that an hour\n\nHath been my cousin. O sweet Juliet,\n\nThy beauty hath made me effeminate\n\nAnd in my temper soften’d valour’s steel.",
+   "score": {
+    "key": "mood_sorrow",
+    "xfade": 6
+   }
   },
   {
    "n": 52,
@@ -450,7 +466,11 @@
    "n": 57,
    "role": "Romeo",
    "cast": "Romulus",
-   "text": "Again in triumph, and Mercutio slain?\n\nAway to heaven respective lenity,\n\nAnd fire-ey’d fury be my conduct now!\n\nNow, Tybalt, take the ‘villain’ back again\n\nThat late thou gav’st me, for Mercutio’s soul\n\nIs but a little way above our heads,\n\nStaying for thine to keep him company.\n\nEither thou or I, or both, must go with him."
+   "text": "Again in triumph, and Mercutio slain?\n\nAway to heaven respective lenity,\n\nAnd fire-ey’d fury be my conduct now!\n\nNow, Tybalt, take the ‘villain’ back again\n\nThat late thou gav’st me, for Mercutio’s soul\n\nIs but a little way above our heads,\n\nStaying for thine to keep him company.\n\nEither thou or I, or both, must go with him.",
+   "score": {
+    "key": "terror",
+    "xfade": 3
+   }
   },
   {
    "n": 58,
@@ -546,7 +566,11 @@
    "n": 69,
    "role": "Stage directions",
    "cast": "William Shakespeare",
-   "text": "Enter Prince, attended;\nMontague, Capulet, their\nWives and others."
+   "text": "Enter Prince, attended;\nMontague, Capulet, their\nWives and others.",
+   "score": {
+    "key": "dread",
+    "xfade": 6
+   }
   },
   {
    "n": 70,

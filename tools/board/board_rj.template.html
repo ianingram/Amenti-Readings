@@ -48,6 +48,7 @@ details.more summary{font:11px var(--mono);color:var(--dim);cursor:pointer;margi
 .side{position:sticky;top:120px;max-height:calc(100vh - 140px);overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:10px}
 .side h2{font:400 20px var(--display);margin:0 0 2px}
 .side p{margin:0 0 8px;font-size:12px;color:var(--dim)}
+.trayall{display:block;font:13px/1.4 var(--mono,monospace);margin:6px 0;cursor:pointer}.traynum{font:12px/1.4 var(--mono,monospace);opacity:.7;margin-bottom:8px}
 .tray{display:grid;grid-template-columns:1fr;gap:10px;min-height:120px;padding:4px;border-radius:4px}
 .tray .card,.tray .frame{width:100%}
 .empty{color:var(--dim);font-size:13px;padding:12px}
@@ -61,7 +62,7 @@ details.more summary{font:11px var(--mono);color:var(--dim);cursor:pointer;margi
 </div>
 <div class="cols">
  <div id="list"></div>
- <aside class="side"><h2>Tray</h2><p>Not placed. Drag in to add; drag here to take off.</p><div class="tray" id="tray"></div></aside>
+ <aside class="side"><h2>Tray</h2><p>Not placed. Drag in to add; drag here to take off.</p><div id="trayhd"></div><div class="tray" id="tray"></div></aside>
 </div>
 <script>
 /*__DATA__*/
@@ -77,12 +78,16 @@ function spotsOf(n){ // current spots of an episode: [{key,from,at,images}]
   return e.spots.map(s=>({key:s.key,from:s.from,at:s.at||'',images:[...s.images]}));
 }
 function placedEverywhere(){const u=new Set();for(const e of D.eps)for(const s of spotsOf(e.n))for(const f of s.images)u.add(f);return u}
+let trayAll=false;
 function trayList(){
   const used=placedEverywhere(), seen=new Set(), out=[];
-  for(const e of D.eps)for(const s of e.spots)for(const f of s.images)if(!used.has(f)&&!seen.has(f)){seen.add(f);out.push({file:f,cap:'taken off · was in '+e.roman})}
+  for(const e of D.eps)for(const s of e.spots)for(const f of s.images)if(!used.has(f)&&!seen.has(f)){seen.add(f);out.push({file:f,cap:'taken off · was in '+e.roman,ep:e.n})}
   for(const t of D.tray)if(!used.has(t.file)&&!seen.has(t.file)){seen.add(t.file);out.push(t)}
-  return out;
+  return trayAll?out:out.filter(t=>t.ep===ep);
 }
+function trayHead(){
+  const n=trayList().length, r=E(ep).roman;
+  return `<label class="trayall"><input type="checkbox" id="trayall" ${trayAll?'checked':''}> show every scene's spares</label><div class="traynum">${trayAll?n+' spare pictures, all scenes':n+' spare for '+esc(r)}</div>`}
 function startOf(e,s){const o=e.spots.find(x=>x.key===s.key);if(o)return o.s0;const c=e.cues.find(c=>c.n===s.from);return c?c.t:0}
 function frame(f){const i=D.idx[f];if(i==null)return `<span class="frame"></span>`;const col=i%D.cols,row=Math.floor(i/D.cols);
   return `<span class="frame" style="background-image:url('${D.sprite}');background-size:${D.cols*100}% ${D.rows*100}%;background-position:${D.cols>1?col/(D.cols-1)*100:0}% ${D.rows>1?row/(D.rows-1)*100:0}%"></span>`}
@@ -110,7 +115,8 @@ function render(){
     const g=gapsBetween(s.s0+0.001,s1); if(g.length)html+=gapBlock(g);
   });
   $('#list').innerHTML=html||'<div class="empty">No pictures in this scene.</div>';
-  $('#tray').innerHTML=trayList().map(t=>card(t.file,0,0,1,true,t.cap)).join('')||'<div class="empty">Empty.</div>';
+  $('#trayhd').innerHTML=trayHead(); $('#trayall').onchange=ev=>{trayAll=ev.target.checked;render()};
+  $('#tray').innerHTML=trayList().map(t=>card(t.file,0,0,1,true,t.cap)).join('')||`<div class="empty">No spare pictures for ${esc(E(ep).roman)}.</div>`;
   $('#undo').hidden=!layouts['e'+ep];
   wire(); tabs();
 }

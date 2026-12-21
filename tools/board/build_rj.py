@@ -11,7 +11,7 @@ Timing follows player/art.js on recorded scenes: a scene starts at its cue's mar
 at its share of the cue's text), picture k of N at k/N of the way, never sooner than MIN_HOLD
 after the one before; a scene with "hold" shows each picture for that long.
 """
-import sys, os, json, base64, io, concurrent.futures as cf, urllib.request
+import re, sys, os, json, base64, io, concurrent.futures as cf, urllib.request
 GET = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'curl/8.5'}), timeout=60)
 from PIL import Image
 
@@ -24,6 +24,7 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11}
 ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6'}
 
 
@@ -65,9 +66,21 @@ door = door if isinstance(door, list) else door.get('objects', door.get('files',
 names = [(x.get('path') or x.get('key')) for x in door]
 spare = sorted(p.split('/')[-1] for p in names if p.count('/') == 3 and p.split('/')[-1].startswith('ep') and p.split('/')[-1] not in used)
 tray, src, tag = [], {}, {}
+
+
+def trayep(t):
+    # which scene a take belongs to: its note names it ("I.2 · …"), else its batch tag
+    m = re.match(r'\s*([IVX]+)\.(\d+)', t.get('note', ''))
+    if m: return EPOF.get((m.group(1), int(m.group(2))), 0)
+    g = re.match(r'[A-Z]+', t['tag']).group()
+    return {'BAND': 1, 'R': 1, 'S': 1, 'BANDB': 2, 'X': 2}.get(g, 0)
+
+
+
 for t in (json.load(open(trayf)) if trayf else []):
-    tray.append(dict(file=t['tag'], cap=t.get('note', ''))); src[t['tag']] = t['src']; tag[t['tag']] = t['tag']
-for f in spare: tray.append(dict(file=f, cap='on the Door, not used'))
+    tray.append(dict(file=t['tag'], cap=t.get('note', ''), ep=trayep(t))); src[t['tag']] = t['src']; tag[t['tag']] = t['tag']
+for f in spare:
+    m = re.match(r'ep0*(\d+)-', f); tray.append(dict(file=f, cap='on the Door, not used', ep=int(m.group(1)) if m else 0))
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 

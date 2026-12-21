@@ -264,10 +264,10 @@
 
   /* the scene showing at cue n, `frac` of the way through it */
   function sceneAt(sh, list, n, frac) {
-    var s = null;
-    for (var j = 0; j < list.length; j++) {
-      var e = list[j];
-      if (e.from < n || (e.from === n && (!e.at || frac >= atFrac(sh, e)))) s = e;
+    var s = null, sk = -1;                                     /* the latest-starting scene that has begun (21 Dec: not the last in */
+    for (var j = 0; j < list.length; j++) {                    /* the list — an out-of-order 'at' scene used to hold a whole cue)  */
+      var e = list[j], f = e.at ? atFrac(sh, e) : 0, k = e.from + f * 0.999;
+      if ((e.from < n || (e.from === n && frac >= f)) && k >= sk) { s = e; sk = k; }
     }
     return (s && s.images && s.images.length) ? s : null;
   }

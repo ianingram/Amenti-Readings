@@ -692,6 +692,16 @@
    {
     "from": 13,
     "images": [
+     "ep05-hall-1.jpg",
+     "ep05-servants-1.jpg"
+    ],
+    "durs": [
+     14
+    ]
+   },
+   {
+    "from": 14,
+    "images": [
      "ep04-visor-1.jpg"
     ]
    },
@@ -711,6 +721,12 @@
     "from": 17,
     "images": [
      "ep04-daylight-1.jpg"
+    ]
+   },
+   {
+    "from": 21,
+    "images": [
+     "ep05-welcome-1.jpg"
     ]
    },
    {
@@ -775,6 +791,16 @@
     "from": 32,
     "images": [
      "ep04-drum-1.jpg"
+    ]
+   },
+   {
+    "from": 33,
+    "images": [
+     "ep05-dance-1.jpg",
+     "ep05-torches-1.jpg"
+    ],
+    "durs": [
+     26
     ]
    }
   ],

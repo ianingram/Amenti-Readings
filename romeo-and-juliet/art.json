@@ -862,6 +862,13 @@
    },
    {
     "from": 27,
+    "at": "Sometime she gallops o’er a courtier’s nose",
+    "images": [
+     "ep04-x-night-1.jpg"
+    ]
+   },
+   {
+    "from": 27,
     "at": "Sometime she driveth o’er a soldier’s neck",
     "images": [
      "ep04-mab-soldier-1.jpg"
@@ -872,6 +879,13 @@
     "at": "That plats the manes of horses",
     "images": [
      "ep04-mab-horses-1.jpg"
+    ]
+   },
+   {
+    "from": 27,
+    "at": "This is the hag",
+    "images": [
+     "ep04-x-night-3.jpg"
     ]
    },
    {
@@ -944,13 +958,23 @@
    {
     "from": 11,
     "images": [
-     "ep05-welcome-1.jpg"
+     "ep05-welcome-1.jpg",
+     "ep05-x-feast-0.jpg",
+     "ep05-x-feast-2.jpg"
+    ],
+    "durs": [
+     14,
+     14
     ]
    },
    {
     "from": 12,
     "images": [
-     "ep05-dance-1.jpg"
+     "ep05-dance-1.jpg",
+     "ep05-x-feast-3.jpg"
+    ],
+    "durs": [
+     7
     ]
    },
    {
@@ -1090,6 +1114,14 @@
     "from": 51,
     "images": [
      "ep05-goodnight-1.jpg"
+    ]
+   },
+   {
+    "from": 51,
+    "at": "More torches here!",
+    "images": [
+     "ep05-x-torchlit-1.jpg",
+     "ep05-x-torchlit-3.jpg"
     ]
    },
    {

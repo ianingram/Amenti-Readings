@@ -408,12 +408,12 @@
      "ep02-walk-1.jpg",
      "ep02-paris-2.jpg"
     ],
+    "caption": "A street · the same day",
     "durs": [
      10,
      6,
      7
-    ],
-    "caption": "A street · the same day"
+    ]
    },
    {
     "from": 5,
@@ -426,7 +426,8 @@
     "from": 7,
     "at": "The earth hath swallow",
     "images": [
-     "ep02-tomb-2.jpg"
+     "ep02-tomb-2.jpg",
+     "ep02-x-s2-buds-4.jpg"
     ]
    },
    {
@@ -584,7 +585,8 @@
     "from": 14,
     "at": "’Tis since the earthquake now eleven years",
     "images": [
-     "ep03-dovehouse-1.jpg"
+     "ep03-dovehouse-1.jpg",
+     "ep03-x-x9-4.jpg"
     ]
    },
    {
@@ -628,7 +630,17 @@
    {
     "from": 23,
     "images": [
-     "ep03-wax-1.jpg"
+     "ep03-wax-1.jpg",
+     "ep02-paris-2.jpg"
+    ],
+    "durs": [
+     3.5
+    ]
+   },
+   {
+    "from": 24,
+    "images": [
+     "ep09-paris-1.jpg"
     ]
    },
    {
@@ -641,7 +653,14 @@
     "from": 26,
     "at": "Read o’er the volume of young Paris’ face",
     "images": [
-     "ep03-book-1.jpg"
+     "ep03-x-s2-paris-4.jpg"
+    ]
+   },
+   {
+    "from": 26,
+    "at": "So shall you share all that he doth possess",
+    "images": [
+     "ep10-garden-noon-1.jpg"
     ]
    },
    {
@@ -659,7 +678,8 @@
    {
     "from": 34,
     "images": [
-     "ep03-to-feast-1.jpg"
+     "ep03-to-feast-1.jpg",
+     "ep03-x-s2-lanterns-1.jpg"
     ]
    }
   ],

@@ -692,11 +692,21 @@
    {
     "from": 13,
     "images": [
-     "ep05-hall-1.jpg",
-     "ep05-servants-1.jpg"
+     "ep04-band-hall-3.jpg",
+     "ep04-band-lute-1.jpg",
+     "ep04-band-play-a-3.jpg",
+     "ep04-band-carriage-3.jpg",
+     "ep04-band-lady-mask-3.jpg",
+     "ep04-band-recorder-0.jpg",
+     "ep04-band-stair-3.jpg"
     ],
     "durs": [
-     14
+     4,
+     3,
+     7,
+     5,
+     5,
+     5
     ]
    },
    {
@@ -726,7 +736,15 @@
    {
     "from": 21,
     "images": [
-     "ep05-welcome-1.jpg"
+     "ep04-band-play-b-2.jpg",
+     "ep04-band-pillar-1.jpg",
+     "ep04-band-guests-2.jpg",
+     "ep04-band-behind-3.jpg"
+    ],
+    "durs": [
+     7.4,
+     6,
+     6
     ]
    },
    {
@@ -796,11 +814,23 @@
    {
     "from": 33,
     "images": [
-     "ep05-dance-1.jpg",
-     "ep05-torches-1.jpg"
+     "ep04-band-doors-street-0.jpg",
+     "ep04-band-doors-open-1.jpg",
+     "ep04-band-play-b-1.jpg",
+     "ep04-band-play-a-0.jpg",
+     "ep04-band-lute-0.jpg",
+     "ep04-band-behind-1.jpg",
+     "ep04-band-lady-mask-0.jpg",
+     "ep04-band-hall-0.jpg"
     ],
     "durs": [
-     26
+     7,
+     6,
+     8,
+     6,
+     6,
+     7,
+     6
     ]
    }
   ],

@@ -719,7 +719,11 @@
     "from": 26,
     "at": "So shall you share all that he doth possess",
     "images": [
-     "ep10-garden-noon-1.jpg"
+     "ep10-garden-noon-1.jpg",
+     "ep03-x-city-1.jpg"
+    ],
+    "durs": [
+     3
     ]
    },
    {
@@ -753,7 +757,11 @@
    {
     "from": 3,
     "images": [
+     "ep04-x-night-0.jpg",
      "ep04-maskers-1.jpg"
+    ],
+    "durs": [
+     12
     ]
    },
    {
@@ -950,6 +958,12 @@
     "at": "Nay sit, nay sit, good cousin Capulet",
     "images": [
      "ep05-cousins-1.jpg"
+    ]
+   },
+   {
+    "from": 14,
+    "images": [
+     "ep05-x-feast-1.jpg"
     ]
    },
    {

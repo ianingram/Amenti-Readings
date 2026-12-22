@@ -126,7 +126,7 @@ def hall_room(L, seed):
     x = np.stack([B.lp(x[:, 0], 1500), B.lp(x[:, 1], 1500)], 1)
     return x
 
-CUTS = [('A', 108.45, A_plan, A_lines, A_END, True), ('B', 179.95, B_plan, B_lines, B_END, False),
+CUTS = [('A', json.load(open('/tmp/fix4/cuts.json'))['A'], A_plan, A_lines, A_END, True), ('B', json.load(open('/tmp/fix4/cuts.json'))['B'], B_plan, B_lines, B_END, False),
         ('C', None, C_plan, C_lines, C_END, False)]
 pieces = []; pos = 0; shift = []; out_parts = []
 tails = []

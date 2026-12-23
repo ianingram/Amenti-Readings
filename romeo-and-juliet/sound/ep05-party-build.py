@@ -118,26 +118,46 @@ for hi, sec in enumerate(('h1', 'h2', 'h3')):
 # the lift-off: the hook comes back as a chant over the techno, the crowd with it
 for k, line in enumerate((1, 2, 1, 2, 1, 2)):
     hook(line, (S['lift'] + 4 + 2 * k) * BAR - .03, take=2 - (k % 2), group=True, db=VDB + 3)
-# do, do, do: single "do"s sliced from the takes and put on the beat — quarters, then eighths, then the drop
-def dos(tag):
+# the crowd over the build (Ian: "instead of them saying do do do … we should hear the crowd chanting o, o, o O!!!!"):
+# twelve voices each chant "Oh! Oh! Oh! OH!"; every "Oh" is sliced out and the twelve are stacked, a little apart in time
+# and across the hall, into one crowd. Each bar: oh, oh, oh, OH! — louder bar by bar; the last bar's fourth beat is the
+# silence before the drop, and the drop itself lands on one huge "OH!".
+def chunks(tag):
     y = trim(wav(tag)); w = int(.01 * SR); e = np.sqrt((y[:len(y) // w * w] ** 2).reshape(-1, w).mean(1))
-    on = e > e.max() * .18; segs = []; i = 0
+    on = e > e.max() * .15; segs = []; i = 0
     while i < len(on):
         if on[i]:
             j = i
-            while j < len(on) and on[j]: j += 1
+            while j < len(on) and (on[j] or (j + 3 < len(on) and on[j:j + 4].any())): j += 1
             if j - i > 6: segs.append(y[max(0, i - 2) * w:(j + 3) * w])
             i = j
         else: i += 1
     return segs
-DO = dos('do-Puck/1')[:4] + dos('do-Iapetus/1')[:4] + dos('do-Sadachbia/1')[:4]
-def cap(d, L=.32):
-    d = d[:int(L * SR)].copy(); f = min(400, len(d) // 3); d[-f:] *= np.linspace(1, 0, f); return d
-DO = [cap(d) for d in DO]
-t0 = S['do'] * BAR; k = 0
-for bt in [0, 1, 2, 3, 4, 5, 6, 7, 8, 8.5, 9, 9.5, 10, 10.5, 11, 11.5, 12, 12.5, 13, 13.5, 14, 14.5]:
-    d = DO[k % len(DO)]; k += 1
-    put(vox, at_db(sing_voice(d, wet=.16, pan=(-.3, .3, 0)[k % 3]), VDB - 3 + bt / 6), t0 + bt * BEAT)
+OHV = ["Puck", "Sadachbia", "Iapetus", "Fenrir", "Orus", "Charon", "Achird", "Algenib", "Kore", "Aoede", "Leda", "Zephyr"]
+SM, BG = [], []
+for vname in OHV:
+    tg = 'oh-%s/1' % vname
+    if tg not in QA: continue
+    c = chunks(tg)
+    if len(c) >= 4: SM.append(c[:3]); BG.append(c[3])
+    elif c: SM.append(c[:1]); BG.append(c[-1])
+def cap(d, L):
+    d = d[:int(L * SR)].copy(); f = min(600, len(d) // 3); d[-f:] *= np.linspace(1, 0, f); return d
+crowd_r = np.random.default_rng(77)
+def crowd_hit(t, big=False, db=VDB):
+    stack = np.zeros((int(3.5 * SR), 2), np.float32)
+    for k in range(len(BG)):
+        d = BG[k] if big else SM[k][crowd_r.integers(0, len(SM[k]))]
+        d = cap(d, 1.1 if big else .38)
+        y = sing_voice(d, wet=.28, pan=float(crowd_r.uniform(-.8, .8)))
+        put(stack, y * float(crowd_r.uniform(.6, 1.0)), .03 + float(crowd_r.normal(0, .018)))
+    put(vox, at_db(stack, db), t - .03)
+t0 = S['do'] * BAR
+for bar in range(4):
+    for beat in range(4):
+        if bar == 3 and beat == 3: continue
+        crowd_hit(t0 + (bar * 4 + beat) * BEAT, big=(beat == 3), db=VDB - 6 + 2 * bar + (3 if beat == 3 else 0))
+crowd_hit(S['lift'] * BAR, big=True, db=VDB + 1)
 vox = vox[:N0 + 2 * SR]
 
 mem('vox')

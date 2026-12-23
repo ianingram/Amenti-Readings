@@ -261,7 +261,7 @@ del gst; gc.collect(); mem('groove')
 T = lambda c: sh(M[c])
 pts = [(0, -15, 380), (T(11) - 1, -15, 380), (T(11) + 2, -17, 1100), (DANCE_AT - 1, -17, 1100),
        (DANCE_AT, -1, 16000), (DANCE_AT + DANCE - .5, -1, 16000), (DANCE_AT + DANCE + 1.5, -13, 6000),
-       (T(21) - 1, -13, 6000), (T(21) + 2, -11, 9000), (T(32) - 1, -11, 9000), (T(32) + 1, -12, 7000),   # 23 Dec: 3 dB down so Capulet carries over it
+       (T(21) - 1, -13, 6000), (T(21) + 2, -9, 1000), (T(32) - 1, -9, 1000), (T(32) + 1, -12, 7000),   # 23 Dec (Ian): under the quarrel the band is muffled — the drums thud through
        (T(34) - 1, -9, 9000), (T(34) + 1, -5, 16000), (T(36), -5, 16000), (T(37), -15, 1600), (T(38), -22, 450),
        (T(45) - 2, -22, 450), (T(45) + 2, -14, 4000), (T(51), -13, 5000), (T(52) - 2, -13, 5000), (T(52), -60, 3000), (LS, -60, 3000)]
 ts = [p[0] for p in pts]
@@ -296,11 +296,22 @@ B.put(lastc, B.perc('BDrumNewhit_v6_rr1_Sum.wav', 0, 1.2), 0, .8); B.put(lastc, 
 put(under, at_db(D.place_hall(lastc)[:int(5 * SR)], voice_db - 14), end_t)
 # the crowd: more of it in the hall where the band is loud, cheering at the dance
 crowd_lvl = env_curve([(0, 0), (T(11) - 1, 0), (DANCE_AT - .5, .6), (DANCE_AT, .7), (DANCE_AT + DANCE, .7), (DANCE_AT + DANCE + 2, .45),
-                       (T(21), .45), (T(21) + 2, .6), (T(32), .6), (T(34), .9), (T(36), .9), (T(38), 0), (T(45), 0), (T(45) + 3, .35),
+                       (T(21), .45), (T(21) + 2, .8), (T(32), .8), (T(34), .9), (T(36), .9), (T(38), 0), (T(45), 0), (T(45) + 3, .35),
                        (T(52), .35), (T(52) + 4, 0), (LS, 0)], NS)
 dn2 = din[int(OPEN_L * SR):int(OPEN_L * SR) + NS]
 if len(dn2) < NS: dn2 = np.concatenate([dn2, din[:NS - len(dn2)]])
 under += at_db(dn2, voice_db - 15) * (crowd_lvl * duck)[:, None]
+# the quarrel (Ian, 23 Dec: "we should hear the muffled drums in the background, the crashing of bottles and plates, and
+# the din of the party"): plates and a bottle smash somewhere across the hall in the gaps between their lines, and
+# glasses clink under the din (BigSoundBank CC0: plates 1643/1645/1647/1649, bottle 0230, glasses 0471)
+smash = [dec(BSB + 'b%s.mp3' % n, 1)[:, 0] for n in ('1643', '1647', '1645', '1649')] + [dec(BSB + 'b0230.mp3', 1)[:int(2.5 * SR), 0]]
+for j, (cc, dd) in enumerate(((22, -17), (25, -19), (27, -16), (29, -18), (31, -17))):
+    put(under, at_db(D.place_hall(lp(smash[j % len(smash)], 6000)), voice_db + dd), T(cc) - .45)
+gl = dec(BSB + 'b0471.mp3', 1)[:, 0]; a0, a1 = int(T(21) * SR), int(T(32) * SR); L = a1 - a0
+if L > 0:
+    clink = np.concatenate([gl] * (L // len(gl) + 1))[:L]; e = np.ones(L, np.float32); f = min(int(3 * SR), L // 3)
+    e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f)
+    under[a0:a1] += at_db(D.place_hall(lp(clink, 7000) * e)[:L], voice_db - 27)
 scene += under; scene_out = scene; del under, din, dn2; gc.collect()
 mem('under')
 

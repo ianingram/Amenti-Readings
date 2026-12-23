@@ -128,3 +128,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.5 v10 (22 Dec 2026 evening)
 `scene-ep05-v10.mp3`: over the build the crowd chants "Oh! Oh! Oh! OH!" in place of the band's do-do-do (Ian) — twelve voices (voice sampler, `rj-i5-crowd-oh.json`) sliced and stacked across the hall, louder bar by bar, one huge "OH!" on the drop. Marks as v7.
+
+## I.4 v7 (22 Dec 2026 evening) — the torches in three courses
+`scene-ep04-v7.mp3` (`ep04-torches.py`): breaths of 2.2 s after "I am done", "we burn daylight, ho" and "five wits"; a torch catches and burns, the dancers and the band through the walls, a mouse on "mouse", a horse in the mud on "mire", the torches flare, gutter, a candle blown out after "in vain", a church bell far off. BigSoundBank (CC0): 1341, 3322, 0458, 0495, 0460, 1603, 3446, 0376.

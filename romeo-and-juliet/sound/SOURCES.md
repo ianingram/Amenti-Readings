@@ -134,3 +134,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 v8 (22 Dec 2026 evening)
 `scene-ep04-v8.mp3`: as v7, with Romeo's "A torch for me" (cue 16) at 1.2x (Ian: "speed up the lines more for Romeo").
+
+## I.4 v9 (22 Dec 2026 evening)
+`scene-ep04-v9.mp3`: as v8, with every Romeo line in the street at 1.2x, pauses included (Ian: "he sounds sappy and sad … speed up his speech patterns in this scene … brighten the mood"). The band's cut-ins untouched.

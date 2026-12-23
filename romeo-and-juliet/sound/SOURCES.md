@@ -137,3 +137,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 v9 (22 Dec 2026 evening)
 `scene-ep04-v9.mp3`: as v8, with every Romeo line in the street at 1.2x, pauses included (Ian: "he sounds sappy and sad … speed up his speech patterns in this scene … brighten the mood"). The band's cut-ins untouched.
+
+## I.4 v10 (23 Dec 2026)
+`scene-ep04-v10.mp3`: Romeo's 13 lines re-voiced (Fenrir; plain young conversation like I.1/I.2 — `rj-i4-romeo.json`), spliced into v6 with `splice-v3.py` (street room), then the torches passage rebuilt on it (`ep04-torches.py`, RATE=1.0: no speed-up now). Ian: "his voice is totally different in the torch scene".

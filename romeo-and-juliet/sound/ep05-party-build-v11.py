@@ -1,3 +1,4 @@
+# R&J I.5 v13 · 23 Dec 2026: Ian's new hook (A lead / B in harmony) and a flute and piccolo in the band.
 # R&J I.5 v12 · 23 Dec 2026: the hook sung in three-part harmony (Ian: "the musicians' voices should harmonize").
 # R&J I.5 v11 · 23 Dec 2026 (Ian: "the star crossed lover song starts in the wrong place… it should start after the welcome
 # and before the two old men sit down to talk"): the scene now opens on the arrivals only (40 s: carriages and horses,
@@ -71,7 +72,7 @@ def grains(src, dur, lo=.6, hi=1.8, cut=1500, seed=0):
     return lp(out[:int(dur * SR)], cut)
 
 # ── the song: band stems → a stage at the far end of the hall ─────────────────────────────────────────────────
-TG = {'lute': -27, 'str': -30, 'solo': -27, 'bass': -27, 'drum': -21, 'synth': -25}
+TG = {'lute': -27, 'str': -30, 'solo': -27, 'bass': -27, 'drum': -21, 'synth': -25, 'flute': -28}
 def band_mix(st):
     out = 0
     for k, x in st.items():
@@ -111,20 +112,23 @@ for v, sec in enumerate(('v1', 'v2', 'v3')):
     for k in range(4):
         n = v * 4 + k + 1; y = fit(wav('lead-%02d/%d' % (n, LEAD[n])), 3.7)
         put(vox, at_db(sing_voice(y), VDB), (S[sec] + 2 * k) * BAR - .03)
-SUNG = json.load(open('/tmp/harm/sung.json'))    # 23 Dec: the hook re-sung on the tune in three-part harmony (ep05-hook-harmony.py)
-def hook(line, t, take=1, group=True, db=VDB, k=0):
-    """lead on the tune, Iapetus a third or more above, Sadachbia below: each rendering is exactly two bars, on the beat"""
-    k = k % 4
-    put(vox, at_db(sing_voice(dec(SUNG['hook-%d/%d|%d' % (line, take, k)], 1)[:, 0]), db), t - .04)
-    if group:
-        for vname, pan, dly, dd in (('Iapetus', -.5, .012, -3), ('Sadachbia', .5, .02, -4)):
-            put(vox, at_db(sing_voice(dec(SUNG['hook-%d-%s/1|%d' % (line, vname, k)], 1)[:, 0], wet=.16, pan=pan), db + dd), t - .04 + dly)
+SUNG = json.load(open('/tmp/harm2/sung.json'))   # 23 Dec: Ian's new hook, sung on the tune (ep05-hook-harmony.py)
+def sung(key, db, t, pan=0.0, wet=None):
+    y = dec(SUNG[key], 1)[:, 0]
+    put(vox, at_db(sing_voice(y, wet=wet, pan=pan) if wet is not None else sing_voice(y), db), t)
+def hook_a(n, t, take=1, db=VDB):          # "She's my star-crossed lover, he's my star-crossed love" — the lead alone
+    sung('A%d/%d|A' % (n, take), db, t - .04)
+def hook_b(line, t, take=1, db=VDB):       # "Star-crossed love, star-crossed love" — the lead, Iapetus above, Sadachbia below
+    sung('B/2|%s' % line, db, t - .04)
+    sung('B-Iapetus/%d|%s' % (take, line), db - 3, t - .028, pan=-.5, wet=.16)
+    sung('B-Sadachbia/%d|%s' % (take, line), db - 4, t - .02, pan=.5, wet=.16)
 for hi, sec in enumerate(('h1', 'h2', 'h3')):
-    for k, line in enumerate((1, 2, 1, 2)):
-        hook(line, (S[sec] + 2 * k) * BAR - .03, take=1 + (k // 2), group=(hi > 0 or k >= 2), k=k)
-# the lift-off: the hook comes back as a chant over the techno, the crowd with it
-for k, line in enumerate((1, 2, 1, 2, 1, 2)):
-    hook(line, (S['lift'] + 4 + 2 * k) * BAR - .03, take=2 - (k % 2), group=True, db=VDB + 3, k=k)
+    t = lambda k: (S[sec] + 2 * k) * BAR - .03
+    hook_a(1, t(0), take=1 + hi % 2); hook_b('B1', t(1), take=1 + hi % 2)
+    hook_a(2, t(2), take=2 - hi % 2); hook_b('B2', t(3), take=2 - hi % 2)
+# the lift-off: only "star-crossed love", chanted in harmony over the techno, the crowd with it
+for k in range(6):
+    hook_b('B1' if k % 2 == 0 else 'B2', (S['lift'] + 4 + 2 * k) * BAR - .03, take=1 + (k // 2) % 2, db=VDB + 3)
 # the crowd over the build (Ian: "instead of them saying do do do … we should hear the crowd chanting o, o, o O!!!!"):
 # twelve voices each chant "Oh! Oh! Oh! OH!"; every "Oh" is sliced out and the twelve are stacked, a little apart in time
 # and across the hall, into one crowd. Each bar: oh, oh, oh, OH! — louder bar by bar; the last bar's fourth beat is the

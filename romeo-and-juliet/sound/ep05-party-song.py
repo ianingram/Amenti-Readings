@@ -12,14 +12,25 @@ import sys, numpy as np, scipy.signal as sg
 sys.path.insert(0, '/tmp/band')
 import band as B
 SR = B.SR
+# 23 Dec 2026 (Ian: "I don't hear any flutes? Flutes were popular back then"): a flute and a piccolo join the band —
+# VSCO 2 CE woodwinds (CC0). The flute samples are named an octave low (their A4 sounds A5), so their keys move up 12.
+B.BANK['flute'] = {k + 12: v for k, v in B.bank('Woodwinds/Flute/susvib/*.wav', r'susvib_([A-G]#?\d)_v1').items()}
+B.BANK['flute_st'] = {k + 12: v for k, v in B.bank('Woodwinds/Flute/stac/*.wav', r'stac_([A-G]#?\d)_v2_rr').items()}
+B.BANK['picc_st'] = B.bank('Woodwinds/Piccolo/Stac/*.wav', r'piccolo_([A-G]#?\d)_staccato')
 BPM = 120.0; BEAT = .5; BAR = 2.0
 CH = {'Am': (9, 1), 'F': (5, 0), 'C': (0, 0), 'G': (7, 0), 'E': (4, 0), 'Dm': (2, 1)}
 V_CH = ['Am', 'F', 'C', 'G'] * 2
 H_CH = ['F', 'G', 'Am', 'Am', 'F', 'G', 'E', 'Am']
-L1 = [(76, 0, 1), (76, 1, .5), (79, 1.5, .5), (76, 2, 1), (74, 3, .5), (72, 3.5, .5), (74, 4, 1), (74, 5, .5), (76, 5.5, .5), (74, 6, 2)]
-L2 = [(76, 0, 1), (76, 1, .5), (79, 1.5, .5), (76, 2, 1), (74, 3, .5), (72, 3.5, .5), (72, 4, 1), (71, 5, .5), (72, 5.5, .5), (69, 6, 2)]
-L4 = [(76, 0, 1), (76, 1, .5), (80, 1.5, .5), (76, 2, 1), (74, 3, .5), (71, 3.5, .5), (72, 4, 1), (71, 5, .5), (72, 5.5, .5), (69, 6, 2)]
-H_MEL = [(m, b, d) for (m, b, d) in L1] + [(m, b + 8, d) for (m, b, d) in L2] + [(m, b + 16, d) for (m, b, d) in L1] + [(m, b + 24, d) for (m, b, d) in L4]
+# the hook (Ian, 23 Dec 2026): A "She's my star-crossed lover, he's my star-crossed love" (lead) · B "Star-crossed love,
+# star-crossed love" (all three voices, long notes climbing) · A again with he's/she's swapped · B falling home to A.
+HA = [(72, 0, .5), (74, .5, .5), (77, 1, 1), (76, 2, .5), (74, 2.5, .5), (72, 3, 1), (71, 4, .5), (74, 4.5, .5), (79, 5, .5), (77, 5.5, .5), (74, 6, 2)]
+HB1 = [(72, 0, 1), (74, 1, 1), (76, 2, 2), (76, 4, 1), (79, 5, 1), (81, 6, 2)]
+HB2 = [(76, 0, 1), (74, 1, 1), (71, 2, 2), (72, 4, 1), (71, 5, 1), (69, 6, 2)]
+HOOK_LINES = [HA, HB1, HA, HB2]
+H_MEL = [(m, b + 8 * k, d) for k, L in enumerate(HOOK_LINES) for (m, b, d) in L]
+# the lift-off chant: only "star-crossed love", B1 and B2 in turn, over Am Am E Am
+LIFT_CH = ['Am', 'Am', 'E', 'Am']
+LIFT_MEL = [(m, b + 8 * k, d) for k, L in enumerate((HB1, HB2)) for (m, b, d) in L]
 # a verse riff for the fiddle between the sung lines (beats 6-8 of each two-bar line)
 V_RIFF = [(69, 6, .5), (72, 6.5, .5), (76, 7, .5), (74, 7.5, .5)]
 def pc_to(pc, lo): return lo + ((pc - lo) % 12)
@@ -59,7 +70,7 @@ def score(plan, seed=1222):
     returns dry mono stems"""
     rng = np.random.default_rng(seed)
     N = int((len(plan) * BAR + 4) * SR)
-    st = {k: np.zeros(N, np.float32) for k in ('lute', 'str', 'solo', 'bass', 'drum', 'synth')}
+    st = {k: np.zeros(N, np.float32) for k in ('lute', 'str', 'solo', 'bass', 'drum', 'synth', 'flute')}
     def P(buf, x, t, g, jit=.004):
         t = t + rng.normal(0, jit)
         if t >= 0: B.put(st[buf], x, t, g * (1 + rng.normal(0, .06)))
@@ -102,6 +113,17 @@ def score(plan, seed=1222):
             if b.get('who', 'solo') in ('solo', 'both'): P('solo', B.held('solo', m, dur, xf=.2), t, .5)
             if b.get('who') in ('synth', 'both'):
                 P('synth', saw(mtof(m), dur, det=(-10, 0, 10), cut=4200, env=(.004, .1, .7, .06)), t, .3, 0)
+        # flute: the tune held (intro, hook doubling an octave up), short answers in the verses
+        for (m, bt, du) in b.get('fl', []):
+            dur = du * BEAT * .95; t = t0 + bt * BEAT
+            if b.get('fl_st'): P('flute', B.short('flute_st', m, min(dur, .35), rr=int(bt * 2)), t, .5)
+            else: P('flute', B.held('flute', m, dur, xf=.2), t, b.get('fl_g', .5))
+        # piccolo: a trill climbing with the snare roll in the build
+        if b.get('sect') == 'D':
+            k_ = b.get('k', 0); lo = (84, 86, 88, 91)[k_]; hi = lo + 2; div = (4, 4, 8, 8)[k_]; stop = 4 if k_ < 3 else 3
+            for j in range(int(stop * div)):
+                prog = (k_ * 4 + j / div) / 16.0
+                P('flute', B.short('picc_st', hi if j % 2 else lo, .12, rr=j), t0 + j * BEAT / div, .18 + .5 * prog, .001)
         # drums
         bd = lambda v: B.perc('BDrumNewhit_v%d_rr%d_Sum.wav' % (v, 1 + bi % 2), 0, .9)
         sn = lambda v: B.perc('Snare2-HitNS_v%d_rr%d_Sum.wav' % ({1: 1, 2: 1, 3: 3, 4: 3, 5: 5, 6: 6}[v], 1 + bi % 2), 0, .6)
@@ -154,6 +176,8 @@ def sect(kind, n, start=0, **kw):
         else: c = V_CH[i % 8]; mel = [(m, bt, du) for (m, bt, du) in V_RIFF] if (i % 2 == 1 and kind == 'V' and kw.get('riff', True)) else []
         if kind == 'V': mel = [(m, bt - 4, du) for (m, bt, du) in mel]
         b = dict(ch=c, sect=kind, mel=mel); b.update({k: v for k, v in kw.items() if k != 'riff'})
+        if kind == 'V' and mel and i % 4 == 3: b['mel'] = []; b['fl'] = [(m + 12, bt, du) for (m, bt, du) in mel]; b['fl_st'] = True
+        if kind == 'H': b['fl'] = [(m + 12, bt, du) for (m, bt, du) in mel]; b['fl_g'] = .32
         if i == start and kind in ('V', 'H', 'L'): b['crash'] = True
         if i == start + n - 1 and kind in ('V', 'H'): b['fill'] = True
         out.append(b)
@@ -167,6 +191,10 @@ FORM = (sect('I', 12, drums='soft', mel=[]) +
         [dict(ch=c, sect='D', drums='roll', lvl=l, k=k, mel=[]) for k, (c, l) in enumerate((('F', .3), ('F', .5), ('G', .75), ('E', 1.0)))] +
         sect('L', 4, drums='techno', who='synth', mel=[]) + sect('H', 12, drums='techno', who='both', synth=True))
 for b in FORM[-12:]: b['sect'] = 'L'; b['lute'] = True
+for n, b in enumerate(FORM[-12:]):           # the lift-off: Am Am E Am under the "star-crossed love" chant, no flute
+    b['ch'] = LIFT_CH[n % 4]; b['mel'] = [(m, bt - 4 * (n % 4), du) for (m, bt, du) in LIFT_MEL if 4 * (n % 4) <= bt < 4 * (n % 4) + 4]; b['fl'] = []
+for n in range(8):                           # the intro: the solo flute plays the hook tune softly over the lute
+    FORM[4 + n]['fl'] = [(m, bt - 4 * n, du) for (m, bt, du) in H_MEL if 4 * n <= bt < 4 * n + 4]; FORM[4 + n]['fl_g'] = .4
 for b in FORM[-16:-12]: b['mel'] = []
 SECTIONS = {'intro': 0, 'v1': 12, 'h1': 20, 'v2': 28, 'h2': 36, 'dance': 44, 'v3': 52, 'h3': 60, 'do': 68, 'lift': 72, 'end': 88}
 assert len(FORM) == 88

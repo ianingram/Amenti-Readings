@@ -145,3 +145,4 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 `scene-ep04-v13.mp3` (23 Dec): Romeo's re-voiced lines matched in tone to the lines they replaced, over the scene's own room (`splice-v3.py`); Benvolio's "Strike, drum." restored from the 21 Dec street mix before the band's last cut-in.
 `scene-ep06-v6.mp3` (23 Dec): the laughs taken out at Ian's word; the fall and the bottles kept (`ep06-nolaughs.py`).
 `scene-ep05-v12.mp3` (23 Dec): the hook re-sung on the tune in three-part harmony — lead, Iapetus above, Sadachbia below — with WORLD (pyworld, MIT) from the same Gemini takes (`ep05-hook-harmony.py`).
+`scene-ep05-v13.mp3` (23 Dec): Ian's new hook ("She's my star-crossed lover, he's my star-crossed love / Star-crossed love, star-crossed love"), new Gemini takes (sheet rj-i5-hook-v2.json) re-sung on the tune with WORLD; a flute (intro tune, hook doubling, verse answers) and a piccolo trill in the build — VSCO 2 CE Woodwinds (CC0).

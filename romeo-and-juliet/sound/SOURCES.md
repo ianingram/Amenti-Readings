@@ -131,3 +131,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 v7 (22 Dec 2026 evening) — the torches in three courses
 `scene-ep04-v7.mp3` (`ep04-torches.py`): breaths of 2.2 s after "I am done", "we burn daylight, ho" and "five wits"; a torch catches and burns, the dancers and the band through the walls, a mouse on "mouse", a horse in the mud on "mire", the torches flare, gutter, a candle blown out after "in vain", a church bell far off. BigSoundBank (CC0): 1341, 3322, 0458, 0495, 0460, 1603, 3446, 0376.
+
+## I.4 v8 (22 Dec 2026 evening)
+`scene-ep04-v8.mp3`: as v7, with Romeo's "A torch for me" (cue 16) at 1.2x (Ian: "speed up the lines more for Romeo").

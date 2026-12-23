@@ -50,26 +50,34 @@ for w in W: voiced[max(0, int((w[1] - .15) * 20)):int((w[2] + .15) * 20) + 1] = 
 fw = int(.05 * SR)
 _ROOM = {}
 def room(s, e, need):
-    """a smooth room tone with the spectrum and level of the scene's own quiet moments near this speech"""
-    key = (round(s), round(e))
-    idx = [i for i in range(max(0, int((s - 30) * 20)), min(len(voiced), int((e + 30) * 20))) if not voiced[i]]
-    if len(idx) < 10: return None
-    en = np.array([np.sqrt(np.mean(v[i * fw:(i + 1) * fw] ** 2)) for i in idx]); thr = np.percentile(en, 35)
-    idx = [i for i, q in zip(idx, en) if q <= thr]
-    segs = np.concatenate([v[i * fw:(i + 1) * fw] for i in idx])
-    n = 1 << 15; out = np.zeros((need + n, 2), np.float32); rng = np.random.default_rng(7)
-    for ch in range(2):
-        x = segs[:, ch]; m = len(x) // n
-        if m < 1: x = np.tile(x, n // max(1, len(x)) + 2)[:n]; m = 1
-        P = np.mean([np.abs(np.fft.rfft(x[k * n:(k + 1) * n] * np.hanning(n))) for k in range(m)], 0)
-        y = np.zeros(need + n, np.float32); hop = n // 2; win = np.hanning(n)
-        for p in range(0, need, hop):
-            ph = np.exp(2j * np.pi * rng.random(len(P)))
-            y[p:p + n] += (np.fft.irfft(P * ph, n) * win).astype(np.float32)
-        out[:, ch] = y
-    out = out[:need]
-    out *= np.sqrt(np.mean(segs ** 2)) / (np.sqrt(np.mean(out ** 2)) + 1e-12)
-    return out
+    """the scene's own room under the new line (23 Dec 2026, Ian heard the old way as a hiss switching on): real stretches
+    of the scene where nobody speaks, from near this speech, laid end to end in pieces of 0.6–1.6 s with soft crossfades —
+    the street, the hall, the night as they really sound, never a steady synthetic noise"""
+    lo, hi = max(0, int((s - 90) * 20)), min(len(voiced), int((e + 90) * 20))
+    excl = [tuple(map(float, r.split('-'))) for r in os.environ.get('EXCL', '').split(',') if r]   # music cut-ins etc.: never borrow from them
+    blocked = np.zeros(len(voiced), bool)
+    for a_, b_ in excl: blocked[max(0, int(a_ * 20)):int(b_ * 20) + 1] = True
+    runs = []; i = lo
+    while i < hi:
+        if not voiced[i] and not blocked[i]:
+            j = i
+            while j < hi and not voiced[j] and not blocked[j]: j += 1
+            if j - i >= 12: runs.append((i * fw, j * fw))          # at least 0.6 s of no speech
+            i = j
+        else: i += 1
+    if not runs: return None
+    rng = np.random.default_rng(int(s * 10) + 3); out = np.zeros((need + 4 * SR, 2), np.float32); pos = 0; X = int(.15 * SR)
+    ramp = np.sqrt(np.linspace(0, 1, X))[:, None]
+    while pos < need:
+        a0, b0 = runs[rng.integers(0, len(runs))]; L = min(b0 - a0, int(rng.uniform(.6, 1.6) * SR))
+        st = a0 + int(rng.integers(0, max(1, b0 - a0 - L + 1))); g = v[st:st + L].copy()
+        if len(g) < 2 * X + 10: continue
+        if pos == 0:
+            out[:len(g)] += g; pos = len(g)
+        else:
+            g[:X] *= ramp; out[pos - X:pos] *= ramp[::-1]
+            out[pos - X:pos - X + len(g)] += g; pos = pos - X + len(g)
+    return out[:need]
 def place(path, ref):
     y = dec(path, 1, 'highpass=f=100,lowpass=f=%d' % int(os.environ.get('LPF', '8500')))[:, 0]
     ww = int(.02 * SR); e = np.sqrt((y[:len(y) // ww * ww] ** 2).reshape(-1, ww).mean(1)); on = np.where(20 * np.log10(e + 1e-9) > -45)[0]
@@ -84,6 +92,22 @@ def place(path, ref):
         rg = np.random.default_rng(sd); rt = RT; nn = int(rt * SR); tt = np.arange(nn) / SR
         ir = rg.standard_normal(nn) * np.exp(-6.91 * tt / rt); ir = _sg.sosfilt(_sg.butter(2, 3500, 'low', fs=SR, output='sos'), ir); ir /= np.sqrt(np.sum(ir ** 2))
         s[:, ch] += _sg.fftconvolve(y, ir)[:len(y)].astype(np.float32) * WET
+    if os.environ.get('MATCH', '1') == '1':
+        # the same microphone (23 Dec 2026, Ian: "a hissing and a change in mic as they exchange lines"): shape the new take's
+        # tone to the old line it replaces, which was recorded through the scene's own chain — long-term spectra compared in
+        # third-octave bands, the difference (±12 dB at most) applied as one linear-phase filter
+        from scipy.signal import welch, firwin2
+        fr, Pr = welch(ref.mean(1), SR, nperseg=4096); _, Ps = welch(s.mean(1), SR, nperseg=4096)
+        def sm(P):
+            o = np.empty_like(P)
+            for i, f0 in enumerate(fr):
+                m = (fr >= f0 / 2 ** (1 / 6)) & (fr <= f0 * 2 ** (1 / 6)) if f0 > 0 else (fr == 0)
+                o[i] = P[m].mean()
+            return o
+        g = 10 * np.log10(sm(Pr) + 1e-14) - 10 * np.log10(sm(Ps) + 1e-14)
+        g -= np.median(g[(fr > 300) & (fr < 3000)]); g = np.clip(g, -12, 12); g[fr < 60] = g[(fr >= 60)][0]
+        h = firwin2(2049, fr / (SR / 2), 10 ** (g / 20)); D = 1024
+        s = np.stack([_sg.fftconvolve(s[:, c], h)[D:D + len(s)] for c in (0, 1)], 1).astype(np.float32)
     def vdb(x):
         mm = x.mean(1); n_ = len(mm) // fw; d_ = 20 * np.log10(np.sqrt((mm[:n_ * fw] ** 2).reshape(n_, fw).mean(1)) + 1e-9); return np.percentile(d_[d_ > d_.max() - 20], 60)
     s *= 10 ** ((vdb(ref) - vdb(s)) / 20)

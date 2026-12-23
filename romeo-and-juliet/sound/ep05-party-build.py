@@ -83,7 +83,7 @@ band = band[:N0 + 2 * SR]
 # the singer and the band's voices
 QA = json.load(open('/tmp/party/qa.json'))
 LEAD = {1: 2, 2: 2, 3: 2, 4: 1, 5: 2, 6: 2, 7: 2, 8: 1, 9: 1, 10: 2, 11: 1, 12: 1}
-def wav(tag): return sf.read(QA[tag]['f'], dtype='float32')[0]
+def wav(tag): return dec(QA[tag]['f'], 1)[:, 0]          # the takes are 24 kHz: decode at the mix rate
 def sing_voice(y, wet=.09, pan=0.0):
     y = B.hp(y, 120); y = B.lp(y, 8000, 2)
     out = np.zeros((len(y) + int(2 * SR), 2), np.float32)

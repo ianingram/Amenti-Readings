@@ -122,3 +122,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.5 v8 (22 Dec 2026 evening)
 `scene-ep05-v8.mp3`: v7 played the song's voices 1.84x too fast (24 kHz takes read as 44.1 kHz — "chipmunks", Ian); the takes are now decoded at the mix rate. Nothing else changed; marks as v7.
+
+## I.5 v9 (22 Dec 2026 evening)
+`scene-ep05-v9.mp3`: the do-do-do becomes a techno build (Ian: "in techno … the do, do, do represents the drums"): a kick on every "do", a snare roll doubling each bar and climbing in pitch, hats opening, a riser, a beat of silence, then the lift-off 5 dB bigger. Marks as v7.

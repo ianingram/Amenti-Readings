@@ -140,3 +140,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 v10 (23 Dec 2026)
 `scene-ep04-v10.mp3`: Romeo's 13 lines re-voiced (Fenrir; plain young conversation like I.1/I.2 — `rj-i4-romeo.json`), spliced into v6 with `splice-v3.py` (street room), then the torches passage rebuilt on it (`ep04-torches.py`, RATE=1.0: no speed-up now). Ian: "his voice is totally different in the torch scene".
+
+`scene-ep05-v11.mp3` (23 Dec): the scene opens on the arrivals only (40 s, the band behind the shut doors); the Star-crossed Lover song moved whole to "Music plays, and they dance" (`ep05-party-build-v11.py`); Capulet's lines to Tybalt re-placed with his own tone from his talk with the cousin, +2 dB, and the band 3 dB lower under the quarrel (`splice-v3.py`, MATCHREF). Same sources as v10.
+`scene-ep04-v13.mp3` (23 Dec): Romeo's re-voiced lines matched in tone to the lines they replaced, over the scene's own room (`splice-v3.py`); Benvolio's "Strike, drum." restored from the 21 Dec street mix before the band's last cut-in.

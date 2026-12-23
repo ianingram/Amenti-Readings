@@ -97,7 +97,10 @@ def place(path, ref):
         # tone to the old line it replaces, which was recorded through the scene's own chain — long-term spectra compared in
         # third-octave bands, the difference (±12 dB at most) applied as one linear-phase filter
         from scipy.signal import welch, firwin2
-        fr, Pr = welch(ref.mean(1), SR, nperseg=4096); _, Ps = welch(s.mean(1), SR, nperseg=4096)
+        mr = os.environ.get('MATCHREF')     # "a-b": match to this stretch of the scene instead (e.g. the same man's clean lines)
+        if mr: ra, rb = map(float, mr.split('-')); ref_t = v[int(ra * SR):int(rb * SR)]
+        else: ref_t = ref
+        fr, Pr = welch(ref_t.mean(1), SR, nperseg=4096); _, Ps = welch(s.mean(1), SR, nperseg=4096)
         def sm(P):
             o = np.empty_like(P)
             for i, f0 in enumerate(fr):
@@ -110,7 +113,7 @@ def place(path, ref):
         s = np.stack([_sg.fftconvolve(s[:, c], h)[D:D + len(s)] for c in (0, 1)], 1).astype(np.float32)
     def vdb(x):
         mm = x.mean(1); n_ = len(mm) // fw; d_ = 20 * np.log10(np.sqrt((mm[:n_ * fw] ** 2).reshape(n_, fw).mean(1)) + 1e-9); return np.percentile(d_[d_ > d_.max() - 20], 60)
-    s *= 10 ** ((vdb(ref) - vdb(s)) / 20)
+    s *= 10 ** ((vdb(ref) - vdb(s) + float(os.environ.get('GAIN', '0'))) / 20)
     f = int(.04 * SR); s[:f] *= np.linspace(0, 1, f)[:, None]; s[-f:] *= np.linspace(1, 0, f)[:, None]
     return s.astype(np.float32)
 parts, cmap, prev, tpos = [], [(0.0, 0.0)], 0.0, 0.0
@@ -133,6 +136,6 @@ for n, t in E['cues'][0]['marks']:
         if s <= t < e: t2 = float(np.interp(s, xs, ys))
     marks.append([n, round(t2, 2)])
 json.dump(marks, open(OUTM, 'w'))
-np.clip(out, -.99, .99).astype(np.float32).tofile('/tmp/f5b/out.f32')
+os.makedirs('/tmp/f5b', exist_ok=True); np.clip(out, -.99, .99).astype(np.float32).tofile('/tmp/f5b/out.f32')
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '/tmp/f5b/out.f32', '-b:a', '128k', OUTF], check=True)
 print('length', round(END, 2), '->', round(len(out) / SR, 2))

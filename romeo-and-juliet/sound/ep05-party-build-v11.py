@@ -1,0 +1,323 @@
+# R&J I.5 v11 · 23 Dec 2026 (Ian: "the star crossed lover song starts in the wrong place… it should start after the welcome
+# and before the two old men sit down to talk"): the scene now opens on the arrivals only (40 s: carriages and horses,
+# chat outside, the band warming up behind the shut doors), then the servants and Capulet's welcome; the whole song is
+# played in the hall at Shakespeare's own cue, "Music plays, and they dance", and the band plays on under the cousins.
+# (Earlier: v7 · the party song opened the scene, and the band played on under it, Ian, 22 Dec 2026)
+# Opening (72 bars, 144 s, before "Where's Potpan?"): carriages and horses arrive outside while the band starts smooth,
+# heard through the doors; the ladies walk in; the doors open on the hook; verses 1-3 of the Prologue chanted by the
+# lead singer, the hook "Star-crossed lover" in three voices, drums heavier each round, "do, do, do" over a snare roll,
+# then the lift-off (synth kick, hats, saw bass, stabs) with the crowd cheering.
+# Under the scene: the band plays on (party.groove) — through the wall under the servants and Capulet's welcome; full for
+# a four-bar dance at "Music plays, and they dance" (4 bars opened in the scene); in the hall under the cousins and
+# Romeo; loud enough that Tybalt and Capulet argue over it; full with heavy drums and the crowd under "If I profane";
+# then muffled as the two slip away down the corridor, faint by "Have not saints lips"; back in the hall from the
+# Nurse; ending on the band's last chord as the party breaks up ("More torches here!").
+# Sources: VSCO 2 CE (CC0) and our synthesis (party.py); voices: Gemini Pro TTS (Puck lead, Sadachbia and Iapetus);
+# BigSoundBank (CC0): crowd 3515, restaurant talk 3542/3376/0624, applause 0237/2363, cheering 0019/2479, chat outside
+# 2970; library: horses walk up/halt/start/snort, cart, steps, palace night.
+# usage: build.py <scene-ep05-v6.mp3> <marks05-v6.json> <out.mp3> <out marks.json>
+import sys, json, subprocess, numpy as np, soundfile as sf, scipy.signal as sg
+sys.path.insert(0, '/tmp/party'); sys.path.insert(0, '/tmp/dream')
+import scipy.signal
+scipy.signal.fftconvolve = scipy.signal.oaconvolve
+import resource
+def mem(tag): print(tag, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024, 'MB', flush=True)
+import party as P
+import dream as D
+SR = P.SR; BAR = P.BAR; BEAT = P.BEAT; B = P.B
+SRC, MK, OUT, OUTM = sys.argv[1:5]
+LIB = '/tmp/fix4/lib/'; BSB = '/tmp/party/bsb/'
+rng = np.random.default_rng(1222)
+def dec(p, ch=2): return np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'], capture_output=True, check=True).stdout, np.float32).reshape(-1, ch).copy()
+def _filt(x, sos):
+    x = np.asarray(x, np.float32); out = np.empty_like(x); zi = None; step = 10 * SR
+    shp = (sos.shape[0], 2) + x.shape[1:]
+    zi = np.zeros(shp)
+    for a in range(0, len(x), step):
+        y, zi = sg.sosfilt(sos, x[a:a + step], axis=0, zi=zi); out[a:a + step] = y
+    return out
+def lp(x, f, o=2): return _filt(x, sg.butter(o, f, 'low', fs=SR, output='sos'))
+def hp(x, f, o=2): return _filt(x, sg.butter(o, f, 'high', fs=SR, output='sos'))
+def rms(x): return float(np.sqrt(np.mean(np.asarray(x, np.float64) ** 2)) + 1e-12)
+def at_db(x, db):
+    a = np.abs(x).max(1) if x.ndim == 2 else np.abs(x); return x * (10 ** (db / 20) / rms(x[a > 1e-4]))
+def st2(x): return np.stack([x, x], 1)
+def put(buf, x, t):
+    i = int(t * SR)
+    if i < 0: x = x[-i:]; i = 0
+    n = min(len(x), len(buf) - i)
+    if n > 0: buf[i:i + n] += x[:n]
+def env_curve(points, N):
+    """points [(t, value)] -> per-sample curve, linear between points"""
+    tt = np.arange(N) / SR; ts, vs = zip(*points); return np.interp(tt, ts, vs).astype(np.float32)
+def trim(y, th=-42):
+    w = int(.01 * SR); e = 20 * np.log10(np.sqrt((y[:len(y) // w * w] ** 2).reshape(-1, w).mean(1)) + 1e-9); on = np.where(e > th)[0]
+    return y[max(0, on[0] - 1) * w:(on[-1] + 2) * w]
+def tempo(y, r):
+    sf.write('/tmp/party/_t.wav', y, SR)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/party/_t.wav', '-af', 'atempo=%.4f' % r, '/tmp/party/_t2.wav'], check=True)
+    return sf.read('/tmp/party/_t2.wav', dtype='float32')[0]
+def fit(y, L):
+    y = trim(y); d = len(y) / SR
+    return tempo(y, min(1.3, d / L)) if d > L else y
+def grains(src, dur, lo=.6, hi=1.8, cut=1500, seed=0):
+    """talk without words: shuffled grains of a crowd recording, low-passed"""
+    r = np.random.default_rng(seed); x = src; out = np.zeros(int(dur * SR) + SR, np.float32); t = 0
+    while t < dur:
+        g = r.uniform(lo, hi); n = int(g * SR); a = r.integers(0, len(x) - n); seg = x[a:a + n].copy()
+        f = int(.08 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        put(out, seg, t); t += g - .08
+    return lp(out[:int(dur * SR)], cut)
+
+# ── the song: band stems → a stage at the far end of the hall ─────────────────────────────────────────────────
+TG = {'lute': -27, 'str': -30, 'solo': -27, 'bass': -27, 'drum': -21, 'synth': -25}
+def band_mix(st):
+    out = 0
+    for k, x in st.items():
+        nz = np.abs(x) > 1e-5
+        if nz.sum() == 0: continue
+        out = out + x * (10 ** (TG[k] / 20) / rms(x[nz]))
+    return out
+song_st, SONG_L = P.song()
+band = D.place_hall(band_mix(song_st))
+N0 = int(SONG_L * SR)
+mem('band')
+band = band[:N0 + 2 * SR]
+# the lift-off must land bigger than the build: +5 dB from the drop to the end
+lift_g = env_curve([(0, 1), (S0 := P.SECTIONS['lift'] * BAR - .05, 1), (S0 + .05, 1.78), (999, 1.78)], len(band))
+band = band * lift_g[:, None]
+
+# the singer and the band's voices
+QA = json.load(open('/tmp/party/qa.json'))
+LEAD = {1: 2, 2: 2, 3: 2, 4: 1, 5: 2, 6: 2, 7: 2, 8: 1, 9: 1, 10: 2, 11: 1, 12: 1}
+def wav(tag): return dec(QA[tag]['f'], 1)[:, 0]          # the takes are 24 kHz: decode at the mix rate
+def sing_voice(y, wet=.09, pan=0.0):
+    y = B.hp(y, 120); y = B.lp(y, 8000, 2)
+    out = np.zeros((len(y) + int(2 * SR), 2), np.float32)
+    out[:len(y), 0] += y * (1 - pan) * .85; out[:len(y), 1] += y * (1 + pan) * .85
+    for d, gg, p in [(.019, .28, -.4), (.031, .24, .5), (.052, .18, -.2), (.08, .14, .3)]:
+        i = int(d * SR); z = B.lp(y, 5000) * gg
+        out[i:i + len(y), 0] += z * (1 - p) / 2; out[i:i + len(y), 1] += z * (1 + p) / 2
+    for ch, sd in ((0, 3), (1, 9)):
+        r = np.random.default_rng(sd); rt = 1.5; n = int(rt * SR); tt = np.arange(n) / SR
+        ir = B.lp(r.standard_normal(n) * np.exp(-6.91 * tt / rt), 3600); ir /= np.sqrt(np.sum(ir ** 2))
+        w = sg.fftconvolve(y, ir)[:len(out)]; out[:len(w), ch] += w * wet
+    return out
+vox = np.zeros((N0 + 4 * SR, 2), np.float32)
+VDB = -20.0
+S = P.SECTIONS
+for v, sec in enumerate(('v1', 'v2', 'v3')):
+    for k in range(4):
+        n = v * 4 + k + 1; y = fit(wav('lead-%02d/%d' % (n, LEAD[n])), 3.7)
+        put(vox, at_db(sing_voice(y), VDB), (S[sec] + 2 * k) * BAR - .03)
+def hook(line, t, take=1, group=True, db=VDB):
+    L = 3.6
+    put(vox, at_db(sing_voice(fit(wav('hook-%d/%d' % (line, take)), L)), db), t)
+    if group:
+        for vname, pan, dly in (('Sadachbia', -.55, .02), ('Iapetus', .55, .035)):
+            put(vox, at_db(sing_voice(fit(wav('hook-%d-%s/1' % (line, vname)), L), wet=.2, pan=pan), db - 4), t + dly)
+for hi, sec in enumerate(('h1', 'h2', 'h3')):
+    for k, line in enumerate((1, 2, 1, 2)):
+        hook(line, (S[sec] + 2 * k) * BAR - .03, take=1 + (k // 2), group=(hi > 0 or k >= 2))
+# the lift-off: the hook comes back as a chant over the techno, the crowd with it
+for k, line in enumerate((1, 2, 1, 2, 1, 2)):
+    hook(line, (S['lift'] + 4 + 2 * k) * BAR - .03, take=2 - (k % 2), group=True, db=VDB + 3)
+# the crowd over the build (Ian: "instead of them saying do do do … we should hear the crowd chanting o, o, o O!!!!"):
+# twelve voices each chant "Oh! Oh! Oh! OH!"; every "Oh" is sliced out and the twelve are stacked, a little apart in time
+# and across the hall, into one crowd. Each bar: oh, oh, oh, OH! — louder bar by bar; the last bar's fourth beat is the
+# silence before the drop, and the drop itself lands on one huge "OH!".
+def chunks(tag):
+    y = trim(wav(tag)); w = int(.01 * SR); e = np.sqrt((y[:len(y) // w * w] ** 2).reshape(-1, w).mean(1))
+    on = e > e.max() * .15; segs = []; i = 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and (on[j] or (j + 3 < len(on) and on[j:j + 4].any())): j += 1
+            if j - i > 6: segs.append(y[max(0, i - 2) * w:(j + 3) * w])
+            i = j
+        else: i += 1
+    return segs
+OHV = ["Puck", "Sadachbia", "Iapetus", "Fenrir", "Orus", "Charon", "Achird", "Algenib", "Kore", "Aoede", "Leda", "Zephyr"]
+SM, BG = [], []
+for vname in OHV:
+    tg = 'oh-%s/1' % vname
+    if tg not in QA: continue
+    c = chunks(tg)
+    if len(c) >= 4: SM.append(c[:3]); BG.append(c[3])
+    elif c: SM.append(c[:1]); BG.append(c[-1])
+def cap(d, L):
+    d = d[:int(L * SR)].copy(); f = min(600, len(d) // 3); d[-f:] *= np.linspace(1, 0, f); return d
+crowd_r = np.random.default_rng(77)
+def crowd_hit(t, big=False, db=VDB):
+    stack = np.zeros((int(3.5 * SR), 2), np.float32)
+    for k in range(len(BG)):
+        d = BG[k] if big else SM[k][crowd_r.integers(0, len(SM[k]))]
+        d = cap(d, 1.1 if big else .38)
+        y = sing_voice(d, wet=.28, pan=float(crowd_r.uniform(-.8, .8)))
+        put(stack, y * float(crowd_r.uniform(.6, 1.0)), .03 + float(crowd_r.normal(0, .018)))
+    put(vox, at_db(stack, db), t - .03)
+t0 = S['do'] * BAR
+for bar in range(4):
+    for beat in range(4):
+        if bar == 3 and beat == 3: continue
+        crowd_hit(t0 + (bar * 4 + beat) * BEAT, big=(beat == 3), db=VDB - 6 + 2 * bar + (3 if beat == 3 else 0))
+crowd_hit(S['lift'] * BAR, big=True, db=VDB + 1)
+vox = vox[:N0 + 2 * SR]
+
+mem('vox')
+# ── the opening's place: outside → the doors → inside ─────────────────────────────────────────────────────
+vm = np.abs(vox[:len(band)].mean(1)); kk = int(.15 * SR)
+venv = np.convolve(vm, np.ones(kk) / kk, 'same'); vth = np.percentile(venv[venv > 1e-4], 60)
+duckv = (1 - .4 * np.clip(venv / vth, 0, 1)).astype(np.float32)          # the band steps back under the singer
+music = band * duckv[:, None] + vox[:len(band)]
+Nm = len(music)
+cut = env_curve([(0, 650), (S['v1'] * BAR - 5, 800), (S['v1'] * BAR - 2, 2000), (S['v1'] * BAR - .2, 16000), (999, 16000)], Nm)
+gain = env_curve([(0, .32), (S['v1'] * BAR - 5, .4), (S['v1'] * BAR - .2, .85), (S['h1'] * BAR, 1.0), (999, 1.0)], Nm)
+# outside: a low-passed copy crossfading to the full mix as the doors open
+dull = lp(lp(music, 700, 2), 900, 2)
+mix_in = np.clip((cut - 650) / (16000 - 650), 0, 1)[:, None]
+open_mix = (dull * (1 - mix_in) + music * mix_in) * gain[:, None]
+# the arrivals outside (first 32 s): palace night, horses walk up and halt, a snort, a cart, the ladies' steps, chat
+amb = np.zeros_like(open_mix)
+night = dec(LIB + 'palace_night.mp3'); put(amb, at_db(night[:int(34 * SR)] * np.linspace(1, 0, int(34 * SR))[:len(night[:int(34 * SR)]), None], -36), 0)
+walk, halt, start, cart = dec(LIB + 'horse_walk_up.mp3'), dec(LIB + 'horses_halt.mp3'), dec(LIB + 'horses_start.mp3'), dec(LIB + 'cart.mp3')
+snort, neigh, steps = dec(LIB + 'horse_snort.mp3'), dec(LIB + 'horse_neigh.mp3'), dec(LIB + 'steps_approach.mp3')
+put(amb, at_db(lp(walk, 5000), -27), .5); put(amb, at_db(lp(halt, 5000), -27), .5 + len(walk) / SR - .3)
+put(amb, at_db(snort, -31), 11.5); put(amb, at_db(lp(steps, 4500), -30), 13.0)
+put(amb, at_db(lp(cart, 3500) * .7, -33), 4.0)
+put(amb, at_db(lp(start, 4500), -31), 24.0); put(amb, at_db(neigh, -36), 27.0)
+chat_out = dec(BSB + 'b2970.mp3', 1)[:, 0]
+co = grains(chat_out, 34, cut=1400, seed=3); co *= np.r_[np.linspace(0, 1, SR * 3), np.ones(len(co) - SR * 9), np.linspace(1, 0, SR * 6)]
+put(amb, at_db(st2(co), -33), 2.0)
+amb_out = amb.copy()
+put(amb_out, at_db(lp(lp(st2(grains(dec(BSB + 'b3515.mp3', 1)[:, 0], 44, lo=1.2, hi=3.0, cut=900, seed=5)), 600, 2), 700, 2), -38), 0)   # the party faint behind the doors
+# inside: the din of the party from the doors, applause on the doors, cheers at the drop
+crowd = dec(BSB + 'b3515.mp3', 1)[:, 0]; talk = np.concatenate([dec(BSB + 'b%s.mp3' % n, 1)[:, 0] for n in ('3542', '3376', '0624')])
+DIN_L = (Nm / SR) + 600
+din = grains(talk, DIN_L, cut=1700, seed=11) * .7 + grains(crowd, DIN_L, lo=1.2, hi=3.0, cut=2400, seed=12)
+din = st2(din)[:int(DIN_L * SR)]; din = np.stack([din[:, 0], np.roll(din[:, 1], int(.37 * SR))], 1)
+din_lvl = env_curve([(0, 0), (S['v1'] * BAR - 5, 0), (S['v1'] * BAR, .6), (S['h1'] * BAR, 1), (999, 1)], Nm)
+put(amb, at_db(din[:Nm], -27) * din_lvl[:, None], 0)
+applause = dec(BSB + 'b0237.mp3'); put(amb, at_db(lp(applause, 6000), -31), S['v1'] * BAR - 1.5)
+cheer = dec(BSB + 'b2479.mp3'); cheer2 = dec(BSB + 'b2363.mp3')
+put(amb, at_db(lp(cheer, 5500), -24), S['lift'] * BAR - .2); put(amb, at_db(lp(cheer2, 5500), -28), S['lift'] * BAR + 1.2)
+OPEN_L = 40.0                          # the arrivals only; the song itself moves to "Music plays"
+NO = int(OPEN_L * SR)
+# outside: the band warming up behind the shut doors (the song's smooth intro, muffled), the arrivals over it
+outside = dull[:NO] * env_curve([(0, .32), (S['v1'] * BAR - 5, .4), (999, .4)], NO)[:, None]
+opening = outside + amb_out[:NO]
+# inside, for the dance: the full song in the hall, applause as the dancers take the floor, cheers at the drop
+song_in = music.copy()
+put(song_in, at_db(lp(applause, 6000), -31), S['v1'] * BAR - 1.5)
+put(song_in, at_db(lp(cheer, 5500), -24), S['lift'] * BAR - .2); put(song_in, at_db(lp(cheer2, 5500), -28), S['lift'] * BAR + 1.2)
+f2 = int(3 * SR); song_in[-f2:] *= np.linspace(1, 0, f2)[:, None]     # the lift-off falls back into the band playing on
+np.save('/tmp/party/song_in.npy', song_in); del song_in
+np.save('/tmp/party/opening.npy', opening)
+del opening, open_mix, music, outside, amb_out, dull, band, vox, amb, mix_in, cut, gain, din_lvl, song_st, talk, crowd, chat_out, co
+import gc; gc.collect(); mem('opening')
+
+# ── the band plays on under the scene ────────────────────────────────────────────────────────────────────
+v = dec(SRC); marks = json.load(open(MK)); M = dict(map(tuple, marks))
+DANCE_AT = M[12]; DANCE = SONG_L
+# open the dance: four bars of the hall's own sound from a quiet stretch, crossfaded in
+sp = sg.sosfilt(sg.butter(2, [300, 3400], 'band', fs=SR, output='sos'), v.mean(1)); w = int(.05 * SR); m = len(sp) // w
+env = 20 * np.log10(np.sqrt((sp[:m * w] ** 2).reshape(m, w).mean(1)) + 1e-9); thr = np.percentile(env, 55)
+voice_db = 20 * np.log10(np.mean(10 ** (env[env > thr] / 20)))
+quiet = env < thr - 4
+def hall_tone(n):
+    need = int(np.ceil(n / w)) + 2; c = int(DANCE_AT * SR / w)
+    for d in sorted(range(-len(quiet), len(quiet)), key=abs):
+        a = c + d
+        if a > 0 and a + need < len(quiet) and quiet[a:a + need].all(): return v[a * w:a * w + n].copy()
+    return np.zeros((n, 2), np.float32)
+X = int(.05 * SR); ramp = np.sqrt(np.linspace(0, 1, X))[:, None]
+i = int(DANCE_AT * SR); g = int(DANCE * SR); F = np.zeros((g + 2 * X, 2), np.float32); _ht = hall_tone(int(8 * SR))
+F[:len(_ht)] += _ht; F[-len(_ht):] += _ht      # the hall's own sound either side of the song
+a_ = v[:i].copy(); a_[-X:] = a_[-X:] * ramp[::-1] + F[:X] * ramp
+b_ = v[i:].copy(); b_[:X] = b_[:X] * ramp + F[X + g:X + g + X] * ramp[::-1]
+scene = np.concatenate([a_, F[X:X + g], b_])
+def sh(t): return t + (DANCE if t >= DANCE_AT - 1e-6 else 0)       # old scene time -> new scene time
+NS = len(scene); LS = NS / SR; del v, a_, b_, F
+mem('scene')
+# speech in the new scene (for the duck)
+sp2 = sg.sosfilt(sg.butter(2, [300, 3400], 'band', fs=SR, output='sos'), scene.mean(1)); m2 = len(sp2) // w
+env2 = 20 * np.log10(np.sqrt((sp2[:m2 * w] ** 2).reshape(m2, w).mean(1)) + 1e-9)
+speech = np.convolve((env2 > thr - 4).astype(np.float32), np.ones(8) / 8, 'same')
+duck = np.repeat(1 - .45 * np.clip(speech * 1.6, 0, 1), w)[:NS]; duck = np.concatenate([duck, np.ones(NS - len(duck))])
+# the groove: the song's verse and hook played on, bar-locked to the opening's clock
+nb = int(np.ceil((LS + 6) / BAR)) + 1
+gst, _ = P.groove(nb, seed=31, drums='heavy')
+groove = D.place_hall(band_mix(gst))[:NS + 4 * SR]
+del gst; gc.collect(); mem('groove')
+# the dance: the hook with the lift's synth layers for four bars, on the beat of the groove
+# where we are (new scene seconds) -> (level dB vs the voices, low-pass Hz)
+T = lambda c: sh(M[c])
+pts = [(0, -15, 380), (T(11) - 1, -15, 380), (T(11) + 2, -17, 1100), (DANCE_AT - 1, -17, 1100),
+       (DANCE_AT, -1, 16000), (DANCE_AT + DANCE - .5, -1, 16000), (DANCE_AT + DANCE + 1.5, -13, 6000),
+       (T(21) - 1, -13, 6000), (T(21) + 2, -11, 9000), (T(32) - 1, -11, 9000), (T(32) + 1, -12, 7000),   # 23 Dec: 3 dB down so Capulet carries over it
+       (T(34) - 1, -9, 9000), (T(34) + 1, -5, 16000), (T(36), -5, 16000), (T(37), -15, 1600), (T(38), -22, 450),
+       (T(45) - 2, -22, 450), (T(45) + 2, -14, 4000), (T(51), -13, 5000), (T(52) - 2, -13, 5000), (T(52), -60, 3000), (LS, -60, 3000)]
+ts = [p[0] for p in pts]
+lvl = env_curve([(p[0], p[1]) for p in pts], NS); cutc = env_curve([(p[0], p[2]) for p in pts], NS)
+# filter by blending three versions of the groove (wall, muffled, full) by cutoff
+gv = groove[:NS]; del groove
+gm = gv.mean(1)
+wall = lp(lp(gm, 300, 2), 380, 2) * 2.2 + lp(gm, 900, 2) * .25
+mid = lp(gm, 1600, 2); full = gv
+c = np.log(np.clip(cutc, 380, 16000))
+wa = np.clip((np.log(1600) - c) / (np.log(1600) - np.log(380)), 0, 1)
+fu = np.clip((c - np.log(1600)) / (np.log(16000) - np.log(1600)), 0, 1)
+gmix = full * fu[:, None]; gmix += ((wall * wa + mid * (1 - wa - fu)))[:, None]; del wall, mid
+ref = rms(full)
+mem('gmix')
+bandlvl = (10 ** ((voice_db + lvl) / 20) / ref)
+under = gmix * bandlvl[:, None]; del gmix, gv, full; gc.collect()
+# the hall's own duck: only where the band is in the room
+inroom = np.clip((c - np.log(1600)) / (np.log(4000) - np.log(1600)), 0, 1)
+under *= (1 - inroom * (1 - duck))[:, None]
+# the dance burst sits on top of the groove's clock
+i0 = int(DANCE_AT * SR); dn = np.load('/tmp/party/song_in.npy')
+xg = int(2 * SR); gw = np.ones(NS, np.float32); gw[i0:i0 + int(DANCE * SR)] = 0
+gw[i0 - xg:i0] = np.linspace(1, 0, xg); gw[i0 + int(DANCE * SR) - xg:i0 + int(DANCE * SR)] = np.linspace(0, 1, xg)
+under *= gw[:, None]                              # the groove gives way to the song, and comes back as it ends
+under[i0:i0 + len(dn)] += dn[:NS - i0]
+# a last chord as the party breaks up
+end_t = T(52) - 2
+lastc = np.zeros(int(4 * SR), np.float32)
+for mm in (57, 60, 64, 45): B.put(lastc, B.held('vln_sus', mm, 3.0, xf=.6) if mm > 50 else B.held('vc_sus', mm, 3.0, xf=.6), 0, .3)
+B.put(lastc, B.perc('BDrumNewhit_v6_rr1_Sum.wav', 0, 1.2), 0, .8); B.put(lastc, B.perc('cymbal-crash1_mf_rr1.wav', 0, 3), 0, .3)
+put(under, at_db(D.place_hall(lastc)[:int(5 * SR)], voice_db - 14), end_t)
+# the crowd: more of it in the hall where the band is loud, cheering at the dance
+crowd_lvl = env_curve([(0, 0), (T(11) - 1, 0), (DANCE_AT - .5, .6), (DANCE_AT, .7), (DANCE_AT + DANCE, .7), (DANCE_AT + DANCE + 2, .45),
+                       (T(21), .45), (T(21) + 2, .6), (T(32), .6), (T(34), .9), (T(36), .9), (T(38), 0), (T(45), 0), (T(45) + 3, .35),
+                       (T(52), .35), (T(52) + 4, 0), (LS, 0)], NS)
+dn2 = din[int(OPEN_L * SR):int(OPEN_L * SR) + NS]
+if len(dn2) < NS: dn2 = np.concatenate([dn2, din[:NS - len(dn2)]])
+under += at_db(dn2, voice_db - 15) * (crowd_lvl * duck)[:, None]
+scene += under; scene_out = scene; del under, din, dn2; gc.collect()
+mem('under')
+
+# ── join: the opening, then the scene; the opening's lift-off carries over the cut into the wall ─────────────
+tail = int(4 * SR)
+op = np.load('/tmp/party/opening.npy')
+# the cut: the full song falls away to the wall's thump over 2 s as we go into the servants' pantry
+fade = np.r_[np.ones(len(op) - tail), np.linspace(1, 0, tail)][:, None]
+op = op * fade
+out = np.zeros((int(OPEN_L * SR) + NS + int(3 * SR), 2), np.float32)
+put(out, op, 0); put(out, scene_out, OPEN_L)
+out = out[:int(OPEN_L * SR) + NS + int(1 * SR)]
+# master at a fixed gain; round off peaks only
+pk = np.abs(out).max(1); lim = .89
+gpk = np.minimum(1, lim / np.maximum(pk, 1e-9))
+k = int(.004 * SR); g2 = np.convolve(np.pad(gpk, (k, k), 'edge'), np.ones(2 * k + 1) / (2 * k + 1), 'valid')[:len(out)]
+g2 = np.minimum(g2, gpk); out *= g2[:, None]
+sf.write('/tmp/party/_o.wav', out, SR)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/party/_o.wav', '-b:a', '160k', OUT], check=True)
+nm = []
+for n, t in marks:
+    if n == 1: nm.append([1, 0.0])
+    elif n == 2: nm.append([2, round(OPEN_L, 2)])
+    elif n == 12: nm.append([12, round(OPEN_L + DANCE_AT, 2)])
+    else: nm.append([n, round(OPEN_L + sh(t), 2)])
+json.dump(nm, open(OUTM, 'w'))
+print('voice', round(voice_db, 1), 'opening', OPEN_L, 'total', round(len(out) / SR, 1))

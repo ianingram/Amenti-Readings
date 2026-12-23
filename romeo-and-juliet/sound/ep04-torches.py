@@ -23,6 +23,18 @@ def st(x, pan=0.0): return np.stack([x * np.sqrt((1 - pan) / 2), x * np.sqrt((1 
 def seg(x, a, b, f=.05):
     y = x[int(a * SR):int(b * SR)].copy(); n = int(f * SR); y[:n] *= np.linspace(0, 1, n)[:, None] if y.ndim == 2 else np.linspace(0, 1, n); y[-n:] *= (np.linspace(1, 0, n)[:, None] if y.ndim == 2 else np.linspace(1, 0, n)); return y
 v = dec(SRC); marks = json.load(open(MK))
+# Ian: "a torch for me, just speed up the lines more for Romeo" — his speech (cue 16) at 1.2x, pauses and all
+R0, R1, RATE = 152.95, 171.45, 1.2
+a0, a1 = int(R0 * SR), int(R1 * SR)
+sf.write('/tmp/t4/_r.wav', v[a0:a1], SR)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/t4/_r.wav', '-af', 'atempo=%.3f' % RATE, '/tmp/t4/_r2.wav'], check=True)
+fast = sf.read('/tmp/t4/_r2.wav', dtype='float32')[0]
+J = int(.03 * SR); jr = np.linspace(0, 1, J)[:, None]
+head = v[:a0].copy(); tail = v[a1:].copy()
+fast[:J] = head[-J:] * (1 - jr) + fast[:J] * jr; head = head[:-J]
+fast[-J:] = fast[-J:] * (1 - jr) + tail[:J] * jr; tail = tail[J:]
+v = np.concatenate([head, fast, tail]); SHR = (R1 - R0) - (len(fast) + 0) / SR
+def f(t): return t if t <= R0 else (R0 + (t - R0) / RATE if t < R1 else t - SHR)
 sp = sg.sosfilt(sg.butter(2, [300, 3400], 'band', fs=SR, output='sos'), v.mean(1)); w = int(.05 * SR); m = len(sp) // w
 env = 20 * np.log10(np.sqrt((sp[:m * w] ** 2).reshape(m, w).mean(1)) + 1e-9); thr = np.percentile(env, 55)
 voice_db = 20 * np.log10(np.mean(10 ** (env[env > thr] / 20))); quiet = env < thr - 4
@@ -33,7 +45,7 @@ def street(t, n):
         if a > 0 and a + need < len(quiet) and quiet[a:a + need].all(): return v[a * w:a * w + n].copy()
     return np.zeros((n, 2), np.float32)
 GAP = 2.2
-BRE = [171.9, 186.3, 200.5]                     # after "I am done", after "daylight, ho", after "five wits"
+BRE = [f(171.9), f(186.3), f(200.5)]                     # after "I am done", after "daylight, ho", after "five wits"
 X = int(.05 * SR); ramp = np.sqrt(np.linspace(0, 1, X))[:, None]
 parts = []; prev = 0; ins = []
 vv = v.copy()
@@ -43,7 +55,8 @@ for t in BRE:
     ins.append(sum(len(p) for p in parts) / SR); parts.append(F[X:X + g])
     vv[i:i + X] = vv[i:i + X] * ramp + F[X + g:X + g + X] * ramp[::-1]; prev = i
 parts.append(vv[prev:]); y = np.concatenate(parts)
-def nt(t): return t + GAP * sum(1 for b in BRE if b <= t)       # old time → new time
+def nt(t):                                                          # time in v6 → new time
+    t = f(t); return t + GAP * sum(1 for b in BRE if b <= t)
 def put(x, t):
     i = int(t * SR); n = min(len(x), len(y) - i)
     if n > 0: y[i:i + n] += x[:n]
@@ -55,7 +68,7 @@ wall = lambda x, f=600: lp(lp(x, f), f + 200)
 # course 1
 catch = seg(fire, .1, 2.6, .02); catch[-int(.8 * SR):] *= np.linspace(1, .3, int(.8 * SR))
 put(st(at_db(lp(catch, 6000), voice_db - 15), .35), nt(153.7))
-burn = seg(foley, 3, 3 + (171.9 - 154.5) + GAP + 1, .4)
+burn = seg(foley, 3, 3 + (f(171.9) - f(154.5)) + GAP + 1, .4)
 burn *= np.r_[np.full(int(len(burn) - 1.5 * SR), .6), np.linspace(.6, 0, int(1.5 * SR))][:len(burn)]
 put(st(at_db(lp(burn, 5000), voice_db - 25), .35), nt(154.5))
 dancers = seg(steps, 4, 4 + 6, .5); put(st(at_db(wall(dancers, 900), voice_db - 27), -.4), nt(157.4))

@@ -25,18 +25,30 @@ def seg(x, a, b, f=.05):
 v = dec(SRC); marks = json.load(open(MK))
 # Ian: "a torch for me, just speed up the lines more for Romeo … he sounds sappy and sad, so if we speed up his speech
 # patterns in this scene it will help, brighten the mood" — every Romeo line in the street (cue to next cue) at 1.2x
-RATE = 1.2
+# 23 Dec 2026: Romeo re-voiced in I.4 (plain young conversation, like I.1 and I.2) — no speed-up on the new takes; the
+# hard-coded word times below were measured on v6 and are carried onto the re-voiced scene through the cue marks
+import os
+RATE = float(os.environ.get('RATE', '1.2'))
+OLDMK = os.environ.get('OLDMK')
+if OLDMK:
+    _o = dict(map(tuple, json.load(open(OLDMK)))); _n = dict(map(tuple, marks))
+    _k = sorted(set(_o) & set(_n)); _gx = [0.0] + [_o[k] for k in _k]; _gy = [0.0] + [_n[k] for k in _k]
+    _p = sorted(set(zip(_gx, _gy))); _gx = [a for a, b in _p]; _gy = [b for a, b in _p]
+    _gx.append(_gx[-1] + 1000); _gy.append(_gy[-1] + 1000)
+    def gmap(t): return float(np.interp(t, _gx, _gy))
+else:
+    def gmap(t): return t
 RM = dict(map(tuple, marks)); NS_ = sorted(RM)
 REG = []
 for n in (3, 5, 7, 9, 11, 16, 18, 20, 22, 24, 26, 28, 31):
     a_ = RM[n]; b_ = RM[NS_[NS_.index(n) + 1]] if NS_.index(n) + 1 < len(NS_) else None
-    if n == 20: b_ = 206.0               # "…'tis no wit to go." — the cut-in after "Why, may one ask?" stays as it is
-    if n == 31: b_ = 432.85              # to the band's third cut-in
-    if n == 16: a_, b_ = 152.95, 171.45
+    if n == 20: b_ = gmap(206.0)               # "…'tis no wit to go." — the cut-in after "Why, may one ask?" stays as it is
+    if n == 31: b_ = gmap(432.85)              # to the band's third cut-in
+    if n == 16: a_, b_ = gmap(152.95), gmap(171.45)
     REG.append((a_ - .05, b_ - .02))
 J = int(.03 * SR); jr = np.linspace(0, 1, J)[:, None]
 pieces = []; prev = 0; MAP = [(0.0, 0.0)]; cur = 0.0
-for (r0, r1) in REG:
+for (r0, r1) in (REG if RATE != 1.0 else []):
     i0, i1 = int(r0 * SR), int(r1 * SR)
     pieces.append(v[prev:i0]); cur += (i0 - prev) / SR; MAP.append((r0, cur))
     sf.write('/tmp/t4/_r.wav', v[i0:i1], SR)
@@ -52,7 +64,7 @@ for p_ in pieces[1:]:
 v = out_
 MAP.append((10000.0, 10000.0 - (MAP[-1][0] - MAP[-1][1])))
 _mx = np.array([m_[0] for m_ in MAP]); _my = np.array([m_[1] for m_ in MAP])
-def f(t): return float(np.interp(t, _mx, _my))
+def f(t): return float(np.interp(gmap(t), _mx, _my))
 sp = sg.sosfilt(sg.butter(2, [300, 3400], 'band', fs=SR, output='sos'), v.mean(1)); w = int(.05 * SR); m = len(sp) // w
 env = 20 * np.log10(np.sqrt((sp[:m * w] ** 2).reshape(m, w).mean(1)) + 1e-9); thr = np.percentile(env, 55)
 voice_db = 20 * np.log10(np.mean(10 ** (env[env > thr] / 20))); quiet = env < thr - 4

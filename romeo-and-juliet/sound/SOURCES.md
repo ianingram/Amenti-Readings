@@ -119,3 +119,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 v6 (22 Dec 2026 evening) — "Spanish ladies next" and the guitar solo
 `scene-ep04-v6.mp3`: the scene to the third cut-in unchanged (v5); cut-in C rebuilt (`ep04-dreamsong-c.py`): line 10 re-voiced "he dreams of Spanish ladies next" (Puck, voice sampler, `rj-i4-dream-next.json`), then a four-bar guitar solo, the guitar staying on under the rest of the story. Guitar: our own plucked-string synthesis (Karplus-Strong). Band: VSCO 2 CE (CC0).
+
+## I.5 v8 (22 Dec 2026 evening)
+`scene-ep05-v8.mp3`: v7 played the song's voices 1.84x too fast (24 kHz takes read as 44.1 kHz — "chipmunks", Ian); the takes are now decoded at the mix rate. Nothing else changed; marks as v7.

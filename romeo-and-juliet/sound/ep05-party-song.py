@@ -122,9 +122,22 @@ def score(plan, seed=1222):
             if b.get('fill'):
                 for k in range(4): P('drum', B.perc('Tumba-HitN_v3_rr%d_Sum.wav' % (1 + k % 2), -3 - k, .4), t0 + 3 * BEAT + k * BEAT / 4, .6)
         elif d == 'roll':
-            lvl = b.get('lvl', 1.0)
-            for k in range(16): P('drum', sn(2 + min(4, int(lvl * 4))), t0 + k * BEAT / 4, .25 + .4 * lvl * (k / 16) + .2 * lvl, .002)
-            P('drum', B.perc('Timpani_v%d_rr1_Sum.wav' % 3 if False else 'BDrumNewhit_v6_rr1_Sum.wav', 0, 1.2), t0, .5 * lvl)
+            # the build (Ian: "in techno … the do, do, do represents the drums"): a kick on every "do", a snare roll that
+            # doubles every bar (quarters, eighths, sixteenths, thirty-seconds) and climbs in pitch, hats opening up, a
+            # riser; the last beat drops out to silence before the lift-off lands
+            k_ = b.get('k', 0); lvl = b.get('lvl', 1.0)
+            kicks = [0, 1, 2, 3] if k_ < 3 else [0, .5, 1, 1.5, 2, 2.5]
+            for kb in kicks:
+                P('drum', kick(1.0), t0 + kb * BEAT, .95, 0); P('drum', bd(5), t0 + kb * BEAT, .5, 0)
+            div = (1, 2, 4, 8)[k_]; stop = 4 if k_ < 3 else 3
+            nh = int(stop * div)
+            for j in range(nh):
+                tt = t0 + j * BEAT / div; prog = (k_ * 4 + j / div) / 16.0
+                x = B.perc('Snare2-HitNS_v%d_rr%d_Sum.wav' % ((3, 5, 5, 6)[k_], 1 + j % 2), 5.0 * prog, .4)
+                P('drum', x, tt, .35 + .55 * prog, .001)
+            for j in range(int(stop * 4)):
+                P('drum', hat(k_ >= 2 and j % 2 == 1, bi * 16 + j), t0 + j * BEAT / 4, .12 + .1 * k_, .001)
+            if k_ == 0: P('synth', riser(4 * BAR - BEAT), t0, 1.0, 0)
         elif d == 'techno':
             for k in range(4):
                 P('drum', kick(1.0), t0 + k * BEAT, .95, 0); P('drum', bd(4), t0 + k * BEAT, .35, 0)
@@ -151,7 +164,7 @@ FORM = (sect('I', 12, drums='soft', mel=[]) +
         sect('V', 8, drums='band') + sect('H', 8, drums='heavy', who='solo') +
         sect('H', 8, drums='heavy', who='both') +                       # the dance: the band alone, fiddle on the tune
         sect('V', 8, drums='heavy') + sect('H', 8, drums='heavy', who='both') +
-        [dict(ch=c, sect='D', drums='roll', lvl=l, mel=[]) for c, l in (('F', .3), ('F', .5), ('G', .75), ('E', 1.0))] +
+        [dict(ch=c, sect='D', drums='roll', lvl=l, k=k, mel=[]) for k, (c, l) in enumerate((('F', .3), ('F', .5), ('G', .75), ('E', 1.0)))] +
         sect('L', 4, drums='techno', who='synth', mel=[]) + sect('H', 12, drums='techno', who='both', synth=True))
 for b in FORM[-12:]: b['sect'] = 'L'; b['lute'] = True
 for b in FORM[-16:-12]: b['mel'] = []

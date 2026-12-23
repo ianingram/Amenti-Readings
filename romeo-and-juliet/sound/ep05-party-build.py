@@ -79,6 +79,9 @@ band = D.place_hall(band_mix(song_st))
 N0 = int(SONG_L * SR)
 mem('band')
 band = band[:N0 + 2 * SR]
+# the lift-off must land bigger than the build: +5 dB from the drop to the end
+lift_g = env_curve([(0, 1), (S0 := P.SECTIONS['lift'] * BAR - .05, 1), (S0 + .05, 1.78), (999, 1.78)], len(band))
+band = band * lift_g[:, None]
 
 # the singer and the band's voices
 QA = json.load(open('/tmp/party/qa.json'))

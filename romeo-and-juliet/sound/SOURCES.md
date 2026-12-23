@@ -125,3 +125,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.5 v9 (22 Dec 2026 evening)
 `scene-ep05-v9.mp3`: the do-do-do becomes a techno build (Ian: "in techno … the do, do, do represents the drums"): a kick on every "do", a snare roll doubling each bar and climbing in pitch, hats opening, a riser, a beat of silence, then the lift-off 5 dB bigger. Marks as v7.
+
+## I.5 v10 (22 Dec 2026 evening)
+`scene-ep05-v10.mp3`: over the build the crowd chants "Oh! Oh! Oh! OH!" in place of the band's do-do-do (Ian) — twelve voices (voice sampler, `rj-i5-crowd-oh.json`) sliced and stacked across the hall, louder bar by bar, one huge "OH!" on the drop. Marks as v7.

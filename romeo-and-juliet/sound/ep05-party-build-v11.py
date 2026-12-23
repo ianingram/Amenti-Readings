@@ -1,3 +1,4 @@
+# R&J I.5 v12 · 23 Dec 2026: the hook sung in three-part harmony (Ian: "the musicians' voices should harmonize").
 # R&J I.5 v11 · 23 Dec 2026 (Ian: "the star crossed lover song starts in the wrong place… it should start after the welcome
 # and before the two old men sit down to talk"): the scene now opens on the arrivals only (40 s: carriages and horses,
 # chat outside, the band warming up behind the shut doors), then the servants and Capulet's welcome; the whole song is
@@ -110,18 +111,20 @@ for v, sec in enumerate(('v1', 'v2', 'v3')):
     for k in range(4):
         n = v * 4 + k + 1; y = fit(wav('lead-%02d/%d' % (n, LEAD[n])), 3.7)
         put(vox, at_db(sing_voice(y), VDB), (S[sec] + 2 * k) * BAR - .03)
-def hook(line, t, take=1, group=True, db=VDB):
-    L = 3.6
-    put(vox, at_db(sing_voice(fit(wav('hook-%d/%d' % (line, take)), L)), db), t)
+SUNG = json.load(open('/tmp/harm/sung.json'))    # 23 Dec: the hook re-sung on the tune in three-part harmony (ep05-hook-harmony.py)
+def hook(line, t, take=1, group=True, db=VDB, k=0):
+    """lead on the tune, Iapetus a third or more above, Sadachbia below: each rendering is exactly two bars, on the beat"""
+    k = k % 4
+    put(vox, at_db(sing_voice(dec(SUNG['hook-%d/%d|%d' % (line, take, k)], 1)[:, 0]), db), t - .04)
     if group:
-        for vname, pan, dly in (('Sadachbia', -.55, .02), ('Iapetus', .55, .035)):
-            put(vox, at_db(sing_voice(fit(wav('hook-%d-%s/1' % (line, vname)), L), wet=.2, pan=pan), db - 4), t + dly)
+        for vname, pan, dly, dd in (('Iapetus', -.5, .012, -3), ('Sadachbia', .5, .02, -4)):
+            put(vox, at_db(sing_voice(dec(SUNG['hook-%d-%s/1|%d' % (line, vname, k)], 1)[:, 0], wet=.16, pan=pan), db + dd), t - .04 + dly)
 for hi, sec in enumerate(('h1', 'h2', 'h3')):
     for k, line in enumerate((1, 2, 1, 2)):
-        hook(line, (S[sec] + 2 * k) * BAR - .03, take=1 + (k // 2), group=(hi > 0 or k >= 2))
+        hook(line, (S[sec] + 2 * k) * BAR - .03, take=1 + (k // 2), group=(hi > 0 or k >= 2), k=k)
 # the lift-off: the hook comes back as a chant over the techno, the crowd with it
 for k, line in enumerate((1, 2, 1, 2, 1, 2)):
-    hook(line, (S['lift'] + 4 + 2 * k) * BAR - .03, take=2 - (k % 2), group=True, db=VDB + 3)
+    hook(line, (S['lift'] + 4 + 2 * k) * BAR - .03, take=2 - (k % 2), group=True, db=VDB + 3, k=k)
 # the crowd over the build (Ian: "instead of them saying do do do … we should hear the crowd chanting o, o, o O!!!!"):
 # twelve voices each chant "Oh! Oh! Oh! OH!"; every "Oh" is sliced out and the twelve are stacked, a little apart in time
 # and across the hall, into one crowd. Each bar: oh, oh, oh, OH! — louder bar by bar; the last bar's fourth beat is the

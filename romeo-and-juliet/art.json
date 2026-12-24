@@ -571,22 +571,20 @@
   ],
   "3": [
    {
-    "from": 1,
+    "from": 3,
     "images": [
      "ep03-courtyard-1.jpg"
     ],
     "caption": "Room in Capulet’s house"
    },
    {
-    "from": 3,
-    "images": [
-     "ep03-chamber-1.jpg"
-    ]
-   },
-   {
     "from": 4,
     "images": [
+     "ep03-chamber-1.jpg",
      "ep03-lamb-1.jpg"
+    ],
+    "durs": [
+     5
     ]
    },
    {

@@ -282,8 +282,10 @@ outside = dull[:NO] * env_curve([(0, .32), (S['v1'] * BAR - 5, .4), (999, .4)], 
 opening = outside + amb_out[:NO]
 # inside, for the dance: the full song in the hall, applause as the dancers take the floor, cheers at the drop
 song_in = music.copy()
-put(song_in, at_db(lp(applause, 6000), -31), S['v1'] * BAR - 1.5)
-put(song_in, at_db(lp(cheer, 5500), -24), S['lift'] * BAR - .2); put(song_in, at_db(lp(cheer2, 5500), -28), S['lift'] * BAR + 1.2)
+# 24 Dec (Ian: "the clapping sound here is too close to the microphone"): the applause and the cheers come from the
+# guests across the hall — far(): dull, mostly room, the direct sound pulled back
+put(song_in, at_db(far(applause, 3000, 1.3, .7, pan=.25, seed=71), -35), S['v1'] * BAR - 1.5)
+put(song_in, at_db(far(cheer, 3800, 1.3, .62, pan=-.2, seed=72), -26), S['lift'] * BAR - .2); put(song_in, at_db(far(cheer2, 3200, 1.3, .7, pan=.3, seed=73), -31), S['lift'] * BAR + 1.2)
 f2 = int(3 * SR); song_in[-f2:] *= np.linspace(1, 0, f2)[:, None]     # the lift-off falls back into the band playing on
 np.save('/tmp/party/song_in.npy', song_in); del song_in
 np.save('/tmp/party/opening.npy', opening)

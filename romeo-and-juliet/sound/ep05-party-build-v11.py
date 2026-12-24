@@ -255,6 +255,7 @@ duck = np.repeat(1 - .45 * np.clip(speech * 1.6, 0, 1), w)[:NS]; duck = np.conca
 nb = int(np.ceil((LS + 6) / BAR)) + 1
 gst, _ = P.groove(nb, seed=31, drums='heavy')
 groove = D.place_hall(band_mix(gst))[:NS + 4 * SR]
+drums_only = D.place_hall(gst['drum'])[:NS + 4 * SR]       # 23 Dec (Ian): the drums heard through the quarrel
 del gst; gc.collect(); mem('groove')
 # the dance: the hook with the lift's synth layers for four bars, on the beat of the groove
 # where we are (new scene seconds) -> (level dB vs the voices, low-pass Hz)
@@ -312,6 +313,15 @@ if L > 0:
     clink = np.concatenate([gl] * (L // len(gl) + 1))[:L]; e = np.ones(L, np.float32); f = min(int(3 * SR), L // 3)
     e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f)
     under[a0:a1] += at_db(D.place_hall(lp(clink, 7000) * e)[:L], voice_db - 27)
+# the party in full swing behind the quarrel (Ian, 23 Dec: "during this exchange we should hear drums in the
+# background, the party is in full swing"): the band's drums on their own, from across the hall, over the muffled band
+a0, a1 = int((T(21) - 1) * SR), int((T(32) + 1) * SR)
+if a1 > a0:
+    dr = drums_only[a0:a1].copy(); dl = len(dr); e = np.ones(dl, np.float32); f = int(2.5 * SR)
+    e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f)
+    dr = lp(dr, 3500) * (e * duck[a0:a1] ** .5)[:, None]
+    under[a0:a1] += dr / (rms(dr) + 1e-9) * 10 ** ((voice_db - 13) / 20)
+del drums_only
 scene += under; scene_out = scene; del under, din, dn2; gc.collect()
 mem('under')
 

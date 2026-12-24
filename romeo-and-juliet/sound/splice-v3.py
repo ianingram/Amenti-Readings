@@ -113,7 +113,8 @@ def place(path, ref):
         s = np.stack([_sg.fftconvolve(s[:, c], h)[D:D + len(s)] for c in (0, 1)], 1).astype(np.float32)
     def vdb(x):
         mm = x.mean(1); n_ = len(mm) // fw; d_ = 20 * np.log10(np.sqrt((mm[:n_ * fw] ** 2).reshape(n_, fw).mean(1)) + 1e-9); return np.percentile(d_[d_ > d_.max() - 20], 60)
-    s *= 10 ** ((vdb(ref) - vdb(s) + float(os.environ.get('GAIN', '0'))) / 20)
+    gp = os.environ.get('GAINPAT', '')     # GAIN only for takes whose path holds this text (e.g. 'cap' for Capulet's)
+    s *= 10 ** ((vdb(ref) - vdb(s) + (float(os.environ.get('GAIN', '0')) if (not gp or gp in path) else 0)) / 20)
     f = int(.04 * SR); s[:f] *= np.linspace(0, 1, f)[:, None]; s[-f:] *= np.linspace(1, 0, f)[:, None]
     return s.astype(np.float32)
 parts, cmap, prev, tpos = [], [(0.0, 0.0)], 0.0, 0.0

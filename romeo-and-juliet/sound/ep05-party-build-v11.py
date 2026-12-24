@@ -364,6 +364,47 @@ if KL > 0:
         put(under, at_db(far(o, 5000, 1.0, .5, pan=pn, seed=int(t_)), voice_db + dd), t_)
 fs_ = dec(BSB + 'b0376.mp3', 1)[int(2 * SR):int(5.2 * SR), 0]; fs_ = fio(fs_, .3, .7)
 put(under, at_db(far(fs_, 4500, .9, .45, seed=33), voice_db - 17), T(9) + .4)
+# 23 Dec (Ian): at "Be quiet, or—" Capulet strikes Tybalt across the face; Tybalt slips on the spilled wine and goes down,
+# a cup rolling, while his uncle turns to call "More light, more light!" (BSB CC0: slaps 0597, body fall 2454, tin 0247).
+# The slap is on the voices' own plane; the fall and the cup a little further off.
+OR_OFF = 20.76                      # "Be quiet, or—" ends this far into Capulet's cue 30 (word times, v7b)
+slap = fio(dec(BSB + 'b0597.mp3', 1)[int(2.0 * SR):int(2.5 * SR), 0], .002, .15)
+put(under, at_db(far(slap, 8000, .5, .2, pan=.15, seed=41), voice_db - 6), T(30) + OR_OFF + .02)
+put(under, at_db(far(fio(dec(BSB + 'b2454.mp3', 1)[:, 0], 0, .3), 6000, .8, .35, pan=.2, seed=42), voice_db - 12), T(30) + OR_OFF + .85)
+put(under, at_db(far(fio(dec(BSB + 'b0247.mp3', 1)[:, 0], 0, .4), 6000, .8, .4, pan=.35, seed=43), voice_db - 18), T(30) + OR_OFF + 1.05)
+# 23 Dec (Ian: "5. ok I like this") — the party winds down, the opening in reverse: from Benvolio's "Away, be gone" the
+# guests say their goodbyes and go, heels on the stairs, carriages leave outside through the open doors; when the hall
+# empties the band plays a slow last tune — the hook's melody on a flute over a viol, at half speed — and servants
+# clear the tables. All well back from the microphone.
+gb = fio(dec(BSB + 'b2968.mp3', 1)[int(70 * SR):int(70 * SR) + int((T(53) + 10 - T(49)) * SR), 0], 3, 6)
+put(under, at_db(far(gb, 2600, 1.0, .5, seed=51), voice_db - 25), T(49))
+put(under, at_db(far(fio(dec(BSB + 'b2628.mp3', 1)[:int(14 * SR), 0], 1, 3), 4500, .9, .45, pan=-.3, seed=52), voice_db - 22), T(51) + 2)
+for f_, t_, dd in (('horses_start.mp3', T(52) + 1.5, -24), ('cart.mp3', T(52) + 3.0, -27), ('horse_walk_up.mp3', T(52) + 9.0, -27)):
+    hz = fio(dec(LIB + f_, 1)[:, 0], .3, 3)
+    put(under, at_db(far(hz, 2400, 1.0, .5, pan=-.2, seed=int(t_)), voice_db + dd), t_)
+c0, c1 = int((T(53) + 2) * SR), int((T(64) + 1) * SR); CL = c1 - c0
+if CL > 0:
+    cb = np.concatenate([dec(BSB + 'b%s.mp3' % n_, 1)[:, 0] for n_ in ('1200', '1192', '1188')])
+    cb = fio(np.concatenate([cb] * (CL // len(cb) + 1))[:CL], 3, 3)
+    under[c0:c1] += at_db(far(cb, 5000, 1.2, .5, pan=.3, seed=53)[:CL], voice_db - 27) * (duck[c0:c1] ** .5)[:, None]
+# the slow last tune
+tb0, tb1 = T(52) + 1.0, T(65) - .5
+if tb1 > tb0 + 8:
+    BTs = 1.0; HA_ = [(72, 0, .5), (74, .5, .5), (77, 1, 1), (76, 2, .5), (74, 2.5, .5), (72, 3, 1), (71, 4, .5), (74, 4.5, .5), (79, 5, .5), (77, 5.5, .5), (74, 6, 2)]
+    HB1_ = [(72, 0, 1), (74, 1, 1), (76, 2, 2), (76, 4, 1), (79, 5, 1), (81, 6, 2)]; HB2_ = [(76, 0, 1), (74, 1, 1), (71, 2, 2), (72, 4, 1), (71, 5, 1), (69, 6, 2)]
+    ROOTS = [41, 43, 45, 45, 41, 43, 40, 45]                      # F G Am Am F G E Am, two beats... one per bar of 4 beats
+    TL = int((tb1 - tb0 + 4) * SR); tune = np.zeros(TL, np.float32); t = 0.0
+    while t < tb1 - tb0:
+        for k_, Ls in enumerate((HA_, HB1_, HA_, HB2_)):
+            for (m_, bt, du) in Ls:
+                at_ = t + (8 * k_ + bt) * BTs
+                if at_ < tb1 - tb0: B.put(tune, B.held('flute', m_, du * BTs * .95, xf=.25), at_, .45)
+        for k_ in range(8):
+            at_ = t + 4 * k_ * BTs
+            if at_ < tb1 - tb0: B.put(tune, B.held('vc_sus', ROOTS[k_], 4 * BTs * .98, xf=.6), at_, .5)
+        t += 32 * BTs
+    tune = fio(tune[:int((tb1 - tb0 + 3) * SR)], 3, 5)
+    put(under, at_db(D.place_hall(tune), voice_db - 18), tb0)
 # the party in full swing behind the quarrel (Ian, 23 Dec: "during this exchange we should hear drums in the
 # background, the party is in full swing"): the band's drums on their own, from across the hall, over the muffled band
 a0, a1 = int((T(21) - 1) * SR), int((T(32) + 1) * SR)

@@ -18,7 +18,7 @@
 # BigSoundBank (CC0): crowd 3515, restaurant talk 3542/3376/0624, applause 0237/2363, cheering 0019/2479, chat outside
 # 2970; library: horses walk up/halt/start/snort, cart, steps, palace night.
 # usage: build.py <scene-ep05-v6.mp3> <marks05-v6.json> <out.mp3> <out marks.json>
-import sys, json, subprocess, numpy as np, soundfile as sf, scipy.signal as sg
+import sys, json, subprocess, numpy as np, soundfile as sf, scipy.signal as sg, librosa
 sys.path.insert(0, '/tmp/party'); sys.path.insert(0, '/tmp/dream')
 import scipy.signal
 scipy.signal.fftconvolve = scipy.signal.oaconvolve
@@ -231,10 +231,13 @@ amb = np.zeros_like(open_mix)
 night = dec(LIB + 'palace_night.mp3'); put(amb, at_db(night[:int(34 * SR)] * np.linspace(1, 0, int(34 * SR))[:len(night[:int(34 * SR)]), None], -36), 0)
 walk, halt, start, cart = dec(LIB + 'horse_walk_up.mp3'), dec(LIB + 'horses_halt.mp3'), dec(LIB + 'horses_start.mp3'), dec(LIB + 'cart.mp3')
 snort, neigh, steps = dec(LIB + 'horse_snort.mp3'), dec(LIB + 'horse_neigh.mp3'), dec(LIB + 'steps_approach.mp3')
-put(amb, at_db(lp(walk, 5000), -27), .5); put(amb, at_db(lp(halt, 5000), -27), .5 + len(walk) / SR - .3)
-put(amb, at_db(snort, -31), 11.5); put(amb, at_db(lp(steps, 4500), -30), 13.0)
-put(amb, at_db(lp(cart, 3500) * .7, -33), 4.0)
-put(amb, at_db(lp(start, 4500), -31), 24.0); put(amb, at_db(neigh, -36), 27.0)
+# 24 Dec (Ian: "the rustling … is too close to the mic and up front"): the walk-up and halt recordings carry harness
+# and tack rustle close to their mic — the same original recordings, now across the forecourt (far(): dull, mostly
+# room, direct sound pulled back), a little lower
+put(amb, at_db(far(walk, 2600, 1.2, .7, pan=-.2, seed=61), -30), .5); put(amb, at_db(far(halt, 2600, 1.2, .7, pan=-.2, seed=62), -30), .5 + len(walk) / SR - .3)
+put(amb, at_db(far(snort, 3500, 1.0, .6, pan=-.2, seed=63), -33), 11.5); put(amb, at_db(far(steps, 3000, 1.0, .65, seed=64), -33), 13.0)
+put(amb, at_db(far(cart, 2600, 1.2, .7, pan=.3, seed=65) * .7, -35), 4.0)
+put(amb, at_db(far(start, 2600, 1.2, .7, pan=-.2, seed=66), -33), 24.0); put(amb, at_db(far(neigh, 3500, 1.0, .6, pan=-.2, seed=67), -37), 27.0)
 chat_out = dec(BSB + 'b2970.mp3', 1)[:, 0]
 co = grains(chat_out, 34, cut=1400, seed=3); co *= np.r_[np.linspace(0, 1, SR * 3), np.ones(len(co) - SR * 9), np.linspace(1, 0, SR * 6)]
 put(amb, at_db(st2(co), -33), 2.0)
@@ -252,8 +255,15 @@ for n_, t_, sl, dd, pn in (('0460', 34.0, (0, 2.6), -31, .35), ('0285', 35.4, (0
     hx = fio(dec(BSB + 'b%s.mp3' % n_, 1)[int(sl[0] * SR):int(sl[1] * SR), 0], .02, .3)
     put(amb_out, at_db(far(hx, 5500, .9, .4, pan=pn, seed=int(t_ * 10)), dd), t_)
 for n_, t_, pn in (('2627', 6.0, -.5), ('2629', 15.5, .4), ('2630', 26.0, -.2)):
-    hl = dec(BSB + 'b%s.mp3' % n_, 1)[:int(7 * SR), 0]; hl = fio(hl, 1, 2)
-    put(amb_out, at_db(far(hl, 4500, .8, .45, pan=pn, seed=int(t_)), -38), t_)
+    # 24 Dec (Ian: "the rustling of the dresses in the entrance scene is too close to the mic and up front"): these are
+    # close-miked recordings, skirts and all — keep only the heel strikes (90 ms from each onset, the rest gated out)
+    # and set them right across the forecourt: dull, mostly reflection, and lower
+    hl = dec(BSB + 'b%s.mp3' % n_, 1)[:int(7 * SR), 0]
+    on = librosa.onset.onset_detect(y=hl, sr=SR, units='samples', backtrack=True, delta=.12)
+    gate = np.zeros(len(hl), np.float32); a_ = int(.005 * SR); h_ = int(.09 * SR); r_ = int(.04 * SR)
+    for o in on: seg_ = np.r_[np.linspace(0, 1, a_), np.ones(h_), np.linspace(1, 0, r_)]; gate[o:o + len(seg_)] = np.maximum(gate[o:o + len(seg_)], seg_[:len(gate[o:o + len(seg_)])])
+    hl = fio(hl * gate, 1, 2)
+    put(amb_out, at_db(far(hp(hl, 300), 2400, 1.2, .78, pan=pn, seed=int(t_)), -44), t_)
 put(amb_out, at_db(lp(lp(st2(grains(dec(BSB + 'b3515.mp3', 1)[:, 0], 44, lo=1.2, hi=3.0, cut=900, seed=5)), 600, 2), 700, 2), -38), 0)   # the party faint behind the doors
 # inside: the din of the party from the doors, applause on the doors, cheers at the drop
 crowd = dec(BSB + 'b3515.mp3', 1)[:, 0]; talk = np.concatenate([dec(BSB + 'b%s.mp3' % n, 1)[:, 0] for n in ('3542', '3376', '0624')])

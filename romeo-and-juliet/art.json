@@ -1226,15 +1226,36 @@
     ]
    },
    {
+    "from": 21,
+    "at": "To strike him dead",
+    "images": [
+     "ep05-bar-stride-2.jpg"
+    ]
+   },
+   {
     "from": 22,
     "images": [
-     "ep05-tyb-chest-3.jpg"
+     "ep05-bar-stop-2.jpg",
+     "ep05-bar-hand-1.jpg"
+    ],
+    "durs": [
+     4
     ]
    },
    {
     "from": 23,
     "images": [
+     "ep05-bar-ots-1.jpg",
      "ep05-tyb-point-0.jpg"
+    ],
+    "durs": [
+     5
+    ]
+   },
+   {
+    "from": 24,
+    "images": [
+     "ep05-bar-glare-2.jpg"
     ]
    },
    {

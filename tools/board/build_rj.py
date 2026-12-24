@@ -117,6 +117,13 @@ NEW131 = ['ep05-gtr-%s-%d.jpg' % (k, i) for k in ('knees', 'low', 'face', 'finge
 for f_ in reversed(NEW131):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 5; t['cap'] = 'new · ' + ('guitar solo' if '-gtr-' in f_ else 'flute players'); tray.insert(0, t)
+# 24 Dec (sessions 133/134): the balcony's long holds, at the top of the II.2 tray, with the II.1 orchard spares that fit
+NEW133 = ['ep07-holds-%s-%d.jpg' % (k, i) for k in ('far', 'juliet-rail', 'juliet-close', 'romeo-shadow', 'romeo-steps', 'wall', 'guards',
+          'juliet-reach', 'lightning', 'rosebud', 'juliet-turns', 'falconer', 'free') for i in range(4)] + ['ep07-holds2-free-%d.jpg' % i for i in range(4)] + \
+         ['ep06-d-orchard-3.jpg', 'ep06-trees-1.jpg', 'ep06-d2-wall-free-0.jpg', 'ep06-d2-wall-free-2.jpg', 'ep06-d-medlar-0.jpg', 'ep06-d-medlar-3.jpg', 'ep06-d-romeo-hid-2.jpg']
+for f_ in reversed(NEW133):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 7; t['cap'] = ('new · the balcony' if f_.startswith('ep07') else 'from II.1 · moonlit orchard'); tray.insert(0, t)
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 

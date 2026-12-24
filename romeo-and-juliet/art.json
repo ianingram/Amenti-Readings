@@ -1237,11 +1237,38 @@
     ]
    },
    {
+    "from": 30,
+    "images": [
+     "ep05-cuff-slap-2.jpg",
+     "ep05-cuff-fall-2.jpg",
+     "ep05-cuff-knee-2.jpg"
+    ],
+    "at": "Be quiet, or",
+    "durs": [
+     1.5,
+     2
+    ]
+   },
+   {
+    "from": 30,
+    "images": [
+     "ep05-cuff-rise-0.jpg"
+    ],
+    "at": "I’ll make you quiet"
+   },
+   {
     "from": 31,
     "images": [
      "ep05-tyb-door-0.jpg",
      "ep05-tyb-romeo-0.jpg"
     ]
+   },
+   {
+    "from": 31,
+    "images": [
+     "ep05-cuff-walk-1.jpg"
+    ],
+    "at": "I will withdraw"
    },
    {
     "from": 34,
@@ -1338,13 +1365,49 @@
    {
     "from": 53,
     "images": [
-     "ep05-emptying-1.jpg"
+     "ep05-emptying-1.jpg",
+     "ep05-who-whisper-1.jpg"
+    ],
+    "durs": [
+     3
+    ]
+   },
+   {
+    "from": 54,
+    "images": [
+     "ep05-who-tiberio-2.jpg"
+    ]
+   },
+   {
+    "from": 55,
+    "images": [
+     "ep05-who-leaving-3.jpg"
+    ]
+   },
+   {
+    "from": 56,
+    "images": [
+     "ep05-who-petruchio-2.jpg"
+    ]
+   },
+   {
+    "from": 57,
+    "images": [
+     "ep05-who-romeo-2.jpg"
+    ]
+   },
+   {
+    "from": 59,
+    "images": [
+     "ep05-who-whisper-2.jpg"
     ]
    },
    {
     "from": 61,
     "images": [
-     "ep05-only-love-1.jpg"
+     "ep05-who-heart-0.jpg",
+     "ep05-only-love-1.jpg",
+     "ep05-who-heart-1.jpg"
     ]
    },
    {

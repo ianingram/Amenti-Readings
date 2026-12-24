@@ -84,7 +84,11 @@ for f in spare:
 # pictures Ian has asked for by scene, shown first in that scene's tray (23 Dec: the ladies stepping down from the
 # coach with lamps along its roof was painted for I.4's cut-aways but belongs to the I.5 arrivals)
 PIN = {5: ['ep04-band-carriage-2.jpg', 'ep04-band-carriage-0.jpg', 'ep04-band-carriage-1.jpg', 'ep05-o-ladies-1.jpg', 'ep05-o-ladies-3.jpg',
-           'ep05-o-carriage-0.jpg', 'ep05-o-carriage-2.jpg', 'ep05-o-carriage-3.jpg']}
+           'ep05-o-carriage-0.jpg', 'ep05-o-carriage-2.jpg', 'ep05-o-carriage-3.jpg',
+           # the meeting in the stained-glass corridor (23 Dec, "is this all we have to choose from")
+           'ep05-c-lead-1.jpg', 'ep05-c-nurse-0.jpg', 'ep05-c-nurse-2.jpg', 'ep05-c-hands-0.jpg', 'ep05-c-hands-2.jpg', 'ep05-c-hands-3.jpg',
+           'ep05-c-corr-free-2.jpg', 'ep05-c-corr-free-3.jpg', 'ep05-c-glass-1.jpg', 'ep05-c-glass-3.jpg', 'ep05-c-wide-1.jpg',
+           'ep05-c-wide-2.jpg', 'ep05-c-wide-3.jpg', 'ep05-dance-1.jpg']}
 for ep_, fs_ in PIN.items():
     for f_ in reversed(fs_):
         hit = [t for t in tray if t['file'] == f_]

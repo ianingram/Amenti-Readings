@@ -91,7 +91,7 @@ def grains(src, dur, lo=.6, hi=1.8, cut=1500, seed=0):
     return lp(out[:int(dur * SR)], cut)
 
 # ── the song: band stems → a stage at the far end of the hall ─────────────────────────────────────────────────
-TG = {'lute': -27, 'str': -30, 'solo': -27, 'bass': -27, 'drum': -21, 'synth': -25, 'flute': -28}
+TG = {'lute': -27, 'str': -30, 'solo': -27, 'bass': -27, 'drum': -20, 'synth': -25, 'flute': -28, 'corps': -15}   # 23 Dec: the drum corps, up front (Ian: "I did not hear much percussion"), and the drums up 1 dB
 def band_mix(st):
     out = 0
     for k, x in st.items():
@@ -137,10 +137,10 @@ def sung(key, db, t, pan=0.0, wet=None):
     put(vox, at_db(sing_voice(y, wet=wet, pan=pan) if wet is not None else sing_voice(y), db), t)
 def hook_a(n, t, take=1, db=VDB):          # "She's my star-crossed lover, he's my star-crossed love" — the lead alone
     sung('A%d/%d|A' % (n, take), db, t - .04)
-def hook_b(line, t, take=1, db=VDB):       # "Star-crossed love, star-crossed love" — the lead, Iapetus above, Sadachbia below
+def hook_b(line, t, take=1, db=VDB):       # "Star-crossed love, star-crossed love" — the lead singer alone
+    # 23 Dec (Ian: "all the pitch shifting is really bad and annoying… let's just do one lead singer. Pitch shifting on
+    # one voice is ok, but several is trouble"): Iapetus and Sadachbia are out; the lead sings every line
     sung('B/2|%s' % line, db, t - .04)
-    sung('B-Iapetus/%d|%s' % (take, line), db - 3, t - .028, pan=-.5, wet=.16)
-    sung('B-Sadachbia/%d|%s' % (take, line), db - 4, t - .02, pan=.5, wet=.16)
 for hi, sec in enumerate(('h1', 'h2', 'h3')):
     t = lambda k: (S[sec] + 2 * k) * BAR - .03
     hook_a(1, t(0), take=1 + hi % 2); hook_b('B1', t(1), take=1 + hi % 2)

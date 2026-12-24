@@ -70,7 +70,7 @@ def score(plan, seed=1222):
     returns dry mono stems"""
     rng = np.random.default_rng(seed)
     N = int((len(plan) * BAR + 4) * SR)
-    st = {k: np.zeros(N, np.float32) for k in ('lute', 'str', 'solo', 'bass', 'drum', 'synth', 'flute')}
+    st = {k: np.zeros(N, np.float32) for k in ('lute', 'str', 'solo', 'bass', 'drum', 'synth', 'flute', 'corps')}
     def P(buf, x, t, g, jit=.004):
         t = t + rng.normal(0, jit)
         if t >= 0: B.put(st[buf], x, t, g * (1 + rng.normal(0, .06)))
@@ -167,6 +167,35 @@ def score(plan, seed=1222):
             for k in range(16): P('drum', hat(False, k + bi), t0 + k * BEAT / 4, .25 if k % 2 else .15, .001)
             for kb in (1, 3): P('drum', sn(5), t0 + kb * BEAT, .65, 0)
             if b.get('crash'): P('drum', B.perc('cymbal-crash1_ff_rr2.wav', 0, 2.5), t0, .45)
+        # 23 Dec (Ian: "I did not hear much percussion... Amenti has a drum corps, does it not?"): the drum corps
+        # marches through the song as it did in I.1's fight — a snare line, split bass drums and tenors. Verses: a light
+        # cadence (snares on the backbeat, taps between, bass drums on one and three); hooks, the dance and the
+        # lift-off: the full line — sixteenths in 3-3-2 accents, bass drums answering in pitches, tenors on the
+        # accents, a crash every eight bars. The intro and the build are left to the band's own drummer.
+        cp = b.get('corps')
+        if cp is None and s in ('V', 'H', 'L') and d in ('band', 'heavy', 'techno'):
+            cp = 'light' if (s == 'V' and d == 'band') else 'full'
+        if cp:
+            SNA = lambda v, r: B.perc('Snare2-HitSN_v%d_rr%d_Sum.wav' % (v, r), 0, .45)
+            TAPS = lambda r: B.perc('Snare2-taps_v1_rr%d_Sum.wav' % r, 0, .3)
+            BDp = lambda semi, v: B.perc('BDrumNewhit_v%d_rr%d_Sum.wav' % (v, 1 + bi % 2), semi, .8)
+            if cp == 'light':
+                for j in range(8):
+                    tt = t0 + j * BEAT / 2
+                    if j in (2, 6): P('corps', SNA(7, 1 + j % 2), tt, .8)
+                    else: P('corps', SNA(1, 1 + j % 2), tt, .28)
+                for j in (13, 14, 15): P('corps', SNA(3, 1 + j % 2), t0 + j * BEAT / 4, .22)
+                P('corps', BDp(-3, 4), t0, .7); P('corps', BDp(-7, 3), t0 + 2 * BEAT, .55)
+            else:
+                ACC = (1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1)
+                for j in range(16):
+                    tt = t0 + j * BEAT / 4
+                    P('corps', SNA(9 if ACC[j] else 3, 1 + j % 2), tt, .85 if ACC[j] else .3)
+                for j, semi in ((0, 0), (3, -3), (6, -5), (8, 0), (10, -7), (12, -5)):
+                    P('corps', BDp(semi, 5), t0 + j * BEAT / 4, .75)
+                for j, semi in ((0, 2), (3, -1), (6, -4), (12, 2)):
+                    P('corps', B.perc('Tumba-HitN_v3_rr%d_Sum.wav' % (1 + j % 2), semi, .4), t0 + j * BEAT / 4, .45)
+                if bi % 8 == 0: P('corps', B.perc('cymbal-crash1_ff_rr1.wav', 0, 2.5), t0, .35)
     return st, len(plan) * BAR
 
 def sect(kind, n, start=0, **kw):

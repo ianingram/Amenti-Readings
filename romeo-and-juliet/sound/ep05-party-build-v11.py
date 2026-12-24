@@ -91,7 +91,7 @@ def grains(src, dur, lo=.6, hi=1.8, cut=1500, seed=0):
     return lp(out[:int(dur * SR)], cut)
 
 # ── the song: band stems → a stage at the far end of the hall ─────────────────────────────────────────────────
-TG = {'lute': -27, 'str': -30, 'solo': -27, 'bass': -27, 'drum': -20, 'synth': -25, 'flute': -28, 'corps': -15}   # 23 Dec: the drum corps, up front (Ian: "I did not hear much percussion"), and the drums up 1 dB
+TG = {'lute': -27, 'str': -30, 'solo': -27, 'bass': -27, 'drum': -20, 'synth': -25, 'flute': -28, 'corps': -15, 'tom': -15}   # 23 Dec: the drum corps, up front (Ian: "I did not hear much percussion"), and the drums up 1 dB
 def band_mix(st):
     out = 0
     for k, x in st.items():
@@ -131,16 +131,31 @@ for v, sec in enumerate(('v1', 'v2', 'v3')):
     for k in range(4):
         n = v * 4 + k + 1; y = fit(wav('lead-%02d/%d' % (n, LEAD[n])), 3.7)
         put(vox, at_db(sing_voice(y), VDB), (S[sec] + 2 * k) * BAR - .03)
-SUNG = json.load(open('/tmp/harm2/sung.json'))   # 23 Dec: Ian's new hook, sung on the tune (ep05-hook-harmony.py)
-def sung(key, db, t, pan=0.0, wet=None):
-    y = dec(SUNG[key], 1)[:, 0]
-    put(vox, at_db(sing_voice(y, wet=wet, pan=pan) if wet is not None else sing_voice(y), db), t)
-def hook_a(n, t, take=1, db=VDB):          # "She's my star-crossed lover, he's my star-crossed love" — the lead alone
-    sung('A%d/%d|A' % (n, take), db, t - .04)
-def hook_b(line, t, take=1, db=VDB):       # "Star-crossed love, star-crossed love" — the lead singer alone
-    # 23 Dec (Ian: "all the pitch shifting is really bad and annoying… let's just do one lead singer. Pitch shifting on
-    # one voice is ok, but several is trouble"): Iapetus and Sadachbia are out; the lead sings every line
-    sung('B/2|%s' % line, db, t - .04)
+# 24 Dec (Ian: "forget all the pitch shifting in the hook… it sounds like a computer"): the hook is the lead singer's
+# own takes, as he sang them — no re-pitching. Each line is trimmed, its inner pauses closed up to 0.15 s, and sped
+# up (tempo only, never pitch) by at most 1.25 to sit in its two bars, starting on the downbeat.
+HK = json.load(open('/tmp/hk2/qa.json'))
+def raw_line(tag, fit=2 * BAR - .1):
+    y = dec(HK[tag]['f'], 1)[:, 0]
+    w = int(.02 * SR); n = len(y) // w; e = np.sqrt((y[:n * w].reshape(n, w) ** 2).mean(1)); th = e.max() * .05
+    on = np.where(e > th)[0]; y = y[max(0, (on[0] - 2) * w):(on[-1] + 6) * w]
+    e = e[max(0, on[0] - 2):on[-1] + 6]; keep = np.ones(len(e), bool); run = 0
+    for q in range(len(e)):
+        run = run + 1 if e[q] <= th else 0
+        if run > int(.15 / .02): keep[q] = False
+    y = np.concatenate([y[q * w:(q + 1) * w] for q in range(len(e)) if keep[q]])
+    f = min(1.25, max(1.0, len(y) / SR / fit))
+    if f > 1.01:
+        sf.write('/tmp/party/_l.wav', y, SR)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/party/_l.wav', '-filter:a', 'atempo=%.4f' % f, '-ar', str(SR), '-ac', '1', '/tmp/party/_l2.wav'], check=True)
+        y = sf.read('/tmp/party/_l2.wav')[0].astype(np.float32)
+    return y
+def sung_raw(tag, db, t):
+    put(vox, at_db(sing_voice(raw_line(tag)), db), t)
+def hook_a(n, t, take=1, db=VDB):          # "She's my star-crossed lover, he's my star-crossed love" — the lead's own take
+    sung_raw('A%d/%d' % (n, take), db, t - .04)
+def hook_b(line, t, take=1, db=VDB):       # "Star-crossed love, star-crossed love" — the lead's own take, no harmony
+    sung_raw('B/2', db, t - .04)
 for hi, sec in enumerate(('h1', 'h2', 'h3')):
     t = lambda k: (S[sec] + 2 * k) * BAR - .03
     hook_a(1, t(0), take=1 + hi % 2); hook_b('B1', t(1), take=1 + hi % 2)

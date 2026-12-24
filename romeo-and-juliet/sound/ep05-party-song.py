@@ -70,7 +70,7 @@ def score(plan, seed=1222):
     returns dry mono stems"""
     rng = np.random.default_rng(seed)
     N = int((len(plan) * BAR + 4) * SR)
-    st = {k: np.zeros(N, np.float32) for k in ('lute', 'str', 'solo', 'bass', 'drum', 'synth', 'flute', 'corps')}
+    st = {k: np.zeros(N, np.float32) for k in ('lute', 'str', 'solo', 'bass', 'drum', 'synth', 'flute', 'corps', 'tom')}
     def P(buf, x, t, g, jit=.004):
         t = t + rng.normal(0, jit)
         if t >= 0: B.put(st[buf], x, t, g * (1 + rng.normal(0, .06)))
@@ -196,6 +196,19 @@ def score(plan, seed=1222):
                 for j, semi in ((0, 2), (3, -1), (6, -4), (12, 2)):
                     P('corps', B.perc('Tumba-HitN_v3_rr%d_Sum.wav' % (1 + j % 2), semi, .4), t0 + j * BEAT / 4, .45)
                 if bi % 8 == 0: P('corps', B.perc('cymbal-crash1_ff_rr1.wav', 0, 2.5), t0, .35)
+        # the big tom (Ian, 24 Dec: "the big tom drum, I don't hear it"): a deep drum you feel — a low timpani hit with a
+        # bass drum's beater on top, choked to a second — booming through the corps: once a bar in the verses, a
+        # taiko-like figure in the hooks, the dance and the lift-off, and a run down the drums every other bar
+        if cp:
+            BIG = lambda semi, r: (B.perc('Timpani/Timpani1_Hit_v3_rr%d_Sum.wav' % r, semi, 1.1) * 1.0)
+            BEAT_ = lambda v: B.perc('BDrumNewhit_v%d_rr1_Sum.wav' % v, 4, .5)
+            def boom(tt, g, semi=0):
+                P('tom', BIG(semi, 1 + int(tt * 7) % 2), tt, g); P('tom', BEAT_(6), tt, g * .5)
+            if cp == 'light': boom(t0, .8)
+            else:
+                for bt, g in ((0, 1.0), (1.5, .75), (3, .85), (3.5, .9)): boom(t0 + bt * BEAT, g)
+                if bi % 2 == 1:
+                    for k, semi in enumerate((3, 1, -1, -3)): boom(t0 + 3 * BEAT + k * BEAT / 4, .7 + .08 * k, semi)
     return st, len(plan) * BAR
 
 def sect(kind, n, start=0, **kw):

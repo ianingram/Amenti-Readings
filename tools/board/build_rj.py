@@ -94,6 +94,15 @@ for ep_, fs_ in PIN.items():
         hit = [t for t in tray if t['file'] == f_]
         if hit:
             t = hit[0]; tray.remove(t); t['ep'] = ep_; t['cap'] = 'asked for · ' + t['cap']; tray.insert(0, t)
+# 24 Dec (Ian: "put what flute players we have in the tray"): every picture with a flute or recorder player, at the top
+# of the I.5 tray — those already used in I.4 are added as copies, so they can go in both places
+FLUTES = ['ep04-band-recorder-0.jpg', 'ep04-band-play-b-3.jpg', 'ep04-band-recorder-3.jpg', 'ep04-band-play-b-2.jpg', 'ep04-band-play-b-1.jpg',
+          'ep04-band-play-a-1.jpg', 'ep04-band-play-a-3.jpg', 'ep04-band-behind-1.jpg', 'ep04-band-behind-2.jpg', 'ep04-band-behind-3.jpg']
+for f_ in reversed(FLUTES):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['cap'] = 'flute player · ' + t['cap']
+    else: t = dict(file=f_, cap='flute player · also in I.4')
+    t['ep'] = 5; tray.insert(0, t)
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 

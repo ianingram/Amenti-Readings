@@ -103,6 +103,12 @@ for f_ in reversed(FLUTES):
     if hit: t = hit[0]; tray.remove(t); t['cap'] = 'flute player · ' + t['cap']
     else: t = dict(file=f_, cap='flute player · also in I.4')
     t['ep'] = 5; tray.insert(0, t)
+# 24 Dec (sessions 131/132): the new guitar solo and flute player paintings, at the very top of the I.5 tray
+NEW131 = ['ep05-gtr-%s-%d.jpg' % (k, i) for k in ('knees', 'low', 'face', 'fingers', 'ring', 'last', 'free') for i in range(4)] + \
+         ['ep05-flute-%s-%d.jpg' % (k, i) for k in ('two', 'close', 'fingers', 'fife', 'wide', 'lone', 'free') for i in range(4)]
+for f_ in reversed(NEW131):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 5; t['cap'] = 'new · ' + ('guitar solo' if '-gtr-' in f_ else 'flute players'); tray.insert(0, t)
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 

@@ -81,6 +81,15 @@ for t in (json.load(open(trayf)) if trayf else []):
     tray.append(dict(file=t['tag'], cap=t.get('note', ''), ep=trayep(t))); src[t['tag']] = t['src']; tag[t['tag']] = t['tag']
 for f in spare:
     m = re.match(r'ep0*(\d+)-', f); tray.append(dict(file=f, cap='on the Door, not used', ep=int(m.group(1)) if m else 0))
+# pictures Ian has asked for by scene, shown first in that scene's tray (23 Dec: the ladies stepping down from the
+# coach with lamps along its roof was painted for I.4's cut-aways but belongs to the I.5 arrivals)
+PIN = {5: ['ep04-band-carriage-2.jpg', 'ep04-band-carriage-0.jpg', 'ep04-band-carriage-1.jpg', 'ep05-o-ladies-1.jpg', 'ep05-o-ladies-3.jpg',
+           'ep05-o-carriage-0.jpg', 'ep05-o-carriage-2.jpg', 'ep05-o-carriage-3.jpg']}
+for ep_, fs_ in PIN.items():
+    for f_ in reversed(fs_):
+        hit = [t for t in tray if t['file'] == f_]
+        if hit:
+            t = hit[0]; tray.remove(t); t['ep'] = ep_; t['cap'] = 'asked for · ' + t['cap']; tray.insert(0, t)
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 

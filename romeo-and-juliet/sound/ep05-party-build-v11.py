@@ -151,11 +151,19 @@ def raw_line(tag, fit=2 * BAR - .1):
         y = sf.read('/tmp/party/_l2.wav')[0].astype(np.float32)
     return y
 def sung_raw(tag, db, t):
-    put(vox, at_db(sing_voice(raw_line(tag)), db), t)
+    # 24 Dec (Ian: "the timing on the hook is not so good — get a DJ to remix it"): his take quantized to the beat by
+    # ep05-hook-warp.py (Rubber Band, time only); the file starts .06 s before the first word, which falls on the bar
+    y = dec('/tmp/hk2/warped/%s.wav' % tag.replace('/', '-'), 1)[:, 0]; pre = .06
+    put(vox, at_db(sing_voice(y), db), t - pre)
+    # a DJ's echo throw on the last "love": three repeats a beat apart, thinner and further each time, left-right
+    last = int((pre + (7.0 if tag[0] == 'A' else 6.0) * BEAT) * SR); z = fio(y[last:last + int(.75 * SR)].copy(), 0, .25)
+    z = B.lp(B.hp(z, 400), 3200)
+    for r, (dd, pn) in enumerate(((-10, -.6), (-15, .6), (-20, -.4))):
+        put(vox, at_db(sing_voice(z, wet=.2, pan=pn), db + dd), t - pre + last / SR + (r + 1) * BEAT)
 def hook_a(n, t, take=1, db=VDB):          # "She's my star-crossed lover, he's my star-crossed love" — the lead's own take
-    sung_raw('A%d/%d' % (n, take), db, t - .04)
+    sung_raw('A%d/%d' % (n, take), db, t)
 def hook_b(line, t, take=1, db=VDB):       # "Star-crossed love, star-crossed love" — the lead's own take, no harmony
-    sung_raw('B/2', db, t - .04)
+    sung_raw('B/2', db, t)
 for hi, sec in enumerate(('h1', 'h2', 'h3')):
     t = lambda k: (S[sec] + 2 * k) * BAR - .03
     hook_a(1, t(0), take=1 + hi % 2); hook_b('B1', t(1), take=1 + hi % 2)

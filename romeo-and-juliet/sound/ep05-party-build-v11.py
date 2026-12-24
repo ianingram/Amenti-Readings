@@ -44,6 +44,25 @@ def rms(x): return float(np.sqrt(np.mean(np.asarray(x, np.float64) ** 2)) + 1e-1
 def at_db(x, db):
     a = np.abs(x).max(1) if x.ndim == 2 else np.abs(x); return x * (10 ** (db / 20) / rms(x[a > 1e-4]))
 def st2(x): return np.stack([x, x], 1)
+def fio(x, a, b):
+    """fade in over a seconds and out over b seconds, whatever the length"""
+    x = np.asarray(x, np.float32).copy(); n = len(x); ia = min(n, int(round(a * SR))); ib = min(n, int(round(b * SR)))
+    if ia: x[:ia] *= np.linspace(0, 1, ia)
+    if ib: x[n - ib:] *= np.linspace(1, 0, ib)
+    return x
+def far(x, cut=3500, tail=.9, wet=.45, pan=0.0, seed=7):
+    """a sound well away from the microphone (Ian, 23 Dec: "far away from the mic"): low-passed, early reflections,
+    a decaying tail, the direct sound pulled back; mono in, stereo out"""
+    x = np.asarray(x, np.float32); x = x.mean(1) if x.ndim > 1 else x
+    x = lp(hp(x, 160), cut); n = int(tail * SR); rng = np.random.default_rng(seed)
+    ir = (rng.standard_normal((n, 2)) * np.exp(-np.arange(n) / (n / 5.5))[:, None]).astype(np.float32); ir /= np.sqrt((ir ** 2).sum(0))
+    out = np.zeros((len(x) + n, 2), np.float32)
+    g = (1 - pan) / 2, (1 + pan) / 2
+    for c in (0, 1): out[:len(x), c] += x * (.55 * (1 - wet)) * (1.4 * g[c] if pan else 1)
+    for d, a in ((.019, .3), (.033, .25), (.057, .2), (.089, .15)):
+        k = int(d * SR); out[k:k + len(x), 0] += x * a; out[k + 37:k + 37 + len(x), 1] += x * a
+    for c in (0, 1): rv = sg.oaconvolve(x, ir[:, c])[:len(out)]; out[:len(rv), c] += rv * wet
+    return out
 def put(buf, x, t):
     i = int(t * SR)
     if i < 0: x = x[-i:]; i = 0
@@ -197,6 +216,21 @@ chat_out = dec(BSB + 'b2970.mp3', 1)[:, 0]
 co = grains(chat_out, 34, cut=1400, seed=3); co *= np.r_[np.linspace(0, 1, SR * 3), np.ones(len(co) - SR * 9), np.linspace(1, 0, SR * 6)]
 put(amb, at_db(st2(co), -33), 2.0)
 amb_out = amb.copy()
+# 23 Dec (Ian): "a little more outdoor sound — laughing and greeting, and light footsteps — before 'Where's Potpan?'",
+# all of it well back from the microphone: guests greeting at the steps (BSB 2968 outside talk), a bar's laughter in
+# small groups (0480), ladies' heels on the stones going by (2627/2629/2630)
+gr = dec(BSB + 'b2968.mp3', 1)[int(20 * SR):int(62 * SR), 0]; gr = fio(gr, 3, 3)
+put(amb_out, at_db(far(gr, 2600, 1.0, .5), -39), 0)
+lb = dec(BSB + 'b0480.mp3', 1)[int(30 * SR):int(70 * SR), 0]; lb = fio(lb, 4, 4)
+put(amb_out, at_db(far(lb, 2300, 1.1, .55, seed=9), -41), 1.0)
+# 23 Dec (Ian, board note on the carriage at 0:38: "need horse sounds, whinny and neighing, snorting"): the carriage
+# horses at the steps as the ladies step down — a whinny, a neigh, snorts and a blow, from across the forecourt
+for n_, t_, sl, dd, pn in (('0460', 34.0, (0, 2.6), -31, .35), ('0285', 35.4, (0, 1.6), -33, .3), ('1541', 36.4, (0, 2.4), -32, -.25), ('0286', 37.4, (0, 1.4), -34, .2)):
+    hx = fio(dec(BSB + 'b%s.mp3' % n_, 1)[int(sl[0] * SR):int(sl[1] * SR), 0], .02, .3)
+    put(amb_out, at_db(far(hx, 5500, .9, .4, pan=pn, seed=int(t_ * 10)), dd), t_)
+for n_, t_, pn in (('2627', 6.0, -.5), ('2629', 15.5, .4), ('2630', 26.0, -.2)):
+    hl = dec(BSB + 'b%s.mp3' % n_, 1)[:int(7 * SR), 0]; hl = fio(hl, 1, 2)
+    put(amb_out, at_db(far(hl, 4500, .8, .45, pan=pn, seed=int(t_)), -38), t_)
 put(amb_out, at_db(lp(lp(st2(grains(dec(BSB + 'b3515.mp3', 1)[:, 0], 44, lo=1.2, hi=3.0, cut=900, seed=5)), 600, 2), 700, 2), -38), 0)   # the party faint behind the doors
 # inside: the din of the party from the doors, applause on the doors, cheers at the drop
 crowd = dec(BSB + 'b3515.mp3', 1)[:, 0]; talk = np.concatenate([dec(BSB + 'b%s.mp3' % n, 1)[:, 0] for n in ('3542', '3376', '0624')])
@@ -255,7 +289,7 @@ duck = np.repeat(1 - .45 * np.clip(speech * 1.6, 0, 1), w)[:NS]; duck = np.conca
 nb = int(np.ceil((LS + 6) / BAR)) + 1
 gst, _ = P.groove(nb, seed=31, drums='heavy')
 groove = D.place_hall(band_mix(gst))[:NS + 4 * SR]
-drums_only = D.place_hall(gst['drum'])[:NS + 4 * SR]       # 23 Dec (Ian): the drums heard through the quarrel
+np.save('/tmp/party/drums_only.npy', D.place_hall(gst['drum'])[:NS + 4 * SR].astype(np.float32))       # 23 Dec (Ian): the drums heard through the quarrel (kept on disk: memory)
 del gst; gc.collect(); mem('groove')
 # the dance: the hook with the lift's synth layers for four bars, on the beat of the groove
 # where we are (new scene seconds) -> (level dB vs the voices, low-pass Hz)
@@ -296,7 +330,7 @@ for mm in (57, 60, 64, 45): B.put(lastc, B.held('vln_sus', mm, 3.0, xf=.6) if mm
 B.put(lastc, B.perc('BDrumNewhit_v6_rr1_Sum.wav', 0, 1.2), 0, .8); B.put(lastc, B.perc('cymbal-crash1_mf_rr1.wav', 0, 3), 0, .3)
 put(under, at_db(D.place_hall(lastc)[:int(5 * SR)], voice_db - 14), end_t)
 # the crowd: more of it in the hall where the band is loud, cheering at the dance
-crowd_lvl = env_curve([(0, 0), (T(11) - 1, 0), (DANCE_AT - .5, .6), (DANCE_AT, .7), (DANCE_AT + DANCE, .7), (DANCE_AT + DANCE + 2, .45),
+crowd_lvl = env_curve([(0, 0), (T(9) + 1.5, 0), (T(11), .45), (DANCE_AT - .5, .6), (DANCE_AT, .7), (DANCE_AT + DANCE, .7), (DANCE_AT + DANCE + 2, .45),
                        (T(21), .45), (T(21) + 2, .8), (T(32), .8), (T(34), .9), (T(36), .9), (T(38), 0), (T(45), 0), (T(45) + 3, .35),
                        (T(52), .35), (T(52) + 4, 0), (LS, 0)], NS)
 dn2 = din[int(OPEN_L * SR):int(OPEN_L * SR) + NS]
@@ -313,11 +347,28 @@ if L > 0:
     clink = np.concatenate([gl] * (L // len(gl) + 1))[:L]; e = np.ones(L, np.float32); f = min(int(3 * SR), L // 3)
     e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f)
     under[a0:a1] += at_db(D.place_hall(lp(clink, 7000) * e)[:L], voice_db - 27)
+# 23 Dec (Ian): "during the Potpan monologue more of the background noise of the kitchen and serving area; after this
+# we fade, footsteps, and we are out into the hall where the greeting starts" — all well back from the microphone.
+# BigSoundBank CC0: plates 1188/1189, cutlery 1193, glasses 1203/1205, frying pan 0145, a stack of plates 1200,
+# shaking plates 1199, parquet steps 0376.
+k0, k1 = int((T(3) - 2) * SR), int((T(9) + 1.2) * SR); KL = k1 - k0
+if KL > 0:
+    kb = np.concatenate([dec(BSB + 'b%s.mp3' % n_, 1)[:, 0] for n_ in ('1188', '1193', '1203', '1189')])
+    kb = np.concatenate([kb] * (KL // len(kb) + 1))[:KL]
+    ke = fio(np.ones(KL, np.float32), 2, 1.6)
+    kk = far(kb * ke, 5000, 1.2, .5, seed=21)[:KL]
+    under[k0:k1] += at_db(kk, voice_db - 23) * (duck[k0:k1] ** .5)[:, None]
+    for n_, t_, sl, dd, pn in (('0145', T(3) + 1.2, (0, 3), -21, -.4), ('1200', T(5) + 2.5, (2, 6), -20, .3),
+                               ('1199', T(7) - .2, (0, 3), -21, -.2), ('1205', T(8) + .8, (3, 7), -22, .4)):
+        o = dec(BSB + 'b%s.mp3' % n_, 1)[int(sl[0] * SR):int(sl[1] * SR), 0]; o = fio(o, 0, .4)
+        put(under, at_db(far(o, 5000, 1.0, .5, pan=pn, seed=int(t_)), voice_db + dd), t_)
+fs_ = dec(BSB + 'b0376.mp3', 1)[int(2 * SR):int(5.2 * SR), 0]; fs_ = fio(fs_, .3, .7)
+put(under, at_db(far(fs_, 4500, .9, .45, seed=33), voice_db - 17), T(9) + .4)
 # the party in full swing behind the quarrel (Ian, 23 Dec: "during this exchange we should hear drums in the
 # background, the party is in full swing"): the band's drums on their own, from across the hall, over the muffled band
 a0, a1 = int((T(21) - 1) * SR), int((T(32) + 1) * SR)
 if a1 > a0:
-    dr = drums_only[a0:a1].copy(); dl = len(dr); e = np.ones(dl, np.float32); f = int(2.5 * SR)
+    drums_only = np.load('/tmp/party/drums_only.npy', mmap_mode='r'); dr = np.array(drums_only[a0:a1]); dl = len(dr); e = np.ones(dl, np.float32); f = int(2.5 * SR)
     e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f)
     dr = lp(dr, 3500) * (e * duck[a0:a1] ** .5)[:, None]
     under[a0:a1] += dr / (rms(dr) + 1e-9) * 10 ** ((voice_db - 13) / 20)

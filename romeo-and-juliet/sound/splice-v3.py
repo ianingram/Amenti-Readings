@@ -121,7 +121,7 @@ parts, cmap, prev, tpos = [], [(0.0, 0.0)], 0.0, 0.0
 xf = int(.08 * SR)
 for n, s, e, r in spans:
     keep = v[int(prev * SR):int(s * SR)].copy(); parts.append(keep); tpos += len(keep) / SR; cmap.append((s, tpos))
-    y = place(take[n], v[int(s * SR):int(e * SR)]); rm = room(s, e, len(y))
+    y = place(take[n], v[int(s * SR):int(e * SR)]); rm = None if os.environ.get('NOROOM') == '1' else room(s, e, len(y))   # NOROOM=1: the new take alone, nothing borrowed (24 Dec)
     if rm is not None: y = y + rm
     y[:xf] *= np.linspace(0, 1, xf)[:, None]; y[-xf:] *= np.linspace(1, 0, xf)[:, None]
     parts.append(y); tpos += len(y) / SR; cmap.append((e, tpos)); prev = e

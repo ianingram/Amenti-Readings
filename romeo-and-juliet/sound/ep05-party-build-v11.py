@@ -169,7 +169,9 @@ for hi, sec in enumerate(('h1', 'h2', 'h3')):
     hook_a(1, t(0), take=1 + hi % 2); hook_b('B1', t(1), take=1 + hi % 2)
     hook_a(2, t(2), take=2 - hi % 2); hook_b('B2', t(3), take=2 - hi % 2)
 # the lift-off: only "star-crossed love", chanted in harmony over the techno, the crowd with it
-for k in range(6):
+# 24 Dec (Ian: "the star-crossed lover riff is repeated too many times at the end of the song — add a guitar solo that
+# fades into the conversation between the two men"): the chant twice, then the guitar takes the last eight bars
+for k in range(2):
     hook_b('B1' if k % 2 == 0 else 'B2', (S['lift'] + 4 + 2 * k) * BAR - .03, take=1 + (k // 2) % 2, db=VDB + 3)
 # the crowd over the build (Ian: "instead of them saying do do do … we should hear the crowd chanting o, o, o O!!!!"):
 # twelve voices each chant "Oh! Oh! Oh! OH!"; every "Oh" is sliced out and the twelve are stacked, a little apart in time
@@ -287,6 +289,62 @@ song_in = music.copy()
 put(song_in, at_db(far(applause, 3000, 1.3, .7, pan=.25, seed=71), -35), S['v1'] * BAR - 1.5)
 put(song_in, at_db(far(cheer, 3800, 1.3, .62, pan=-.2, seed=72), -26), S['lift'] * BAR - .2); put(song_in, at_db(far(cheer2, 3200, 1.3, .7, pan=.3, seed=73), -31), S['lift'] * BAR + 1.2)
 f2 = int(3 * SR); song_in[-f2:] *= np.linspace(1, 0, f2)[:, None]     # the lift-off falls back into the band playing on
+# ── the guitar solo: the I.4 dream song's guitar (our own plucked-string synthesis, Karplus-Strong, a small wooden body),
+# eight bars over Am Am E Am Am Am E Am in A harmonic minor, Spanish colour on the E, then a soft tail of arpeggios that
+# carries past the song's end and fades under the two old men's talk
+grng = np.random.default_rng(1222)
+def pluck(m, dur, vel=1.0, bright=.62):
+    f = 440.0 * 2 ** ((m - 69) / 12); Nn = int(round(SR / f)); n = int(dur * SR) + Nn
+    exc = sg.lfilter([1 - bright], [1, -bright], grng.standard_normal(Nn) * vel)
+    x = np.zeros(n); x[:Nn] = exc
+    gg = .996 - .0035 * max(0, (m - 60) / 24)
+    a = np.zeros(Nn + 2); a[0] = 1; a[Nn] = -gg / 2; a[Nn + 1] = -gg / 2
+    y = sg.lfilter([1], a, x)[Nn:]; fo = int(.02 * SR); y[-fo:] *= np.linspace(1, 0, fo)
+    return y.astype(np.float32)
+def gbody(x):
+    y = x.copy()
+    for fc, q, gg in ((105, 4, .5), (210, 5, .35), (420, 3, .2)):
+        b_, a_ = sg.iirpeak(fc, q, fs=SR); y = y + sg.lfilter(b_, a_, x).astype(np.float32) * gg
+    return lp(hp(y, 80), 6000, 2)
+GCH = {'Am': [45, 52, 57, 60, 64], 'E': [40, 47, 52, 56, 59, 64]}
+GL = int((8 * BAR + 7) * SR); gt = np.zeros(GL, np.float32)
+def gput(m, t, d, v=1.0): B.put(gt, pluck(m, d + .25, v), t, 1.0)
+def gstrum(t, ch, d, v=.35, down=True):
+    for k_, m in enumerate(GCH[ch] if down else GCH[ch][::-1]): B.put(gt, pluck(m, d, v * (.8 + .2 * grng.random())), t + k_ * .012, 1.0)
+Eg, Hg, Qg = BEAT / 4, BEAT / 2, BEAT
+seq = []
+t_ = 0                                                                     # bar 1, Am: a run up and a leap
+for m in (69, 71, 72, 74, 76, 74, 72, 71): seq.append((m, t_, Eg * 1.6, .9)); t_ += Eg
+seq += [(69, t_, Qg, 1.0), (76, t_ + Qg, Qg * 1.4, 1.0)]
+t_ = BAR                                                                   # bar 2, Am: stepping down
+for m in (81, 79, 77, 76, 77, 76, 74, 72): seq.append((m, t_, Hg * 1.3, .9)); t_ += Hg
+t_ = 2 * BAR                                                               # bar 3, E: the Spanish turn
+for m in (76, 77, 80, 81, 80, 77, 76, 77): seq.append((m, t_, Eg * 1.6, .95)); t_ += Eg
+seq += [(80, t_, Qg * 1.5, 1.0), (83, t_ + Qg * 1.5 - Eg, Eg, .6)]
+t_ = 3 * BAR                                                               # bar 4, Am: a held cry, falling home
+seq += [(81, t_, Hg * 3, 1.0), (76, t_ + 2 * Qg, Hg, .85), (72, t_ + 2.5 * Qg, Hg, .85), (69, t_ + 3 * Qg, Qg * 1.4, .9)]
+t_ = 4 * BAR                                                               # bar 5, Am: an arpeggio climbing
+for m in (69, 72, 76, 81, 84, 83): seq.append((m, t_, Hg * 1.5, .95)); t_ += Hg
+seq += [(81, t_, Hg, .9), (84, t_ + Hg, Hg, .9)]
+t_ = 5 * BAR                                                               # bar 6, Am: the top
+seq += [(88, t_, Qg * 2.2, 1.0), (86, t_ + 2 * Qg, Hg * 1.2, .9), (84, t_ + 2.5 * Qg, Hg * 1.2, .9), (83, t_ + 3 * Qg, Qg * 1.2, .9)]
+t_ = 6 * BAR                                                               # bar 7, E: the falling run
+for m in (83, 81, 80, 77, 76, 74, 72, 71): seq.append((m, t_, Eg * 1.5, .9)); t_ += Eg
+for m in (68, 71, 74, 76): seq.append((m, t_, Hg * 1.4, .9)); t_ += Hg
+t_ = 7 * BAR                                                               # bar 8, Am: home
+seq += [(81, t_, Hg, 1.0), (76, t_ + Hg, Hg, .9), (72, t_ + 2 * Hg, Hg, .9), (69, t_ + 3 * Hg, Qg * 3, 1.0)]
+for (m, tt, d, vv) in seq: gput(m, tt, d, vv)
+for k_, ch in enumerate(('Am', 'Am', 'E', 'Am', 'Am', 'Am', 'E', 'Am')):
+    gstrum(k_ * BAR, ch, 1.2); gstrum(k_ * BAR + 2.5 * BEAT, ch, .6, .25, down=False)
+for k_, ch in enumerate(('Am', 'E', 'Am')):                                  # the tail: soft arpeggios past the song's end
+    for j_, m in enumerate((GCH[ch][0], GCH[ch][2], GCH[ch][3], GCH[ch][4], GCH[ch][3], GCH[ch][2])):
+        gput(m, 8 * BAR + k_ * BAR + j_ * Hg * .66, 1.2, .55 - .12 * k_)
+gt = gbody(gt); gt = fio(gt, 0, 5.5)
+sv_ = sing_voice(gt, wet=.14)[:GL]; so_ = sv_[:int(8 * BAR * SR)]
+g2 = sv_ * (10 ** ((VDB + 1) / 20) / rms(so_[np.abs(so_).max(1) > 1e-4])); gst_ = None   # level set on the solo itself, like the singer
+G0 = int(80 * BAR * SR); ins = min(len(song_in) - G0, GL)
+song_in[G0:G0 + ins] += g2[:ins]
+np.save('/tmp/party/gtail.npy', g2[ins:].astype(np.float32)); del gt, g2, gst_
 np.save('/tmp/party/song_in.npy', song_in); del song_in
 np.save('/tmp/party/opening.npy', opening)
 del opening, open_mix, music, outside, amb_out, dull, band, vox, amb, mix_in, cut, gain, din_lvl, song_st, talk, crowd, chat_out, co
@@ -374,6 +432,7 @@ xg = int(2 * SR); gw = np.ones(NS, np.float32); gw[i0:i0 + int(DANCE * SR)] = 0
 gw[i0 - xg:i0] = np.linspace(1, 0, xg); gw[i0 + int(DANCE * SR) - xg:i0 + int(DANCE * SR)] = np.linspace(0, 1, xg)
 under *= gw[:, None]                              # the groove gives way to the song, and comes back as it ends
 under[i0:i0 + len(dn)] += dn[:NS - i0]
+gtl = np.load('/tmp/party/gtail.npy'); j0 = i0 + len(dn); under[j0:j0 + len(gtl)] += gtl[:max(0, NS - j0)]   # the guitar fades under the talk
 # a last chord as the party breaks up
 end_t = T(52) - 2
 lastc = np.zeros(int(4 * SR), np.float32)
@@ -418,7 +477,7 @@ put(under, at_db(far(fs_, 4500, .9, .45, seed=33), voice_db - 17), T(9) + .4)
 # 23 Dec (Ian): at "Be quiet, or—" Capulet strikes Tybalt across the face; Tybalt slips on the spilled wine and goes down,
 # a cup rolling, while his uncle turns to call "More light, more light!" (BSB CC0: slaps 0597, body fall 2454, tin 0247).
 # The slap is on the voices' own plane; the fall and the cup a little further off.
-OR_OFF = 20.76                      # "Be quiet, or—" ends this far into Capulet's cue 30 (word times, v7b)
+OR_OFF = 19.18                      # "Be quiet, or—" ends this far into Capulet's cue 30 (word times, the fresh take of 24 Dec)
 slap = fio(dec(BSB + 'b0597.mp3', 1)[int(2.0 * SR):int(2.5 * SR), 0], .002, .15)
 put(under, at_db(far(slap, 8000, .5, .2, pan=.15, seed=41), voice_db - 6), T(30) + OR_OFF + .02)
 put(under, at_db(far(fio(dec(BSB + 'b2454.mp3', 1)[:, 0], 0, .3), 6000, .8, .35, pan=.2, seed=42), voice_db - 12), T(30) + OR_OFF + .85)

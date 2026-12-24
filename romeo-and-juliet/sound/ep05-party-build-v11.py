@@ -324,8 +324,19 @@ duck = np.repeat(1 - .45 * np.clip(speech * 1.6, 0, 1), w)[:NS]; duck = np.conca
 nb = int(np.ceil((LS + 6) / BAR)) + 1
 gst, _ = P.groove(nb, seed=31, drums='heavy')
 groove = D.place_hall(band_mix(gst))[:NS + 4 * SR]
-np.save('/tmp/party/drums_only.npy', D.place_hall(gst['drum'])[:NS + 4 * SR].astype(np.float32))       # 23 Dec (Ian): the drums heard through the quarrel (kept on disk: memory)
-del gst; gc.collect(); mem('groove')
+# 24 Dec (Ian: "bell ringing noises and funny burping noises during the argument"): through the wall the band's flute and
+# solo lines came out as pure ringing tones, the tambourine and cymbal as jingles, the pitched-down conga fills as burps.
+# Under the quarrel only the cello and the drums come through, and the drums are only kick and snare.
+dq = np.zeros(len(gst['drum']), np.float32)
+for bi_ in range(nb):
+    t0_ = bi_ * BAR
+    for kb in (0, 2): B.put(dq, B.perc('BDrumNewhit_v5_rr%d_Sum.wav' % (1 + bi_ % 2), 0, .9), t0_ + kb * BEAT, .85)
+    B.put(dq, B.perc('BDrumNewhit_v3_rr1_Sum.wav', 0, .9), t0_ + 2.5 * BEAT, .45)
+    for kb in (1, 3): B.put(dq, B.perc('Snare2-HitNS_v5_rr%d_Sum.wav' % (1 + bi_ % 2), 0, .6), t0_ + kb * BEAT, .7)
+gq = {'bass': gst['bass'], 'drum': dq}            # only the cello and the drums (the harp-lute rang like bells through the wall too)
+np.save('/tmp/party/groove_q.npy', D.place_hall(band_mix(gq))[:len(groove)].astype(np.float32))   # on disk: memory
+np.save('/tmp/party/drums_only.npy', D.place_hall(dq)[:NS + 4 * SR].astype(np.float32))       # the drums heard through the quarrel (kept on disk: memory)
+del gst, gq, dq; gc.collect(); mem('groove')
 # the dance: the hook with the lift's synth layers for four bars, on the beat of the groove
 # where we are (new scene seconds) -> (level dB vs the voices, low-pass Hz)
 T = lambda c: sh(M[c])
@@ -338,6 +349,11 @@ ts = [p[0] for p in pts]
 lvl = env_curve([(p[0], p[1]) for p in pts], NS); cutc = env_curve([(p[0], p[2]) for p in pts], NS)
 # filter by blending three versions of the groove (wall, muffled, full) by cutoff
 gv = groove[:NS]; del groove
+qa, qb = T(21) - 1.5, T(32) + 1.5                     # the quarrel: the plain groove crossfades in over 1.5 s and out again
+qx = env_curve([(0, 0), (qa, 0), (qa + 1.5, 1), (qb - 1.5, 1), (qb, 0), (LS + 10, 0)], NS)[:, None]
+gq_ = np.load('/tmp/party/groove_q.npy', mmap_mode='r')
+i0_, i1_ = int(qa * SR), min(NS, int(qb * SR) + 1)
+gv[i0_:i1_] = gv[i0_:i1_] * (1 - qx[i0_:i1_]) + np.array(gq_[i0_:i1_]) * qx[i0_:i1_]; del gq_, qx
 gm = gv.mean(1)
 wall = lp(lp(gm, 300, 2), 380, 2) * 2.2 + lp(gm, 900, 2) * .25
 mid = lp(gm, 1600, 2); full = gv
@@ -378,7 +394,7 @@ smash = [dec(BSB + 'b%s.mp3' % n, 1)[:, 0] for n in ('1643', '1647', '1645', '16
 for j, (cc, dd) in enumerate(((22, -17), (25, -19), (27, -16), (29, -18), (31, -17))):
     put(under, at_db(D.place_hall(lp(smash[j % len(smash)], 6000)), voice_db + dd), T(cc) - .45)
 gl = dec(BSB + 'b0471.mp3', 1)[:, 0]; a0, a1 = int(T(21) * SR), int(T(32) * SR); L = a1 - a0
-if L > 0:
+if False:   # 24 Dec: the looped glass clinking rang like bells under the quarrel (Ian) — out
     clink = np.concatenate([gl] * (L // len(gl) + 1))[:L]; e = np.ones(L, np.float32); f = min(int(3 * SR), L // 3)
     e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f)
     under[a0:a1] += at_db(D.place_hall(lp(clink, 7000) * e)[:L], voice_db - 27)
@@ -446,7 +462,7 @@ a0, a1 = int((T(21) - 1) * SR), int((T(32) + 1) * SR)
 if a1 > a0:
     drums_only = np.load('/tmp/party/drums_only.npy', mmap_mode='r'); dr = np.array(drums_only[a0:a1]); dl = len(dr); e = np.ones(dl, np.float32); f = int(2.5 * SR)
     e[:f] = np.linspace(0, 1, f); e[-f:] = np.linspace(1, 0, f)
-    dr = lp(dr, 3500) * (e * duck[a0:a1] ** .5)[:, None]
+    dr = lp(lp(dr, 1800), 2200) * (e * duck[a0:a1] ** .5)[:, None]
     under[a0:a1] += dr / (rms(dr) + 1e-9) * 10 ** ((voice_db - 13) / 20)
 del drums_only
 scene += under; scene_out = scene; del under, din, dn2; gc.collect()

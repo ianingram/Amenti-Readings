@@ -11,7 +11,7 @@ Timing follows player/art.js on recorded scenes: a scene starts at its cue's mar
 at its share of the cue's text), picture k of N at k/N of the way, never sooner than MIN_HOLD
 after the one before; a scene with "hold" shows each picture for that long.
 """
-import re, sys, os, json, base64, io, concurrent.futures as cf, urllib.request
+import subprocess, re, sys, os, json, base64, io, concurrent.futures as cf, urllib.request
 GET = lambda u: urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'curl/8.5'}), timeout=60)
 from PIL import Image
 
@@ -35,6 +35,14 @@ def scene(n):
     txt = {q['n']: q['text'] for q in cues}
     ns = [q['n'] for q in cues]
     end = (max(mk.values()) if mk else 0) + 12
+    # 24 Dec (Ian: "why do these show 0 sec"): the scene ends when its recording ends, not 12 s after the last cue
+    # starts — a closing cue with music under it (I.1's yard band) runs well past that
+    if head.get('audio'):
+        try:
+            d_ = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', head['audio']],
+                                      capture_output=True, text=True, timeout=60).stdout.strip())
+            if d_ > 0: end = max(end, d_)
+        except Exception: pass
 
     def nxt_mark(c):
         for x in ns[ns.index(c) + 1:]:

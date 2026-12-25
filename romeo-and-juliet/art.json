@@ -2426,7 +2426,7 @@
      "ep12-a-piazza-empty-1.jpg"
     ],
     "durs": [
-     6.5
+     6.7
     ]
    },
    {
@@ -2437,8 +2437,8 @@
      "ep12-a-tavern-0.jpg"
     ],
     "durs": [
-     8,
-     8
+     7.9,
+     7.9
     ]
    },
    {
@@ -2448,7 +2448,7 @@
      "ep12-a-shutters-0.jpg"
     ],
     "durs": [
-     7
+     7.0
     ]
    },
    {
@@ -2474,7 +2474,7 @@
      "ep12-b-benvolio-alarm-1.jpg"
     ],
     "durs": [
-     4.5
+     4.2
     ],
     "caption": "Tybalt"
    },
@@ -2514,7 +2514,7 @@
      "ep12-b-benvolio-alarm-3.jpg"
     ],
     "durs": [
-     7
+     7.0
     ]
    },
    {
@@ -2524,7 +2524,7 @@
      "ep12-b-free-1.jpg"
     ],
     "durs": [
-     4
+     4.3
     ]
    },
    {
@@ -2557,6 +2557,9 @@
     "images": [
      "ep12-c-open-hands-1.jpg",
      "ep12-c-tybalt-turns-0.jpg"
+    ],
+    "durs": [
+     6.7
     ]
    },
    {
@@ -2570,6 +2573,9 @@
     "images": [
      "ep12-c-open-hands-2.jpg",
      "ep12-c-romeo-enters-3.jpg"
+    ],
+    "durs": [
+     8.3
     ]
    },
    {
@@ -2582,6 +2588,355 @@
     "from": 31,
     "images": [
      "ep12-c-mercutio-draws-2.jpg"
+    ]
+   },
+   {
+    "from": 32,
+    "images": [
+     "ep12-d-laughing-0.jpg"
+    ]
+   },
+   {
+    "from": 33,
+    "images": [
+     "ep12-c-tybalt-sneer-1.jpg"
+    ]
+   },
+   {
+    "from": 34,
+    "images": [
+     "ep12-d-laughing-3.jpg"
+    ]
+   },
+   {
+    "from": 35,
+    "images": [
+     "ep12-d-duel-1.jpg"
+    ]
+   },
+   {
+    "from": 36,
+    "images": [
+     "ep12-d-duel-3.jpg"
+    ]
+   },
+   {
+    "from": 37,
+    "images": [
+     "ep12-d-romeo-between-1.jpg"
+    ]
+   },
+   {
+    "from": 38,
+    "images": [
+     "ep12-d-duel-0.jpg"
+    ]
+   },
+   {
+    "from": 39,
+    "images": [
+     "ep12-d-ring-1.jpg",
+     "ep12-d-duel-2.jpg"
+    ],
+    "caption": "the duel",
+    "durs": [
+     1.4
+    ]
+   },
+   {
+    "from": 40,
+    "images": [
+     "ep12-d-ring-3.jpg",
+     "ep12-d-romeo-between-2.jpg",
+     "ep12-d-thrust-1.jpg"
+    ],
+    "durs": [
+     4.1,
+     4.1
+    ]
+   },
+   {
+    "from": 41,
+    "images": [
+     "ep12-d-capulets-run-1.jpg"
+    ]
+   },
+   {
+    "from": 42,
+    "images": [
+     "ep12-e-stagger-1.jpg"
+    ],
+    "caption": "Mercutio hurt"
+   },
+   {
+    "from": 43,
+    "images": [
+     "ep12-e-holds-1.jpg"
+    ]
+   },
+   {
+    "from": 44,
+    "images": [
+     "ep12-e-stagger-2.jpg"
+    ]
+   },
+   {
+    "from": 45,
+    "images": [
+     "ep12-e-page-1.jpg"
+    ]
+   },
+   {
+    "from": 46,
+    "images": [
+     "ep12-e-holds-3.jpg"
+    ]
+   },
+   {
+    "from": 47,
+    "images": [
+     "ep12-e-grim-1.jpg",
+     "ep12-e-plague-0.jpg",
+     "ep12-e-holds-0.jpg"
+    ]
+   },
+   {
+    "from": 48,
+    "images": [
+     "ep12-e-plague-1.jpg"
+    ]
+   },
+   {
+    "from": 49,
+    "images": [
+     "ep12-e-holds-2.jpg",
+     "ep12-e-doorway-2.jpg"
+    ],
+    "durs": [
+     6.7
+    ]
+   },
+   {
+    "from": 50,
+    "images": [
+     "ep12-e-doorway-3.jpg"
+    ]
+   },
+   {
+    "from": 51,
+    "images": [
+     "ep12-f-alone-1.jpg",
+     "ep12-f-clouds-2.jpg",
+     "ep12-f-alone-3.jpg"
+    ],
+    "caption": "Romeo alone",
+    "durs": [
+     6.5,
+     6.5
+    ]
+   },
+   {
+    "from": 52,
+    "images": [
+     "ep12-f-benvolio-grief-1.jpg"
+    ]
+   },
+   {
+    "from": 53,
+    "images": [
+     "ep12-f-benvolio-grief-0.jpg",
+     "ep12-f-clouds-0.jpg"
+    ],
+    "durs": [
+     6.2
+    ]
+   },
+   {
+    "from": 54,
+    "images": [
+     "ep12-f-alone-0.jpg"
+    ]
+   },
+   {
+    "from": 55,
+    "images": [
+     "ep12-f-tybalt-back-1.jpg"
+    ]
+   },
+   {
+    "from": 56,
+    "images": [
+     "ep12-f-tybalt-back-0.jpg"
+    ]
+   },
+   {
+    "from": 57,
+    "images": [
+     "ep12-f-fury-1.jpg",
+     "ep12-f-fury-3.jpg"
+    ]
+   },
+   {
+    "from": 58,
+    "images": [
+     "ep12-c-tybalt-sneer-0.jpg"
+    ]
+   },
+   {
+    "from": 59,
+    "images": [
+     "ep12-f-fury-2.jpg"
+    ]
+   },
+   {
+    "from": 60,
+    "images": [
+     "ep12-f-fight-1.jpg",
+     "ep12-g-blades-3.jpg",
+     "ep12-g-duel-2.jpg"
+    ],
+    "caption": "Romeo and Tybalt",
+    "durs": [
+     2.0,
+     2.0
+    ]
+   },
+   {
+    "from": 61,
+    "images": [
+     "ep12-g-still-3.jpg",
+     "ep12-g-away-0.jpg"
+    ],
+    "durs": [
+     6.5
+    ]
+   },
+   {
+    "from": 62,
+    "images": [
+     "ep12-g-fool-3.jpg"
+    ]
+   },
+   {
+    "from": 63,
+    "images": [
+     "ep12-g-away-3.jpg"
+    ]
+   },
+   {
+    "from": 64,
+    "images": [
+     "ep12-g-runs-1.jpg"
+    ]
+   },
+   {
+    "from": 65,
+    "images": [
+     "ep12-h-citizens-3.jpg"
+    ]
+   },
+   {
+    "from": 66,
+    "images": [
+     "ep12-h-citizens-0.jpg"
+    ]
+   },
+   {
+    "from": 67,
+    "images": [
+     "ep12-g-still-2.jpg"
+    ]
+   },
+   {
+    "from": 68,
+    "images": [
+     "ep12-h-citizens-1.jpg"
+    ]
+   },
+   {
+    "from": 69,
+    "images": [
+     "ep12-h-free-3.jpg",
+     "ep12-h-prince-rides-1.jpg"
+    ],
+    "caption": "the Prince",
+    "durs": [
+     0.9
+    ]
+   },
+   {
+    "from": 70,
+    "images": [
+     "ep12-h-prince-2.jpg"
+    ]
+   },
+   {
+    "from": 71,
+    "images": [
+     "ep12-h-benvolio-tells-1.jpg",
+     "ep12-h-benvolio-tells-2.jpg"
+    ],
+    "durs": [
+     6.2
+    ]
+   },
+   {
+    "from": 72,
+    "images": [
+     "ep12-h-lament-2.jpg",
+     "ep12-h-lament-0.jpg"
+    ],
+    "durs": [
+     7.7
+    ]
+   },
+   {
+    "from": 73,
+    "images": [
+     "ep12-h-prince-rides-3.jpg"
+    ]
+   },
+   {
+    "from": 74,
+    "images": [
+     "ep12-h-benvolio-tells-0.jpg",
+     "ep12-d-ring-2.jpg",
+     "ep12-f-fight-3.jpg",
+     "ep12-h-benvolio-tells-3.jpg"
+    ]
+   },
+   {
+    "from": 75,
+    "images": [
+     "ep12-h-lament-3.jpg",
+     "ep12-h-houses-2.jpg"
+    ]
+   },
+   {
+    "from": 76,
+    "images": [
+     "ep12-h-prince-0.jpg"
+    ]
+   },
+   {
+    "from": 77,
+    "images": [
+     "ep12-h-houses-0.jpg"
+    ]
+   },
+   {
+    "from": 78,
+    "images": [
+     "ep12-h-prince-1.jpg",
+     "ep12-h-prince-rides-2.jpg",
+     "ep12-h-houses-3.jpg",
+     "ep12-h-prince-3.jpg"
+    ]
+   },
+   {
+    "from": 79,
+    "images": [
+     "ep12-g-still-1.jpg"
     ]
    }
   ]

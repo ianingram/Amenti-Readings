@@ -2418,7 +2418,10 @@
      "ep12-a-verona-noon-0.jpg",
      "ep12-a-verona-noon-2.jpg"
     ],
-    "caption": "Verona · a hot noon"
+    "caption": "Verona · a hot noon",
+    "durs": [
+     8.9
+    ]
    },
    {
     "from": 4,
@@ -2728,8 +2731,8 @@
     "from": 51,
     "images": [
      "ep12-f-alone-1.jpg",
-     "ep12-f-clouds-2.jpg",
-     "ep12-f-alone-3.jpg"
+     "ep12-r-storm-2.jpg",
+     "ep12-r-alone-2.jpg"
     ],
     "caption": "Romeo alone",
     "durs": [
@@ -2747,7 +2750,7 @@
     "from": 53,
     "images": [
      "ep12-f-benvolio-grief-0.jpg",
-     "ep12-f-clouds-0.jpg"
+     "ep12-r-storm-0.jpg"
     ],
     "durs": [
      6.0
@@ -2756,19 +2759,19 @@
    {
     "from": 54,
     "images": [
-     "ep12-f-alone-0.jpg"
+     "ep12-r-alone-0.jpg"
     ]
    },
    {
     "from": 55,
     "images": [
-     "ep12-f-tybalt-back-1.jpg"
+     "ep12-r-tybalt-back-0.jpg"
     ]
    },
    {
     "from": 56,
     "images": [
-     "ep12-f-tybalt-back-0.jpg"
+     "ep12-r-tybalt-back-2.jpg"
     ]
    },
    {
@@ -2793,21 +2796,25 @@
    {
     "from": 60,
     "images": [
-     "ep12-f-fight-1.jpg",
-     "ep12-g-blades-3.jpg",
-     "ep12-g-duel-2.jpg"
+     "ep12-r-duel-0.jpg",
+     "ep12-r-blades-0.jpg",
+     "ep12-r-duel-3.jpg",
+     "ep12-r-blades-2.jpg",
+     "ep12-r-falls-1.jpg"
     ],
     "caption": "Romeo and Tybalt",
     "durs": [
-     5.5,
-     5.5
+     3.3,
+     3.3,
+     3.3,
+     3.3
     ]
    },
    {
     "from": 61,
     "images": [
-     "ep12-g-still-3.jpg",
-     "ep12-g-away-0.jpg"
+     "ep12-r-still-1.jpg",
+     "ep12-r-away-0.jpg"
     ],
     "durs": [
      6.5
@@ -2816,19 +2823,19 @@
    {
     "from": 62,
     "images": [
-     "ep12-g-fool-3.jpg"
+     "ep12-r-fool-3.jpg"
     ]
    },
    {
     "from": 63,
     "images": [
-     "ep12-g-away-3.jpg"
+     "ep12-r-away-3.jpg"
     ]
    },
    {
     "from": 64,
     "images": [
-     "ep12-g-runs-1.jpg"
+     "ep12-r-runs-0.jpg"
     ]
    },
    {
@@ -2846,7 +2853,7 @@
    {
     "from": 67,
     "images": [
-     "ep12-g-still-2.jpg"
+     "ep12-r-still-0.jpg"
     ]
    },
    {
@@ -2858,8 +2865,8 @@
    {
     "from": 69,
     "images": [
-     "ep12-h-free-3.jpg",
-     "ep12-h-prince-rides-1.jpg"
+     "ep12-r-free-b-2.jpg",
+     "ep12-r-prince-1.jpg"
     ],
     "caption": "the Prince",
     "durs": [
@@ -2937,22 +2944,22 @@
    {
     "from": 77,
     "images": [
-     "ep12-h-houses-0.jpg"
+     "ep12-r-houses-2.jpg"
     ]
    },
    {
     "from": 78,
     "images": [
      "ep12-h-prince-1.jpg",
-     "ep12-h-prince-rides-2.jpg",
-     "ep12-h-houses-3.jpg",
+     "ep12-r-prince-3.jpg",
+     "ep12-r-houses-0.jpg",
      "ep12-h-prince-3.jpg"
     ]
    },
    {
     "from": 79,
     "images": [
-     "ep12-g-still-1.jpg"
+     "ep12-r-still-2.jpg"
     ]
    }
   ]

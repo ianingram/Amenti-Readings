@@ -130,7 +130,7 @@ for f_ in reversed(NEW135):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 7; t['cap'] = 'new · Juliet close and medium'; tray.insert(0, t)
 # 25 Dec (sessions 138/139): II.4's long holds — Romeo's arrival and the wit duel, the Nurse and Peter — at the top of the II.4 tray
-NEW139 = ['ep09-h-%s-%d.jpg' % (k, i) for k in ('romeo-arrives', 'romeo-bow', 'jests', 'fountain', 'fops', 'geese', 'piazza-free',
+NEW139 = ['ep09-h-%s-%d.jpg' % (k, i) for k in ('street-far', 'letter-gate', 'seal', 'mock-death', 'tybalt-practice', 'fencer-pose', 'morning-free', 'romeo-arrives', 'romeo-bow', 'jests', 'fountain', 'fops', 'geese', 'piazza-free',
           'nurse-sails', 'nurse-fan', 'farewell-bow', 'nurse-scolds', 'noon-free') for i in range(4)]
 for f_ in reversed(NEW139):
     hit = [t for t in tray if t['file'] == f_]

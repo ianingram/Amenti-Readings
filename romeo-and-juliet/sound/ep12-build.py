@@ -16,6 +16,7 @@
 #   the city      an alarm bell tolling far off, citizens running and shouting
 #   the Prince    his horse and guards on the stones, a horn call, the crowd's murmur; low strings under the lament;
 #                 a muffled drum march out, the guitar's last phrase
+# 25 Dec v2: the rain — the heat breaks as Mercutio dies; a downpour through the second duel, easing under the Prince.
 # Every effect sits well back from the mic. usage: ep12-build.py <voice dir (fetch_voice out)> <out.mp3> <marks.json>
 import sys, os, json, glob, re, subprocess, importlib.util, numpy as np, scipy.signal as sg, soundfile as sf, librosa
 VD, OUT, MOUT = sys.argv[1:4]
@@ -219,6 +220,23 @@ fall = far(ld(SRCS + 'b2452.mp3'), 2600, .35, .6); put(amb, fall * 10 ** (-28 / 
 walk = far(dec(LIB + 'horse_walk_up.mp3'), 2600, .5, 1.0); halt = far(dec(LIB + 'horses_halt.mp3'), 2600, .5, 1.0)
 put(amb, fio(walk, 1.5, 1.0) * 10 ** (-34 / 20), T[69] - 1.0); put(amb, halt * 10 ** (-33 / 20), T[69] + len(walk) / SR - 1.8)
 put(amb, far(dec(LIB + 'horse_snort.mp3'), 2800, .5, 1.0) * 10 ** (-38 / 20), T[71] + 3)
+# the rain (Ian, 25 Dec: "I have a mind to have the duel in the rain"): the heat breaks as Mercutio dies — the first big drops on
+# the stones as the thunder rolls in over Romeo alone, a downpour through the second duel, Tybalt's fall and the citizens,
+# easing to a steady rain under the Prince (BigSoundBank CC0: summer storm on a terrace 1019, heavy rain 0124, big drops on
+# puddles and concrete 1290/1289)
+def tilex(x, n, xf=3.0):
+    out = np.zeros(n, np.float32); f = int(xf * SR); p_ = 0; w = np.ones(len(x), np.float32); w[:f] = np.linspace(0, 1, f); w[-f:] = np.linspace(1, 0, f)
+    while p_ < n: q = min(len(x), n - p_); out[p_:p_ + q] += (x * w)[:q]; p_ += len(x) - f
+    return out
+r0 = at(T[51] - 3); RN = N - r0
+storm = tilex(lp(hp(ld(E12 + 'b1019.mp3'), 180), 9000), RN) + tilex(lp(hp(ld(E12 + 'b0124.mp3'), 180), 8000), RN) * .6
+drops = tilex(lp(np.r_[ld(E12 + 'b1290.mp3'), ld(E12 + 'b1289.mp3')], 9000), RN)
+storm /= np.float32(np.sqrt(np.mean(storm[::40].astype(np.float64) ** 2)) + 1e-9); drops /= np.float32(np.sqrt(np.mean(drops[::40].astype(np.float64) ** 2)) + 1e-9)
+RK = [(T[51] - 3, -70), (T[52] - 1, -60), (T[55], -44), (T[57], -36), (T[59], -30), (T[60], -25), (D2b, -24), (T[65], -26), (T[69], -29), (T[73], -32), (END - 6, -34), (END, -70)]
+DK = [(T[51] - 3, -70), (T[52] - 1.5, -44), (T[54], -40), (T[57], -40), (T[60], -46), (END, -50)]
+rain = np.zeros(N, np.float32)
+rain[r0:] = storm * np.power(np.float32(10), ctl(RK)[r0:] / 20) + drops * np.power(np.float32(10), ctl(DK)[r0:] / 20)
+del storm, drops
 amb = lp(amb, 9000)
 
 # ── 7. the form ───────────────────────────────────────────────────────────────────────────────────────────
@@ -287,6 +305,7 @@ d6 = duck(6); d4 = duck(4); d3 = duck(3)
 bed = mus * d6; bed += crowd2 * d6; del mus, crowd, crowd2, d6
 bed += drm2 * d4; bed += strg2 * d4; del d4
 bed += fx2 * d3; bed += amb2 * d3; del d3
+bed += rain * duck(2); del rain
 bed += hn * np.float32(10 ** (-17 / 20))
 mix = np.stack([VL + bed * np.float32(.97), VR + bed * np.float32(1.03)], 1); del VL, VR, bed
 pk = np.abs(mix).max(); print('peak', round(float(pk), 3))

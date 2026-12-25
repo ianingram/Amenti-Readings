@@ -135,6 +135,11 @@ NEW139 = ['ep09-h-%s-%d.jpg' % (k, i) for k in ('street-far', 'letter-gate', 'se
 for f_ in reversed(NEW139):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 9; t['cap'] = 'new · II.4 the street'; tray.insert(0, t)
+# 25 Dec (sessions 141/142): II.3's long holds, the rest at the top of the II.3 tray
+NEW141 = ['ep08-h-%s-%d.jpg' % (k, i) for k in ('dawn', 'basket', 'flower', 'stillroom', 'sunrise', 'weed', 'arrives', 'blessing', 'news', 'astonished', 'cheek', 'walk-out', 'dawn-free', 'garden-free') for i in range(4)]
+for f_ in reversed(NEW141):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 8; t['cap'] = 'new · II.3 the Friar'; tray.insert(0, t)
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 

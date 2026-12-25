@@ -151,7 +151,7 @@ for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
 # 25 Dec (sessions 146/147): III.1 pastes A and B, the rest at the top of the III.1 tray
-NEW146 = ['ep12-%s-%d.jpg' % (k, i) for k in ('a-verona-noon', 'a-piazza-empty', 'a-strolling', 'a-tavern', 'a-fountain-tease', 'a-shutters', 'a-free', 'b-tybalt-enters', 'b-benvolio-alarm', 'b-unconcerned', 'b-over-shoulder', 'b-fiddle', 'b-townsfolk', 'b-free') for i in range(4)]
+NEW146 = ['ep12-%s-%d.jpg' % (k, i) for k in ('c-romeo-enters', 'c-tybalt-turns', 'c-tybalt-sneer', 'c-open-hands', 'c-mercutio-disgust', 'c-mercutio-draws', 'c-free', 'a-verona-noon', 'a-piazza-empty', 'a-strolling', 'a-tavern', 'a-fountain-tease', 'a-shutters', 'a-free', 'b-tybalt-enters', 'b-benvolio-alarm', 'b-unconcerned', 'b-over-shoulder', 'b-fiddle', 'b-townsfolk', 'b-free') for i in range(4)]
 for f_ in reversed(NEW146):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 12; t['cap'] = 'new · III.1 the piazza'; tray.insert(0, t)

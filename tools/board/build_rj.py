@@ -146,7 +146,7 @@ for f_ in reversed(NEW139):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 9; t['cap'] = 'new · II.4 the street'; tray.insert(0, t)
 # 25 Dec (sessions 149/150): II.1 the leap and the coach, the rest at the top of the II.1 tray
-NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('coach-wait', 'coach-climb', 'coach-whip', 'coach-away', 'coach-bridge', 'coach-lane', 'leap-lane', 'leap-hands', 'leap-top', 'leap-jump', 'leap-land') for i in range(4)]
+NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', 'ladies-inside', 'ladies-kerchief', 'ladies-window', 'ladies-free', 'coach-wait', 'coach-climb', 'coach-whip', 'coach-away', 'coach-bridge', 'coach-lane', 'leap-lane', 'leap-hands', 'leap-top', 'leap-jump', 'leap-land') for i in range(4)]
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)

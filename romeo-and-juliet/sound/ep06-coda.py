@@ -3,7 +3,7 @@
 # shall we go?" a string choir (VSCO 2 CE violin and cello sections) rises softly under the last lines and grows
 # through D - Bm - G - A - D into a full swell; after the Exeunt their steps go off down the lane, a coach waits at the end:
 # a snort, the coach rocks as they climb in, the horses start and the wheels roll away into the night (all well back
-# from the mic), and the strings fade with the night. The scene runs ~22 s longer.
+# from the mic), and the strings fade with the night. The scene runs ~24 s longer.
 import sys, glob, re, subprocess, numpy as np, soundfile as sf, scipy.signal as sg, librosa
 SR = 44100
 SRC, OUT = sys.argv[1:3]
@@ -98,6 +98,20 @@ roll = lp(roll, 1600); put(buf, fio(roll, 1.0, 2.0), T_EX + 8.5)
 walk = far(dec(LIB + 'horse_walk_up.mp3')[::-1].copy(), 2200, 1.4, .75, pan=.45, seed=27)
 walk = at_db(walk, -36); k = np.linspace(0, 1, len(walk)); walk *= ((1 - k) ** 2)[:, None]
 put(buf, fio(walk, 1.0, 2.0), T_EX + 9.0)
+# 25 Dec, second pass (Ian: "add sound effects of approaching coach ... and trailing voices and coach"):
+# the coach is heard coming up to the end of the lane under the last lines (far off, walking, then halting), and after the
+# Exeunt the two friends' own voices trail away down the lane (their lines from earlier in the scene, so far back the words
+# are lost), then muffled inside the coach as it rolls off
+appr = far(dec(LIB + 'horse_walk_up.mp3'), 2400, 1.4, .75, pan=.4, seed=31)
+appr = at_db(appr, -41); k = np.linspace(0, 1, len(appr)); appr *= (.35 + .65 * k)[:, None]          # coming nearer
+put(buf, fio(appr, 2.5, 1.5), T_GO - 4.0)
+put(buf, fio(at_db(far(dec(LIB + 'horses_halt.mp3'), 2600, 1.3, .72, pan=.4, seed=32), -38), .2, 1.5), T_GO + 7.5)
+def voices(a, b, cut, db, seed, pan):
+    v = base[int(a * SR):int(b * SR)].mean(1); return at_db(far(hp(v, 220), cut, 1.4, .8, pan=pan, seed=seed), db)
+v1 = voices(199.5, 207.5, 1300, -39, 41, .2); v1 *= np.linspace(1, .45, len(v1))[:, None]
+put(buf, fio(v1, .6, 2.0), T_EX + .2)                                    # talking and laughing off down the lane
+v2 = lp(voices(214.0, 222.0, 700, -43, 42, .4), 500); v2 *= (np.linspace(1, 0, len(v2)) ** 1.5)[:, None]
+put(buf, fio(v2, 1.0, 2.5), T_EX + 7.5)                                  # inside the coach as it pulls away
 # the end fades with the night
 tail = int((END - 6) * SR); buf[tail:] *= np.linspace(1, 0, len(buf) - tail)[:, None] ** 1.5
 pk = np.abs(buf).max(); print('peak', round(float(pk), 3), 'old len', round(L0, 1), 'new', END)

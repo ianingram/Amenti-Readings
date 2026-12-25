@@ -55,7 +55,7 @@ def tone(bnk, midi, dur):
 base = dec(SRC); L0 = len(base) / SR
 T_GO = 226.0   # "Come, shall we go?" (cue 17 last words) — the strings begin under it
 T_EX = 236.93  # Exeunt
-END = 272.0
+END = 277.0
 buf = np.zeros((int(END * SR), 2), np.float32); buf[:len(base)] = base
 # the night carries on past the old end: the scene's own last seconds (after the Exeunt, no voices) laid in turn
 night = base[int(238.5 * SR):int(243.8 * SR)]; t = L0 - 1.0
@@ -88,16 +88,16 @@ steps = dec(LIB + 'steps_approach.mp3')[::-1].copy()
 put(buf, fio(at_db(far(steps[:int(5 * SR)], 2600, 1.2, .72, pan=.25, seed=21), -40), .3, 2.5), T_EX - .3)
 put(buf, at_db(far(dec(LIB + 'horse_snort.mp3'), 2800, 1.2, .7, pan=.35, seed=22), -37), T_EX + 3.0)
 cart = dec(LIB + 'cart.mp3')
-put(buf, fio(at_db(far(cart[:int(2.5 * SR)], 2400, 1.2, .72, pan=.35, seed=23), -39), .1, .8), T_EX + 5.0)   # the coach rocks as they climb in
+put(buf, fio(at_db(far(cart[:int(2.5 * SR)], 2400, 1.2, .72, pan=.35, seed=23), -39), .1, .8), T_EX + 9.5)   # the coach rocks as they climb in
 start = far(dec(LIB + 'horses_start.mp3'), 2600, 1.3, .7, pan=.3, seed=24)
-put(buf, fio(at_db(start, -33), .05, 3.0), T_EX + 15.6)
-put(buf, at_db(far(dec(LIB + 'horse_neigh.mp3'), 3000, 1.3, .7, pan=.4, seed=26), -40), T_EX + 16.2)
+put(buf, fio(at_db(start, -33), .05, 3.0), T_EX + 20.5)
+put(buf, at_db(far(dec(LIB + 'horse_neigh.mp3'), 3000, 1.3, .7, pan=.4, seed=26), -40), T_EX + 21.1)
 roll = far(cart[:int(16 * SR)] if len(cart) > 16 * SR else np.tile(cart, (3, 1))[:int(16 * SR)], 2200, 1.4, .75, pan=.45, seed=25)
 roll = at_db(roll, -34); k = np.linspace(0, 1, len(roll)); roll *= ((1 - k) ** 2.2)[:, None]       # rolling away
-roll = lp(roll, 1600); put(buf, fio(roll, 1.0, 2.0), T_EX + 17.1)
+roll = lp(roll, 1600); put(buf, fio(roll, 1.0, 2.0), T_EX + 22.0)
 walk = far(dec(LIB + 'horse_walk_up.mp3')[::-1].copy(), 2200, 1.4, .75, pan=.45, seed=27)
 walk = at_db(walk, -36); k = np.linspace(0, 1, len(walk)); walk *= ((1 - k) ** 2)[:, None]
-put(buf, fio(walk, 1.0, 2.0), T_EX + 17.6)
+put(buf, fio(walk, 1.0, 2.0), T_EX + 22.5)
 # 25 Dec, second pass (Ian: "add sound effects of approaching coach ... and trailing voices and coach"):
 # the coach is heard coming up to the end of the lane under the last lines (far off, walking, then halting), and after the
 # Exeunt the two friends' own voices trail away down the lane (their lines from earlier in the scene, so far back the words
@@ -108,17 +108,29 @@ put(buf, fio(appr, 2.5, 1.5), T_GO - 4.0)
 put(buf, fio(at_db(far(dec(LIB + 'horses_halt.mp3'), 2600, 1.3, .72, pan=.4, seed=32), -38), .2, 1.5), T_GO + 7.5)
 def voices(a, b, cut, db, seed, pan):
     v = base[int(a * SR):int(b * SR)].mean(1); return at_db(far(hp(v, 220), cut, 1.4, .8, pan=pan, seed=seed), db)
-v1 = voices(199.5, 207.5, 1300, -39, 41, .2); v1 *= np.linspace(1, .45, len(v1))[:, None]
+v1 = voices(199.5, 207.5, 1300, -42, 41, .2); v1 *= np.linspace(1, .45, len(v1))[:, None]
 put(buf, fio(v1, .6, 2.0), T_EX + .2)                                    # talking and laughing off down the lane
 v2 = lp(voices(214.0, 222.0, 700, -43, 42, .4), 500); v2 *= (np.linspace(1, 0, len(v2)) ** 1.5)[:, None]
-put(buf, fio(v2, 1.0, 2.5), T_EX + 16.1)                                  # inside the coach as it pulls away
+put(buf, fio(v2, 1.0, 2.5), T_EX + 21.0)                                  # inside the coach as it pulls away
 # the two ladies waiting in the coach (Ian, 25 Dec: "add ladies voices, in the middle distance... not too close to the
 # mic"): voice-sampler run 51767324807 (rj-ii1-ladies.json: Aoede and Leda), nearer than the trailing men but still well back;
 # the coach now waits for them before it pulls away (start moved 8.6 s later)
-LAD = '/tmp/lad/takes/'
-for f_, t_, pan_, sd in (('01.wav', T_EX + 1.7, -.25, 51), ('04.wav', T_EX + 6.7, .3, 52), ('05.wav', T_EX + 10.1, -.2, 53), ('08.wav', T_EX + 13.6, .25, 54)):
-    v = dec(LAD + f_).mean(1)
-    put(buf, fio(at_db(far(hp(v, 180), 3600, 1.1, .58, pan=pan_, seed=sd), -33), .05, .4), t_)
+LAD = '/tmp/lad/takes/'; LAD2 = '/tmp/lad2/takes/'
+# second pass (Ian: "the female voices sound boomy and ethereal... they should sound like normal humans, talking and laughing
+# as the coach stops"): no hall tail now — open air in a lane, a dry voice with the ground and the coach side close by, a
+# touch of air loss for the middle distance; and the two laugh together (voice-sampler run 51770380881,
+# rj-ii1-ladies-laugh.json: takes 02 and 05, each opening on a real laugh)
+def lane_voice(x, pan, db):
+    x = np.asarray(x, np.float32); x = x.mean(1) if x.ndim > 1 else x
+    x = lp(hp(x, 170), 6200); n = len(x); y = np.zeros(n + int(.5 * SR), np.float32); y[:n] += x
+    for d, g in ((.009, .22), (.021, .12), (.037, .06)): k = int(d * SR); y[k:k + n] += x * g
+    rg = np.random.default_rng(5); m = int(.35 * SR); ir = rg.standard_normal(m) * np.exp(-8 * np.arange(m) / m); ir /= np.sqrt(np.sum(ir ** 2))
+    y[:n + m - 1] += sg.oaconvolve(x, ir) * .05
+    out = np.stack([y * np.sqrt((1 - pan) / 2), y * np.sqrt((1 + pan) / 2)], 1) * 1.414
+    return at_db(out, db)
+for f_, t_, pan_, db_ in ((LAD + '01.wav', T_EX + .8, -.25, -31), (LAD2 + '05.wav', T_EX + 6.4, .3, -31.5), (LAD2 + '02.wav', T_EX + 7.0, -.25, -31),
+                          (LAD + '04.wav', T_EX + 12.0, .3, -31.5), (LAD + '08.wav', T_EX + 16.6, .25, -31.5)):
+    put(buf, fio(lane_voice(dec(f_), pan_, db_), .03, .3), t_)
 # the end fades with the night
 tail = int((END - 6) * SR); buf[tail:] *= np.linspace(1, 0, len(buf) - tail)[:, None] ** 1.5
 pk = np.abs(buf).max(); print('peak', round(float(pk), 3), 'old len', round(L0, 1), 'new', END)

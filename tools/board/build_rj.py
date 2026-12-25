@@ -145,6 +145,11 @@ NEW139 = ['ep09-h-%s-%d.jpg' % (k, i) for k in ('street-far', 'letter-gate', 'se
 for f_ in reversed(NEW139):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 9; t['cap'] = 'new · II.4 the street'; tray.insert(0, t)
+# 25 Dec (sessions 146/147): III.1 pastes A and B, the rest at the top of the III.1 tray
+NEW146 = ['ep12-%s-%d.jpg' % (k, i) for k in ('a-verona-noon', 'a-piazza-empty', 'a-strolling', 'a-tavern', 'a-fountain-tease', 'a-shutters', 'a-free', 'b-tybalt-enters', 'b-benvolio-alarm', 'b-unconcerned', 'b-over-shoulder', 'b-fiddle', 'b-townsfolk', 'b-free') for i in range(4)]
+for f_ in reversed(NEW146):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 12; t['cap'] = 'new · III.1 the piazza'; tray.insert(0, t)
 # 25 Dec (session 144): II.5 the Nurse's teasing, the rest at the top of the II.5 tray
 NEW144 = ['ep10-n-%s-%d.jpg' % (k, i) for k in ('bench', 'back', 'plead', 'brow', 'news', 'run', 'garden-free') for i in range(4)]
 for f_ in reversed(NEW144):

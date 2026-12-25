@@ -124,6 +124,11 @@ NEW133 = ['ep07-holds-%s-%d.jpg' % (k, i) for k in ('far', 'juliet-rail', 'julie
 for f_ in reversed(NEW133):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 7; t['cap'] = ('new · the balcony' if f_.startswith('ep07') else 'from II.1 · moonlit orchard'); tray.insert(0, t)
+# 24 Dec (session 135): Juliet close and medium on her balcony, at the very top of the II.2 tray
+NEW135 = ['ep07-jul-%s-%d.jpg' % (k, i) for k in ('chin', 'sigh', 'startled', 'blush', 'railing', 'candle', 'free') for i in range(4)]
+for f_ in reversed(NEW135):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 7; t['cap'] = 'new · Juliet close and medium'; tray.insert(0, t)
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 

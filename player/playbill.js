@@ -351,6 +351,7 @@
       + '#amenti-transport button{background:none;border:1px solid rgba(212,160,23,.55);color:#d4a017;'
       + 'width:38px;height:34px;border-radius:3px;cursor:pointer;font-size:15px;line-height:1;flex:0 0 auto;padding:0;}'
       + '#amenti-transport button:hover{background:#d4a017;color:#000;}'
+      + '#amenti-transport button svg{display:block;margin:auto;pointer-events:none;}'
       + '#amenti-transport .tb-play{width:46px;font-size:16px;}'
       + '#amenti-transport .tb-close{border-color:transparent;color:#6a7a70;width:30px;}'
       + '#amenti-transport .tb-now{flex:1 1 auto;min-width:0;}'
@@ -361,15 +362,23 @@
       + 'body.tb-pad{padding-top:52px;}';
     document.head.appendChild(s);
   }
+  /* 25 Dec (Ian: "what's with the Chinese symbols"): the media glyphs ⏮ ⏸ ⏭ have no font on his Mac and showed as
+     boxes of hex digits; drawn as small SVGs in the button's own colour instead */
+  var ICON = {
+    back: '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M3 3h2v10H3zM14 3v10L6 8z"/></svg>',
+    fwd: '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M11 3h2v10h-2zM2 3v10l8-5z"/></svg>',
+    pause: '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>',
+    play: '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M4 2.5v11L13.5 8z"/></svg>'
+  };
   function build() {
     if (el) return el;
     css();
     el = document.createElement('div'); el.id = 'amenti-transport'; el.setAttribute('role', 'toolbar');
     el.setAttribute('aria-label', 'Reading controls');
     el.innerHTML =
-        '<button class="tb-back" title="Back a line (←)" aria-label="Back a line">⏮</button>'
-      + '<button class="tb-play" title="Pause / play (space)" aria-label="Pause">⏸</button>'
-      + '<button class="tb-fwd" title="Forward a line (→)" aria-label="Forward a line">⏭</button>'
+        '<button class="tb-back" title="Back a line (←)" aria-label="Back a line">' + ICON.back + '</button>'
+      + '<button class="tb-play" title="Pause / play (space)" aria-label="Pause">' + ICON.pause + '</button>'
+      + '<button class="tb-fwd" title="Forward a line (→)" aria-label="Forward a line">' + ICON.fwd + '</button>'
       + '<div class="tb-now"><div class="tb-who"></div><div class="tb-line"></div></div>'
       + '<div class="tb-pos"></div>'
       + '<button class="tb-close" title="Stop the reading" aria-label="Stop">×</button>';
@@ -402,7 +411,7 @@
     var c = R.cue || cues()[R.i] || {}, key = R.state + '|' + R.i;
     if (!force && key === lastKey) return; lastKey = key;
     var p = el.querySelector('.tb-play');
-    p.textContent = R.state === 'paused' ? '▶' : '⏸';
+    p.innerHTML = R.state === 'paused' ? ICON.play : ICON.pause;
     p.setAttribute('aria-label', R.state === 'paused' ? 'Play' : 'Pause');
     var role = String(c.role || '').replace(/^stage directions?$/i, 'Stage direction');
     var who = role + (c.cast && !/stage direction/i.test(role) ? ' · ' + c.cast : '');

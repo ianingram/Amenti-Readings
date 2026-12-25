@@ -64,7 +64,24 @@ for t0, what in ins:
         f = lane(lp(FALLS['2453'], 2500), -.2); f *= 10 ** ((voice_db - 4) / 20) / rms(f[np.abs(f).max(1) > 1e-4]); put(f, t0 + .15)
         c = lane(clink[:int(.9 * SR)], .1); c *= 10 ** ((voice_db - 12) / 20) / rms(c[np.abs(c).max(1) > 1e-4]); put(c, t0 + .45)
 # bottles clinking as they come up the lane (cue 9, the entrance)
-M = dict(map(tuple, marks)); c = lane(clink[:int(1.6 * SR)], .5); c *= 10 ** ((voice_db - 14) / 20) / rms(c[np.abs(c).max(1) > 1e-4]); put(c, M[9] + .2)
+M = dict(map(tuple, marks))
+import os
+if not os.environ.get('LEAP'):
+    c = lane(clink[:int(1.6 * SR)], .5); c *= 10 ** ((voice_db - 14) / 20) / rms(c[np.abs(c).max(1) > 1e-4]); put(c, M[9] + .2)
+else:
+    # 25 Dec (Ian: "jumping over the wall, why is there a sound of water pouring"): the entrance clink (BSB 0230 runs on
+    # into a pour) is gone; the dead-silent gap under the stage direction (the climb) gets the scene's own night, and
+    # Romeo lands in the grass inside the wall, a few paces off
+    a = int(M[8] * SR); b = int((M[10] - .05) * SR); n_ = b - a
+    nt = v[int(67.7 * SR):int(70.9 * SR)].copy(); xf = int(.4 * SR); F = nt.copy()   # the night between the Chorus and Romeo
+    while len(F) < n_:
+        F[-xf:] = F[-xf:] * np.linspace(1, 0, xf)[:, None] + nt[:xf] * np.linspace(0, 1, xf)[:, None]; F = np.concatenate([F, nt[xf:]])
+    F = F[:n_]
+    w_ = int(.01 * SR); lv = 20 * np.log10(np.sqrt((y[a:a + n_ // w_ * w_] ** 2).mean(1).reshape(-1, w_).mean(1)) + 1e-9)
+    mk = (lv < -52).astype(np.float32); mk = np.convolve(mk, np.ones(15) / 15, 'same'); mk = np.repeat(mk, w_)
+    mk = np.concatenate([mk, np.zeros(n_ - len(mk), np.float32)]); y[a:b] += F * mk[:, None]
+    print('night under the climb', round(a / SR, 2), round(b / SR, 2), round(float(mk.mean()), 2))
+    f = lane(lp(FALLS['2452'], 1400), .3); f *= 10 ** ((voice_db - 15) / 20) / rms(f[np.abs(f).max(1) > 1e-4]); put(f, M[8] + 1.2)
 y = y[:len(y) - int(3 * SR) + int(1.5 * SR)]
 sf.write('/tmp/ii1s/_l.wav', y, SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', '/tmp/ii1s/_l.wav', '-b:a', '128k', OUT], check=True)
 nm = [[n, round(t + sum(g for (tt, g) in shift if tt < t - 1e-6), 2)] for n, t in marks]

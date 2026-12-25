@@ -176,3 +176,5 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 `scene-ep12-v2.mp3` (25 Dec, Ian: "I have a mind to have the duel in the rain"): v1 plus the rain — BigSoundBank (CC0) summer storm on a terrace 1019, heavy rain 0124, big drops on puddles and concrete 1290/1289: first drops as the thunder rolls in over Romeo alone, a downpour through the second duel and the citizens, easing under the Prince.
 
 `scene-ep13-v1.mp3` (25 Dec): III.2 baked whole by `ep13-build.py` from the archive's own takes (all 41 pieces transcription-checked). Score: `score-lovers.mp3` (this production's), VSCO 2 CE strings (violin and cello sustains and tremolos; CC0). Room: `chamber.mp3`; BigSoundBank (CC0) drops 1290/1289 and thunder 3113/3114; library steps, door, rope, swifts at dusk, the passing bell.
+
+`scene-ep14-v1.mp3` (25 Dec): III.3 baked whole by `ep14-build.py` from the archive's own takes (transcription-checked) and the recorded cues 38 and 44. Score: `score-lovers.mp3`, VSCO 2 CE strings (CC0). Room: `cell.mp3`, `garden-night.mp3`; this production's `knock.mp3` and sword draws; library owl, steps, creak, door open and close, church bell.

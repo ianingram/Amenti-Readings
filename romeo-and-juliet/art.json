@@ -2381,54 +2381,54 @@
    {
     "from": 1,
     "images": [
-     "ep12-a-verona-noon-0.jpg",
-     "ep12-a-free-3.jpg"
+     "ep12-a-verona-noon-0.jpg"
     ],
     "caption": "Verona · a hot noon"
    },
    {
-    "from": 2,
-    "images": [
-     "ep12-a-piazza-empty-1.jpg"
-    ],
-    "caption": "the piazza"
-   },
-   {
-    "from": 3,
-    "images": [
-     "ep12-a-shutters-0.jpg",
-     "ep12-a-strolling-2.jpg"
-    ]
-   },
-   {
     "from": 4,
     "images": [
-     "ep12-a-strolling-0.jpg",
-     "ep12-a-piazza-empty-3.jpg"
+     "ep12-a-free-3.jpg",
+     "ep12-a-piazza-empty-1.jpg"
+    ],
+    "durs": [
+     6.5
     ]
    },
    {
     "from": 5,
     "images": [
+     "ep12-a-strolling-2.jpg",
      "ep12-a-tavern-3.jpg",
      "ep12-a-tavern-0.jpg"
+    ],
+    "durs": [
+     8,
+     8
     ]
    },
    {
     "from": 7,
     "images": [
-     "ep12-a-fountain-tease-1.jpg"
+     "ep12-a-fountain-tease-1.jpg",
+     "ep12-a-shutters-0.jpg"
+    ],
+    "durs": [
+     7
     ]
    },
    {
     "from": 9,
     "images": [
      "ep12-a-fountain-tease-3.jpg",
-     "ep12-a-tavern-2.jpg"
+     "ep12-a-tavern-2.jpg",
+     "ep12-a-strolling-0.jpg",
+     "ep12-a-piazza-empty-3.jpg",
+     "ep12-a-fountain-tease-0.jpg"
     ]
    },
    {
-    "from": 11,
+    "from": 10,
     "images": [
      "ep12-a-fountain-tease-2.jpg"
     ]
@@ -2437,31 +2437,23 @@
     "from": 12,
     "images": [
      "ep12-b-tybalt-enters-0.jpg",
-     "ep12-b-free-1.jpg"
+     "ep12-b-benvolio-alarm-1.jpg"
+    ],
+    "durs": [
+     4.5
     ],
     "caption": "Tybalt"
    },
    {
-    "from": 13,
-    "images": [
-     "ep12-b-benvolio-alarm-1.jpg"
-    ]
-   },
-   {
-    "from": 14,
+    "from": 15,
     "images": [
      "ep12-b-unconcerned-0.jpg"
     ]
    },
    {
-    "from": 15,
-    "images": [
-     "ep12-b-over-shoulder-2.jpg"
-    ]
-   },
-   {
     "from": 16,
     "images": [
+     "ep12-b-over-shoulder-2.jpg",
      "ep12-b-unconcerned-2.jpg"
     ]
    },
@@ -2476,6 +2468,9 @@
     "images": [
      "ep12-b-fiddle-3.jpg",
      "ep12-b-fiddle-1.jpg"
+    ],
+    "durs": [
+     6.5
     ]
    },
    {
@@ -2483,12 +2478,16 @@
     "images": [
      "ep12-b-townsfolk-1.jpg",
      "ep12-b-benvolio-alarm-3.jpg"
+    ],
+    "durs": [
+     7
     ]
    },
    {
     "from": 22,
     "images": [
-     "ep12-b-townsfolk-3.jpg"
+     "ep12-b-townsfolk-3.jpg",
+     "ep12-b-free-1.jpg"
     ]
    }
   ]

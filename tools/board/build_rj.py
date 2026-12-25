@@ -24,8 +24,8 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
-EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11}
-ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6'}
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12}
+ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1'}
 
 
 def scene(n):
@@ -33,6 +33,16 @@ def scene(n):
     mk = {}
     for c, t in head.get('marks', []): mk.setdefault(c, t)
     txt = {q['n']: q['text'] for q in cues}
+    if not mk:   # 25 Dec: a scene still read live by the engine (III.1) has no marks — estimate them: recorded cues by
+        t_ = 0.0  # their file's length, spoken ones at 2.5 words a second, stage directions a short beat
+        for q in cues:
+            mk[q['n']] = round(t_, 2); d_ = None
+            if q.get('audio'):
+                try: d_ = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', q['audio']],
+                                               capture_output=True, text=True, timeout=60).stdout.strip())
+                except Exception: d_ = None
+            if not d_: d_ = 1.5 if q.get('role') == 'Stage directions' else len(q['text'].split()) / 2.5 + 0.6
+            t_ += d_ + 0.4
     ns = [q['n'] for q in cues]
     end = (max(mk.values()) if mk else 0) + 12
     # 24 Dec (Ian: "why do these show 0 sec"): the scene ends when its recording ends, not 12 s after the last cue

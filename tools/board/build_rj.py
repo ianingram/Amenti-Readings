@@ -135,6 +135,11 @@ NEW139 = ['ep09-h-%s-%d.jpg' % (k, i) for k in ('street-far', 'letter-gate', 'se
 for f_ in reversed(NEW139):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 9; t['cap'] = 'new · II.4 the street'; tray.insert(0, t)
+# 25 Dec (session 143): II.5 Juliet waiting, the rest at the top of the II.5 tray
+NEW143 = ['ep10-w-%s-%d.jpg' % (k, i) for k in ('gate', 'bell', 'pacing', 'fountain', 'doves', 'street', 'garden-free') for i in range(4)]
+for f_ in reversed(NEW143):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 10; t['cap'] = 'new · II.5 Juliet waits'; tray.insert(0, t)
 # 25 Dec (sessions 141/142): II.3's long holds, the rest at the top of the II.3 tray
 NEW141 = ['ep08-h-%s-%d.jpg' % (k, i) for k in ('dawn', 'basket', 'flower', 'stillroom', 'sunrise', 'weed', 'arrives', 'blessing', 'news', 'astonished', 'cheek', 'walk-out', 'dawn-free', 'garden-free') for i in range(4)]
 for f_ in reversed(NEW141):

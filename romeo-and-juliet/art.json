@@ -2238,42 +2238,66 @@
    {
     "from": 1,
     "images": [
-     "ep10-garden-noon-1.jpg"
+     "ep10-garden-noon-1.jpg",
+     "ep10-w-garden-free-0.jpg"
     ],
-    "caption": "Capulet’s garden · noon"
+    "caption": "Capulet’s garden · noon",
+    "durs": [
+     7
+    ]
    },
    {
     "from": 3,
     "at": "O, she is lame",
     "images": [
-     "ep10-waiting-1.jpg"
+     "ep10-waiting-1.jpg",
+     "ep10-w-pacing-3.jpg"
+    ],
+    "durs": [
+     7
     ]
    },
    {
     "from": 3,
     "at": "Therefore do nimble-pinion’d doves",
     "images": [
-     "ep10-doves-1.jpg"
+     "ep10-doves-1.jpg",
+     "ep10-w-doves-3.jpg"
+    ],
+    "durs": [
+     4.5
     ]
    },
    {
     "from": 3,
     "at": "Now is the sun upon the highmost hill",
     "images": [
+     "ep10-w-bell-0.jpg",
      "ep10-highmost-hill-1.jpg"
+    ],
+    "durs": [
+     8
     ]
    },
    {
     "from": 3,
     "at": "She’d be as swift in motion as a ball",
     "images": [
-     "ep10-fountain-sigh-1.jpg"
+     "ep10-fountain-sigh-1.jpg",
+     "ep10-w-fountain-2.jpg"
+    ],
+    "durs": [
+     8
     ]
    },
    {
     "from": 5,
     "images": [
+     "ep10-w-street-2.jpg",
      "ep10-she-comes-1.jpg"
+    ],
+    "durs": [
+     5
     ]
    },
    {
@@ -2291,7 +2315,8 @@
    {
     "from": 12,
     "images": [
-     "ep10-good-or-bad-1.jpg"
+     "ep10-good-or-bad-1.jpg",
+     "ep10-w-gate-2.jpg"
     ]
    },
    {

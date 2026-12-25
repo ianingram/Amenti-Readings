@@ -1699,14 +1699,29 @@
    {
     "from": 18,
     "images": [
-     "ep06-walk-off-1.jpg"
+     "ep06-walk-off-1.jpg",
+     "ep06-coach-lane-0.jpg"
+    ],
+    "durs": [
+     2.6
     ]
    },
    {
     "from": 19,
     "images": [
-     "ep06-hidden-1.jpg",
-     "ep06-d-romeo-hid-0.jpg"
+     "ep06-coach-wait-2.jpg",
+     "ep06-coach-climb-1.jpg",
+     "ep06-coach-whip-1.jpg",
+     "ep06-coach-away-0.jpg",
+     "ep06-coach-bridge-0.jpg",
+     "ep06-hidden-1.jpg"
+    ],
+    "durs": [
+     4,
+     4,
+     4,
+     4.5,
+     5
     ]
    }
   ],

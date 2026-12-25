@@ -1541,16 +1541,33 @@
     ]
    },
    {
+    "from": 5,
+    "images": [
+     "ep06-leap-lane-3.jpg"
+    ]
+   },
+   {
     "from": 7,
     "images": [
-     "ep06-lane-1.jpg",
-     "ep06-trees-1.jpg"
+     "ep06-leap-lane-2.jpg",
+     "ep06-leap-hands-2.jpg",
+     "ep06-leap-top-0.jpg"
+    ],
+    "durs": [
+     2.6,
+     2.5
     ]
    },
    {
     "from": 8,
     "images": [
-     "ep06-over-wall-1.jpg"
+     "ep06-leap-jump-0.jpg"
+    ]
+   },
+   {
+    "from": 9,
+    "images": [
+     "ep06-leap-land-1.jpg"
     ]
    },
    {
@@ -1625,7 +1642,8 @@
     "from": 16,
     "images": [
      "ep06-d-orchard-0.jpg",
-     "ep06-d-romeo-hid-3.jpg"
+     "ep06-d-romeo-hid-3.jpg",
+     "ep06-leap-land-3.jpg"
     ],
     "durs": [
      5

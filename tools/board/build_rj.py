@@ -24,8 +24,8 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
-EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12}
-ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1'}
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13}
+ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2'}
 
 
 def scene(n):

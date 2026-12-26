@@ -4266,21 +4266,42 @@
      "ep17-b-pleads-0.jpg",
      "ep17-b-friar-brow-0.jpg",
      "ep17-b-pleads-2.jpg",
-     "ep17-b-friar-brow-2.jpg",
-     "ep17-b-pleads-3.jpg"
+     "ep17-b-friar-brow-2.jpg"
+    ]
+   },
+   {
+    "from": 34,
+    "images": [
+     "ep14-b-herbs-0.jpg",
+     "ep14-a-cell-1.jpg"
+    ]
+   },
+   {
+    "from": 35,
+    "images": [
+     "ep16-a-lark-3.jpg",
+     "ep17-b-pleads-3.jpg",
+     "ep14-a-cell-3.jpg",
+     "ep17-c-vault-0.jpg"
     ]
    },
    {
     "from": 36,
     "images": [
-     "ep17-c-vial-3.jpg"
+     "ep17-c-vial-3.jpg",
+     "ep14-b-herbs-2.jpg"
+    ],
+    "durs": [
+     7.5
     ]
    },
    {
     "from": 36,
     "images": [
      "ep17-c-vial-0.jpg",
-     "ep17-c-vial-2.jpg"
+     "ep17-c-vial-2.jpg",
+     "ep17-c-hand-1.jpg",
+     "ep17-c-vault-2.jpg"
     ],
     "at": "Take thou this vial"
    },
@@ -4288,24 +4309,25 @@
     "from": 36,
     "images": [
      "ep17-c-vault-1.jpg",
-     "ep17-c-vault-3.jpg",
-     "ep17-c-vault-2.jpg",
-     "ep17-c-vault-0.jpg"
+     "ep17-c-vault-3.jpg"
     ],
     "at": "Thou shalt be borne",
     "durs": [
-     2.9,
-     2.9,
-     2.9
+     5.8
     ]
    },
    {
     "from": 36,
     "images": [
      "ep17-c-mantua-road-0.jpg",
-     "ep17-c-mantua-road-2.jpg"
+     "ep17-c-mantua-road-2.jpg",
+     "ep17-c-mantua-road-3.jpg"
     ],
-    "at": "Shall Romeo by my letters"
+    "at": "Shall Romeo by my letters",
+    "durs": [
+     8.4,
+     8.4
+    ]
    },
    {
     "from": 37,

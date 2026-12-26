@@ -24,8 +24,8 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
-EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16, ('IV', 1): 17, ('IV', 2): 18}
-ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5', 17: 'IV.1', 18: 'IV.2'}
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16, ('IV', 1): 17, ('IV', 2): 18, ('IV', 3): 19}
+ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5', 17: 'IV.1', 18: 'IV.2', 19: 'IV.3'}
 
 
 def scene(n):
@@ -150,6 +150,11 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 25 Dec (sessions 179/180): IV.3 pastes A and B
+NEW179 = ['ep19-%s-%d.jpg' % (k, i) for k in ('a-alone', 'a-dagger', 'a-fear', 'a-free', 'a-gowns', 'a-mother', 'a-vial', 'b-curtains', 'b-drinks', 'b-empty-vial', 'b-ghost', 'b-terror', 'b-vault') for i in range(4)]
+for f_ in reversed(NEW179):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 19; t['cap'] = 'new · IV.3 the potion'; tray.insert(0, t)
 # 25 Dec (session 178): IV.2 paste A
 NEW178 = ['ep18-%s-%d.jpg' % (k, i) for k in ('a-servants', 'a-list', 'a-nurse', 'a-free', 'a-cook', 'a-kitchen') for i in range(4)]
 for f_ in reversed(NEW178):

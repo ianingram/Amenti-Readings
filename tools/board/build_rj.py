@@ -24,8 +24,8 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
-EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14}
-ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3'}
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15}
+ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4'}
 
 
 def scene(n):
@@ -150,6 +150,11 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 25 Dec (session 168): III.4 paste A, the rest at the top of the III.4 tray
+NEW168 = ['ep15-a-%s-%d.jpg' % (k, i) for k in ('free', 'paris-leave', 'door', 'laugh', 'palazzo', 'stair', 'capulet-paris') for i in range(4)]
+for f_ in reversed(NEW168):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 15; t['cap'] = 'new · III.4 the hall'; tray.insert(0, t)
 # 25 Dec (sessions 164/165): III.3 pastes A and B, the rest at the top of the III.3 tray
 NEW164 = ['ep14-%s-%d.jpg' % (k, i) for k in ('c-door', 'c-hiding', 'c-asks', 'c-friar-hurries', 'c-free', 'c-nurse-door', 'c-nurse-looks', 'd-free', 'd-counsel', 'd-ring', 'd-sword', 'd-hope', 'd-mantua', 'd-blessing', 'a-romeo-close', 'a-friar-door', 'a-friary', 'a-free', 'a-friar-tells', 'a-romeo-out', 'a-cell', 'b-friar-book', 'b-herbs', 'b-knees', 'b-free', 'b-floor', 'b-points', 'b-hair') for i in range(4)]
 for f_ in reversed(NEW164):

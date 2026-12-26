@@ -24,8 +24,8 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
-EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16}
-ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5'}
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16, ('IV', 1): 17}
+ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5', 17: 'IV.1'}
 
 
 def scene(n):
@@ -150,6 +150,11 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 25 Dec (session 176): IV.1 pastes B and C in part, the rest at the top of the IV.1 tray
+NEW176 = ['ep17-%s-%d.jpg' % (k, i) for k in ('b-friar-brow', 'b-pleads', 'c-vault', 'c-vial', 'c-hand', 'c-mantua-road', 'c-leaves') for i in range(4)]
+for f_ in reversed(NEW176):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 17; t['cap'] = 'new · IV.1 the potion'; tray.insert(0, t)
 # 25 Dec (sessions 169-173): III.5 pastes A-E, the rest at the top of the III.5 tray
 NEW169 = ['ep16-%s-%d.jpg' % (k, i) for k in ('a-gallery', 'a-juliet', 'a-lark', 'a-nightingale', 'a-orchard', 'a-romeo', 'a-streaks', 'b-climb', 'b-free', 'b-juliet-reach', 'b-ladder', 'b-nurse', 'b-romeo-away', 'b-romeo-grass', 'c-chamber', 'c-lady-close', 'c-lady-enters', 'c-lady-stair', 'c-together', 'c-vial', 'c-weeping', 'd-bursts', 'd-free', 'd-kneels', 'd-lady-turns', 'd-nurse-defends', 'd-points', 'd-roars', 'e-cloak', 'e-close', 'e-door', 'e-free', 'e-nurse-shrug', 'e-sinks', 'e-stares') for i in range(4)]
 for f_ in reversed(NEW169):

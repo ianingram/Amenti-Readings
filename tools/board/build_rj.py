@@ -24,8 +24,8 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
-EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16, ('IV', 1): 17, ('IV', 2): 18, ('IV', 3): 19, ('IV', 4): 20}
-ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5', 17: 'IV.1', 18: 'IV.2', 19: 'IV.3', 20: 'IV.4'}
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16, ('IV', 1): 17, ('IV', 2): 18, ('IV', 3): 19, ('IV', 4): 20, ('IV', 5): 21}
+ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5', 17: 'IV.1', 18: 'IV.2', 19: 'IV.3', 20: 'IV.4', 21: 'IV.5'}
 
 
 def scene(n):
@@ -150,6 +150,11 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 25 Dec (sessions 182-184): IV.5 pastes A-C (Leonardo)
+NEW182 = ['ep21-%s-%d.jpg' % (k, i) for k in ('a-capulet', 'a-gown', 'a-lady-rushes', 'a-lady-weeps', 'a-nurse-curtains', 'a-nurse-wails', 'b-arrive', 'b-black-cloth', 'b-capulet-paris', 'b-free', 'b-friar', 'b-paris', 'b-rosemary', 'c-dinner', 'c-free', 'c-laughing', 'c-lute', 'c-peter-pleads', 'c-peter-sings', 'c-put-up') for i in range(4)]
+for f_ in reversed(NEW182):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 21; t['cap'] = 'new · IV.5 the mourning'; tray.insert(0, t)
 # 25 Dec (session 181): IV.4 paste A
 NEW181 = ['ep20-%s-%d.jpg' % (k, i) for k in ('a-dawn-hall', 'a-logs', 'a-free', 'a-keys', 'a-capulet', 'a-servants', 'a-musicians') for i in range(4)]
 for f_ in reversed(NEW181):

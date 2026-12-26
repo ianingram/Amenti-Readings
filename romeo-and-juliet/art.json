@@ -7,6 +7,8 @@
    {
     "from": 1,
     "images": [
+     "ep01-vra-adige-2.jpg",
+     "ep01-vra-free-3.jpg",
      "ep01-prologue-piazza-1.jpg",
      "ep01-prologue-grudge-1.jpg",
      "ep01-prologue-civil-blood-1.jpg",
@@ -20,11 +22,21 @@
      "panl",
      "rise",
      "pull"
+    ],
+    "durs": [
+     8.4,
+     8.4,
+     8.4,
+     8.4,
+     8.4,
+     8.4
     ]
    },
    {
     "from": 7,
     "images": [
+     "ep01-vra-arena-1.jpg",
+     "ep01-vra-arena-0.jpg",
      "ep01-est-rooftops-1.jpg",
      "ep01-market-above-1.jpg",
      "ep01-prologue-street-1.jpg",
@@ -36,6 +48,13 @@
      "push",
      "push",
      "push"
+    ],
+    "durs": [
+     7.0,
+     7.0,
+     7.0,
+     7.0,
+     7.0
     ]
    },
    {
@@ -256,6 +275,7 @@
      "ep01-capulet-sword-1.jpg",
      "ep01-swords-cobbles-1.jpg",
      "ep01-prince-rebuke-1.jpg",
+     "ep01-vra-castelvecchio-2.jpg",
      "ep01-piazza-empties-1.jpg",
      "ep01-piazza-morning-1.jpg"
     ],
@@ -264,6 +284,9 @@
      5,
      15,
      10,
+     10,
+     15,
+     12,
      10
     ]
    },
@@ -2066,10 +2089,15 @@
    {
     "from": 1,
     "images": [
+     "ep09-vra-pontepietra-1.jpg",
      "ep09-h-street-far-1.jpg",
      "ep09-where-romeo-1.jpg"
     ],
-    "caption": "A street · late morning"
+    "caption": "A street · late morning",
+    "durs": [
+     6.0,
+     6.0
+    ]
    },
    {
     "from": 6,
@@ -2415,12 +2443,14 @@
    {
     "from": 1,
     "images": [
+     "ep12-vra-arena2-0.jpg",
      "ep12-a-verona-noon-0.jpg",
      "ep12-a-verona-noon-2.jpg"
     ],
     "caption": "Verona · a hot noon",
     "durs": [
-     8.9
+     6.0,
+     6.0
     ]
    },
    {
@@ -5573,6 +5603,25 @@
     ],
     "durs": [
      6.0
+    ]
+   }
+  ],
+  "24": [
+   {
+    "from": 87,
+    "images": [
+     "ep24-vra-sanzeno-1.jpg",
+     "ep24-vra-sanzeno-3.jpg"
+    ],
+    "caption": "The churchyard · dawn"
+   },
+   {
+    "from": 115,
+    "images": [
+     "ep24-vra-pontepietra-2.jpg",
+     "ep24-vra-adige-1.jpg",
+     "ep24-vra-adige-3.jpg",
+     "ep24-vra-adige-0.jpg"
     ]
    }
   ]

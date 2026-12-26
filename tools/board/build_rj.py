@@ -24,8 +24,8 @@ trayf = sys.argv[sys.argv.index('--tray') + 1] if '--tray' in sys.argv else None
 os.makedirs(thumbs, exist_ok=True)
 art = json.load(open(W + 'art.json'))
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'board_rj.template.html')).read()
-EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16, ('IV', 1): 17, ('IV', 2): 18, ('IV', 3): 19, ('IV', 4): 20, ('IV', 5): 21, ('V', 1): 22, ('V', 2): 23}
-ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5', 17: 'IV.1', 18: 'IV.2', 19: 'IV.3', 20: 'IV.4', 21: 'IV.5', 22: 'V.1', 23: 'V.2'}
+EPOF = {('I', 1): 1, ('I', 2): 2, ('I', 3): 3, ('I', 4): 4, ('I', 5): 5, ('II', 1): 6, ('II', 2): 7, ('II', 3): 8, ('II', 4): 9, ('II', 5): 10, ('II', 6): 11, ('III', 1): 12, ('III', 2): 13, ('III', 3): 14, ('III', 4): 15, ('III', 5): 16, ('IV', 1): 17, ('IV', 2): 18, ('IV', 3): 19, ('IV', 4): 20, ('IV', 5): 21, ('V', 1): 22, ('V', 2): 23, ('V', 3): 24}
+ROM = {1: 'Prologue · I.1', 2: 'I.2', 3: 'I.3', 4: 'I.4', 5: 'I.5', 6: 'II.1', 7: 'II.2', 8: 'II.3', 9: 'II.4', 10: 'II.5', 11: 'II.6', 12: 'III.1', 13: 'III.2', 14: 'III.3', 15: 'III.4', 16: 'III.5', 17: 'IV.1', 18: 'IV.2', 19: 'IV.3', 20: 'IV.4', 21: 'IV.5', 22: 'V.1', 23: 'V.2', 24: 'V.3'}
 
 
 def scene(n):
@@ -150,6 +150,12 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 26 Dec: the Verona aerial tour paintings (Moon Racer's interactive tour) — the ones not placed, at the top of their scene trays
+VRA = [('ep01-vra-%s.jpg' % n, 1) for n in ('free-0', 'free-1', 'free-2', 'arena-2', 'arena-3', 'castelvecchio-0', 'castelvecchio-1', 'castelvecchio-3')] + \
+      [('ep09-vra-pontepietra-0.jpg', 9), ('ep09-vra-arena2-1.jpg', 9), ('ep12-vra-pontepietra-3.jpg', 12), ('ep12-vra-arena2-2.jpg', 12), ('ep12-vra-arena2-3.jpg', 12), ('ep24-vra-sanzeno-0.jpg', 24), ('ep24-vra-sanzeno-2.jpg', 24)]
+for f_, ep_ in reversed(VRA):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = ep_; t['cap'] = 'new · Verona from the air'; tray.insert(0, t)
 # 25 Dec (session 187): V.2 paste A (Leonardo)
 NEW187 = ['ep23-%s-%d.jpg' % (k, i) for k in ('a-letter', 'a-meet', 'a-free', 'a-plague-house', 'a-road', 'a-knock', 'a-crowbar') for i in range(4)]
 for f_ in reversed(NEW187):

@@ -136,10 +136,10 @@ for j in range(3): put(amb, lp(kn[int(.06 * SR):int(.3 * SR)], 3000), E_[3] + .3
 steps = far(dec(S23 + 'steps_stone--dracula.mp3'), 3200, .35, .6)
 put(amb, fio(steps[:int(2.2 * SR)], .2, .8), T[4], 10 ** (-36 / 20))
 put(amb, far(dec(S23 + 'creak_7.mp3'), 4000, .3, .5), T[4] + 2.0, 10 ** (-35 / 20)); put(amb, far(dec(S23 + 'door_open.mp3'), 4000, .3, .6), T[4] + 2.3, 10 ** (-33 / 20))
-iron = far(dec(S23 + 'b1985.mp3'), 5000, .3, .6)
-put(amb, fio(iron[:int(1.5 * SR)], .01, .4), word_at(9, 'Get me an iron crow') + 1.5, 10 ** (-38 / 20))
+iron = far(dec(S23 + 'b0234.mp3'), 3500, .35, .7)                              # an iron bar (BSB 0234)
+put(amb, fio(iron[:int(1.2 * SR)], .01, .5), word_at(9, 'Get me an iron crow') + 1.5, 10 ** (-44 / 20))
 put(amb, fio(steps[int(2.2 * SR):int(4.6 * SR)], .2, .8), T[11], 10 ** (-38 / 20)); put(amb, far(dec(S23 + 'door_close--dracula.mp3'), 3500, .4, .8), T[11] + 1.4, 10 ** (-37 / 20))
-put(amb, fio(iron[int(1.5 * SR):int(3.0 * SR)], .01, .4), T[13] + .2, 10 ** (-38 / 20))
+put(amb, fio(iron[:int(1.2 * SR)], .01, .5), T[13] + .2, 10 ** (-45 / 20))
 put(amb, fio(steps, .1, 1.5) * np.linspace(1, .3, len(steps)).astype(np.float32), T[13] + 1.0, 10 ** (-36 / 20))   # hurrying out
 bell = far(dec(S23 + 'church_one.mp3'), 2200, .6, 2.4)
 for j in range(3): put(amb, bell, T[13] + 3.0 + j * 3.0, 10 ** ((-39 - j) / 20))

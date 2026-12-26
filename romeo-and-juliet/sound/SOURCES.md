@@ -186,3 +186,5 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 `scene-ep17-v1.mp3` (25 Dec): IV.1 baked whole by `ep17-build.py` from the archive's own takes (all 52 pieces transcription-checked). Score: `score-lovers.mp3`, VSCO 2 CE strings (CC0), III.4's pavane. Room: `cell.mp3`, `dawn.mp3`; BigSoundBank (CC0) cockerel 0955; library steps, doors, creak, church bell.
 
 `scene-ep18-v1.mp3` (25 Dec): IV.2 baked whole by `ep18-build.py` from the archive's own takes (all 28 transcription-checked). Score: VSCO 2 CE strings (CC0), III.4's pavane in D major. Room: `chamber.mp3`; BigSoundBank (CC0) fireplace 2855, cups and spoons 1192/1194, plates 1643/1646; library steps, doors, church bell.
+
+`scene-ep19-v1.mp3` (25 Dec): IV.3 baked whole by `ep19-build.py` from the archive's own takes (transcription-checked) and the recorded soliloquy seam (cue 11). Score: `score-lovers.mp3`, VSCO 2 CE strings and bass drum heartbeat (CC0). Room: `chamber.mp3`; library owl, steps, doors, church bell.

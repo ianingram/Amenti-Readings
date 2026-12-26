@@ -150,6 +150,11 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 25 Dec (session 178): IV.2 paste A
+NEW178 = ['ep18-%s-%d.jpg' % (k, i) for k in ('a-servants', 'a-list', 'a-nurse', 'a-free', 'a-cook', 'a-kitchen') for i in range(4)]
+for f_ in reversed(NEW178):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 18; t['cap'] = 'new · IV.2 the bustle'; tray.insert(0, t)
 # 25 Dec (session 177): IV.2 paste B
 NEW177 = ['ep18-%s-%d.jpg' % (k, i) for k in ('b-kneels', 'b-runner', 'b-comes-home', 'b-free', 'b-beams', 'b-window', 'b-stair') for i in range(4)]
 for f_ in reversed(NEW177):

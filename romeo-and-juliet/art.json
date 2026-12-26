@@ -5608,12 +5608,408 @@
   ],
   "24": [
    {
+    "from": 1,
+    "images": [
+     "ep24-a-est-1.jpg",
+     "ep24-a-est-2.jpg"
+    ],
+    "caption": "The churchyard · night",
+    "durs": [
+     7.6
+    ]
+   },
+   {
+    "from": 3,
+    "images": [
+     "ep24-a-walk-2.jpg",
+     "ep24-a-walk-1.jpg",
+     "ep24-a-walk-3.jpg"
+    ]
+   },
+   {
+    "from": 5,
+    "images": [
+     "ep24-a-page-1.jpg",
+     "ep24-a-page-3.jpg"
+    ],
+    "durs": [
+     5.7
+    ]
+   },
+   {
+    "from": 7,
+    "images": [
+     "ep24-a-strew-0.jpg",
+     "ep24-a-close-0.jpg",
+     "ep24-a-strew-2.jpg"
+    ]
+   },
+   {
+    "from": 8,
+    "images": [
+     "ep24-a-torch-0.jpg",
+     "ep24-a-close-2.jpg",
+     "ep24-a-torch-3.jpg"
+    ],
+    "durs": [
+     8.0,
+     8.0
+    ]
+   },
+   {
+    "from": 11,
+    "images": [
+     "ep24-b-mattock-0.jpg",
+     "ep24-b-mattock-2.jpg",
+     "ep24-b-free-2.jpg",
+     "ep24-b-letter-1.jpg",
+     "ep24-b-letter-3.jpg"
+    ]
+   },
+   {
+    "from": 13,
+    "images": [
+     "ep24-b-letter-2.jpg"
+    ]
+   },
+   {
+    "from": 15,
+    "images": [
+     "ep24-b-hide-1.jpg",
+     "ep24-b-hide-3.jpg"
+    ],
+    "durs": [
+     6.5
+    ]
+   },
+   {
+    "from": 17,
+    "images": [
+     "ep24-b-door-3.jpg",
+     "ep24-b-door-1.jpg"
+    ],
+    "durs": [
+     5.9
+    ]
+   },
+   {
+    "from": 18,
+    "images": [
+     "ep24-b-door-0.jpg",
+     "ep24-b-door-2.jpg"
+    ],
+    "durs": [
+     5.7
+    ]
+   },
+   {
+    "from": 20,
+    "images": [
+     "ep24-a-close-3.jpg",
+     "ep24-b-confront-1.jpg"
+    ]
+   },
+   {
+    "from": 22,
+    "images": [
+     "ep24-b-confront-0.jpg",
+     "ep24-b-confront-2.jpg"
+    ],
+    "durs": [
+     8.2
+    ]
+   },
+   {
+    "from": 23,
+    "images": [
+     "ep24-b-confront-3.jpg",
+     "ep24-b-free-3.jpg",
+     "ep24-a-close-1.jpg",
+     "ep24-a-walk-0.jpg"
+    ],
+    "durs": [
+     12.8,
+     12.8,
+     12.8
+    ]
+   },
+   {
+    "from": 26,
+    "images": [
+     "ep24-b-fight-0.jpg",
+     "ep24-b-fight-2.jpg",
+     "ep24-b-fight-3.jpg",
+     "ep24-b-fight-1.jpg"
+    ],
+    "durs": [
+     4.4,
+     4.4,
+     4.4
+    ]
+   },
+   {
+    "from": 29,
+    "images": [
+     "ep24-c-paris-fallen-0.jpg",
+     "ep24-c-paris-fallen-3.jpg"
+    ]
+   },
+   {
+    "from": 33,
+    "images": [
+     "ep24-c-paris-fallen-2.jpg",
+     "ep24-c-paris-fallen-1.jpg",
+     "ep24-c-vault-2.jpg",
+     "ep24-c-kneel-0.jpg"
+    ],
+    "caption": "The Capulet vault"
+   },
+   {
+    "from": 35,
+    "images": [
+     "ep24-c-vault-0.jpg",
+     "ep24-c-kneel-2.jpg",
+     "ep24-c-vault-3.jpg",
+     "ep24-c-tybalt-1.jpg",
+     "ep24-c-tybalt-2.jpg",
+     "ep24-c-weep-0.jpg",
+     "ep24-c-weep-3.jpg",
+     "ep24-c-weep-1.jpg",
+     "ep24-c-vial-0.jpg"
+    ]
+   },
+   {
+    "from": 36,
+    "images": [
+     "ep24-c-vial-3.jpg",
+     "ep24-c-weep-2.jpg"
+    ]
+   },
+   {
+    "from": 39,
+    "images": [
+     "ep24-d-friar-graves-0.jpg",
+     "ep24-d-friar-graves-3.jpg",
+     "ep24-d-friar-graves-1.jpg"
+    ],
+    "caption": "The churchyard · before dawn",
+    "durs": [
+     7.2,
+     7.2
+    ]
+   },
+   {
+    "from": 41,
+    "images": [
+     "ep24-d-tells-2.jpg",
+     "ep24-d-tells-0.jpg",
+     "ep24-d-tells-3.jpg",
+     "ep24-d-tells-1.jpg"
+    ]
+   },
+   {
+    "from": 51,
+    "images": [
+     "ep24-b-hide-0.jpg",
+     "ep24-b-hide-2.jpg"
+    ],
+    "durs": [
+     7.3
+    ]
+   },
+   {
+    "from": 54,
+    "images": [
+     "ep24-d-swords-3.jpg",
+     "ep24-d-swords-0.jpg"
+    ]
+   },
+   {
+    "from": 56,
+    "images": [
+     "ep24-d-friar-enters-0.jpg",
+     "ep24-d-friar-enters-3.jpg"
+    ],
+    "durs": [
+     8.0
+    ]
+   },
+   {
+    "from": 57,
+    "images": [
+     "ep24-d-juliet-0.jpg"
+    ]
+   },
+   {
+    "from": 59,
+    "images": [
+     "ep24-d-friar-enters-2.jpg",
+     "ep24-d-friar-enters-1.jpg",
+     "ep24-d-watch-run-0.jpg"
+    ]
+   },
+   {
+    "from": 62,
+    "images": [
+     "ep24-c-vault-1.jpg",
+     "ep24-c-vial-2.jpg",
+     "ep24-d-swords-1.jpg"
+    ]
+   },
+   {
+    "from": 67,
+    "images": [
+     "ep24-d-watch-run-1.jpg",
+     "ep24-d-watch-run-2.jpg",
+     "ep24-c-tybalt-3.jpg"
+    ]
+   },
+   {
+    "from": 74,
+    "images": [
+     "ep24-d-watch-run-3.jpg",
+     "ep24-e-watch-0.jpg",
+     "ep24-e-watch-3.jpg",
+     "ep24-e-free-0.jpg"
+    ]
+   },
+   {
+    "from": 81,
+    "images": [
+     "ep24-e-balthasar-0.jpg",
+     "ep24-e-balthasar-1.jpg"
+    ],
+    "durs": [
+     7.3
+    ]
+   },
+   {
+    "from": 84,
+    "images": [
+     "ep24-e-friar-held-1.jpg",
+     "ep24-e-friar-held-0.jpg"
+    ]
+   },
+   {
     "from": 87,
     "images": [
      "ep24-vra-sanzeno-1.jpg",
-     "ep24-vra-sanzeno-3.jpg"
+     "ep24-e-prince-2.jpg"
     ],
-    "caption": "The churchyard · dawn"
+    "caption": "The churchyard · dawn",
+    "durs": [
+     6.5
+    ]
+   },
+   {
+    "from": 89,
+    "images": [
+     "ep24-e-capulets-1.jpg",
+     "ep24-e-capulets-2.jpg"
+    ]
+   },
+   {
+    "from": 92,
+    "images": [
+     "ep24-e-prince-1.jpg",
+     "ep24-e-free-2.jpg",
+     "ep24-e-watch-1.jpg"
+    ]
+   },
+   {
+    "from": 96,
+    "images": [
+     "ep24-e-capulets-3.jpg",
+     "ep24-e-capulets-0.jpg"
+    ]
+   },
+   {
+    "from": 98,
+    "images": [
+     "ep24-e-montague-2.jpg",
+     "ep24-e-montague-1.jpg",
+     "ep24-e-montague-0.jpg"
+    ]
+   },
+   {
+    "from": 103,
+    "images": [
+     "ep24-e-prince-3.jpg",
+     "ep24-f-prince-mourners-1.jpg"
+    ]
+   },
+   {
+    "from": 104,
+    "images": [
+     "ep24-f-confess-2.jpg",
+     "ep24-f-confess-0.jpg"
+    ]
+   },
+   {
+    "from": 106,
+    "images": [
+     "ep24-f-confess-1.jpg",
+     "ep24-vra-sanzeno-3.jpg",
+     "ep24-f-confess-3.jpg",
+     "ep24-f-free-0.jpg",
+     "ep24-f-prince-mourners-0.jpg",
+     "ep24-vra-sanzeno-0.jpg",
+     "ep24-f-free-2.jpg",
+     "ep24-f-prince-mourners-3.jpg",
+     "ep24-e-free-3.jpg",
+     "ep24-e-friar-held-2.jpg",
+     "ep24-f-monument-0.jpg",
+     "ep24-e-friar-held-3.jpg"
+    ]
+   },
+   {
+    "from": 107,
+    "images": [
+     "ep24-e-balthasar-2.jpg",
+     "ep24-b-letter-0.jpg"
+    ]
+   },
+   {
+    "from": 109,
+    "images": [
+     "ep24-f-letter-0.jpg"
+    ]
+   },
+   {
+    "from": 110,
+    "images": [
+     "ep24-a-page-0.jpg",
+     "ep24-a-strew-1.jpg"
+    ],
+    "durs": [
+     8.4
+    ]
+   },
+   {
+    "from": 111,
+    "images": [
+     "ep24-f-letter-3.jpg",
+     "ep24-f-letter-1.jpg",
+     "ep24-f-monument-2.jpg"
+    ]
+   },
+   {
+    "from": 112,
+    "images": [
+     "ep24-f-hands-0.jpg",
+     "ep24-f-hands-2.jpg"
+    ],
+    "durs": [
+     5.0
+    ]
+   },
+   {
+    "from": 113,
+    "images": [
+     "ep24-f-statues-0.jpg",
+     "ep24-f-statues-3.jpg",
+     "ep24-f-statues-1.jpg"
+    ]
    },
    {
     "from": 115,

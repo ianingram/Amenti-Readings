@@ -150,6 +150,12 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 26 Dec (sessions 192-197): V.3 pastes A-F (Michelangelo) — the takes not placed, at the top of the V.3 tray
+import os as _os
+NEW192 = ['ep24-%s-%d.jpg' % (k, i) for k in ('a-free','a-est','a-walk','a-page','a-strew','a-close','a-torch','b-free','b-mattock','b-letter','b-hide','b-door','b-confront','b-fight','c-free','c-paris-fallen','c-vault','c-kneel','c-tybalt','c-weep','c-vial','d-free','d-friar-graves','d-tells','d-swords','d-friar-enters','d-juliet','d-watch-run','e-free','e-watch','e-balthasar','e-friar-held','e-prince','e-capulets','e-montague','f-free','f-confess','f-letter','f-hands','f-statues','f-prince-mourners','f-monument') for i in range(4)]
+for f_ in reversed(NEW192):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 24; t['cap'] = 'new · V.3 the tomb'; tray.insert(0, t)
 # 26 Dec: the Verona aerial tour paintings (Moon Racer's interactive tour) — the ones not placed, at the top of their scene trays
 VRA = [('ep01-vra-%s.jpg' % n, 1) for n in ('free-0', 'free-1', 'free-2', 'arena-2', 'arena-3', 'castelvecchio-0', 'castelvecchio-1', 'castelvecchio-3')] + \
       [('ep09-vra-pontepietra-0.jpg', 9), ('ep09-vra-arena2-1.jpg', 9), ('ep12-vra-pontepietra-3.jpg', 12), ('ep12-vra-arena2-2.jpg', 12), ('ep12-vra-arena2-3.jpg', 12), ('ep24-vra-sanzeno-0.jpg', 24), ('ep24-vra-sanzeno-2.jpg', 24)]

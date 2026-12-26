@@ -7,6 +7,7 @@
    {
     "from": 1,
     "images": [
+     "ep01-vrb-panorama-1.jpg",
      "ep01-vra-adige-2.jpg",
      "ep01-vra-free-3.jpg",
      "ep01-prologue-piazza-1.jpg",
@@ -24,12 +25,13 @@
      "pull"
     ],
     "durs": [
-     8.4,
-     8.4,
-     8.4,
-     8.4,
-     8.4,
-     8.4
+     7.4,
+     7.4,
+     7.4,
+     7.4,
+     7.4,
+     7.4,
+     7.4
     ]
    },
    {
@@ -519,8 +521,13 @@
    {
     "from": 12,
     "images": [
+     "ep01-vrb-sanpietro-1.jpg",
      "ep02-river-far-2.jpg",
      "ep02-bridge-1.jpg"
+    ],
+    "durs": [
+     6.5,
+     6.5
     ]
    },
    {
@@ -5344,6 +5351,7 @@
    {
     "from": 4,
     "images": [
+     "ep22-vrc-po-plain-2.jpg",
      "ep22-a-street-1.jpg",
      "ep22-a-free-0.jpg",
      "ep22-a-street-3.jpg",
@@ -5351,10 +5359,11 @@
      "ep22-a-street-0.jpg"
     ],
     "durs": [
-     8.5,
-     8.5,
-     8.5,
-     8.5
+     7.0,
+     7.0,
+     7.0,
+     7.0,
+     7.0
     ]
    },
    {
@@ -5366,8 +5375,13 @@
    {
     "from": 6,
     "images": [
+     "ep22-vrc-country-2.jpg",
      "ep22-a-rides-in-2.jpg",
      "ep22-a-news-0.jpg"
+    ],
+    "durs": [
+     6.2,
+     6.2
     ]
    },
    {
@@ -5503,10 +5517,12 @@
     "from": 24,
     "images": [
      "ep22-b-leaves-0.jpg",
-     "ep22-a-mantua-3.jpg"
+     "ep22-vrc-po-plain-0.jpg",
+     "ep22-vrc-country-0.jpg"
     ],
     "durs": [
-     6.8
+     4.5,
+     4.5
     ]
    }
   ],

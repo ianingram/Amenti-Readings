@@ -150,6 +150,11 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 25 Dec (sessions 164/165): III.3 pastes A and B, the rest at the top of the III.3 tray
+NEW164 = ['ep14-%s-%d.jpg' % (k, i) for k in ('a-romeo-close', 'a-friar-door', 'a-friary', 'a-free', 'a-friar-tells', 'a-romeo-out', 'a-cell', 'b-friar-book', 'b-herbs', 'b-knees', 'b-free', 'b-floor', 'b-points', 'b-hair') for i in range(4)]
+for f_ in reversed(NEW164):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 14; t['cap'] = 'new · III.3 the cell'; tray.insert(0, t)
 # 25 Dec (sessions 160/161): III.2 pastes A and B, the rest at the top of the III.2 tray
 NEW160 = ['ep13-%s-%d.jpg' % (k, i) for k in ('c-stair', 'c-wail', 'c-door', 'c-free', 'c-cords', 'c-turns', 'c-stricken', 'd-sinks', 'd-anger', 'd-ring', 'd-nurse-weeps', 'd-free', 'd-candle', 'd-cords', 'a-sky', 'a-window', 'a-free', 'a-pacing', 'a-sunset', 'a-star', 'a-swifts', 'b-candle', 'b-gaze', 'b-palazzo', 'b-waiting', 'b-lamps', 'b-stars', 'b-free') for i in range(4)]
 for f_ in reversed(NEW160):

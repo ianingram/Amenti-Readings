@@ -3637,28 +3637,22 @@
    {
     "from": 1,
     "images": [
-     "ep15-a-palazzo-2.jpg",
-     "ep15-a-palazzo-0.jpg",
-     "ep15-a-free-1.jpg"
+     "ep15-a-palazzo-2.jpg"
     ],
-    "caption": "late Monday night",
-    "durs": [
-     1.8,
-     1.8
-    ]
+    "caption": "late Monday night"
    },
    {
     "from": 2,
     "images": [
-     "ep15-a-free-3.jpg"
+     "ep15-a-palazzo-0.jpg"
     ]
    },
    {
     "from": 3,
     "images": [
+     "ep15-a-free-1.jpg",
      "ep15-a-capulet-paris-1.jpg",
-     "ep15-a-capulet-paris-3.jpg",
-     "ep15-a-free-2.jpg"
+     "ep15-a-capulet-paris-3.jpg"
     ],
     "durs": [
      8.1,
@@ -3681,12 +3675,14 @@
     "from": 6,
     "images": [
      "ep15-a-capulet-paris-0.jpg",
+     "ep15-a-free-3.jpg",
      "ep15-a-capulet-paris-2.jpg",
      "ep15-a-free-0.jpg"
     ],
     "durs": [
-     8.9,
-     8.9
+     6.7,
+     6.7,
+     6.7
     ]
    },
    {
@@ -3700,10 +3696,17 @@
     "images": [
      "ep15-a-laugh-3.jpg",
      "ep15-a-laugh-1.jpg",
+     "ep15-a-free-2.jpg",
      "ep15-a-door-1.jpg",
      "ep15-a-laugh-0.jpg"
     ],
-    "caption": "a Thursday let it be"
+    "caption": "a Thursday let it be",
+    "durs": [
+     7.8,
+     7.8,
+     7.8,
+     7.8
+    ]
    },
    {
     "from": 9,

@@ -150,6 +150,11 @@ NEW149 = ['ep06-%s-%d.jpg' % (k, i) for k in ('ladies-beckon', 'ladies-climb', '
 for f_ in reversed(NEW149):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 6; t['cap'] = 'new · II.1 the leap and the coach'; tray.insert(0, t)
+# 25 Dec (sessions 174/175): IV.1 paste A and the rest of B and C
+NEW174 = ['ep17-%s-%d.jpg' % (k, i) for k in ('a-cell', 'a-free', 'a-friar-paris', 'a-juliet-close', 'a-juliet-door', 'a-paris-bows', 'a-paris-close', 'b-dagger', 'b-free', 'b-hold', 'b-paris-goes', 'b-shuts-door', 'c-free', 'c-shelf') for i in range(4)]
+for f_ in reversed(NEW174):
+    hit = [t for t in tray if t['file'] == f_]
+    if hit: t = hit[0]; tray.remove(t); t['ep'] = 17; t['cap'] = 'new · IV.1 the cell'; tray.insert(0, t)
 # 25 Dec (session 176): IV.1 pastes B and C in part, the rest at the top of the IV.1 tray
 NEW176 = ['ep17-%s-%d.jpg' % (k, i) for k in ('b-friar-brow', 'b-pleads', 'c-vault', 'c-vial', 'c-hand', 'c-mantua-road', 'c-leaves') for i in range(4)]
 for f_ in reversed(NEW176):

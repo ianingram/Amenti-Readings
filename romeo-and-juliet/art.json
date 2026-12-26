@@ -4245,9 +4245,137 @@
   ],
   "17": [
    {
+    "from": 1,
+    "images": [
+     "ep17-a-cell-3.jpg"
+    ],
+    "caption": "the Friar's cell"
+   },
+   {
+    "from": 2,
+    "images": [
+     "ep17-a-cell-1.jpg"
+    ]
+   },
+   {
+    "from": 3,
+    "images": [
+     "ep17-a-free-3.jpg"
+    ]
+   },
+   {
+    "from": 4,
+    "images": [
+     "ep17-a-friar-paris-0.jpg"
+    ]
+   },
+   {
+    "from": 5,
+    "images": [
+     "ep17-a-paris-close-0.jpg"
+    ]
+   },
+   {
+    "from": 6,
+    "images": [
+     "ep17-a-friar-paris-3.jpg"
+    ]
+   },
+   {
+    "from": 7,
+    "images": [
+     "ep17-a-friar-paris-1.jpg",
+     "ep17-a-paris-close-2.jpg",
+     "ep17-a-cell-0.jpg",
+     "ep17-a-friar-paris-2.jpg"
+    ]
+   },
+   {
+    "from": 9,
+    "images": [
+     "ep17-a-free-2.jpg"
+    ]
+   },
+   {
+    "from": 10,
+    "images": [
+     "ep17-a-juliet-door-1.jpg"
+    ]
+   },
+   {
+    "from": 11,
+    "images": [
+     "ep17-a-paris-bows-0.jpg"
+    ]
+   },
+   {
+    "from": 13,
+    "images": [
+     "ep17-a-juliet-door-3.jpg"
+    ]
+   },
+   {
+    "from": 16,
+    "images": [
+     "ep17-a-paris-bows-2.jpg"
+    ]
+   },
+   {
+    "from": 19,
+    "images": [
+     "ep17-a-juliet-close-2.jpg"
+    ]
+   },
+   {
+    "from": 21,
+    "images": [
+     "ep17-a-paris-bows-1.jpg"
+    ]
+   },
+   {
+    "from": 23,
+    "images": [
+     "ep17-a-juliet-door-0.jpg"
+    ]
+   },
+   {
+    "from": 25,
+    "images": [
+     "ep17-a-paris-bows-3.jpg"
+    ]
+   },
+   {
+    "from": 27,
+    "images": [
+     "ep17-a-juliet-door-2.jpg"
+    ]
+   },
+   {
+    "from": 28,
+    "images": [
+     "ep17-a-cell-2.jpg"
+    ]
+   },
+   {
+    "from": 29,
+    "images": [
+     "ep17-b-paris-goes-1.jpg"
+    ]
+   },
+   {
+    "from": 30,
+    "images": [
+     "ep17-b-paris-goes-3.jpg"
+    ]
+   },
+   {
     "from": 31,
     "images": [
-     "ep17-b-pleads-1.jpg"
+     "ep17-b-shuts-door-2.jpg",
+     "ep17-b-shuts-door-0.jpg"
+    ],
+    "durs": [
+     5.8
     ]
    },
    {
@@ -4264,16 +4392,35 @@
     "from": 33,
     "images": [
      "ep17-b-pleads-0.jpg",
-     "ep17-b-friar-brow-0.jpg",
+     "ep17-b-friar-brow-0.jpg"
+    ],
+    "durs": [
+     7.3
+    ]
+   },
+   {
+    "from": 33,
+    "images": [
+     "ep17-b-dagger-3.jpg",
      "ep17-b-pleads-2.jpg",
      "ep17-b-friar-brow-2.jpg"
-    ]
+    ],
+    "at": "And with this knife"
+   },
+   {
+    "from": 33,
+    "images": [
+     "ep17-b-dagger-1.jpg",
+     "ep17-b-pleads-1.jpg"
+    ],
+    "at": "this bloody knife"
    },
    {
     "from": 34,
     "images": [
-     "ep14-b-herbs-0.jpg",
-     "ep14-a-cell-1.jpg"
+     "ep17-b-hold-2.jpg",
+     "ep17-b-hold-0.jpg",
+     "ep17-b-hold-3.jpg"
     ]
    },
    {
@@ -4288,11 +4435,13 @@
    {
     "from": 36,
     "images": [
+     "ep17-c-shelf-2.jpg",
      "ep17-c-vial-3.jpg",
-     "ep14-b-herbs-2.jpg"
+     "ep17-c-shelf-0.jpg"
     ],
     "durs": [
-     7.5
+     5.0,
+     5.0
     ]
    },
    {
@@ -4300,6 +4449,7 @@
     "images": [
      "ep17-c-vial-0.jpg",
      "ep17-c-vial-2.jpg",
+     "ep17-c-free-2.jpg",
      "ep17-c-hand-1.jpg",
      "ep17-c-vault-2.jpg"
     ],

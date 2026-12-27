@@ -1,0 +1,74 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, extra people appearing, text changing, letters changing, watermark, blood, modern clothing, cartoon, photographic look",
+ "note": "27 Dec: the eleven animate moments (paste board rj-anim-00..10) in Veo 3.1 Lite, 6 s each (~$0.30 a clip). Ian: 'lite looks good'.",
+ "clips": [
+  {
+   "tag": "ep01-c-benvolio-parry-1-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-benvolio-parry-1.jpg",
+   "prompt": "the two young men cross swords, the blades slide and grind together, Tybalt in crimson presses forward and Benvolio in blue parries and gives ground, dust drifts in the shaft of sunlight, slow motion. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep01-s-rockets-tower-2-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-s-rockets-tower-2.jpg",
+   "prompt": "rockets streak up from the tower trailing white smoke into the hazy morning sky, the smoke drifts and spreads slowly, the figures on the tower stand watching, the city below stays still. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep04-r-torch-1-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-r-torch-1.jpg",
+   "prompt": "the torch flame roars and flickers, sparks and embers swirl up into the dark sky, smoke billows slowly, the crowd below stays still. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep06-coach-away-0-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep06-coach-away-0.jpg",
+   "prompt": "the black horse trots forward drawing the coach slowly up the wet cobbled lane into the night, the wheels turn forward, the coach lamps glow and flicker. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep12-r-storm-0-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep12-r-storm-0.jpg",
+   "prompt": "dark storm clouds roll in over the piazza, rain begins to fall in slanting streaks, the small figures hurry across the wet stones, lightning flickers in the far clouds. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep12-r-duel-0-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep12-r-duel-0.jpg",
+   "prompt": "rain pours down, water splashes up around the two fighters' feet as they lunge, their blades meet, the onlookers stay still, slow motion. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep22-vrc-country-0-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep22-vrc-country-0.jpg",
+   "prompt": "cloud shadows drift slowly across the green hills and the wide plain, the light shifts softly, the far mountains stay still. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep24-a-torch-0-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep24-a-torch-0.jpg",
+   "prompt": "the single torch flame flickers and gutters among the dark trees, its light trembles on the trunks and the gravestones, leaves stir in the night wind. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep24-fa-prince-1-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep24-fa-prince-1.jpg",
+   "prompt": "the Prince's white horse steps slowly forward at the head of the parade, plumes and banners stir in the breeze, the crowd waves, clouds drift. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep24-fe-adige-0-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep24-fe-adige-0.jpg",
+   "prompt": "fireworks burst and bloom over the river and the old stone bridge, sparks fall and fade, smoke drifts, reflections shimmer on the water, the boats drift slowly. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep24-studios-night-nb1-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep24-studios-night-nb1.jpg",
+   "prompt": "the two oil lamps flicker gently, the warm light trembles on the gold letters, a few rose petals stir on the step, the carved stone and the letters stay perfectly still. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural movement.",
+   "seconds": 6
+  }
+ ]
+}

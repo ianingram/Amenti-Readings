@@ -1,0 +1,27 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "slow motion, choreographed, rehearsal, practice, dancing, playful, smiling, gentle, camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, extra people appearing, blood, cartoon, photographic look",
+ "note": "27 Dec: Ian on the Lite parry: 'looks like they are practicing … there should be a thrust and a block'. Two Lite takes (different wording) and one Standard.",
+ "clips": [
+  {
+   "tag": "ep01-c-benvolio-parry-1-thrustA",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-benvolio-parry-1.jpg",
+   "prompt": "A real street sword fight at full speed: Tybalt in crimson pushes off the pillar and drives a hard, fast thrust straight at Benvolio's chest; Benvolio in blue blocks it, beating the blade aside with his own sword so the steel jars, then both men snap back to guard, glaring, chests heaving, dust kicked up from the stones. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep01-c-benvolio-parry-1-thrustB",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-benvolio-parry-1.jpg",
+   "prompt": "Tybalt in crimson lunges with a sudden, vicious thrust aimed at Benvolio's heart; Benvolio in blue parries hard, knocking the point away just in time and stepping back, the two blades bound together for an instant, both faces fierce and deadly serious, a fight to the death, dust flying in the sunbeam. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep01-c-benvolio-parry-1-thrustS",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-benvolio-parry-1.jpg",
+   "prompt": "A real street sword fight at full speed: Tybalt in crimson pushes off the pillar and drives a hard, fast thrust straight at Benvolio's chest; Benvolio in blue blocks it, beating the blade aside with his own sword so the steel jars, then both men snap back to guard, glaring, chests heaving, dust kicked up from the stones. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan.",
+   "seconds": 6,
+   "model": "veo-3.1-generate-001"
+  }
+ ]
+}

@@ -2,7 +2,6 @@
  "book": "hoop-dreams",
  "part": "Shooting Booth series: the ring and the line on location",
  "note": "Photoreal pictures of the Hoop Dreams series deployed: the ring in a park, a college field house and a mall atrium; the line on a resort pool deck, a cruise ship's sports deck and a mall concourse. The 3D model renders are the references for the cages.",
- "size": "2K",
  "style": "A photorealistic architectural and lifestyle photograph, shot on a full-frame camera with a 24mm lens from a raised viewpoint about four metres up, natural light, real materials and textures, crisp detail, people of many ages and backgrounds playing and watching, candid and happy. The sports cages must match the reference renders exactly in their construction: frames of plain silver galvanised steel pipe joined with round slip-on clamp fittings and standing on small round base plates, walls of black chain-link mesh, roofs of flat charcoal shade cloth, floors inside sloping down toward the open front, a low natural-wood board as a lip across the bottom of each open front. Each cage is a separate free-standing structure about 3.5 metres tall, open only at its front where one player stands. One single photograph filling the whole frame edge to edge; no text, lettering, logos, signs, numbers, watermark, border or black bars anywhere.",
  "refs": {
   "ring": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-ring.jpg",
@@ -21,37 +20,61 @@
  "beats": [
   {
    "tag": "hd-ring-park",
-   "who": ["ring", "ringplan", "hoop"],
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
    "aspect": "16:9",
    "text": "The Hoop Dreams ring set up on a round concrete pad in the middle of a big green city park in New York on a warm late-summer afternoon: mown lawn all round, tall plane and oak trees, park benches, a paved path curving past, families on picnic blankets, kids lining up at the cages, parents watching, the city skyline faint above the trees. Golden late-afternoon sun with long shadows."
   },
   {
    "tag": "hd-ring-fieldhouse",
-   "who": ["ring", "ringplan", "hoop"],
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
    "aspect": "16:9",
    "text": "The Hoop Dreams ring set up in the middle of a college sports field house: a huge indoor hall with a polished maple floor marked with court lines, a high arched steel roof with skylights, banks of pulled-out wooden bleachers along the sides, plain coloured pennants with no writing hanging from the trusses. College students in plain athletic wear playing at every cage and watching from the bleachers. Bright even indoor light."
   },
   {
    "tag": "hd-ring-mall",
-   "who": ["ring", "ringplan", "hoop"],
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
    "aspect": "16:9",
    "text": "The Hoop Dreams ring set up in the centre court of a large modern shopping mall: a soaring glass skylight atrium three storeys high, glass balconies and escalators round the upper floors, polished pale stone floor, big potted trees and planters, shoppers with bags stopping to watch, teenagers and children taking turns at the cages. Soft daylight pouring down from the skylight."
   },
   {
    "tag": "hd-line-resort",
-   "who": ["line", "hoop", "pitch"],
+   "who": [
+    "line",
+    "hoop",
+    "pitch"
+   ],
    "aspect": "16:9",
    "text": "The Hoop Dreams line set up along the edge of the wide pool deck of a luxury Caribbean beach resort hotel: pale travertine paving, a long turquoise swimming pool in front of the row with sun loungers and white parasols, tall palm trees, the white resort building behind, the sea beyond. Guests in swimwear and summer clothes playing at the cages and cheering. Bright tropical midday sun, deep blue sky with white clouds."
   },
   {
    "tag": "hd-line-ship",
-   "who": ["line", "hoop", "pitch"],
+   "who": [
+    "line",
+    "hoop",
+    "pitch"
+   ],
    "aspect": "16:9",
    "text": "The Hoop Dreams line set up along the open-air sports deck high on top of a large modern cruise ship at sea: teak and pale deck surface, the ship's white superstructure and funnel behind, tall clear glass windbreak panels and white railings at the deck edge, the deep blue open ocean all round to a level horizon. Passengers in holiday clothes playing at the cages and watching from deck chairs. Bright sunny afternoon, gentle breeze."
   },
   {
    "tag": "hd-line-mall",
-   "who": ["line", "hoop", "pitch"],
+   "who": [
+    "line",
+    "hoop",
+    "pitch"
+   ],
    "aspect": "16:9",
    "text": "The Hoop Dreams line set up down the middle of a long, wide indoor shopping mall concourse: polished marble floor, glass shopfronts with no signs on both sides, a long barrel-vaulted glass skylight overhead, potted palms and benches, shoppers walking past and stopping to watch, kids and teenagers playing at the cages. Bright soft daylight from the skylight."
   }

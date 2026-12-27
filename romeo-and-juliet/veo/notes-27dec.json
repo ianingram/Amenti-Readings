@@ -1,0 +1,30 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, extra people appearing, blood, cartoon, photographic look",
+ "note": "27 Dec, Ian's notes on the reel: the torch 'over the top and too dramatic'; the duel in the rain 'no motion, just the rain and splashing water, the characters are not moving'; the storm 'the rain looks like hail, the streaks are too bold'.",
+ "clips": [
+  {
+   "tag": "ep04-r-torch-1-calm",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-r-torch-1.jpg",
+   "seconds": 6,
+   "prompt": "the torch flame flickers gently and steadily, a few small embers drift up now and then, the smoke behind barely moves, the masked crowd below stays still; calm and quiet, nothing dramatic. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan.",
+   "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, extra people appearing, blood, cartoon, photographic look, explosion, burst of sparks, fireworks, billowing smoke, flare"
+  },
+  {
+   "tag": "ep12-r-storm-0-soft",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep12-r-storm-0.jpg",
+   "seconds": 6,
+   "prompt": "a soft, fine rain begins to fall over the piazza, a faint grey veil of thin, delicate drizzle barely visible against the dark clouds, the wet stones glisten, the small figures hurry across with cloaks pulled close, the clouds drift slowly. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan.",
+   "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, extra people appearing, blood, cartoon, photographic look, hail, thick white streaks, bold rain lines, heavy downpour, lightning bolt"
+  },
+  {
+   "tag": "ep12-r-duel-0-fight",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep12-r-duel-0.jpg",
+   "seconds": 6,
+   "model": "veo-3.1-generate-001",
+   "prompt": "Romeo in blue and Tybalt in red fight in light rain: Tybalt thrusts, Romeo parries and drives back with his own thrust, they circle a step on the wet stones and their blades meet again, their bodies and arms really moving, small splashes at their feet only, the onlookers watch from the arcade. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan.",
+   "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, extra people appearing, blood, cartoon, photographic look, giant splashes, walls of water, frozen figures, slow motion, over the top"
+  }
+ ]
+}

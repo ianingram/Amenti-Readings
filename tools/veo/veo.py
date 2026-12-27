@@ -9,7 +9,7 @@ KEY = os.environ.get('VOICE_RENDER_KEY', '')
 sheet = json.load(open(sys.argv[1])); out = sys.argv[2]; os.makedirs(out, exist_ok=True)
 def post(path, body):
     rq = urllib.request.Request(W + path, data=json.dumps(body).encode(), method='POST',
-         headers={'Content-Type': 'application/json', 'Origin': 'https://ianingram.github.io', 'x-amenti-render': KEY})
+         headers={'Content-Type': 'application/json', 'Origin': 'https://ianingram.github.io', 'x-amenti-render': KEY, 'User-Agent': 'curl/8.5 (amenti-veo)'})
     try:
         with urllib.request.urlopen(rq, timeout=300) as r: return json.loads(r.read())
     except urllib.error.HTTPError as e: return {'error': 'http_%d' % e.code, 'detail': e.read().decode()[:600]}

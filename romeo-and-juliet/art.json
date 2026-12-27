@@ -179,7 +179,7 @@
     "from": 42,
     "images": [
      "ep01-c-face-to-face-3.jpg",
-     "ep01-c-kinsman-1.jpg"
+     "ep01-c-kinsman-1.mp4"
     ],
     "durs": [
      7.9
@@ -188,22 +188,20 @@
    {
     "from": 49,
     "images": [
-     "ep01-c-draw-1.jpg",
-     "ep01-c-lunge-ots-1.jpg"
-    ]
-   },
-   {
-    "from": 49,
-    "at": "Gregory, remember thy washing blow",
-    "images": [
-     "ep01-c-clash-1.jpg",
+     "ep01-c-draw-1.mp4",
+     "ep01-c-lunge-ots-1.jpg",
+     "ep01-c-clash-1.mp4",
      "ep01-c-washing-blow-1.jpg",
      "ep01-c-stall-falls-1.jpg",
      "ep01-c-lunge-ots-2.jpg"
     ],
-    "hold": 2.5,
-    "cut": true,
-    "cuts": true
+    "durs": [
+     3.6,
+     1.2,
+     4.2,
+     1.1,
+     1.1
+    ]
    },
    {
     "from": 51,

@@ -1,0 +1,22 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, extra people appearing, text, watermark, blood, modern clothing, cartoon, photographic look",
+ "clips": [
+  {
+   "tag": "ep01-c-kinsman-1",
+   "image": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/ep01-c-kinsman-1.jpg",
+   "prompt": "In a sunlit Verona market, the young man in red points across the square at the man in blue; the bearded man in the red cap turns his head to look; the man in blue takes one slow step nearer, his hand settling on his sword hilt; the market awnings stir in a light breeze and a few people in the background glance over. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural, weighty movement."
+  },
+  {
+   "tag": "ep01-c-draw-1",
+   "image": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/ep01-c-draw-1.jpg",
+   "prompt": "In the market square the man in red and the man in blue square off with swords raised and round bucklers up; they circle each other a half step on the cobbles, the man in red shifting his weight forward, the man in blue answering with a sideways step; the white awnings flutter and the stall-keepers behind turn to watch. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural, weighty movement."
+  },
+  {
+   "tag": "ep01-c-clash-1",
+   "image": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/ep01-c-clash-1.jpg",
+   "prompt": "The two men cross swords: the blades meet and slide along each other, the bucklers knock together, both push hard, then break apart a step; the crowd and awnings behind stay calm, a light breeze in the awnings. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, natural, weighty movement."
+  }
+ ]
+}

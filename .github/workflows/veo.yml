@@ -1,0 +1,22 @@
+# Moving pictures with Veo · 27 Dec 2026. Runs tools/veo/veo.py on a clip sheet through amenti-proxy's
+# /storyboard/video (render key only). Each clip costs money (about $0.15–0.40 a second). The clips come back as a
+# 1-day run artifact for the sandbox to check before anything goes to the Media Door.
+name: Veo clips
+on:
+  workflow_dispatch:
+    inputs:
+      sheet: { description: "Clip sheet (e.g. romeo-and-juliet/veo/test-swords.json)", required: true }
+permissions: { contents: read }
+jobs:
+  film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "tools\n${{ inputs.sheet }}", sparse-checkout-cone-mode: false }
+      - name: Film
+        env: { VOICE_RENDER_KEY: "${{ secrets.VOICE_RENDER_KEY }}" }
+        run: python3 tools/veo/veo.py "${{ inputs.sheet }}" out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: clips, path: out, retention-days: 1 }

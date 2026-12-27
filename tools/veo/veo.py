@@ -15,7 +15,7 @@ def post(path, body):
     except urllib.error.HTTPError as e: return {'error': 'http_%d' % e.code, 'detail': e.read().decode()[:600]}
 log = []
 for c in sheet['clips']:
-    models = [c.get('model') or sheet.get('model') or 'veo-3.1-generate-001', 'veo-3.0-generate-001']
+    models = [c.get('model') or sheet.get('model') or 'veo-3.1-lite-generate-001'] + list(sheet.get('fallback', []))   # no silent fallback to a dearer model
     done = False
     for model in dict.fromkeys(models):
         st = post('/storyboard/video', {'model': model, 'prompt': c['prompt'], 'image': c['image'], 'aspect': '16:9',

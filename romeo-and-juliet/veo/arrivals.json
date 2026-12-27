@@ -1,0 +1,32 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra legs on the horses, horses walking backwards, wheels turning backwards, extra people appearing, low necklines, cleavage, bare shoulders, text, cartoon, photographic look, over the top",
+ "note": "27 Dec, Ian: 'can we animate the scene where the coaches are arriving, and the ladies are arriving'. Lite, 6 s.",
+ "clips": [
+  {
+   "tag": "ep05-o-carriage-2-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-carriage-2.jpg",
+   "prompt": "the pair of white horses walk forward and slow to a halt, drawing the gilded coach up to the palace steps, the wheels roll forward and stop, a footman steps toward the coach door, guests in the background turn to look, torch flames flicker. The painting keeps its oil-painting look, brushwork and warm torchlight; still camera, no zoom, no pan; slow, natural movement, nothing dramatic.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep04-band-carriage-2-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-carriage-2.jpg",
+   "prompt": "the ladies step down from the lit coach one after another and walk slowly toward the palace doors, their long gowns swaying, a footman holds the coach door, the coach lamps and the torch flicker gently. The painting keeps its oil-painting look, brushwork and warm torchlight; still camera, no zoom, no pan; slow, natural movement, nothing dramatic.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep05-o-ladies-2-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-ladies-2.jpg",
+   "prompt": "the ladies in long silk gowns walk slowly up toward the torchlit staircase, gowns swaying, they turn to one another smiling and talking, guests on the stairs move up, torch flames flicker. The painting keeps its oil-painting look, brushwork and warm torchlight; still camera, no zoom, no pan; slow, natural movement, nothing dramatic.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep04-band-carriage-3-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-carriage-3.jpg",
+   "prompt": "the young ladies walk forward from the coach arm in arm, talking and laughing softly, their long gowns swaying, the horse shifts its weight and the coach lamps flicker. The painting keeps its oil-painting look, brushwork and warm torchlight; still camera, no zoom, no pan; slow, natural movement, nothing dramatic.",
+   "seconds": 6
+  }
+ ]
+}

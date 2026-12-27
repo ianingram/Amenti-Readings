@@ -1,0 +1,50 @@
+{
+ "book": "hoop-dreams",
+ "part": "Shooting Booth series: the line on location, spaced out (take 2)",
+ "note": "Second round for the line: every cage free-standing with clear walkways between, on its own area, not crowding the pool, deck furniture or shoppers.",
+ "style": "A photorealistic architectural and lifestyle photograph, shot on a full-frame camera with a 24mm lens from a raised viewpoint about four metres up, natural light, real materials and textures, crisp detail, people of many ages and backgrounds playing and watching, candid and happy. The sports cages must match the reference renders exactly in their construction: frames of plain silver galvanised steel pipe joined with round slip-on clamp fittings and standing on small round base plates, walls of black chain-link mesh, roofs of flat charcoal shade cloth, floors inside sloping down toward the open front, a low natural-wood board as a lip across the bottom of each open front. Each cage is a separate free-standing structure about 3.5 metres tall, open only at its front where one player stands. One single photograph filling the whole frame edge to edge; no text, lettering, logos, signs, numbers, watermark, border or black bars anywhere.",
+ "refs": {
+  "line": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-line.jpg",
+  "hoop": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-basketball.jpg",
+  "pitch": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-baseball.jpg",
+  "lineplan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-line-top.jpg"
+ },
+ "people": {
+  "line": "THE LINE: six separate free-standing sports cages in one straight row, all open fronts facing the same way, with a clear open walkway about 2.5 metres (8 feet) wide of bare paving between every two cages, so you can see right through each gap; no two cages touch or share a wall. At each end of the row a long baseball pitching tunnel about 12 metres deep with a small green turf mound pad at its open front; between them a soccer cage with orange target rings, a football cage with a green board with round holes, a basketball cage with a glass backboard and orange hoop, and a tennis cage. The whole row is about 40 metres long, exactly as in the first reference render",
+  "hoop": "a close view of the basketball cage, to show the pipe frame, clamps, chain link and wooden front lip",
+  "pitch": "a close view of the long baseball pitching tunnel with its green turf mound pad at the open front",
+  "lineplan": "the second reference is the same line seen from straight above, showing the open gaps between the cages"
+ },
+ "beats": [
+  {
+   "tag": "hd-line-resort2",
+   "who": [
+    "line",
+    "lineplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "A luxury Caribbean beach resort hotel with a long rectangular turquoise swimming pool, about 50 metres long, with sun loungers and white parasols along its edge. The Hoop Dreams line has its own separate sports area: a wide terrace of pale travertine paving set well back from the pool, its row running parallel to the long side of the pool, 50 feet (15 metres) of open paving and a low planted border of tropical shrubs between the pool edge and the back of the cages. Nothing of the cages touches or overhangs the pool, the loungers or the parasols. Aerial photograph from about 12 metres up and in front of the cages, looking over the row toward the pool, so the whole spaced-out row fills the lower half and the pool, palm trees, white resort building and the sea show beyond it. Guests in swimwear and summer clothes playing at the cages and walking through the gaps. Bright tropical midday sun, deep blue sky with white clouds."
+  },
+  {
+   "tag": "hd-line-ship2",
+   "who": [
+    "line",
+    "lineplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The open-air sports deck on the top of a large modern cruise ship at sea. The Hoop Dreams line stands on its own marked sports area of the deck, a broad flat open space of pale rubber sports surface, the row running along the length of the ship down the middle, with wide open deck on both sides between the cages and the white railings and glass windbreaks, and the deck-chair area kept well apart behind a low glass divider. Aerial photograph from about 12 metres up, looking along the deck, so every gap between the cages can be seen; the ship's white superstructure and funnel behind, deep blue open ocean all round to a level horizon. Passengers in holiday clothes playing at the cages and strolling past. Bright sunny afternoon."
+  },
+  {
+   "tag": "hd-line-mall2",
+   "who": [
+    "line",
+    "lineplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "A very wide indoor shopping mall concourse with a polished marble floor and glass shopfronts with no signs on both sides, a long barrel-vaulted glass skylight overhead. The Hoop Dreams line stands in its own roped-off play zone down the middle of the concourse, marked out by a low rope barrier on short posts, with wide walkways of open floor between the zone and the shopfronts on both sides so shoppers pass freely; benches and potted palms stay outside the zone. Photograph from a balcony about 8 metres up, looking down along the row so every gap between the cages can be seen. Shoppers walking past and stopping to watch, kids and teenagers playing at the cages. Bright soft daylight from the skylight."
+  }
+ ]
+}

@@ -212,3 +212,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 · v16 (28 Dec 2026)
 `scene-ep04-v16.mp3` (`sound/ep04-v16.py`, built on v14): the dream song played whole, once, at the end of the scene after "Strike, drum." — the refrain and verse 1 re-rendered from the song's own parts (`ep04-dreamsong.py`'s build(), same takes and band, VSCO 2 CE CC0), then cut-in C as it was; the street before it plays without music. Mercutio's Queen Mab speech: the original take (as in v13) restored in place of v14's fresh take. (v15, the refrain and verse 1 joined in their old place, was uploaded but never placed.)
+
+## I.4 · v17 (28 Dec 2026)
+`scene-ep04-v17.mp3` (`sound/ep04-v17.py`): as v16, with the original recording (v13) from "I dreamt a dream tonight" through Queen Mab to "women of good carriage", Romeo and Mercutio as they were there, so Mercutio's voice no longer changes just before the speech.

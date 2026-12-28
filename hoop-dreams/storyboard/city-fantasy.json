@@ -1,0 +1,62 @@
+{
+ "book": "hoop-dreams",
+ "part": "Shooting Booth series in a high-tech fantasy city",
+ "note": "Fantasy painting style, futuristic city settings, for the ring and the line.",
+ "style": "A richly detailed fantasy digital painting in the style of epic science-fiction concept art: painterly brushwork, luminous glowing light, atmospheric haze and depth, a soaring high-tech city of gleaming spires, sky bridges, hanging gardens and flying craft, warm and hopeful mood, people of many ages and backgrounds playing and watching. The sports cages must still match the reference renders in their construction: frames of silver metal pipe joined with round clamp fittings, walls of black mesh, flat charcoal roofs, floors sloping down toward the open front, a low wooden lip across each open front; they may glow softly with thin lines of light along the pipes. One single painting filling the whole frame edge to edge; no text, lettering, logos, signs, numbers, watermark, border or black bars anywhere.",
+ "refs": {
+  "ring": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-ring-hub60.jpg",
+  "ringplan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-ring-hub60-top.jpg",
+  "hoop": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-basketball.jpg",
+  "line": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-line.jpg",
+  "lineplan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-line-top.jpg"
+ },
+ "people": {
+  "ring": "THE RING: five separate sports cages standing in a circle well spread out round a wide open central hub about 18 metres (60 feet) across. Every cage has its closed back facing OUTWARD, away from the center, and its open front facing INWARD onto the hub. All the players stand together in the open hub and shoot OUTWARD, away from the middle, into their cages; people waiting their turn gather in the hub too. Wide open gaps of about 7 metres (24 feet) between the cage fronts let people walk into the hub. The cages: a basketball cage with a tall freestanding arena goal outside its back wall, so its glass backboard and orange rim hang high over the back of the cage, a full 10 feet up; a soccer cage with orange target rings hanging at the back; a football cage with a green target board with round holes; a tennis cage; and a long baseball pitching tunnel about 12 metres long running straight outward like a spoke, with the pitcher standing at its inner open end on the hub. Exactly as in the first reference render",
+  "ringplan": "the second reference is the same ring seen from straight above: the five cages round the open hub, the five players in the middle facing outward",
+  "hoop": "a close view of the basketball cage, to show the pipe frame, clamps, chain link, the wooden front lip and the tall arena goal over its back wall",
+  "line": "THE LINE: six separate free-standing sports cages in one straight row, all open fronts facing the same way, with a clear open walkway about 2.5 metres (8 feet) wide of bare paving between every two cages, so you can see right through each gap; no two cages touch or share a wall. At each end of the row a long baseball pitching tunnel about 12 metres deep with a small green turf mound pad at its open front; between them a soccer cage with orange target rings, a football cage with a green board with round holes, a basketball cage with a glass backboard and orange hoop, and a tennis cage. The whole row is about 40 metres long, exactly as in the first reference render",
+  "lineplan": "the second reference is the same line seen from straight above, showing the open gaps between the cages"
+ },
+ "beats": [
+  {
+   "tag": "hd-ring-city-plaza",
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The Hoop Dreams ring on a vast round plaza of pale glowing stone high on a terrace of a futuristic city at golden sunset, towers of glass and light rising all round, sky bridges overhead, flying craft drifting past, trees and fountains at the plaza edge; the round pad runs well past the back of every cage. Families gathered in the wide open hub in the middle, players shooting outward. Seen from high above at an angle."
+  },
+  {
+   "tag": "hd-ring-city-night",
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The Hoop Dreams ring at night in the heart of a neon-lit futuristic city, on a raised round platform hovering over a park of glowing trees, the cages outlined in soft cyan light, crowds on curving walkways around it, holographic light in the sky, towers glittering into the clouds. Players in the wide open hub in the middle shooting outward. Seen from high above at an angle."
+  },
+  {
+   "tag": "hd-line-city-promenade",
+   "who": [
+    "line",
+    "lineplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The Hoop Dreams line on its own long terrace beside a wide promenade in a futuristic waterfront city at sunrise: a calm turquoise canal running parallel behind the row, set well back from the water, sleek towers and hanging gardens beyond, a silver monorail gliding overhead. People playing at every cage and strolling through the open gaps between them. Seen from about 12 metres up, looking over the row."
+  },
+  {
+   "tag": "hd-line-city-skydeck",
+   "who": [
+    "line",
+    "lineplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The Hoop Dreams line on the open sky deck of a huge futuristic tower above the clouds, a long marked sports area with the row of spaced-out cages down the middle, glass rails at the deck edge, other spires rising through a sea of clouds lit by a dramatic sunset, airships in the distance. Players at every cage and others watching. Seen from about 12 metres up, looking along the row."
+  }
+ ]
+}

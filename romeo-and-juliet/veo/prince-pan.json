@@ -1,0 +1,20 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "zoom, fast camera, shaky camera, morphing, warped faces, extra limbs, extra legs on the horse, horse walking backwards, extra people appearing, text, cartoon, photographic look, over the top",
+ "note": "28 Dec, Ian: 'his speech is long so we should show him on the horse again … If ever you disturb our streets again … cut him back in with a panning shot'. Lite, 8 s, two takes.",
+ "clips": [
+  {
+   "tag": "ep01-prince-pan-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prince-1.jpg",
+   "seconds": 8,
+   "prompt": "a slow, steady camera pan from left to right across the misty square, past the armoured guards holding their tall pikes and banners, settling on the Prince on his white horse with his hand raised; the horse shifts its weight and lowers its head slightly, the banners stir, mist drifts across the cobbles. The painting keeps its oil-painting look, brushwork and misty morning light; slow, smooth, steady camera move, nothing dramatic."
+  },
+  {
+   "tag": "ep01-prince-pan-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prince-1.jpg",
+   "seconds": 8,
+   "prompt": "the camera pans slowly to the right along the line of guards and towards the Prince sitting tall on his white horse, his raised hand steady, the horse flicks its tail and shifts a hoof, red banners ripple in a light breeze, morning mist drifts through the square. The painting keeps its oil-painting look, brushwork and misty morning light; slow, smooth, steady camera move, nothing dramatic."
+  }
+ ]
+}

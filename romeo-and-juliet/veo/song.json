@@ -1,0 +1,44 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, warped hands, extra fingers, extra limbs, extra instruments, extra people appearing, low necklines, cleavage, text, cartoon, photographic look, over the top",
+ "note": "27 Dec, Ian: the Star-Crossed Lover song at the Capulet party — animate the beginning as the band starts, the middle and the end. Lite, 6 s.",
+ "clips": [
+  {
+   "tag": "ep05-flute-close-2-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-flute-close-2.jpg",
+   "prompt": "the masked player plays the flute, his fingers lifting and pressing on the holes in a quick tune, his shoulders swaying a little to the music, candles flicker, the guests behind move gently. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural movement in time with lively music, nothing over the top.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep05-o-singer-1-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-singer-1.jpg",
+   "prompt": "the masked singer strums the lute and sings with his eyes closed, his head swaying with the song, his strumming hand moving in rhythm, the guests behind sway and listen. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural movement in time with lively music, nothing over the top.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep05-o-drummer-3-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-drummer-3.jpg",
+   "prompt": "the masked drummer beats the big drum in a steady driving rhythm, the sticks rising and striking the drumhead, his body moving with the beat, candles flicker. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural movement in time with lively music, nothing over the top.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep05-o-whirl-0-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-whirl-0.jpg",
+   "prompt": "the masked guests dance across the great hall, couples turning and stepping in time, gowns swirling, the torches and chandeliers flicker. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural movement in time with lively music, nothing over the top.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep05-gtr-fingers-2-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-gtr-fingers-2.jpg",
+   "prompt": "the player's fingers pick and strum the strings of the guitar in a fast solo, the strings vibrate, the hand on the neck moves up the frets. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural movement in time with lively music, nothing over the top.",
+   "seconds": 6
+  },
+  {
+   "tag": "ep05-o-whirl-2-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-whirl-2.jpg",
+   "prompt": "the dancers in the great hall turn and spin to the last bars of the song, gowns flaring, then begin to slow, the candles and chandelier flicker. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural movement in time with lively music, nothing over the top.",
+   "seconds": 6
+  }
+ ]
+}

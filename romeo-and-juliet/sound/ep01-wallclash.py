@@ -4,6 +4,8 @@
 #   the pictures gets a strike: the real recorded clashes, parries and beats (Freesound, courter, CC0 — the fencing game's
 #   rj-game-*), each cut to its impact so nothing rings (no "tinkerbell"), at a different pitch each time; binds on the
 #   real bind recording; the fast whips for the big swings. A few paces off (HP 150, LP 6 kHz, stone reflections).
+# v31 (28 Dec, Ian: "cut it so there is no stand in the middle"): take 2 cut at 3.1 s, straight into take 4
+#   (clip art/ep01-c-benvolio-parry-1-c.mp4); take 4's strikes move up 2.9 s (TAKE4 below).
 # usage: ep01-wallclash.py <v29.mp3> <dir of rj-game-*.mp3> <out.mp3>
 import sys, subprocess, numpy as np, scipy.signal as sg
 V29, SD, OUT = sys.argv[1:4]; SR = 44100; S = lambda t: int(round(t * SR))
@@ -33,6 +35,8 @@ EV = [(.62, 'beat'), (.95, 'swish'), (1.12, 'clash'), (1.38, 'parry'), (2.0, 'bi
       (2.62, 'beat'), (2.8, 'parry'), (3.0, 'beat'),
       (6.62, 'swish'), (7.08, 'clash'), (7.33, 'parry'), (7.5, 'beat'), (7.9, 'parry'), (8.1, 'clash'), (8.25, 'swish'),
       (8.35, 'clash'), (8.55, 'bind'), (8.85, 'parry'), (9.05, 'beat')]
+TAKE4 = float(sys.argv[4]) if len(sys.argv) > 4 else 6.0          # where take 4 starts in the clip (v31: 3.1)
+EV = [(t if t < 6 else t - 6 + TAKE4, k) for t, k in EV]
 T0 = 319.6
 # level: a strike sits well over the speech around it (short-term), quieter under Tybalt's last words
 w = x[S(316):S(321.5)].mean(1); spk = float(np.sqrt(np.mean(w[np.abs(w) > .01] ** 2)))

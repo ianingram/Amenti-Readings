@@ -1,5 +1,6 @@
 # splits Heartless Hinds v5 into the band alone + one clip per spoken phrase, for the fake book page
-import sys, re, json, numpy as np, subprocess
+import sys, re, json; sys.path.insert(0,'/home/claude/fakebook')
+import re, json, numpy as np, subprocess
 src=open('/home/claude/hinds/hinds-v5.py').read().replace('1-.28*np.minimum','1-0*np.minimum')
 sys.argv=['x','/tmp/fpg/wav']; exec(src)
 def gain(x,m):
@@ -40,9 +41,9 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,6,[4.12],["Tybalt,","Prince of Cats,"],3.35,5.67,[3.35,4.35,4.6,4.92])
-clips[-1]['beat']=17.   # Ian's placing
-line('DT/3',L+3.25,4.14,9,15,[5.44],["draw my sword,","a triple threat."],4.12,6.75)
-clips[-1]['beat']=round(22-clips[-1]['words'][1][1],3)   # "triple" on beat three
+clips[-1]['beat']=16.847   # Ian's placing
+line('DT/3',L+2.895,4.14,9,15,[5.5,5.71],["draw my sword,","a","triple threat."],4.12,6.75,[4.12,4.45,4.7,5.57,5.76,6.28])
+clips[-2]['beat']=21.; clips[-1]['beat']=21.875   # "a" clear of "sword", "triple" where Ian put it
 line('VC/2',L+8,3.2,6,15,[],["I descend from the illustrious house of Veronan Capulet."],2.94,6.9,[2.94,3.16,3.52,3.92,4.12,4.8,5.3,5.6,6.3])
 clips[-1]['beat']=24.667   # Ian's placing
 line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)
@@ -146,7 +147,13 @@ def split(id,cuts):
     for j,k_,bt,nid in cuts:
         r=d['words'][j][1]; clips.insert(clips.index(d)+1,dict(id=nid,who=d['who'],beat=bt,at=round(d['at']+k_,4),len=round(d['len']-k_,3),anchor=round(d['anchor']+r*BEAT-k_,3),words=[[w,round(t-r,3)] for w,t in d['words'][j:]])); d['len']=k_; d['words']=d['words'][:j]
 split('down-272',[(6,2.9545,276.69,'mont-276')])
-split('LC.1-7-1',[(6,2.1592,60.,'gone')]); clips[:]=[c for c in clips if c['id']!='gone']   # the rest of the line is the new take below
+split('LC.1-7-1',[(10,3.9467,62.,'low-62'),(6,2.1592,60.,'gone')]); clips[:]=[c for c in clips if c['id'] not in('gone','VL.3-12-1')]   # the rest of the line is the new take below
+# the marks: exact word starts (align.py). Only the x's move, never the sound
+import librosa as _l, align as _al
+_V=_l.resample(np.concatenate(audio).mean(1),orig_sr=SR,target_sr=16000)
+for c in clips:
+    if c['who']=='C' or c['id'][:5] in('stomp','name-'): continue
+    r=_al.align(_V[int(c['at']*16000):int((c['at']+c['len'])*16000)],[w for w,_ in c['words']]); c['words']=[[w,round((max(0,t-.02)-c['anchor'])/BEAT,3)] for (w,_),(t,_e) in zip(c['words'],r)]
 import time
 json.dump(dict(rev=time.strftime('%Y%m%d%H%M%S'),bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','let ring']],clips=clips),open('song.json','w'),ensure_ascii=False)
 for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)

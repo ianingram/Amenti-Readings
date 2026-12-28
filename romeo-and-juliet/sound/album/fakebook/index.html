@@ -80,7 +80,7 @@ function sys(i){
   let rowEnd=[-99,-99],deep=0;
   for(const {c,b} of list){let g='',m='',x0=1e9,x1=0;const first=X(b+c.words[0][1]);const row=first+6<rowEnd[0]?1:0;end=rowEnd[row];const y=ly+row*(fs+12);if(row)deep=fs+12;
     c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const x=X(t),wd=meas.measureText(w).width;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
-      const on=Math.abs(t-Math.round(t))<.07,z=on?5.5:4,yy=top+2*sp;
+      const on=Math.abs(t-Math.round(t))<.13,z=on?5.5:4,yy=top+2*sp;
       m+=`<path d="M${x-z} ${yy-z}L${x+z} ${yy+z}M${x+z} ${yy-z}L${x-z} ${yy+z}M${x+z} ${yy-z}V${yy-21}" stroke="currentColor" stroke-width="${on?3:1.5}" fill="none" stroke-linecap="round"/>`;
       g+=`<text data-w="${j}"${sel===c.id&&selW===j&&c.words.length>1?' text-decoration="underline"':''} x="${tx}" y="${y}" font-size="${fs}">${esc(w)}</text>`});
     rowEnd[row]=end+4;if(!g)continue;

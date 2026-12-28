@@ -209,3 +209,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 `scene-ep01-v28.mp3` (28 Dec 2026, `ep01-flashbang.py`): v27 with a flash-bang at the biggest air burst of the Prince's volley (369.2 s): the scene muffled (a low-pass opening from 350 Hz over 5.5 s, −7 dB recovering) and a two-tone 6 kHz ring decaying over ~6 s. Synthesised; nothing else changed. The picture with it: `ep01-s-rockets-tower-2-fb.mp4` (the Veo Lite volley, a white flash on the burst, then a slow-motion replay).
 `scene-ep01-v29.mp3` (28 Dec 2026): as v28 with a second, shorter flash-bang on the first launch boom after "seek a foe" (366.5 s; muffled 2.6 s, ring 2.8 s). Picture: `ep01-s-rockets-tower-2-fb2.mp4` (two white flashes, then the slow-motion replay).
+
+## I.4 · v16 (28 Dec 2026)
+`scene-ep04-v16.mp3` (`sound/ep04-v16.py`, built on v14): the dream song played whole, once, at the end of the scene after "Strike, drum." — the refrain and verse 1 re-rendered from the song's own parts (`ep04-dreamsong.py`'s build(), same takes and band, VSCO 2 CE CC0), then cut-in C as it was; the street before it plays without music. Mercutio's Queen Mab speech: the original take (as in v13) restored in place of v14's fresh take. (v15, the refrain and verse 1 joined in their old place, was uploaded but never placed.)

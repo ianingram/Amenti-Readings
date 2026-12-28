@@ -879,26 +879,6 @@
     ]
    },
    {
-    "from": 13,
-    "images": [
-     "ep04-band-hall-3.jpg",
-     "ep04-band-lute-1.jpg",
-     "ep04-band-play-a-3.jpg",
-     "ep04-band-carriage-3.jpg",
-     "ep04-band-lady-mask-3.jpg",
-     "ep04-band-recorder-0.jpg",
-     "ep04-band-stair-3.jpg"
-    ],
-    "durs": [
-     4,
-     3,
-     7,
-     5,
-     5,
-     5
-    ]
-   },
-   {
     "from": 14,
     "images": [
      "ep04-r-visor-2.jpg"
@@ -985,20 +965,6 @@
     "from": 20,
     "images": [
      "ep04-r-palazzo-far-2.jpg"
-    ]
-   },
-   {
-    "from": 21,
-    "images": [
-     "ep04-band-play-b-2.jpg",
-     "ep04-band-pillar-1.jpg",
-     "ep04-band-guests-2.jpg",
-     "ep04-band-behind-3.jpg"
-    ],
-    "durs": [
-     7.4,
-     6,
-     6
     ]
    },
    {
@@ -1100,6 +1066,17 @@
     "images": [
      "ep04-band-doors-street-0.jpg",
      "ep04-band-doors-open-1.jpg",
+     "ep04-band-hall-3.jpg",
+     "ep04-band-lute-1.jpg",
+     "ep04-band-play-a-3.jpg",
+     "ep04-band-carriage-3.jpg",
+     "ep04-band-lady-mask-3.jpg",
+     "ep04-band-recorder-0.jpg",
+     "ep04-band-stair-3.jpg",
+     "ep04-band-play-b-2.jpg",
+     "ep04-band-pillar-1.jpg",
+     "ep04-band-guests-2.jpg",
+     "ep04-band-behind-3.jpg",
      "ep04-band-play-b-1.jpg",
      "ep04-band-play-a-0.jpg",
      "ep04-band-lute-0.jpg",
@@ -1108,13 +1085,24 @@
      "ep04-band-doors-open-2.jpg"
     ],
     "durs": [
-     7,
-     6,
-     8,
-     6,
-     6,
-     7,
-     6
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6,
+     6.6
     ]
    }
   ],

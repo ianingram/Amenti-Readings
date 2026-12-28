@@ -1,0 +1,46 @@
+{
+ "book": "hoop-dreams",
+ "part": "The five cages, one painting each (round 2: player outside at the open front)",
+ "note": "Full-colour fantasy paintings, one per cage, for the deck.",
+ "style": "A richly detailed fantasy digital painting in the style of epic science-fiction concept art: painterly brushwork, luminous warm sunset light, atmospheric haze, full rich colour. The setting is a pale stone rooftop plaza high in a soaring futuristic city, gleaming spires, sky bridges and hanging gardens behind, a few flying craft. One single sports cage stands alone on the plaza, seen from behind the player and slightly above, looking straight into the cage through its open front end toward the targets at the far back wall. The player stands OUTSIDE the cage on the plaza, just behind the low wooden lip across the open front, with their back to the viewer, facing into the cage, and plays the ball straight away from the viewer into the cage toward the back wall. The player is never inside the cage and never at its side. Two or three people watch from beside the cage. The cage must match the reference render exactly in its construction: a frame of silver metal pipe joined with round clamp fittings on small round base plates, walls of black chain-link mesh, a floor of chain-link sloping down toward the open front, a low wooden lip across the open front; thin lines of soft light may glow along the pipes. One single painting filling the whole frame edge to edge; no text, lettering, logos, numbers, watermark, signature, border or black bars.",
+ "refs": {
+  "basketball": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-basketball.jpg",
+  "soccer": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-soccer.jpg",
+  "football": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-football.jpg",
+  "tennis": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-tennis.jpg",
+  "baseball": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-baseball.jpg"
+ },
+ "people": {
+  "basketball": "the reference render shows the basketball cage exactly as built",
+  "soccer": "the reference render shows the soccer cage exactly as built",
+  "football": "the reference render shows the football cage exactly as built",
+  "tennis": "the reference render shows the tennis cage exactly as built",
+  "baseball": "the reference render shows the baseball cage exactly as built"
+ },
+ "beats": [
+  {
+   "tag": "hd-cage-soccer-r2",
+   "who": [
+    "soccer"
+   ],
+   "aspect": "16:9",
+   "text": "The soccer cage, about 15 feet deep, 15 feet wide at the back and 11 feet at the front, with a flat charcoal roof rising to 13 feet at the back. Four orange ring targets hang inside near the back wall, with a soft dark impact net behind them. The floor slopes gently down to the front. A player stands outside the open front behind the wooden lip, back to the viewer, and kicks a soccer ball straight into the cage, away from the viewer, toward the orange rings on the back wall."
+  },
+  {
+   "tag": "hd-cage-football-r2",
+   "who": [
+    "football"
+   ],
+   "aspect": "16:9",
+   "text": "The football throwing cage, about 15 feet deep, 12 feet wide at the back and 8 feet at the front, open-topped, with a tall back fence rising to 15 feet. A green target board with round holes hangs inside at the back. The floor slopes down toward the front, which has a 6 inch wooden lip. A young man in a plain t-shirt and shorts, bare-headed with no helmet and no pads, stands outside the open front behind the wooden lip, back to the viewer, and throws a spiralling American football straight into the cage toward a round hole in the green board on the back wall."
+  },
+  {
+   "tag": "hd-cage-tennis-r2",
+   "who": [
+    "tennis"
+   ],
+   "aspect": "16:9",
+   "text": "The tennis cage, about 15 feet deep, 15 feet wide at the back and 11 feet at the front, with a flat charcoal roof about 12 feet high at the back. Orange ring targets hang inside near the back with a soft impact net behind. The floor slopes down to the front. A tennis player stands outside the open front behind the wooden lip, back to the viewer, and hits a serve with her racket straight into the cage toward the orange ring targets on the back wall, the yellow ball in flight."
+  }
+ ]
+}

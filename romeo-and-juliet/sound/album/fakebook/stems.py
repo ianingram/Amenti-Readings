@@ -41,7 +41,7 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,6,[4.12],["Tybalt,","Prince of Cats,"],3.35,5.67,[3.35,4.35,4.6,4.92])
 clips[-1]['beat']=17.   # Ian's placing
-line('DT/3',L+3.5,4.14,9,15,[5.44],["draw my sword,","a triple threat."],4.12,6.75)
+line('DT/3',L+3.25,4.14,9,15,[5.44],["draw my sword,","a triple threat."],4.12,6.75)
 clips[-1]['beat']=round(22-clips[-1]['words'][1][1],3)   # "triple" on beat three
 line('VC/2',L+8,3.2,6,15,[],["I descend from the illustrious house of Veronan Capulet."],2.94,6.9,[2.94,3.16,3.52,3.92,4.12,4.8,5.3,5.6,6.3])
 clips[-1]['beat']=24.667   # Ian's placing

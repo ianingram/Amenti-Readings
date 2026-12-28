@@ -1,0 +1,68 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra legs on the horses, horses walking backwards, wheels turning backwards, extra people appearing close to the camera, fire spreading, burning, text, cartoon, photographic look, low necklines, cleavage, bare shoulders, over the top",
+ "note": "28 Dec, Ian: I.5 animations 1-5. Lite, 6 s, two takes each (~$3).",
+ "clips": [
+  {
+   "tag": "ep05-o-establish-0-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-establish-0.jpg",
+   "seconds": 6,
+   "prompt": "night outside the great palazzo: a coach drawn by horses rolls slowly up to the lit entrance, the many windows glow and flicker warmly, the lights shimmer on the wet stones, small figures walk towards the doors. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-o-establish-0-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-establish-0.jpg",
+   "seconds": 6,
+   "prompt": "the palazzo blazes with light at night, the horses pull the coach slowly forward across the gleaming wet pavement, reflections ripple on the stones, guests move towards the glowing doorway, clouds drift over the moon. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-kitchen-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-kitchen-1.jpg",
+   "seconds": 6,
+   "prompt": "a busy kitchen before the feast: servants hurry back and forth carrying dishes and platters, the fire flickers in the great hearth, steam and smoke rise and drift, a cook stirs a pot. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-kitchen-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-kitchen-1.jpg",
+   "seconds": 6,
+   "prompt": "the kitchen bustles: servants rush past with trays and jugs, the flames leap and flicker in the hearth, steam curls up from the pots, candlelight moves on the walls. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-o-palazzo-free-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-palazzo-free-3.jpg",
+   "seconds": 6,
+   "prompt": "the palazzo seen from outside at night, its many arched windows glowing and flickering with candlelight from the party within, shadows of dancers pass behind the windows, the trees stir, the moon glows behind clouds. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-o-palazzo-free-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-palazzo-free-3.jpg",
+   "seconds": 6,
+   "prompt": "warm light pulses and flickers in the windows of the palace at night as the feast goes on inside, small figures move along the lit loggias, a light breeze stirs the dark trees. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-o-carriage-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-carriage-3.jpg",
+   "seconds": 6,
+   "prompt": "at the end of the night a pair of white horses pulls the carriage slowly away from the foot of the great stairs, the wheels turn, the lanterns sway, guests on the steps wave and drift away. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-o-carriage-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-carriage-3.jpg",
+   "seconds": 6,
+   "prompt": "the white horses step forward and draw the carriage away from the steps, its lanterns swaying, servants stand by with lights, the guests slowly leave down the stairs. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-x-torchlit-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-x-torchlit-1.jpg",
+   "seconds": 6,
+   "prompt": "guests leave the feast down the great stairs by torchlight, small figures walk slowly carrying flickering lights, the torch flames sway gently, shadows move on the walls. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-x-torchlit-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-x-torchlit-1.jpg",
+   "seconds": 6,
+   "prompt": "the last guests descend the stairs, their small torches and candles flickering, servants light the way, the light moves softly over the stone walls and arches. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  }
+ ]
+}

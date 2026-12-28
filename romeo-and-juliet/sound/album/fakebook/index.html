@@ -35,7 +35,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p class="how">Grab the word you want to land and drag it to a beat. Its phrase moves with it. To split a phrase, click a word and press Cut. To change the lyrics, type in the Words box. An x marks where each word is spoken, and a heavy x is right on the beat.</p></header>
 <main id="book"></main><div id="head"></div>
 <div id="dock" role="region" aria-label="Playback and placement"><div>
-<button id="play" disabled>Loading</button><button id="hear" disabled>Hear this phrase</button>
+<button id="play" disabled>Loading</button><button id="top" disabled>From the top</button><button id="hear" disabled>Hear this phrase</button>
 <button id="left" aria-label="Move phrase earlier">&larr; Earlier</button><button id="right" aria-label="Move phrase later">Later &rarr;</button>
 <select id="snap" aria-label="Move in steps of"><option value="1">Snap to beats</option><option value="0.5" selected>Snap to half beats</option><option value="0.25">Snap to quarter beats</option><option value="0">Move freely</option></select>
 <button id="mute" aria-pressed="false">Band only</button><button id="undo" disabled>Undo</button><button id="back">Put phrase back</button><button id="slice">Cut</button><button id="join">Join back</button><button id="cut">Remove phrase</button></div>
@@ -124,7 +124,7 @@ function tick(){if(!playing)return;const t=playing.from+Math.max(0,ctx.currentTi
   if(i!==last&&!drag){last=i;if(r.top<40||r.bottom>innerHeight-250)scrollTo({top:scrollY+r.top-90,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}requestAnimationFrame(tick)}
 function toggle(){if(!band)return;if(playing){stop();return}const c=by[sel];start(c?Math.max(0,Math.floor((beatOf(c)+c.words[0][1])/4)*4-4)*BT:0)}
 function hear(){const c=by[sel];if(!c||!band)return;const b=beatOf(c),z=b+c.words[c.words.length-1][1];start(Math.max(0,(Math.floor((b+c.words[0][1])/4)-1)*4)*BT,(Math.floor(z/4)+1)*4*BT+1.2)}
-$('play').onclick=toggle;$('hear').onclick=hear;
+$('play').onclick=toggle;$('top').onclick=()=>{if(!band)return;last=-1;scrollTo(0,0);start(0)};$('hear').onclick=hear;
 $('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$('mute').textContent=mute?'Bring voices back':'Band only';if(playing)mute?kill(srcs):resched()};
 /* saving */
 let timer,busy=false,again=false;
@@ -138,7 +138,7 @@ async function cloud(){let u;try{u=window.claude&&await claude.use('db')}catch(e
   try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');cuts=o.cuts||{};rebuild();for(const k in o.pos||{})if(by[k])pos[k]=o.pos[k];notes=o.notes||{};off=o.off||{};for(const k in o.words||{})if(by[k]){texts[k]=o.words[k];setWords(by[k])}}catch(e){}
   try{await Promise.race([Promise.all([document.fonts.load('18px Kalam'),document.fonts.load('700 16px Kalam')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   layout();const ro=new ResizeObserver(layout);ro.observe(book);sel=(S.clips.find(c=>!off[c.id])||S.clips[0]).id;pick(sel);cloud();
-  try{ctx=new (window.AudioContext||window.webkitAudioContext)();let got=0;const get=async f=>{const r=await fetch(f);if(!r.ok)throw 0;const b=await r.arrayBuffer();got++;$('play').textContent='Loading '+got+'/2';return decode(b)};[band,vox]=await Promise.all([get('band.mp3'),get('voices.mp3')]);$('play').disabled=false;$('play').textContent='Play';info()}catch(e){$('play').textContent='Sound failed';stat('The sound did not load. Reload the page to try again.')}
+  try{ctx=new (window.AudioContext||window.webkitAudioContext)();let got=0;const get=async f=>{const r=await fetch(f);if(!r.ok)throw 0;const b=await r.arrayBuffer();got++;$('play').textContent='Loading '+got+'/2';return decode(b)};[band,vox]=await Promise.all([get('band.mp3'),get('voices.mp3')]);$('play').disabled=$('top').disabled=false;$('play').textContent='Play';info()}catch(e){$('play').textContent='Sound failed';stat('The sound did not load. Reload the page to try again.')}
 })();
 }
 </script></body></html>

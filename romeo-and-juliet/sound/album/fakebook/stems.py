@@ -34,12 +34,12 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,10,[4.12,5.79],["Tybalt,","Prince of Cats,","they call me a triple threat."],3.35,7.74,[3.35,4.35,4.6,4.92,5.9,6.12,6.4,6.7,6.9,7.3])
 clips[-2]['beat']=L+1.5; c=clips[-1]; c['beat']=round(L+6.5-c['words'][-1][1],3)
-line('T1/1',L+8,5.1,10,18,[],["I descend from the illustrious house of Capulet."],4.83,8.55)
+line('VC/2',L+8,3.2,6,15,[],["I descend from the illustrious house of Veronan Capulet."],2.94,6.9,[2.94,3.16,3.52,3.92,4.12,4.8,5.3,5.6,6.3])
 line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)
 line('T2/1',L+24,5.2,8,20,[7.18],["I can see this battle’s over:","I can tell by your stance."],4.84,9.6)
 line('T3/2',L+32,.5,0,7,[],["This shall not be a glancing blow,"],.23,2.65)

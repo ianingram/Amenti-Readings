@@ -218,3 +218,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 · v18 (28 Dec 2026)
 `scene-ep04-v18.mp3` (`sound/ep04-v18.py`): as v17, with Mercutio's "True, I talk of dreams" speech in the original take (v13), placed after v14's clean "Peace, peace, Mercutio".
+
+## I.4 · v19 (28 Dec 2026)
+`scene-ep04-v19.mp3` (`sound/ep04-v19.py`): v18 with the looped room scraps (old splice patches) in two silences of the restored exchange replaced by the original street's own quiet moments from inside Queen Mab, each used once. Same timing and marks as v18.

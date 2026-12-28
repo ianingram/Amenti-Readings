@@ -34,7 +34,7 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,10,[4.12,5.79],["Tybalt,","Prince of Cats,","they call me a triple threat."],3.35,7.74,[3.35,4.35,4.6,4.92,5.9,6.12,6.4,6.7,6.9,7.3])
@@ -51,7 +51,8 @@ line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4
 clips[-1]['beat']=72.682   # Ian's placing (28 Dec): "like" on beat one
 line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
 line('T5/2',L+72,5.0,9,13,[],["Capulet, we don’t forget."],4.94,6.95)
-line('WC/1',L+76,5.52,11,23,[7.76],["Romeo will be the next to fall,","before the walls of Capulet."],5.49,9.75)
+line('SW/3',L+76,5.64,9,24,[7.49,9.78,10.98],["Romeo will be the next","to fall before the sword…","of Tybalt,","Prince of Cats."],5.61,12.77)
+for c,(n,b) in zip(clips[-3:],((0,96),(1,102),(0,104))): c['beat']=round(b-c['words'][n][1],3)   # "to" where Ian put it; his pause; Tybalt on beat three, Prince on the next downbeat
 line('R1/2',S_+0,.4,0,10,[1.84],["The name is Romeo,","you know how the story goes,"],.19,4.04)
 line('R1/2',S_+8,5.2,10,18,[6.03],["you’re a villain","for killing my kinsman Mercutio."],4.63,8.64,[4.7,5.02,5.24,6.12,6.24,6.68,6.96,7.82])
 line('NR2/2',S_+16,.44,0,12,[1.93],["You aim at my throat,","but you’ll choke on the same note,"],.23,3.99)

@@ -19,6 +19,8 @@ def add(id,who,beat,words,y,anchor):
     e=np.abs(y).max(1); on=np.where(e>.0012)[0]; y=y[:on[-1]+int(.1*SR)]; f=int(.08*SR); y[-f:]*=np.linspace(1,0,f)[:,None]
     clips.append(dict(id=id,who=who,beat=round(beat,3),at=round(pos,4),len=round(len(y)/SR,3),anchor=round(anchor,3),words=[[w,round((t-anchor)/BEAT,3)] for w,t in words]))
     audio.append(y); g_=np.zeros((int(.35*SR),2)); audio.append(g_); pos+=(len(y)+len(g_))/SR
+def quiet(tag,a,b):
+    y=librosa.load(W[tag]['p'],sr=SR)[0]; k=int(.03*SR); s=[np.mean(y[i:i+k]**2) for i in range(int(a*SR),int(b*SR),k)]; return a+(int(np.argmin(s))+.5)*.03
 def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
     """cut a natural line at its own pauses; every phrase keeps the place it has in v5"""
     y0=librosa.load(W[tag]['p'],sr=SR)[0]; o=onset(y0,stress,-.05,.2); ws=[w[1] for w in W[tag]['w'][i0:i1]]
@@ -34,12 +36,13 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,10,[4.12,5.79],["Tybalt,","Prince of Cats,","they call me a triple threat."],3.35,7.74,[3.35,4.35,4.6,4.92,5.9,6.12,6.4,6.7,6.9,7.3])
 clips[-2]['beat']=L+1.5; c=clips[-1]; c['beat']=round(L+6.5-c['words'][-1][1],3)
 line('VC/2',L+8,3.2,6,15,[],["I descend from the illustrious house of Veronan Capulet."],2.94,6.9,[2.94,3.16,3.52,3.92,4.12,4.8,5.3,5.6,6.3])
+clips[-1]['beat']=24.667   # Ian's placing
 line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)
 clips[-2]['beat']=33.   # Ian's placing (28 Dec)
 line('T2/1',L+24,5.2,8,20,[7.18],["I can see this battle’s over:","I can tell by your stance."],4.84,9.6)
@@ -51,16 +54,16 @@ for c,b in zip(clips[-3:],(65,67,70)): c['beat']=round(b-c['words'][-1][1],3)   
 line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4.97,9.34)
 clips[-1]['beat']=72.682   # Ian's placing (28 Dec): "like" on beat one
 line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
-line('T5/2',L+72,5.0,9,13,[],["Capulet, we don’t forget."],4.94,6.95)
-line('SW/3',L+76,5.64,9,24,[7.49,9.78,10.98],["Romeo will be the next","to fall before the sword…","of Tybalt,","Prince of Cats."],5.61,12.77)
-for c,(n,b) in zip(clips[-3:],((0,96),(1,102),(0,104))): c['beat']=round(b-c['words'][n][1],3)   # "to" where Ian put it; his pause; Tybalt on beat three, Prince on the next downbeat
+line('FQ/3',L+71.5,.84,2,10,[],["Capulet, we don’t forgive and we don’t forget."],.86,3.22,[.84,1.42,1.55,1.75,2.05,2.25,2.45,2.95])   # half a beat early, so that it is over before bar 24
+line('SW/3',L+76,5.64,9,19,[7.49],["Romeo will be the next","to fall before the sword."],5.61,9.65)
+clips[-1]['beat']=96
+line('BD/1',L+84,5.38,10,19,[7.75],["Bow down before the lord,","Tybalt, Prince of Cats."],5.34,10.29,[5.36,5.74,6.2,6.7,7.0,8.01,8.92,9.2,9.5])
+clips[-1]['beat']=104   # both where Ian put them
 line('R1/2',S_+0,.4,0,10,[1.84],["The name is Romeo,","you know how the story goes,"],.19,4.04)
 line('R1/2',S_+8,5.2,10,18,[6.03],["you’re a villain","for killing my kinsman Mercutio."],4.63,8.64,[4.7,5.02,5.24,6.12,6.24,6.68,6.96,7.82])
 line('NR2/2',S_+16,.44,0,12,[1.93],["You aim at my throat,","but you’ll choke on the same note,"],.23,3.99)
 line('NR2/2',S_+23.8,4.45,12,22,[],["you and Mercutio will soon sail on the same boat."],4.42,8.03)
 c=clips[-1]; c['beat']=round(S_+29-c['words'][-1][1],3)   # "boat" on a beat
-def quiet(tag,a,b):
-    y=librosa.load(W[tag]['p'],sr=SR)[0]; k=int(.03*SR); s=[np.mean(y[i:i+k]**2) for i in range(int(a*SR),int(b*SR),k)]; return a+(int(np.argmin(s))+.5)*.03
 line('NR3/3',S_+32,.44,0,11,[2.15],["I came to you softly,","and I called you my kin,"],.26,4.12)
 line('R3/1',S_+40,4.8,11,22,[quiet('R3/1',5.85,6.5)],["you laughed at the peace,","and you let the storm in."],4.6,8.6)
 line('R4/1',S_+48,.9,0,11,[quiet('R4/1',2.15,2.9)],["Now the rain’s on the stones","and the crowd’s gone still,"],.25,4.79)
@@ -125,19 +128,21 @@ for i in range(END//4+2):
     if still and b>=H2-8: c='E'
     if b>=END: c='Am'
     chords.append(c)
+# Ian's placing of the last "A plague on me", and his cut: "Down with the house of Capulet" | "and Montague!"
+for c in clips:
+    if c['id']=='you-264': c['beat']=264.776
+d=next(c for c in clips if c['id']=='down-272'); r6=d['words'][6][1]; k_=2.9545
+clips.append(dict(id='mont-276',who='H',beat=276.69,at=round(d['at']+k_,4),len=round(d['len']-k_,3),anchor=round(d['anchor']+r6*BEAT-k_,3),words=[[w,round(t-r6,3)] for w,t in d['words'][6:]]))
+d['len']=k_; d['words']=d['words'][:6]
 json.dump(dict(bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','let ring']],clips=clips),open('song.json','w'),ensure_ascii=False)
 for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)
 for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])
 
 # the finished mix: the band, and every phrase exactly where the page has it
 bd=band*K; GN={'LC.1-7-0':1.2}; M=bd.copy(); vv=np.zeros_like(bd); V_=np.concatenate(audio)
-for c in clips: put(vv,V_[int(c['at']*SR):int((c['at']+c['len'])*SR)],c['beat']*BEAT-c['anchor'],GN.get(c['id'],1.))
+def seg(c):
+    z=V_[int(c['at']*SR):int((c['at']+c['len'])*SR)].copy(); z[:260]*=np.linspace(0,1,260)[:,None]; z[-880:]*=np.linspace(1,0,880)[:,None]; return z
+for c in clips: put(vv,seg(c),c['beat']*BEAT-c['anchor'],GN.get(c['id'],1.))
 en=np.sqrt(np.maximum(lp(vv.mean(1)**2,5,1),0)); du=(1-.25*np.minimum(1,en/(.5*np.percentile(en,95))))[:,None]
 M=bd*du*10**(1/20)+vv; f=int(2*SR); M[-f:]*=np.linspace(1,0,f)[:,None]; sf.write('mix.wav',M*.9/np.abs(M).max(),SR)
 
-# to compare: the first hook with "Draw your blade, and see it through!" in the same place
-v2=np.zeros_like(bd)
-for c in clips:
-    if c['id']!='stomp-120': put(v2,V_[int(c['at']*SR):int((c['at']+c['len'])*SR)],c['beat']*BEAT-c['anchor'])
-put(v2,draw_line(120),118*BEAT); q=slice(int(108*BEAT*SR),int(146*BEAT*SR)); B_=(bd*.85*10**(1/20)+v2)[q]; f=int(1.2*SR); B_[-f:]*=np.linspace(1,0,f)[:,None]; B_[:2000]*=np.linspace(0,1,2000)[:,None]
-sf.write('hookB.wav',B_*.9/np.abs(M).max(),SR)

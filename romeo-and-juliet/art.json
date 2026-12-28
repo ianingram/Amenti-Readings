@@ -285,20 +285,29 @@
      "ep01-prince-1.mp4",
      "ep01-capulet-sword-1.jpg",
      "ep01-swords-cobbles-1.jpg",
-     "ep01-prince-rebuke-1.jpg",
-     "ep01-vra-castelvecchio-2.jpg",
-     "ep01-piazza-empties-1.jpg",
-     "ep01-piazza-morning-1.jpg"
+     "ep01-prince-rebuke-1.jpg"
     ],
     "durs": [
      5,
      5,
      15,
      10,
-     10,
-     15,
-     12,
      10
+    ]
+   },
+   {
+    "from": 68,
+    "at": "If ever you disturb our streets again",
+    "images": [
+     "ep01-prince-pan-1.mp4",
+     "ep01-vra-castelvecchio-2.jpg",
+     "ep01-piazza-empties-1.jpg",
+     "ep01-piazza-morning-1.jpg"
+    ],
+    "durs": [
+     9,
+     10,
+     9
     ]
    },
    {

@@ -1,0 +1,32 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra swords, sword changing shape, people walking backwards, extra people appearing close to the camera, text, cartoon, photographic look, over the top",
+ "note": "28 Dec, Ian: 'he stands up and draws his sword as the men in blue approach … or he draws his sword and stays seated'. Lite, 6 s, two takes each way (~$1.20).",
+ "clips": [
+  {
+   "tag": "ep01-c-montagues-come-2-stand-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-montagues-come-2.jpg",
+   "seconds": 6,
+   "prompt": "the heavy man in the red cap seated on the stone ledge rises slowly to his feet and draws his sword from its scabbard, his companion in red turns his head, the two young men in blue keep walking steadily towards them across the market square, the crowd in the background carries on. The painting keeps its oil-painting look, brushwork and sunlight; still camera, no zoom, no pan; natural, deliberate movement."
+  },
+  {
+   "tag": "ep01-c-montagues-come-2-stand-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-montagues-come-2.jpg",
+   "seconds": 6,
+   "prompt": "the two young men in blue walk steadily closer across the square, the seated man in the red cap stands up from the stone ledge and slowly pulls his sword out, holding it low, watching them, the man in red beside him rests his hand on his own hilt. The painting keeps its oil-painting look, brushwork and sunlight; still camera, no zoom, no pan; natural, deliberate movement."
+  },
+  {
+   "tag": "ep01-c-montagues-come-2-seated-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-montagues-come-2.jpg",
+   "seconds": 6,
+   "prompt": "the heavy man in the red cap stays seated on the stone ledge and slowly draws his sword from its scabbard, laying the blade across his knee, watching the two young men in blue walk steadily towards them across the market square, his companion in red stands still. The painting keeps its oil-painting look, brushwork and sunlight; still camera, no zoom, no pan; natural, deliberate movement."
+  },
+  {
+   "tag": "ep01-c-montagues-come-2-seated-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-c-montagues-come-2.jpg",
+   "seconds": 6,
+   "prompt": "without getting up, the seated man in the red cap pulls his sword half out of its scabbard and grips the hilt, eyes on the two young men in blue walking closer across the square, the man in red beside him shifts his weight, the market crowd moves in the background. The painting keeps its oil-painting look, brushwork and sunlight; still camera, no zoom, no pan; natural, deliberate movement."
+  }
+ ]
+}

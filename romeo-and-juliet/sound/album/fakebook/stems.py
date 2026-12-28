@@ -34,7 +34,7 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2]=='NT' else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('TCa/1',L+0,3.08,0,8,[4.7],["Tybalt Capulet,","they call me a triple threat."],3.06,7.11,[3.06,3.62,5.01,5.24,5.5,5.9,6.1,6.6])
@@ -43,8 +43,10 @@ line('T1/1',L+8,5.1,10,18,[],["I descend from the illustrious house of Capulet."
 line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)
 line('T2/1',L+24,5.2,8,20,[7.18],["I can see this battle’s over:","I can tell by your stance."],4.84,9.6)
 line('T3/2',L+32,.5,0,7,[],["This shall not be a glancing blow,"],.23,2.65)
-line('T3/2',L+40,3.2,7,17,[],["the house of Romeo is about to be laid low."],2.94,6.78)
+line('LC/1',L+36,3.74,7,24,[6.45],["Last chance for a handsome foe,","for the house of Romeo is about to be laid low."],3.72,10.99)
+c=clips[-1]; c['beat']=round(63-c['words'][-1][1],3)   # "low" on beat four; "Last" is where Ian put it
 line('T4/1',L+48,.7,0,10,[1.47,2.59],["In a temple,","in a cart,","priest blows his nose,"],.27,4.71)
+for c,b in zip(clips[-3:],(65,67,70)): c['beat']=round(b-c['words'][-1][1],3)   # temple, cart, nose on the beat, a little later to make room
 line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4.97,9.34)
 line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
 line('NT/3',L+71,2.28,5,11,[],["Capulet, we don’t forgive or forget."],2.25,5.03)

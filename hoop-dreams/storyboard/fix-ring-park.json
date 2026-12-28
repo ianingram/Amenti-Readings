@@ -1,0 +1,23 @@
+{
+ "book": "hoop-dreams",
+ "part": "Fix: basketball goal height in the park picture",
+ "note": "Raise the basketball cage and its goal to true size.",
+ "style": "A photorealistic architectural and lifestyle photograph, shot on a full-frame camera with a 24mm lens from a raised viewpoint about four metres up, natural light, real materials and textures, crisp detail, people of many ages and backgrounds playing and watching, candid and happy. The sports cages must match the reference renders exactly in their construction: frames of plain silver galvanised steel pipe joined with round slip-on clamp fittings and standing on small round base plates, walls of black chain-link mesh, roofs of flat charcoal shade cloth, floors inside sloping down toward the open front, a low natural-wood board as a lip across the bottom of each open front. Each cage is a separate free-standing structure about 3.5 metres tall, open only at its front where one player stands. One single photograph filling the whole frame edge to edge; no text, lettering, logos, signs, numbers, watermark, border or black bars anywhere.",
+ "refs": {
+  "hoop": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-basketball.jpg"
+ },
+ "people": {
+  "hoop": "the second image is the true basketball cage: tall chain-link side walls, a freestanding arena goal reaching over the back wall"
+ },
+ "beats": [
+  {
+   "tag": "hd-ring-park-fix",
+   "who": [
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "edit": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/take-ring-park.jpg",
+   "text": "Fix the basketball cage in the middle foreground so it is true to life size, exactly like the second image: its chain-link side walls rise from the low wooden front lip up to about head height (7 feet) at the front and up to about 12 feet at the back, and the glass backboard stands high above the back of the cage, held by a tall freestanding arena goal arm that reaches over the back wall, so the orange rim is a full regulation 10 feet above the ground, well above the head of the player shooting, who is about 6 feet tall. The player stays standing on the ground at the open front just behind the wooden lip, shooting up at the high rim."
+  }
+ ]
+}

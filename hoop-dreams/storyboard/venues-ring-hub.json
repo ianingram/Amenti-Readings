@@ -1,0 +1,48 @@
+{
+ "book": "hoop-dreams",
+ "part": "Shooting Booth series: the ring with players in the hub",
+ "note": "The ring turned round: cages face an open central hub, backs out; players stand in the hub and shoot outward.",
+ "style": "A photorealistic architectural and lifestyle photograph, shot on a full-frame camera with a 24mm lens from a raised viewpoint about four metres up, natural light, real materials and textures, crisp detail, people of many ages and backgrounds playing and watching, candid and happy. The sports cages must match the reference renders exactly in their construction: frames of plain silver galvanised steel pipe joined with round slip-on clamp fittings and standing on small round base plates, walls of black chain-link mesh, roofs of flat charcoal shade cloth, floors inside sloping down toward the open front, a low natural-wood board as a lip across the bottom of each open front. Each cage is a separate free-standing structure about 3.5 metres tall, open only at its front where one player stands. One single photograph filling the whole frame edge to edge; no text, lettering, logos, signs, numbers, watermark, border or black bars anywhere.",
+ "refs": {
+  "ring": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-ring-hub.jpg",
+  "ringplan": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/series-ring-hub-top.jpg",
+  "hoop": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-basketball.jpg"
+ },
+ "people": {
+  "ring": "THE RING: five separate sports cages standing in a circle round an open central hub about 12 metres (40 feet) across. Every cage has its closed back facing OUTWARD, away from the center, and its open front facing INWARD onto the hub. All the players stand together in the open hub and shoot OUTWARD, away from the middle, into their cages; people waiting their turn gather in the hub too. Wide open gaps of about 3.5 metres between the cage fronts let people walk into the hub. The cages: a basketball cage with a tall freestanding arena goal outside its back wall, so its glass backboard and orange rim hang high over the back of the cage, a full 10 feet up; a soccer cage with orange target rings hanging at the back; a football cage with a green target board with round holes; a tennis cage; and a long baseball pitching tunnel about 12 metres long running straight outward like a spoke, with the pitcher standing at its inner open end on the hub. Exactly as in the first reference render",
+  "ringplan": "the second reference is the same ring seen from straight above: the five cages round the open hub, the five players in the middle facing outward",
+  "hoop": "a close view of the basketball cage, to show the pipe frame, clamps, chain link, the wooden front lip and the tall arena goal over its back wall"
+ },
+ "beats": [
+  {
+   "tag": "hd-ring-park-hub",
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The Hoop Dreams ring set up on a round concrete pad in the middle of a big green city park in New York on a warm late-summer afternoon: mown lawn all round, tall plane and oak trees, park benches, a paved path curving past, families on picnic blankets, kids and parents gathered in the open hub in the middle, taking turns at the cages, parents watching, the city skyline faint above the trees. Golden late-afternoon sun with long shadows. Aerial photograph from about 15 metres up, looking down into the hub, so the circle of cages with their backs out and the players in the middle shooting outward is clear."
+  },
+  {
+   "tag": "hd-ring-fieldhouse-hub",
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The Hoop Dreams ring set up in the middle of a college sports field house: a huge indoor hall with a polished maple floor marked with court lines, a high arched steel roof with skylights, banks of pulled-out wooden bleachers along the sides, plain coloured pennants with no writing hanging from the trusses. College students in plain athletic wear gathered in the open hub in the middle, playing at every cage, and others watching from the bleachers. Bright even indoor light. Aerial photograph from about 15 metres up, looking down into the hub, so the circle of cages with their backs out and the players in the middle shooting outward is clear."
+  },
+  {
+   "tag": "hd-ring-mall-hub",
+   "who": [
+    "ring",
+    "ringplan",
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "text": "The Hoop Dreams ring set up in the centre court of a large modern shopping mall: a soaring glass skylight atrium three storeys high, glass balconies and escalators round the upper floors, polished pale stone floor, big potted trees and planters, shoppers with bags stopping to watch, teenagers and children gathered in the open hub in the middle, taking turns at the cages. Soft daylight pouring down from the skylight. Aerial photograph from about 15 metres up, looking down into the hub, so the circle of cages with their backs out and the players in the middle shooting outward is clear."
+  }
+ ]
+}

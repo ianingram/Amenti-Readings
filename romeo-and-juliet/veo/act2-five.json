@@ -1,0 +1,68 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing, text, cartoon, photographic look, over the top",
+ "note": "28 Dec, Ian: Act II animations 4, 6, 8, 10, 13 (lightning, almost morning, grey-eyed morn, wild geese, doves). Lite, 6 s, two takes each (~$3).",
+ "clips": [
+  {
+   "tag": "ep07-lightning-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-lightning-1.jpg",
+   "seconds": 6,
+   "prompt": "night over the moonlit city: a sudden fork of lightning flashes far off across the sky and lights the clouds for an instant, then fades, the clouds drift slowly past the full moon, the lights of the town flicker. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep07-lightning-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-lightning-1.jpg",
+   "seconds": 6,
+   "prompt": "a quick bright flash of distant lightning flickers inside the clouds over Verona and is gone, the moon glows, clouds slide slowly across the sky, tiny lights glimmer in the windows below. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep07-almost-morning-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-almost-morning-1.jpg",
+   "seconds": 6,
+   "prompt": "dawn spreads slowly over the rooftops of Verona, the sky warms from deep blue to rose and gold, the small bird on the roof ridge flutters up and flies away, the last lamps in the windows fade. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep07-almost-morning-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-almost-morning-1.jpg",
+   "seconds": 6,
+   "prompt": "the first light of morning grows over the city, soft clouds glow pink, the bird on the roof lifts its wings and takes off across the sky, mist drifts over the distant towers. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep08-morn-sky-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep08-morn-sky-1.jpg",
+   "seconds": 6,
+   "prompt": "sunrise over Verona: the clouds glow and drift slowly across the golden sky, the light spreads over the towers and rooftops, a few birds fly far off. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep08-morn-sky-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep08-morn-sky-1.jpg",
+   "seconds": 6,
+   "prompt": "the grey-eyed morning brightens, streaks of cloud turn from grey to gold and move slowly, sunlight creeps across the domes and towers of the city, the shadows shorten. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep09-wild-goose-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep09-wild-goose-1.jpg",
+   "seconds": 6,
+   "prompt": "a skein of wild geese flies steadily across the bright sky over the city in a long line, wings beating, the clouds drift slowly, the river glitters below. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep09-wild-goose-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep09-wild-goose-1.jpg",
+   "seconds": 6,
+   "prompt": "the wild geese wing their way across the sky in a loose V, gliding and beating their wings, far below the towers and the river of Verona lie still in the sunshine. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep10-w-doves-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep10-w-doves-3.jpg",
+   "seconds": 6,
+   "prompt": "white doves take off from the rim of the garden pool and fly up through the sunlit garden, wings beating, petals and leaves stir, the water ripples. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep10-w-doves-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep10-w-doves-3.jpg",
+   "seconds": 6,
+   "prompt": "the white doves spread their wings and rise from the garden into the bright air, circling above the pool, the fountain water sparkles, the flowers sway. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  }
+ ]
+}

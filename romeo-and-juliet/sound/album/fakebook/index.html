@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heartless Hinds fake book</title>
-<meta name="claude:search" content="A working fake book lead sheet for the song Heartless Hinds: staff, chord symbols, bar lines and spoken lyrics placed on the beat. Drag a word to land its phrase on another beat, type new lyrics, hear it with the band, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet, chord chart or lyric placement tool.">
+<meta name="claude:search" content="A working fake book lead sheet for the song Heartless Hinds: staff, chord symbols, bar lines and spoken lyrics placed on the beat. Drag a word to land its phrase on another beat, cut a phrase in two, type new lyrics, hear it with the band, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet, chord chart or lyric placement tool.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Music&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:#fff;--ink:#15120f;--soft:#6a645d;--line:#8d867d;--dock:#f1eee9;--t:#ab1128;--r:#154a9f;--h:#6d2b86;--tb:#fbe3e6;--rb:#e0eafb;--hb:#f1e2f6}
@@ -32,22 +32,29 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </style></head><body>
 <header><h1>Heartless Hinds</h1>
 <p>Medium slow, 104 beats a minute. Spoken.</p><p>Words by Ian Ingram<br>for the band R&amp;J</p>
-<p class="how">Grab the word you want to land and drag it to a beat. Its phrase moves with it. To change the lyrics, pick a phrase and type in the Words box. An x marks where each word is spoken, and a heavy x is right on the beat.</p></header>
+<p class="how">Grab the word you want to land and drag it to a beat. Its phrase moves with it. To split a phrase, click a word and press Cut. To change the lyrics, type in the Words box. An x marks where each word is spoken, and a heavy x is right on the beat.</p></header>
 <main id="book"></main><div id="head"></div>
 <div id="dock" role="region" aria-label="Playback and placement"><div>
 <button id="play" disabled>Loading</button><button id="hear" disabled>Hear this phrase</button>
 <button id="left" aria-label="Move phrase earlier">&larr; Earlier</button><button id="right" aria-label="Move phrase later">Later &rarr;</button>
 <select id="snap" aria-label="Move in steps of"><option value="1">Snap to beats</option><option value="0.5" selected>Snap to half beats</option><option value="0.25">Snap to quarter beats</option><option value="0">Move freely</option></select>
-<button id="mute" aria-pressed="false">Band only</button><button id="undo" disabled>Undo</button><button id="back">Put phrase back</button><button id="cut">Remove phrase</button></div>
+<button id="mute" aria-pressed="false">Band only</button><button id="undo" disabled>Undo</button><button id="back">Put phrase back</button><button id="slice">Cut</button><button id="join">Join back</button><button id="cut">Remove phrase</button></div>
 <div><label for="lyr">Words</label><input id="lyr" maxlength="200" disabled><input id="note" maxlength="300" placeholder="Note for Claude about this phrase" aria-label="Note about this phrase" disabled><button id="copy">Copy placements</button></div><div><span id="what">Tap a phrase to pick it.</span><span id="stat" role="status"></span></div></div>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),KEY='hinds-fakebook-v1',esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S,BT,by={},pos={},notes={},texts={},off={},sel=null,undo=[],W=0,per=2,ppb,L=54,nsys,ctx,band,vox,srcs=[],playing=null,mute=false,db=null,ready=false,touched={pos:{},notes:{},words:{},off:{}};
+let S,BT,by={},pos={},notes={},texts={},off={},cuts={},selW=0,sel=null,undo=[],W=0,per=2,ppb,L=54,nsys,ctx,band,vox,srcs=[],playing=null,mute=false,db=null,ready=false,touched={pos:{},notes:{},words:{},off:{},cuts:{}};
 const NAME={T:'Tybalt',R:'Romeo',H:'Leader and crowd',C:'Crowd'},meas=document.createElement('canvas').getContext('2d');
 /* new words keep the old phrase's place and length until they are recorded */
 function setWords(c){const t=(texts[c.id]||'').trim().split(/\s+/).filter(Boolean),o=c.orig;if(!t.length){c.words=o;return}
   if(t.length===o.length){c.words=t.map((w,i)=>[w,o[i][1]]);return}const a=o[0][1],z=Math.max(o[o.length-1][1],a+.55*(t.length-1));c.words=t.map((w,i)=>[w,t.length>1?a+(z-a)*i/(t.length-1):a])}
+/* a cut splits a phrase before one word; the part after it keeps the id "phrase~word" and moves on its own */
+function rebuild(){by={};S.clips=[];for(const c of S.base){const js=Object.keys(cuts[c.id]||{}).map(Number).filter(j=>cuts[c.id][j]&&j>0&&j<c.all.length).sort((a,b)=>a-b),st=[0,...js];
+  st.forEach((j,n)=>{const e=n+1<st.length?st[n+1]:c.all.length,s0=n?cuts[c.id][j]:0,s1=n+1<st.length?cuts[c.id][e]:c.len,ref=n?c.all[j][1]:0;
+    const p={id:n?c.id+'~'+j:c.id,base:c,j0:j,who:c.who,beat:+(c.beat+ref).toFixed(4),at:c.at+s0,len:s1-s0,anchor:c.anchor+ref*BT-s0,orig:c.all.slice(j,e).map(([w,t])=>[w,t-ref])};p.words=p.orig;S.clips.push(p);by[p.id]=p;setWords(p)})}}
+/* the quietest moment just before the word */
+function seam(c,j){const t=x=>c.at+c.anchor+c.all[x][1]*BT,b=t(j)+.01,a=Math.max(t(j-1)+.07,b-.28),sr=vox.sampleRate,L0=vox.getChannelData(0),R0=vox.numberOfChannels>1?vox.getChannelData(1):L0,w=Math.round(.012*sr);let best=1e9,at=b-.03;
+  for(let i=Math.round(a*sr);i+w<b*sr;i+=Math.round(w/2)){let e=0;for(let k=i;k<i+w;k+=2)e+=L0[k]*L0[k]+R0[k]*R0[k];if(e<best){best=e;at=(i+w/2)/sr}}return +(at-c.at).toFixed(4)}
 const beatOf=c=>c.id in pos?pos[c.id]:c.beat;
 const where=b=>{const r=Math.round(b*100)/100,bar=Math.floor(r/4);return 'bar '+(bar+1)+', beat '+(+(r-bar*4+1).toFixed(2))};
 const busyBar=n=>S.clips.some(c=>{if(off[c.id])return false;const b=beatOf(c);return c.words.some(w=>Math.floor((b+w[1]+.02)/4)===n)});
@@ -69,22 +76,22 @@ function sys(i){
     c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const x=X(t),wd=meas.measureText(w).width;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
       const on=Math.abs(t-Math.round(t))<.07,z=on?5.5:4,yy=top+2*sp;
       m+=`<path d="M${x-z} ${yy-z}L${x+z} ${yy+z}M${x+z} ${yy-z}L${x-z} ${yy+z}M${x+z} ${yy-z}V${yy-21}" stroke="currentColor" stroke-width="${on?3:1.5}" fill="none" stroke-linecap="round"/>`;
-      g+=`<text data-w="${j}" x="${tx}" y="${y}" font-size="${fs}">${esc(w)}</text>`});
+      g+=`<text data-w="${j}"${sel===c.id&&selW===j&&c.words.length>1?' text-decoration="underline"':''} x="${tx}" y="${y}" font-size="${fs}">${esc(w)}</text>`});
     rowEnd[row]=end+4;if(!g)continue;
     o+=`<g class="ph ${c.who}${sel===c.id?' sel':''}${texts[c.id]?' new':''}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(NAME[c.who]+': '+c.words.map(w=>w[0]).join(' ')+', '+where(b))}">${m}<rect class="pill" x="${x0-5}" y="${y-fs-3}" width="${x1-x0+10}" height="${fs+11}" rx="7"/>${g}${notes[c.id]?`<circle cx="${x1+4}" cy="${y-fs-2}" r="5" fill="currentColor"/>`:''}</g>`}
   el.innerHTML=`<svg viewBox="0 0 ${W} ${ly+14+deep}" height="${ly+14+deep}">${h}${o}</svg>`}
 function layout(){const w=book.clientWidth-parseFloat(getComputedStyle(book).paddingLeft)*2;if(Math.abs(w-W)<2)return;W=w;per=W<620?1:2;ppb=(W-L-14)/(per*4);nsys=Math.ceil(S.chords.length/per);book.innerHTML='<div class="sys"></div>'.repeat(nsys);for(let i=0;i<nsys;i++)sys(i)}
 const span=(c,b)=>[Math.floor((b+c.words[0][1]+.02)/(per*4)),Math.floor((b+c.words[c.words.length-1][1]+.02)/(per*4))];
 function redraw(c,...bs){const u=new Set();for(const b of bs){const [a,z]=span(c,b);for(let i=a;i<=z;i++)if(i>=0&&i<nsys)u.add(i)}u.forEach(sys)}
-function pick(id){const old=sel&&by[sel];sel=id;const c=by[id];if(old&&old!==c)redraw(old,beatOf(old));redraw(c,beatOf(c));info()}
-function info(){const c=by[sel];$('note').disabled=$('lyr').disabled=!c;$('hear').disabled=!c||!band;for(const i of['left','right','back','cut'])$(i).disabled=!c;if(!c)return;
-  const m=beatOf(c)-c.beat;$('what').textContent=`${NAME[c.who]}: “${c.words.map(w=>w[0]).join(' ')}” ${where(beatOf(c))}`+(Math.abs(m)>.01?`, moved ${Math.abs(+m.toFixed(2))} ${m>0?'later':'earlier'}`:'');$('what').textContent+=texts[sel]?'. New words, not recorded yet.':'';if(document.activeElement!==$('note'))$('note').value=notes[sel]||'';if(document.activeElement!==$('lyr'))$('lyr').value=c.words.map(w=>w[0]).join(' ')}
+function pick(id,w=0){const old=sel&&by[sel];sel=id;selW=w;const c=by[id];if(old&&old!==c)redraw(old,beatOf(old));redraw(c,beatOf(c));info()}
+function info(){const c=by[sel];$('note').disabled=$('lyr').disabled=!c;$('hear').disabled=!c||!band;for(const i of['left','right','back','cut'])$(i).disabled=!c;if(!c)$('slice').disabled=$('join').disabled=true;if(!c)return;
+  const sl=$('slice'),wd=c.words[selW];sl.disabled=!vox||selW<1||!!texts[c.id]||!wd;sl.textContent=selW>0&&wd?'Cut before “'+wd[0].replace(/[.,:!…]+$/,'')+'”':'Cut';$('join').disabled=!c.j0;const m=beatOf(c)-c.beat;$('what').textContent=`${NAME[c.who]}: “${c.words.map(w=>w[0]).join(' ')}” ${where(beatOf(c))}`+(Math.abs(m)>.01?`, moved ${Math.abs(+m.toFixed(2))} ${m>0?'later':'earlier'}`:'');$('what').textContent+=texts[sel]?'. New words, not recorded yet.':'';if(document.activeElement!==$('note'))$('note').value=notes[sel]||'';if(document.activeElement!==$('lyr'))$('lyr').value=c.words.map(w=>w[0]).join(' ')}
 function move(c,b,rec=true){const lo=.1-c.words[0][1],hi=(S.chords.length-1)*4;b=Math.min(hi,Math.max(lo,b));const old=beatOf(c);if(Math.abs(old-b)<1e-4)return;if(rec){undo.push([c.id,old]);$('undo').disabled=false}pos[c.id]=+b.toFixed(4);touched.pos[c.id]=1;redraw(c,old,b);info();save()}
 /* dragging: the word you hold is the word that lands */
 let drag=null;
 const ptr=e=>{for(let i=0;i<nsys;i++){const r=book.children[i].getBoundingClientRect();if(e.clientY<r.bottom||i===nsys-1)return i*per*4+(e.clientX-r.left-L)/ppb}};
 book.addEventListener('pointerdown',e=>{const g=e.target.closest('.ph');if(!g)return;const c=by[g.dataset.id],j=e.target.dataset.w;let k=j===undefined?0:+j;const p=ptr(e);if(j===undefined){let d=1e9;c.words.forEach((w,n)=>{const q=Math.abs(beatOf(c)+w[1]-p);if(q<d){d=q;k=n}})}
-  e.preventDefault();pick(c.id);drag={c,rel:c.words[k][1],off:p-(beatOf(c)+c.words[k][1]),from:beatOf(c),x:e.clientX,y:e.clientY,go:false}});
+  e.preventDefault();pick(c.id,k);drag={c,rel:c.words[k][1],off:p-(beatOf(c)+c.words[k][1]),from:beatOf(c),x:e.clientX,y:e.clientY,go:false}});
 addEventListener('pointermove',e=>{if(!drag)return;if(!drag.go){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;drag.go=true}
   const s=+$('snap').value;let t=ptr(e)-drag.off;if(s)t=Math.round(t/s)*s;move(drag.c,t-drag.rel,false)});
 function drop(){if(!drag)return;const d=drag;drag=null;if(d.go&&Math.abs(d.from-beatOf(d.c))>1e-4){undo.push([d.c.id,d.from]);$('undo').disabled=false;if(playing)resched();else if(band)hear()}}
@@ -95,7 +102,11 @@ const nudge=d=>{const c=by[sel];if(!c)return;move(c,beatOf(c)+d*(+$('snap').valu
 $('left').onclick=()=>nudge(-1);$('right').onclick=()=>nudge(1);
 $('back').onclick=()=>{const c=by[sel];if(c){move(c,c.beat);playing&&resched()}};
 $('cut').onclick=()=>{const c=by[sel];if(!c)return;off[c.id]=true;touched.off[c.id]=1;undo.push([c.id,null]);$('undo').disabled=false;const b=beatOf(c);sel=null;redraw(c,b);info();$('what').textContent='Removed. Undo brings it back.';$('lyr').value=$('note').value='';save();playing&&resched()};
-$('undo').onclick=()=>{const u=undo.pop();$('undo').disabled=!undo.length;if(!u)return;if(u[1]===null){off[u[0]]=false;touched.off[u[0]]=1;pick(u[0]);save();playing&&resched();return}pick(u[0]);move(by[u[0]],u[1],false);playing&&resched()};
+function cutAt(p,k){const c=p.base,j=p.j0+k,b=beatOf(p)+p.words[k][1];(cuts[c.id]=cuts[c.id]||{})[j]=seam(c,j);touched.cuts[c.id]=1;const id=c.id+'~'+j;pos[id]=+b.toFixed(4);touched.pos[id]=1;rebuild();return id}
+function joinAt(p){const c=p.base,prev=S.clips[S.clips.indexOf(p)-1];cuts[c.id][p.j0]=0;touched.cuts[c.id]=1;delete pos[p.id];texts[p.id]=notes[p.id]='';off[p.id]=false;rebuild();for(let i=0;i<nsys;i++)sys(i);return prev.id}
+$('slice').onclick=()=>{const p=by[sel];if(!p||selW<1||!vox||texts[p.id])return;const id=cutAt(p,selW);undo.push([id,'cut']);$('undo').disabled=false;for(let i=0;i<nsys;i++)sys(i);pick(id);save();playing&&resched();stat('Cut. Drag either piece.')};
+$('join').onclick=()=>{const p=by[sel];if(!p||!p.j0)return;const id=joinAt(p);undo=undo.filter(u=>by[u[0]]);$('undo').disabled=!undo.length;pick(id);save();playing&&resched()};
+$('undo').onclick=()=>{let u=undo.pop();while(u&&!by[u[0]])u=undo.pop();$('undo').disabled=!undo.length;if(!u)return;if(u[1]==='cut'){pick(joinAt(by[u[0]]));save();playing&&resched();return}if(u[1]===null){off[u[0]]=false;touched.off[u[0]]=1;pick(u[0]);save();playing&&resched();return}pick(u[0]);move(by[u[0]],u[1],false);playing&&resched()};
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(sel&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();nudge(e.key==='ArrowLeft'?-1:1);focusSel()}else if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
 $('note').oninput=()=>{if(!sel)return;const had=!!notes[sel];notes[sel]=$('note').value;touched.notes[sel]=1;if(had!==!!notes[sel])redraw(by[sel],beatOf(by[sel]));save()};
 $('lyr').oninput=()=>{const c=by[sel];if(!c)return;const b=beatOf(c),old=span(c,b),v=$('lyr').value.trim().replace(/\s+/g,' ');if(v&&v!==c.orig.map(w=>w[0]).join(' '))texts[sel]=v;else texts[sel]='';touched.words[sel]=1;setWords(c);for(let i=Math.max(0,old[0]);i<=Math.min(nsys-1,old[1]);i++)sys(i);redraw(c,b);info();save()};
@@ -103,7 +114,7 @@ $('lyr').onblur=info;$('lyr').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 /* sound */
 const decode=b=>new Promise((y,n)=>ctx.decodeAudioData(b,y,n));
 const kill=a=>{a.forEach(s=>{try{s.stop()}catch(e){}});a.length=0};
-function voices(from,t0){if(mute)return;for(const c of S.clips){if(off[c.id])continue;const at=(beatOf(c)*BT)-c.anchor-from;if(at+c.len<=0)continue;const s=ctx.createBufferSource();s.buffer=vox;s.connect(ctx.destination);at>=0?s.start(t0+at,c.at,c.len):s.start(t0,c.at-at,c.len+at);srcs.push(s)}}
+function voices(from,t0){if(mute)return;for(const c of S.clips){if(off[c.id])continue;const at=(beatOf(c)*BT)-c.anchor-from;if(at+c.len<=0)continue;const s=ctx.createBufferSource(),g=ctx.createGain(),a=t0+Math.max(0,at),z=t0+at+c.len;s.buffer=vox;s.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(1,a+.006);if(z-a>.05){g.gain.setValueAtTime(1,z-.02);g.gain.linearRampToValueAtTime(0,z)}at>=0?s.start(a,c.at,c.len):s.start(a,c.at-at,c.len+at);srcs.push(s)}}
 function start(from,to){stop();ctx.resume();const t0=ctx.currentTime+.08,s=ctx.createBufferSource();s.buffer=band;s.connect(ctx.destination);s.start(t0,from);playing={t0,from,to:to||band.duration,s};voices(from,t0);$('play').textContent='Stop';tick()}
 function resched(){const now=ctx.currentTime+.03,at=playing.from+now-playing.t0;kill(srcs);if(at>=0)voices(at,now)}
 function stop(){if(!playing)return;try{playing.s.stop()}catch(e){}kill(srcs);playing=null;$('play').textContent='Play';$('head').style.display='none'}
@@ -118,13 +129,13 @@ $('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$(
 /* saving */
 let timer,busy=false,again=false;
 const stat=t=>$('stat').textContent=t;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({pos,notes,words:texts,off}))}catch(e){}clearTimeout(timer);if(db&&ready){stat('Saving');timer=setTimeout(push,700)}else stat(db===false?'Kept in this browser only. Use Copy placements.':'')}
-async function push(){if(busy){again=true;return}busy=true;try{await db.doc('song/placement').set({pos:{...pos},notes:{...notes},words:{...texts},off:{...off}});stat('Saved')}catch(e){stat('Not saved. Use Copy placements.')}busy=false;if(again){again=false;push()}}
-$('copy').onclick=async()=>{const t=S.clips.filter(c=>off[c.id]||Math.abs(beatOf(c)-c.beat)>.01||notes[c.id]||texts[c.id]).map(c=>`${NAME[c.who]}: "${c.words.map(w=>w[0]).join(' ')}" ${where(beatOf(c))} [${c.id}=${beatOf(c)}]${off[c.id]?' REMOVED':''}${texts[c.id]?' New words (was: '+c.orig.map(w=>w[0]).join(' ')+')':''}${notes[c.id]?' Note: '+notes[c.id]:''}`).join('\n')||'Nothing moved yet.';try{await navigator.clipboard.writeText(t);stat('Copied')}catch(e){stat('Copy was refused by the browser.')}};
-async function cloud(){let u;try{u=window.claude&&await claude.use('db')}catch(e){}if(!u){db=false;return}db=u;try{const s=await db.doc('song/placement').get();const fromCache=s.metadata&&s.metadata.fromCache;if(s.exists){const d=s.data();for(const k in d.pos||{})if(!touched.pos[k])pos[k]=d.pos[k];for(const k in d.notes||{})if(!touched.notes[k])notes[k]=d.notes[k];for(const k in d.off||{})if(!touched.off[k])off[k]=d.off[k];for(const k in d.words||{})if(!touched.words[k]&&by[k]){texts[k]=d.words[k];setWords(by[k])}for(let i=0;i<nsys;i++)sys(i);info();ready=true;stat('Saved')}else if(!fromCache)ready=true;if(ready&&(Object.keys(touched.pos).length||Object.keys(touched.notes).length||Object.keys(touched.words).length||Object.keys(touched.off).length))save()}catch(e){db=false;stat('Kept in this browser only. Use Copy placements.')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({pos,notes,words:texts,off,cuts}))}catch(e){}clearTimeout(timer);if(db&&ready){stat('Saving');timer=setTimeout(push,700)}else stat(db===false?'Kept in this browser only. Use Copy placements.':'')}
+async function push(){if(busy){again=true;return}busy=true;try{await db.doc('song/placement').set({pos:{...pos},notes:{...notes},words:{...texts},off:{...off},cuts:JSON.parse(JSON.stringify(cuts))});stat('Saved')}catch(e){stat('Not saved. Use Copy placements.')}busy=false;if(again){again=false;push()}}
+$('copy').onclick=async()=>{const t=S.clips.filter(c=>off[c.id]||c.j0||Math.abs(beatOf(c)-c.beat)>.01||notes[c.id]||texts[c.id]).map(c=>`${NAME[c.who]}: "${c.words.map(w=>w[0]).join(' ')}" ${where(beatOf(c))} [${c.id}=${beatOf(c)}]${c.j0?' (cut piece)':''}${off[c.id]?' REMOVED':''}${texts[c.id]?' New words (was: '+c.orig.map(w=>w[0]).join(' ')+')':''}${notes[c.id]?' Note: '+notes[c.id]:''}`).join('\n')||'Nothing moved yet.';try{await navigator.clipboard.writeText(t);stat('Copied')}catch(e){stat('Copy was refused by the browser.')}};
+async function cloud(){let u;try{u=window.claude&&await claude.use('db')}catch(e){}if(!u){db=false;return}db=u;try{const s=await db.doc('song/placement').get();const fromCache=s.metadata&&s.metadata.fromCache;if(s.exists){const d=s.data();for(const k in d.cuts||{})if(!touched.cuts[k])cuts[k]={...d.cuts[k]};rebuild();for(const k in d.pos||{})if(!touched.pos[k])pos[k]=d.pos[k];for(const k in d.notes||{})if(!touched.notes[k])notes[k]=d.notes[k];for(const k in d.off||{})if(!touched.off[k])off[k]=d.off[k];for(const k in d.words||{})if(!touched.words[k]&&by[k]){texts[k]=d.words[k];setWords(by[k])}for(let i=0;i<nsys;i++)sys(i);info();ready=true;stat('Saved')}else if(!fromCache)ready=true;if(ready&&(Object.keys(touched.pos).length||Object.keys(touched.notes).length||Object.keys(touched.words).length||Object.keys(touched.off).length||Object.keys(touched.cuts).length))save()}catch(e){db=false;stat('Kept in this browser only. Use Copy placements.')}}
 (async()=>{
-  S=await (await fetch('song.json')).json();BT=60/S.bpm;S.clips.forEach(c=>{by[c.id]=c;c.orig=c.words});
-  try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in o.pos||{})if(by[k])pos[k]=o.pos[k];notes=o.notes||{};off=o.off||{};for(const k in o.words||{})if(by[k]){texts[k]=o.words[k];setWords(by[k])}}catch(e){}
+  S=await (await fetch('song.json')).json();BT=60/S.bpm;S.base=S.clips.map(c=>({...c,all:c.words}));rebuild();
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');cuts=o.cuts||{};rebuild();for(const k in o.pos||{})if(by[k])pos[k]=o.pos[k];notes=o.notes||{};off=o.off||{};for(const k in o.words||{})if(by[k]){texts[k]=o.words[k];setWords(by[k])}}catch(e){}
   try{await Promise.race([Promise.all([document.fonts.load('18px Kalam'),document.fonts.load('700 16px Kalam')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
   layout();const ro=new ResizeObserver(layout);ro.observe(book);sel=(S.clips.find(c=>!off[c.id])||S.clips[0]).id;pick(sel);cloud();
   try{ctx=new (window.AudioContext||window.webkitAudioContext)();let got=0;const get=async f=>{const r=await fetch(f);if(!r.ok)throw 0;const b=await r.arrayBuffer();got++;$('play').textContent='Loading '+got+'/2';return decode(b)};[band,vox]=await Promise.all([get('band.mp3'),get('voices.mp3')]);$('play').disabled=false;$('play').textContent='Play';info()}catch(e){$('play').textContent='Sound failed';stat('The sound did not load. Reload the page to try again.')}

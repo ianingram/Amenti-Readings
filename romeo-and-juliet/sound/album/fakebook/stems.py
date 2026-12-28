@@ -36,11 +36,12 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD','FM','RH','HC') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD','FM','RH','HC','DS','VL') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
-line('PC/1',L+0,3.38,0,10,[4.12,5.79],["Tybalt,","Prince of Cats,","they call me a triple threat."],3.35,7.74,[3.35,4.35,4.6,4.92,5.9,6.12,6.4,6.7,6.9,7.3])
-clips[-2]['beat']=L+1.5; c=clips[-1]; c['beat']=round(L+6.5-c['words'][-1][1],3)
+line('PC/1',L+0,3.38,0,6,[4.12],["Tybalt,","Prince of Cats,"],3.35,5.67,[3.35,4.35,4.6,4.92])
+clips[-1]['beat']=17.2
+line('DS/5',L+3.5,4.08,9,17,[],["draw my sword and it’s a triple threat."],4.05,6.75)
 line('VC/2',L+8,3.2,6,15,[],["I descend from the illustrious house of Veronan Capulet."],2.94,6.9,[2.94,3.16,3.52,3.92,4.12,4.8,5.3,5.6,6.3])
 clips[-1]['beat']=24.667   # Ian's placing
 line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)
@@ -50,10 +51,13 @@ line('T2/1',L+24,5.2,8,20,[7.18],["I can see this battle’s over:","I can tell 
 line('T3/2',L+32,.5,0,7,[],["This shall not be a glancing blow,"],.23,2.65)
 line('LC/1',L+36,3.74,7,24,[6.45],["Last chance for a handsome foe,","for the house of Romeo is about to be laid low."],3.72,10.99)
 c=clips[-1]; c['beat']=56.184   # Ian's placing (28 Dec)
+line('VL/3',L+44,4.6,12,18,[quiet('VL/3',5.48,5.68)],["about to be laid","very low."],4.57,6.55)
+clips[-1]['beat']=round(63-clips[-1]['words'][-1][1],3)   # "low" on beat four, where Ian put it
 line('T4/1',L+48,.7,0,10,[1.47,2.59],["In a temple,","in a cart,","priest blows his nose,"],.27,4.71)
 for c,b in zip(clips[-3:],(65,67,70)): c['beat']=round(b-c['words'][-1][1],3)   # temple, cart, nose on the beat, a little later to make room
-line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4.97,9.34)
-clips[-1]['beat']=72.682   # Ian's placing (28 Dec): "like" on beat one
+clips[-1]['beat']=68.   # "priest" on beat one, to make room
+line('TS/3',L+54.75,.3,0,9,[2.82],["like Tiberius, ever serious,","I strike with imperious pose."],.27,5.45)
+clips[-1]['beat']=75.15
 line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
 clips[-1]['beat']=82.52   # "aim" on beat four, to make room
 line('FM/3',L+70,2.52,5,13,[3.2],["Capulet,","we don’t forgive and we don’t forget."],2.42,5.96,[2.49,3.38,3.6,4.02,4.45,4.92,5.1,5.4])
@@ -141,7 +145,7 @@ def split(id,cuts):
     for j,k_,bt,nid in cuts:
         r=d['words'][j][1]; clips.insert(clips.index(d)+1,dict(id=nid,who=d['who'],beat=bt,at=round(d['at']+k_,4),len=round(d['len']-k_,3),anchor=round(d['anchor']+r*BEAT-k_,3),words=[[w,round(t-r,3)] for w,t in d['words'][j:]])); d['len']=k_; d['words']=d['words'][:j]
 split('down-272',[(6,2.9545,276.69,'mont-276')])
-split('LC.1-7-1',[(10,3.9467,63.,'low-62'),(6,2.1592,60.,'about-60')])
+split('LC.1-7-1',[(6,2.1592,60.,'gone')]); clips[:]=[c for c in clips if c['id']!='gone']   # the rest of the line is the new take below
 json.dump(dict(bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','let ring']],clips=clips),open('song.json','w'),ensure_ascii=False)
 for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)
 for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])

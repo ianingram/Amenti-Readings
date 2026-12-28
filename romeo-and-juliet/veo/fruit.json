@@ -1,0 +1,20 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing, fruit changing shape, low necklines, cleavage, bare shoulders, text, cartoon, photographic look, over the top",
+ "note": "28 Dec, Ian: 'the fruit stand in the beginning of act 1 lets animate that'. Lite, 6 s, two takes.",
+ "clips": [
+  {
+   "tag": "ep01-market-fruit-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-market-fruit-1.jpg",
+   "seconds": 6,
+   "prompt": "a quiet morning market: the market women at the fruit stalls arrange oranges and melons in the baskets and hand fruit to customers, a woman with a basket walks slowly past, the white awnings stir in a light breeze, shoppers in the street behind stroll by. The painting keeps its oil-painting look, brushwork and warm morning sunlight; still camera, no zoom, no pan; slow, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-market-fruit-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-market-fruit-1.jpg",
+   "seconds": 6,
+   "prompt": "the white canvas awnings ripple gently in the morning breeze, the market women at the stalls talk with each other and pick up fruit, one lifts a basket onto her hip, people walk slowly along the sunny street in the distance. The painting keeps its oil-painting look, brushwork and warm morning sunlight; still camera, no zoom, no pan; slow, natural movement, nothing dramatic."
+  }
+ ]
+}

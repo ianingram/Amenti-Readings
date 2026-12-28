@@ -1,0 +1,14 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra legs on the horse, horse walking backwards, extra people appearing, blood, cartoon, photographic look, over the top",
+ "note": "28 Dec, Ian: animate the Prince addressing the crowd after 'Rebellious subjects'. Lite 8 s.",
+ "clips": [
+  {
+   "tag": "ep01-prince-1-lite",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prince-1.jpg",
+   "seconds": 8,
+   "prompt": "The Prince on his white horse raises his hand high and speaks with authority to the crowd, his arm sweeping slowly as he commands them, the horse shifts its weight and tosses its head, the red banners stir in the breeze, the morning mist drifts slowly through the square, the guards stand firm. The painting keeps its oil-painting look, brushwork and misty light; still camera, no zoom, no pan; slow, natural movement."
+  }
+ ]
+}

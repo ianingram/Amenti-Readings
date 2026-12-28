@@ -1,0 +1,23 @@
+{
+ "book": "hoop-dreams",
+ "part": "Fix: players stand outside the cages in the night ring painting",
+ "note": "No one inside a cage; the basketball cage gets a basketball player.",
+ "style": "A rich fantasy concept painting of a high-tech future city at night, painterly brushwork, glowing cyan light, keep the existing painting's style, colours, composition, city, crowds and every cage exactly as they are. One single painting filling the whole frame edge to edge; no text, lettering, logos, numbers, watermark, border or black bars.",
+ "refs": {
+  "hoop": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-basketball.jpg"
+ },
+ "people": {
+  "hoop": "the second image shows the basketball cage: the player stands on the ground outside its open front and shoots up at the high rim"
+ },
+ "beats": [
+  {
+   "tag": "hd-city-ring-night-fix",
+   "who": [
+    "hoop"
+   ],
+   "aspect": "16:9",
+   "edit": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/city-ring-night.jpg",
+   "text": "Fix the players in the sport cages. The cage with the basketball hoop and backboard has a tennis player with a racket standing inside it: remove her completely, and instead put a basketball player in a vest and shorts standing on the plaza outside the open front of that cage, facing into it, jumping to shoot a basketball up toward the orange rim. In every other cage, move the player out: nobody stands inside any cage; each player stands on the plaza just outside the open front of their cage, facing into it, and plays the ball into it (the tennis cage player serves with a racket from outside its front, the soccer cage player kicks from outside its front). The insides of all cages are empty except for balls. Keep everything else exactly the same."
+  }
+ ]
+}

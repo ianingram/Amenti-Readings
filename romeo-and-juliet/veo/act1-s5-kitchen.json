@@ -1,0 +1,20 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra legs on the horses, horses walking backwards, wheels turning backwards, extra people appearing close to the camera, fire spreading, burning, text, cartoon, photographic look, low necklines, cleavage, bare shoulders, over the top",
+ "note": "28 Dec, Ian: I.5 animations 1-5. Lite, 6 s, two takes each (~$3). Rerun of the kitchen after a raw-GitHub 503.",
+ "clips": [
+  {
+   "tag": "ep05-kitchen-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-kitchen-1.jpg",
+   "seconds": 6,
+   "prompt": "a busy kitchen before the feast: servants hurry back and forth carrying dishes and platters, the fire flickers in the great hearth, steam and smoke rise and drift, a cook stirs a pot. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep05-kitchen-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-kitchen-1.jpg",
+   "seconds": 6,
+   "prompt": "the kitchen bustles: servants rush past with trays and jugs, the flames leap and flicker in the hearth, steam curls up from the pots, candlelight moves on the walls. The painting keeps its oil-painting look, brushwork and candlelit night light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  }
+ ]
+}

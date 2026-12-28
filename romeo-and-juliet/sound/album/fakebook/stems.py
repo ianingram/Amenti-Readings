@@ -34,7 +34,7 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2]=='NT' else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('TCa/1',L+0,3.08,0,8,[4.7],["Tybalt Capulet,","they call me a triple threat."],3.06,7.11,[3.06,3.62,5.01,5.24,5.5,5.9,6.1,6.6])
@@ -47,18 +47,20 @@ line('T3/2',L+40,3.2,7,17,[],["the house of Romeo is about to be laid low."],2.9
 line('T4/1',L+48,.7,0,10,[1.47,2.59],["In a temple,","in a cart,","priest blows his nose,"],.27,4.71)
 line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4.97,9.34)
 line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
-line('T5/2',L+72,5.0,9,13,[5.66],["Capulet,","we don’t forget:"],4.94,6.95)
-line('T6/3',L+80,.25,0,12,[1.37],["come thee,","be the next to fall before the ramparts of Capulet."],.27,5.49)
+line('NT/3',L+71,2.28,5,11,[],["Capulet, we don’t forgive or forget."],2.25,5.03)
+line('NT/3',L+76,5.40,11,24,[7.6],["Romeo will be the next to fall,","before the rampart walls of Capulet."],5.37,10.26)
 line('R1/2',S_+0,.4,0,10,[1.84],["The name is Romeo,","you know how the story goes,"],.19,4.04)
 line('R1/2',S_+8,5.2,10,18,[6.03],["you’re a villain","for killing my kinsman Mercutio."],4.63,8.64,[4.7,5.02,5.24,6.12,6.24,6.68,6.96,7.82])
-line('R2/1',S_+16,.4,0,11,[1.88],["You aim at my throat,","but choke on the same note,"],.24,3.55)
-line('R2/1',S_+24,4.0,11,22,[],["every bar that you spit is a bar that I wrote."],3.98,6.97)
+line('NR2/2',S_+16,.44,0,12,[1.93],["You aim at my throat,","but you’ll choke on the same note,"],.23,3.99)
+line('NR2/2',S_+23.8,4.45,12,22,[],["you and Mercutio will soon sail on the same boat."],4.42,8.03)
+c=clips[-1]; c['beat']=round(S_+29-c['words'][-1][1],3)   # "boat" on a beat
 def quiet(tag,a,b):
     y=librosa.load(W[tag]['p'],sr=SR)[0]; k=int(.03*SR); s=[np.mean(y[i:i+k]**2) for i in range(int(a*SR),int(b*SR),k)]; return a+(int(np.argmin(s))+.5)*.03
-line('R3/1',S_+32,.6,0,11,[quiet('R3/1',1.85,2.6)],["I came to you soft,","and I called you my kin,"],.41,4.1)
+line('NR3/3',S_+32,.44,0,11,[2.15],["I came to you softly,","and I called you my kin,"],.26,4.12)
 line('R3/1',S_+40,4.8,11,22,[quiet('R3/1',5.85,6.5)],["you laughed at the peace,","and you let the storm in."],4.6,8.6)
 line('R4/1',S_+48,.9,0,11,[quiet('R4/1',2.15,2.9)],["Now the rain’s on the stones","and the crowd’s gone still,"],.25,4.79)
-line('R4/1',S_+60,5.4,11,21,[6.43,7.71,9.33],["one verse,","one blade,","Prince of Cats:","that’s the kill."],5.28,10.78,[5.28,5.64,6.56,6.9,7.84,8.16,8.56,9.44,9.92,10.12])
+line('NR4/1',S_+56,3.16,6,16,[quiet('NR4/1',3.9,4.3),5.2,6.75],["one verse,","one blade,","Prince of Cats:","that’s a kill."],3.14,8.05,[3.14,3.5,4.2,4.5,5.27,5.5,5.8,6.97,7.35,7.6])
+for c,b in zip(clips[-4:],(216,218,220.717,None)): c['beat']=b if b else round(224-c['words'][-1][1],3)   # Ian's placing; "kill" on beat one
 # the hook: the leader and the crowd together, as in v5
 def hook_line(k,l,b,text):
     global lead,crowd
@@ -87,6 +89,14 @@ for i in range(END//4+2):
     if still and b>=H2-8: c='E'
     if b>=END: c='Am'
     chords.append(c)
+for c in clips:
+    if c['id']=='away-120': c['beat']=120.525                    # Ian's placing
 json.dump(dict(bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','let ring']],clips=clips),open('song.json','w'),ensure_ascii=False)
 for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)
 for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])
+
+# the finished mix: the band, and every phrase exactly where the page has it
+bd=band*K; M=bd.copy(); vv=np.zeros_like(bd); V_=np.concatenate(audio)
+for c in clips: put(vv,V_[int(c['at']*SR):int((c['at']+c['len'])*SR)],c['beat']*BEAT-c['anchor'])
+en=np.sqrt(np.maximum(lp(vv.mean(1)**2,5,1),0)); du=(1-.25*np.minimum(1,en/(.5*np.percentile(en,95))))[:,None]
+M=bd*du*10**(1/20)+vv; f=int(2*SR); M[-f:]*=np.linspace(1,0,f)[:,None]; sf.write('mix.wav',M*.9/np.abs(M).max(),SR)

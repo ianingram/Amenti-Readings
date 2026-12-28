@@ -1,0 +1,68 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing close to the camera, text, cartoon, photographic look, low necklines, cleavage, bare shoulders",
+ "note": "28 Dec, Ian: I.3 animations 1-5. Lite, 6 s, two takes each (~$3).",
+ "clips": [
+  {
+   "tag": "ep03-n-shake-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-n-shake-3.jpg",
+   "seconds": 6,
+   "prompt": "a great flock of white doves bursts up from the old dovecote and wheels through the bright sky, wings beating, feathers drifting, the dovecote trembles slightly, the old woman below shields her face. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-n-shake-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-n-shake-3.jpg",
+   "seconds": 6,
+   "prompt": "doves scatter and fly up in a sudden rush from the dovecote, circling and swirling through the sunlit air, a little dust shakes loose from the walls, the figure below looks up. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-n-lammas-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-n-lammas-3.jpg",
+   "seconds": 6,
+   "prompt": "golden wheat sways in waves under the evening breeze, the harvesters in the distance bend and gather sheaves, a cart moves slowly along the field road, soft clouds glow over the town. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-n-lammas-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-n-lammas-3.jpg",
+   "seconds": 6,
+   "prompt": "a warm evening wind ripples across the ripe wheat fields, small figures work slowly at the harvest, the trees sway gently, the low sun glows through the haze over Verona. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-courtyard-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-courtyard-1.jpg",
+   "seconds": 6,
+   "prompt": "sunlight shifts across the Capulet courtyard, the leaves of the trees stir in a light breeze, the red banners on the gallery ripple, a servant walks slowly under the arcade. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-courtyard-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-courtyard-1.jpg",
+   "seconds": 6,
+   "prompt": "a gentle breeze moves the trees and the potted plants in the sunny courtyard, the hangings on the upper gallery stir, a figure crosses slowly in the shade of the arches. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-x-s2-lanterns-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-x-s2-lanterns-1.jpg",
+   "seconds": 6,
+   "prompt": "dusk over the palazzo: the lanterns and lit windows flicker warmly, the cypresses sway slightly against the evening sky, the clouds glow and slowly darken. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-x-s2-lanterns-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-x-s2-lanterns-1.jpg",
+   "seconds": 6,
+   "prompt": "the windows and lanterns of the palace glow and flicker as evening falls, small figures move along the terraces, a soft breeze stirs the trees, the sky turns slowly deeper blue. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-chamber-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-chamber-1.jpg",
+   "seconds": 6,
+   "prompt": "a shaft of sunlight falls through the tall window into the quiet chamber, dust motes drift slowly in the beam, the curtain stirs gently, the light flickers softly on the floor. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  },
+  {
+   "tag": "ep03-chamber-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep03-chamber-1.jpg",
+   "seconds": 6,
+   "prompt": "golden light streams through the window, specks of dust float and turn in the sunbeam, the leaves outside the window sway, the room stays still and quiet. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; natural movement, nothing over the top."
+  }
+ ]
+}

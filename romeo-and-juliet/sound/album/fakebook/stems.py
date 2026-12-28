@@ -36,12 +36,13 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD','FM','RH','HC','DS','VL') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD','FM','RH','HC','DS','VL','DT') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,6,[4.12],["Tybalt,","Prince of Cats,"],3.35,5.67,[3.35,4.35,4.6,4.92])
-clips[-1]['beat']=17.2
-line('DS/5',L+3.5,4.08,9,17,[],["draw my sword and it’s a triple threat."],4.05,6.75)
+clips[-1]['beat']=17.   # Ian's placing
+line('DT/3',L+3.5,4.14,9,15,[5.44],["draw my sword,","a triple threat."],4.12,6.75)
+clips[-1]['beat']=round(22-clips[-1]['words'][1][1],3)   # "triple" on beat three
 line('VC/2',L+8,3.2,6,15,[],["I descend from the illustrious house of Veronan Capulet."],2.94,6.9,[2.94,3.16,3.52,3.92,4.12,4.8,5.3,5.6,6.3])
 clips[-1]['beat']=24.667   # Ian's placing
 line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)

@@ -1,0 +1,44 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing close to the camera, people walking backwards, fire spreading, burning, text, cartoon, photographic look, low necklines, cleavage, bare shoulders, over the top",
+ "note": "28 Dec, Ian: I.4 animations 1, 2 and 8. Lite, 6 s, two takes each (~$1.80).",
+ "clips": [
+  {
+   "tag": "ep04-r-adige-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-r-adige-3.jpg",
+   "seconds": 6,
+   "prompt": "night on the river: moonlight and torch reflections ripple and shimmer on the slowly flowing water under the old bridge, clouds drift slowly past the moon, the distant lights of the city flicker softly. The painting keeps its oil-painting look, brushwork and night light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep04-r-adige-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-r-adige-3.jpg",
+   "seconds": 6,
+   "prompt": "the dark river flows gently beneath the bridge, golden reflections of the torches break up and glitter on the current, thin clouds slide across the moon, the lit windows of the town glow. The painting keeps its oil-painting look, brushwork and night light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep04-r-bridge-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-r-bridge-1.jpg",
+   "seconds": 6,
+   "prompt": "a small band of cloaked maskers walks slowly across the moonlit bridge, carrying lanterns, the lights shimmer and wobble on the river below, clouds pass over the moon. The painting keeps its oil-painting look, brushwork and night light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep04-r-bridge-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-r-bridge-1.jpg",
+   "seconds": 6,
+   "prompt": "the cloaked figures cross the bridge at a steady walk, their lantern light swaying, reflections ripple on the black water, mist drifts over the river under the moon. The painting keeps its oil-painting look, brushwork and night light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep04-band-doors-open-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-doors-open-1.jpg",
+   "seconds": 6,
+   "prompt": "the great doors stand open onto the candlelit hall, guests in rich gowns and masks stream slowly inside and greet each other, candle flames flicker, the crowd moves and turns. The painting keeps its oil-painting look, brushwork and night light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep04-band-doors-open-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-doors-open-1.jpg",
+   "seconds": 6,
+   "prompt": "inside the open doors the feast glows with candlelight, masked guests walk in and mingle, gowns sway as they move, the chandeliers and torches flicker softly. The painting keeps its oil-painting look, brushwork and night light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  }
+ ]
+}

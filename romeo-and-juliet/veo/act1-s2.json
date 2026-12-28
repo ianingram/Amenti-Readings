@@ -1,0 +1,104 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing close to the camera, people walking backwards, text, cartoon, photographic look, low necklines, cleavage, bare shoulders, over the top",
+ "note": "28 Dec, Ian: I.2 animations 1-8. Lite, 6 s, two takes each (~$4.80).",
+ "clips": [
+  {
+   "tag": "ep02-april-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-april-1.jpg",
+   "seconds": 6,
+   "prompt": "a light spring breeze moves through the orchard, white blossom sways on the branches and petals drift slowly across the green grass, the cypresses stir, soft clouds pass. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-april-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-april-1.jpg",
+   "seconds": 6,
+   "prompt": "white and pink blossom trembles in the breeze, a few petals float down through the warm afternoon light, the tall grass ripples gently, a bird flits between the trees. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-x-s2-buds-4-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-x-s2-buds-4.jpg",
+   "seconds": 6,
+   "prompt": "blossom petals drift down slowly through the sunlit garden past the stone arches, the flowering branches sway gently, leaves flicker in the light. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-x-s2-buds-4-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-x-s2-buds-4.jpg",
+   "seconds": 6,
+   "prompt": "a soft breeze sets the blossoming trees swaying, white petals fall and float across the garden path, flowers nod in the beds, dappled sunlight moves on the stones. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-bridge-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-bridge-1.jpg",
+   "seconds": 6,
+   "prompt": "the river flows steadily under the old stone bridge, sunlight ripples and glitters on the moving water, the cypresses on the hill sway slightly, clouds drift. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-bridge-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-bridge-1.jpg",
+   "seconds": 6,
+   "prompt": "the green water of the Adige runs gently beneath the arches, reflections shimmer and break up on the current, a small boat drifts slowly near the bank, light clouds pass. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-lanterns-4-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-lanterns-4.jpg",
+   "seconds": 6,
+   "prompt": "the lanterns and lit windows of the palazzo flicker softly in the dusk, the trees stir in the evening breeze, a few figures walk slowly in the street below, the sky darkens gently. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-lanterns-4-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-lanterns-4.jpg",
+   "seconds": 6,
+   "prompt": "warm lantern light glows and flickers across the façade of the palazzo at dusk, candlelit windows shimmer, leaves rustle, distant figures pass by the gate. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-dusk-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-dusk-1.jpg",
+   "seconds": 6,
+   "prompt": "evening falls: the lit windows of the houses glow and flicker warmly, a few townsfolk walk slowly along the street, the tree branches sway gently against the dusk sky. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-dusk-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-dusk-1.jpg",
+   "seconds": 6,
+   "prompt": "the warm lights in the windows and doorways flicker gently at dusk, people stroll home along the cobbled street, the clouds drift slowly across the darkening sky. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-sun-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-sun-1.jpg",
+   "seconds": 6,
+   "prompt": "the young man seen from behind stands still looking out over the city, the sun's haze shimmers over the domes and towers, clouds drift slowly across the sky, birds circle far off. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-sun-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-sun-1.jpg",
+   "seconds": 6,
+   "prompt": "golden sunlight glows through the haze over Verona's rooftops, soft clouds move slowly, the young man's hair and cloak stir in the breeze as he gazes out, a few birds wheel in the distance. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-band-servants-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-band-servants-1.jpg",
+   "seconds": 6,
+   "prompt": "in the sunny courtyard the musicians tune and play softly, the drummer taps his drum, the lute player strums, servants carry things across the courtyard, the garlands stir. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-band-servants-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-band-servants-1.jpg",
+   "seconds": 6,
+   "prompt": "the band rehearses in the courtyard before the feast, the fiddler draws his bow, the drummer beats softly, servants come and go up the steps, leaves sway in the sun. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-river-far-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-river-far-2.jpg",
+   "seconds": 6,
+   "prompt": "clouds drift slowly across the bright sky over the town, the river flows gently under the bridge, reflections shimmer on the water, the trees sway in the breeze. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep02-river-far-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-river-far-2.jpg",
+   "seconds": 6,
+   "prompt": "soft white clouds sail over Verona, light glitters on the slowly moving river, small figures walk along the bank, the leaves of the trees in the foreground stir. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  }
+ ]
+}

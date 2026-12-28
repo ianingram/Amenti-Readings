@@ -44,12 +44,13 @@ line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to adva
 line('T2/1',L+24,5.2,8,20,[7.18],["I can see this battle’s over:","I can tell by your stance."],4.84,9.6)
 line('T3/2',L+32,.5,0,7,[],["This shall not be a glancing blow,"],.23,2.65)
 line('LC/1',L+36,3.74,7,24,[6.45],["Last chance for a handsome foe,","for the house of Romeo is about to be laid low."],3.72,10.99)
-c=clips[-1]; c['beat']=round(63-c['words'][-1][1],3)   # "low" on beat four; "Last" is where Ian put it
+c=clips[-1]; c['beat']=56.184   # Ian's placing (28 Dec)
 line('T4/1',L+48,.7,0,10,[1.47,2.59],["In a temple,","in a cart,","priest blows his nose,"],.27,4.71)
 for c,b in zip(clips[-3:],(65,67,70)): c['beat']=round(b-c['words'][-1][1],3)   # temple, cart, nose on the beat, a little later to make room
 line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4.97,9.34)
+clips[-1]['beat']=72.682   # Ian's placing (28 Dec): "like" on beat one
 line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
-line('WC/1',L+71,2.52,5,11,[],["Capulet, you know we don’t forget."],2.49,4.93)
+line('T5/2',L+72,5.0,9,13,[],["Capulet, we don’t forget."],4.94,6.95)
 line('WC/1',L+76,5.52,11,23,[7.76],["Romeo will be the next to fall,","before the walls of Capulet."],5.49,9.75)
 line('R1/2',S_+0,.4,0,10,[1.84],["The name is Romeo,","you know how the story goes,"],.19,4.04)
 line('R1/2',S_+8,5.2,10,18,[6.03],["you’re a villain","for killing my kinsman Mercutio."],4.63,8.64,[4.7,5.02,5.24,6.12,6.24,6.68,6.96,7.82])

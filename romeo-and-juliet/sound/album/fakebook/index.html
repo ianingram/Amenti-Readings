@@ -38,19 +38,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <button id="play" disabled>Loading</button><button id="hear" disabled>Hear this phrase</button>
 <button id="left" aria-label="Move phrase earlier">&larr; Earlier</button><button id="right" aria-label="Move phrase later">Later &rarr;</button>
 <select id="snap" aria-label="Move in steps of"><option value="1">Snap to beats</option><option value="0.5" selected>Snap to half beats</option><option value="0.25">Snap to quarter beats</option><option value="0">Move freely</option></select>
-<button id="mute" aria-pressed="false">Band only</button><button id="undo" disabled>Undo</button><button id="back">Put phrase back</button></div>
+<button id="mute" aria-pressed="false">Band only</button><button id="undo" disabled>Undo</button><button id="back">Put phrase back</button><button id="cut">Remove phrase</button></div>
 <div><label for="lyr">Words</label><input id="lyr" maxlength="200" disabled><input id="note" maxlength="300" placeholder="Note for Claude about this phrase" aria-label="Note about this phrase" disabled><button id="copy">Copy placements</button></div><div><span id="what">Tap a phrase to pick it.</span><span id="stat" role="status"></span></div></div>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),KEY='hinds-fakebook-v1',esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S,BT,by={},pos={},notes={},texts={},sel=null,undo=[],W=0,per=2,ppb,L=54,nsys,ctx,band,vox,srcs=[],playing=null,mute=false,db=null,ready=false,touched={pos:{},notes:{},words:{}};
+let S,BT,by={},pos={},notes={},texts={},off={},sel=null,undo=[],W=0,per=2,ppb,L=54,nsys,ctx,band,vox,srcs=[],playing=null,mute=false,db=null,ready=false,touched={pos:{},notes:{},words:{},off:{}};
 const NAME={T:'Tybalt',R:'Romeo',H:'Leader and crowd',C:'Crowd'},meas=document.createElement('canvas').getContext('2d');
 /* new words keep the old phrase's place and length until they are recorded */
 function setWords(c){const t=(texts[c.id]||'').trim().split(/\s+/).filter(Boolean),o=c.orig;if(!t.length){c.words=o;return}
   if(t.length===o.length){c.words=t.map((w,i)=>[w,o[i][1]]);return}const a=o[0][1],z=Math.max(o[o.length-1][1],a+.55*(t.length-1));c.words=t.map((w,i)=>[w,t.length>1?a+(z-a)*i/(t.length-1):a])}
 const beatOf=c=>c.id in pos?pos[c.id]:c.beat;
 const where=b=>{const r=Math.round(b*100)/100,bar=Math.floor(r/4);return 'bar '+(bar+1)+', beat '+(+(r-bar*4+1).toFixed(2))};
-const busyBar=n=>S.clips.some(c=>{const b=beatOf(c);return c.words.some(w=>Math.floor((b+w[1]+.02)/4)===n)});
+const busyBar=n=>S.clips.some(c=>{if(off[c.id])return false;const b=beatOf(c);return c.words.some(w=>Math.floor((b+w[1]+.02)/4)===n)});
 function sys(i){
   const el=book.children[i],b0=i*per*4,b1=b0+per*4,X=b=>L+(b-b0)*ppb,top=62,sp=9,bot=top+4*sp,ly=bot+48;let h='',o='';
   for(let k=0;k<5;k++)h+=`<line x1="4" x2="${W-4}" y1="${top+k*sp}" y2="${top+k*sp}" stroke="var(--line)"/>`;
@@ -63,7 +63,7 @@ function sys(i){
     const s=S.sections.find(s=>s[0]===n);if(s){const t=s[1]+(s[2]?', '+s[2]:'');meas.font='700 16px Kalam';const w=meas.measureText(t).width+16,sx=X(n*4)+46;h+=`<rect x="${sx}" y="${top-37}" width="${w}" height="25" fill="none" stroke="var(--ink)" stroke-width="1.5"/><text x="${sx+8}" y="${top-19}" font-size="16" font-weight="700" fill="var(--ink)">${t}</text>`}}
   h+=`<line x1="${W-4}" x2="${W-4}" y1="${top}" y2="${bot}" stroke="var(--ink)" stroke-width="${i===nsys-1?5:1.6}"/>`;
   const fs=W<560?14:W<900?15:18;meas.font=fs+'px Kalam';let end=-99;
-  const list=S.clips.map(c=>({c,b:beatOf(c)})).filter(p=>p.b+p.c.words[p.c.words.length-1][1]>=b0-.02&&p.b+p.c.words[0][1]<b1-.02).sort((a,b)=>a.b-b.b);
+  const list=S.clips.filter(c=>!off[c.id]).map(c=>({c,b:beatOf(c)})).filter(p=>p.b+p.c.words[p.c.words.length-1][1]>=b0-.02&&p.b+p.c.words[0][1]<b1-.02).sort((a,b)=>a.b-b.b);
   let rowEnd=[-99,-99],deep=0;
   for(const {c,b} of list){let g='',m='',x0=1e9,x1=0;const first=X(b+c.words[0][1]);const row=first+6<rowEnd[0]?1:0;end=rowEnd[row];const y=ly+row*(fs+12);if(row)deep=fs+12;
     c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const x=X(t),wd=meas.measureText(w).width;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
@@ -77,7 +77,7 @@ function layout(){const w=book.clientWidth-parseFloat(getComputedStyle(book).pad
 const span=(c,b)=>[Math.floor((b+c.words[0][1]+.02)/(per*4)),Math.floor((b+c.words[c.words.length-1][1]+.02)/(per*4))];
 function redraw(c,...bs){const u=new Set();for(const b of bs){const [a,z]=span(c,b);for(let i=a;i<=z;i++)if(i>=0&&i<nsys)u.add(i)}u.forEach(sys)}
 function pick(id){const old=sel&&by[sel];sel=id;const c=by[id];if(old&&old!==c)redraw(old,beatOf(old));redraw(c,beatOf(c));info()}
-function info(){const c=by[sel];$('note').disabled=$('lyr').disabled=!c;$('hear').disabled=!c||!band;for(const i of['left','right','back'])$(i).disabled=!c;if(!c)return;
+function info(){const c=by[sel];$('note').disabled=$('lyr').disabled=!c;$('hear').disabled=!c||!band;for(const i of['left','right','back','cut'])$(i).disabled=!c;if(!c)return;
   const m=beatOf(c)-c.beat;$('what').textContent=`${NAME[c.who]}: “${c.words.map(w=>w[0]).join(' ')}” ${where(beatOf(c))}`+(Math.abs(m)>.01?`, moved ${Math.abs(+m.toFixed(2))} ${m>0?'later':'earlier'}`:'');$('what').textContent+=texts[sel]?'. New words, not recorded yet.':'';if(document.activeElement!==$('note'))$('note').value=notes[sel]||'';if(document.activeElement!==$('lyr'))$('lyr').value=c.words.map(w=>w[0]).join(' ')}
 function move(c,b,rec=true){const lo=.1-c.words[0][1],hi=(S.chords.length-1)*4;b=Math.min(hi,Math.max(lo,b));const old=beatOf(c);if(Math.abs(old-b)<1e-4)return;if(rec){undo.push([c.id,old]);$('undo').disabled=false}pos[c.id]=+b.toFixed(4);touched.pos[c.id]=1;redraw(c,old,b);info();save()}
 /* dragging: the word you hold is the word that lands */
@@ -94,7 +94,8 @@ const focusSel=()=>{const g=book.querySelector(`.ph[data-id="${sel}"]`);g&&g.foc
 const nudge=d=>{const c=by[sel];if(!c)return;move(c,beatOf(c)+d*(+$('snap').value||.05));playing?resched():0};
 $('left').onclick=()=>nudge(-1);$('right').onclick=()=>nudge(1);
 $('back').onclick=()=>{const c=by[sel];if(c){move(c,c.beat);playing&&resched()}};
-$('undo').onclick=()=>{const u=undo.pop();$('undo').disabled=!undo.length;if(!u)return;pick(u[0]);move(by[u[0]],u[1],false);playing&&resched()};
+$('cut').onclick=()=>{const c=by[sel];if(!c)return;off[c.id]=true;touched.off[c.id]=1;undo.push([c.id,null]);$('undo').disabled=false;const b=beatOf(c);sel=null;redraw(c,b);info();$('what').textContent='Removed. Undo brings it back.';$('lyr').value=$('note').value='';save();playing&&resched()};
+$('undo').onclick=()=>{const u=undo.pop();$('undo').disabled=!undo.length;if(!u)return;if(u[1]===null){off[u[0]]=false;touched.off[u[0]]=1;pick(u[0]);save();playing&&resched();return}pick(u[0]);move(by[u[0]],u[1],false);playing&&resched()};
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();toggle()}else if(sel&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();nudge(e.key==='ArrowLeft'?-1:1);focusSel()}else if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
 $('note').oninput=()=>{if(!sel)return;const had=!!notes[sel];notes[sel]=$('note').value;touched.notes[sel]=1;if(had!==!!notes[sel])redraw(by[sel],beatOf(by[sel]));save()};
 $('lyr').oninput=()=>{const c=by[sel];if(!c)return;const b=beatOf(c),old=span(c,b),v=$('lyr').value.trim().replace(/\s+/g,' ');if(v&&v!==c.orig.map(w=>w[0]).join(' '))texts[sel]=v;else texts[sel]='';touched.words[sel]=1;setWords(c);for(let i=Math.max(0,old[0]);i<=Math.min(nsys-1,old[1]);i++)sys(i);redraw(c,b);info();save()};
@@ -102,7 +103,7 @@ $('lyr').onblur=info;$('lyr').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 /* sound */
 const decode=b=>new Promise((y,n)=>ctx.decodeAudioData(b,y,n));
 const kill=a=>{a.forEach(s=>{try{s.stop()}catch(e){}});a.length=0};
-function voices(from,t0){if(mute)return;for(const c of S.clips){const at=(beatOf(c)*BT)-c.anchor-from;if(at+c.len<=0)continue;const s=ctx.createBufferSource();s.buffer=vox;s.connect(ctx.destination);at>=0?s.start(t0+at,c.at,c.len):s.start(t0,c.at-at,c.len+at);srcs.push(s)}}
+function voices(from,t0){if(mute)return;for(const c of S.clips){if(off[c.id])continue;const at=(beatOf(c)*BT)-c.anchor-from;if(at+c.len<=0)continue;const s=ctx.createBufferSource();s.buffer=vox;s.connect(ctx.destination);at>=0?s.start(t0+at,c.at,c.len):s.start(t0,c.at-at,c.len+at);srcs.push(s)}}
 function start(from,to){stop();ctx.resume();const t0=ctx.currentTime+.08,s=ctx.createBufferSource();s.buffer=band;s.connect(ctx.destination);s.start(t0,from);playing={t0,from,to:to||band.duration,s};voices(from,t0);$('play').textContent='Stop';tick()}
 function resched(){const now=ctx.currentTime+.03,at=playing.from+now-playing.t0;kill(srcs);if(at>=0)voices(at,now)}
 function stop(){if(!playing)return;try{playing.s.stop()}catch(e){}kill(srcs);playing=null;$('play').textContent='Play';$('head').style.display='none'}
@@ -117,15 +118,15 @@ $('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$(
 /* saving */
 let timer,busy=false,again=false;
 const stat=t=>$('stat').textContent=t;
-function save(){try{localStorage.setItem(KEY,JSON.stringify({pos,notes,words:texts}))}catch(e){}clearTimeout(timer);if(db&&ready){stat('Saving');timer=setTimeout(push,700)}else stat(db===false?'Kept in this browser only. Use Copy placements.':'')}
-async function push(){if(busy){again=true;return}busy=true;try{await db.doc('song/placement').set({pos:{...pos},notes:{...notes},words:{...texts}});stat('Saved')}catch(e){stat('Not saved. Use Copy placements.')}busy=false;if(again){again=false;push()}}
-$('copy').onclick=async()=>{const t=S.clips.filter(c=>Math.abs(beatOf(c)-c.beat)>.01||notes[c.id]||texts[c.id]).map(c=>`${NAME[c.who]}: "${c.words.map(w=>w[0]).join(' ')}" ${where(beatOf(c))} [${c.id}=${beatOf(c)}]${texts[c.id]?' New words (was: '+c.orig.map(w=>w[0]).join(' ')+')':''}${notes[c.id]?' Note: '+notes[c.id]:''}`).join('\n')||'Nothing moved yet.';try{await navigator.clipboard.writeText(t);stat('Copied')}catch(e){stat('Copy was refused by the browser.')}};
-async function cloud(){let u;try{u=window.claude&&await claude.use('db')}catch(e){}if(!u){db=false;return}db=u;try{const s=await db.doc('song/placement').get();const fromCache=s.metadata&&s.metadata.fromCache;if(s.exists){const d=s.data();for(const k in d.pos||{})if(!touched.pos[k])pos[k]=d.pos[k];for(const k in d.notes||{})if(!touched.notes[k])notes[k]=d.notes[k];for(const k in d.words||{})if(!touched.words[k]&&by[k]){texts[k]=d.words[k];setWords(by[k])}for(let i=0;i<nsys;i++)sys(i);info();ready=true;stat('Saved')}else if(!fromCache)ready=true;if(ready&&(Object.keys(touched.pos).length||Object.keys(touched.notes).length||Object.keys(touched.words).length))save()}catch(e){db=false;stat('Kept in this browser only. Use Copy placements.')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({pos,notes,words:texts,off}))}catch(e){}clearTimeout(timer);if(db&&ready){stat('Saving');timer=setTimeout(push,700)}else stat(db===false?'Kept in this browser only. Use Copy placements.':'')}
+async function push(){if(busy){again=true;return}busy=true;try{await db.doc('song/placement').set({pos:{...pos},notes:{...notes},words:{...texts},off:{...off}});stat('Saved')}catch(e){stat('Not saved. Use Copy placements.')}busy=false;if(again){again=false;push()}}
+$('copy').onclick=async()=>{const t=S.clips.filter(c=>off[c.id]||Math.abs(beatOf(c)-c.beat)>.01||notes[c.id]||texts[c.id]).map(c=>`${NAME[c.who]}: "${c.words.map(w=>w[0]).join(' ')}" ${where(beatOf(c))} [${c.id}=${beatOf(c)}]${off[c.id]?' REMOVED':''}${texts[c.id]?' New words (was: '+c.orig.map(w=>w[0]).join(' ')+')':''}${notes[c.id]?' Note: '+notes[c.id]:''}`).join('\n')||'Nothing moved yet.';try{await navigator.clipboard.writeText(t);stat('Copied')}catch(e){stat('Copy was refused by the browser.')}};
+async function cloud(){let u;try{u=window.claude&&await claude.use('db')}catch(e){}if(!u){db=false;return}db=u;try{const s=await db.doc('song/placement').get();const fromCache=s.metadata&&s.metadata.fromCache;if(s.exists){const d=s.data();for(const k in d.pos||{})if(!touched.pos[k])pos[k]=d.pos[k];for(const k in d.notes||{})if(!touched.notes[k])notes[k]=d.notes[k];for(const k in d.off||{})if(!touched.off[k])off[k]=d.off[k];for(const k in d.words||{})if(!touched.words[k]&&by[k]){texts[k]=d.words[k];setWords(by[k])}for(let i=0;i<nsys;i++)sys(i);info();ready=true;stat('Saved')}else if(!fromCache)ready=true;if(ready&&(Object.keys(touched.pos).length||Object.keys(touched.notes).length||Object.keys(touched.words).length||Object.keys(touched.off).length))save()}catch(e){db=false;stat('Kept in this browser only. Use Copy placements.')}}
 (async()=>{
   S=await (await fetch('song.json')).json();BT=60/S.bpm;S.clips.forEach(c=>{by[c.id]=c;c.orig=c.words});
-  try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in o.pos||{})if(by[k])pos[k]=o.pos[k];notes=o.notes||{};for(const k in o.words||{})if(by[k]){texts[k]=o.words[k];setWords(by[k])}}catch(e){}
+  try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in o.pos||{})if(by[k])pos[k]=o.pos[k];notes=o.notes||{};off=o.off||{};for(const k in o.words||{})if(by[k]){texts[k]=o.words[k];setWords(by[k])}}catch(e){}
   try{await Promise.race([Promise.all([document.fonts.load('18px Kalam'),document.fonts.load('700 16px Kalam')]),new Promise(r=>setTimeout(r,2500))])}catch(e){}
-  layout();const ro=new ResizeObserver(layout);ro.observe(book);sel=S.clips[0].id;pick(sel);cloud();
+  layout();const ro=new ResizeObserver(layout);ro.observe(book);sel=(S.clips.find(c=>!off[c.id])||S.clips[0]).id;pick(sel);cloud();
   try{ctx=new (window.AudioContext||window.webkitAudioContext)();let got=0;const get=async f=>{const r=await fetch(f);if(!r.ok)throw 0;const b=await r.arrayBuffer();got++;$('play').textContent='Loading '+got+'/2';return decode(b)};[band,vox]=await Promise.all([get('band.mp3'),get('voices.mp3')]);$('play').disabled=false;$('play').textContent='Play';info()}catch(e){$('play').textContent='Sound failed';stat('The sound did not load. Reload the page to try again.')}
 })();
 }

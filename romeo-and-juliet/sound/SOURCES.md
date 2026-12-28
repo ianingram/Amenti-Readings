@@ -221,3 +221,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 · v19 (28 Dec 2026)
 `scene-ep04-v19.mp3` (`sound/ep04-v19.py`): v18 with the looped room scraps (old splice patches) in two silences of the restored exchange replaced by the original street's own quiet moments from inside Queen Mab, each used once. Same timing and marks as v18.
+
+## I.1 · v30 (28 Dec 2026) — the wall fight's steel
+`scene-ep01-v30.mp3` (`sound/ep01-wallclash.py`): v29 plus a strike on every meeting of the blades in the wall fight clip (Veo takes 2 and 4 back to back, `art/ep01-c-benvolio-parry-1-b.mp4`): real recorded clashes, parries, beats, a bind and fast whips (Freesound, courter, "Sword Clashes (Assorted)", CC0 — the fencing game's `rj-game-*`), each cut to its impact so nothing rings, pitched a little differently each time, a few paces off with stone reflections.

@@ -1,0 +1,30 @@
+{
+ "book": "hoop-dreams",
+ "part": "The five cages, one painting each",
+ "note": "Full-colour fantasy paintings, one per cage, for the deck.",
+ "style": "A richly detailed fantasy digital painting in the style of epic science-fiction concept art: painterly brushwork, luminous warm sunset light, atmospheric haze, full rich colour. The setting is a pale stone rooftop plaza high in a soaring futuristic city, gleaming spires, sky bridges and hanging gardens behind, a few flying craft. One single sports cage stands alone on the plaza, seen at a three-quarter angle from slightly above and in front, large in the frame, with one player at its open front in the middle of the action and two or three people watching from the side. The cage must match the reference render exactly in its construction: a frame of silver metal pipe joined with round clamp fittings on small round base plates, walls of black chain-link mesh, a floor of chain-link sloping down toward the open front, a low wooden lip across the open front; thin lines of soft light may glow along the pipes. One single painting filling the whole frame edge to edge; no text, lettering, logos, numbers, watermark, signature, border or black bars.",
+ "refs": {
+  "basketball": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-basketball.jpg",
+  "soccer": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-soccer.jpg",
+  "football": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-football.jpg",
+  "tennis": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-tennis.jpg",
+  "baseball": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/hoop-dreams/storyboard/refs/booth-baseball.jpg"
+ },
+ "people": {
+  "basketball": "the reference render shows the basketball cage exactly as built",
+  "soccer": "the reference render shows the soccer cage exactly as built",
+  "football": "the reference render shows the football cage exactly as built",
+  "tennis": "the reference render shows the tennis cage exactly as built",
+  "baseball": "the reference render shows the baseball cage exactly as built"
+ },
+ "beats": [
+  {
+   "tag": "hd-cage-basketball",
+   "who": [
+    "basketball"
+   ],
+   "aspect": "16:9",
+   "text": "The basketball cage, about 15 feet deep, 12 feet wide at the back and 8 feet at the front, open-topped. Its chain-link floor is raised high at the back, about 8 feet up under the hoop, and slopes down to waist height at the front. A tall arena goal stands just outside the back wall with its glass backboard and orange rim reaching over the back of the cage, a full 10 feet up. A young player at the front jumps and shoots a basketball in a high arc toward the rim, while a ball that went in rolls back down the sloping floor toward her."
+  }
+ ]
+}

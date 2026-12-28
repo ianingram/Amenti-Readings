@@ -1,0 +1,91 @@
+# splits Heartless Hinds v5 into the band alone + one clip per spoken phrase, for the fake book page
+import sys, re, json, numpy as np, subprocess
+src=open('/home/claude/hinds/hinds-v5.py').read().replace('1-.28*np.minimum','1-0*np.minimum')
+sys.argv=['x','/tmp/fpg/wav']; exec(src)
+def gain(x,m):
+    a=np.abs(x).max(1); return 10**(m/20)/np.sqrt(np.mean(x[a>.02*a.max()]**2))
+GL_=gain(room(lp(lead,10000),.24,.9),-16); GC=gain(room(crowd,.5,1.2,3500),-20.5)
+band=hp(sum(v for k,v in A.items() if k not in('lead','crowd')),40)*10**(-1/20)
+peak=np.abs(band+hp(A['lead']+A['crowd'],40)[:len(band)]).max(); K=.8/peak
+sf.write('band.wav',band*K,SR)
+def wet(ld,cr=None):
+    y=room(lp(comp(ld),10000),.24,.9)*GL_
+    if cr is not None: y=y+room(cr,.5,1.2,3500)*GC
+    return hp(y,40)*K
+clips=[]; audio=[]; pos=0.
+def add(id,who,beat,words,y,anchor):
+    """words: [(text, seconds after the clip's start)], anchor: seconds from clip start to the word that sits on `beat`"""
+    global pos
+    e=np.abs(y).max(1); on=np.where(e>.0012)[0]; y=y[:on[-1]+int(.1*SR)]; f=int(.08*SR); y[-f:]*=np.linspace(1,0,f)[:,None]
+    clips.append(dict(id=id,who=who,beat=round(beat,3),at=round(pos,4),len=round(len(y)/SR,3),anchor=round(anchor,3),words=[[w,round((t-anchor)/BEAT,3)] for w,t in words]))
+    audio.append(y); g_=np.zeros((int(.35*SR),2)); audio.append(g_); pos+=(len(y)+len(g_))/SR
+def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
+    """cut a natural line at its own pauses; every phrase keeps the place it has in v5"""
+    y0=librosa.load(W[tag]['p'],sr=SR)[0]; o=onset(y0,stress,-.05,.2); ws=[w[1] for w in W[tag]['w'][i0:i1]]
+    if starts: ws=starts
+    n=0; edges=[a-.06]+cuts+[e+.12]
+    # the rise of each word, so that the page shows where it is really heard
+    def rise(t):
+        t=max(t,a); return onset(y0,t,-.03,.14) if t+.14<len(y0)/SR else t
+    full=y0[int(max(0,a)*SR):int(min(len(y0)/SR,e+.1)*SR)]; q=np.abs(full); lev=.1/np.sqrt(np.mean(full[q>.03*q.max()]**2))
+    for k,ph in enumerate(text):
+        w=ph.split(); s0,s1=max(0,edges[k]),min(len(y0)/SR,edges[k+1]); z=hp(y0[int(s0*SR):int(s1*SR)],85)*lev; z[:300]*=np.linspace(0,1,300); f=int(.05*SR); z[-f:]*=np.linspace(1,0,f)
+        t=[rise(x) for x in ws[n:n+len(w)]]; n+=len(w)
+        for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
+        an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
+        if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+    assert n==len(ws),(tag,n,len(ws))
+L=V0; S_=R0
+line('T1/1',L+0,.4,0,10,[.93,1.87],["My name","Tybalt","and my rhymes are a triple threat."],.21,4.55)
+line('T1/1',L+8,5.1,10,18,[],["I descend from the illustrious house of Capulet."],4.83,8.55)
+line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)
+line('T2/1',L+24,5.2,8,20,[7.18],["I can see this battle’s over:","I can tell by your stance."],4.84,9.6)
+line('T3/2',L+32,.5,0,7,[],["This shall not be a glancing blow,"],.23,2.65)
+line('T3/2',L+40,3.2,7,17,[],["the house of Romeo is about to be laid low."],2.94,6.78)
+line('T4/1',L+48,.7,0,10,[1.47,2.59],["In a temple,","in a cart,","priest blows his nose,"],.27,4.71)
+line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4.97,9.34)
+line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
+line('T5/2',L+72,5.0,9,13,[5.66],["Capulet,","we don’t forget:"],4.94,6.95)
+line('T6/3',L+80,.25,0,12,[1.37],["come thee,","be the next to fall before the ramparts of Capulet."],.27,5.49)
+line('R1/2',S_+0,.4,0,10,[1.84],["The name is Romeo,","you know how the story goes,"],.19,4.04)
+line('R1/2',S_+8,5.2,10,18,[6.03],["you’re a villain","for killing my kinsman Mercutio."],4.63,8.64,[4.7,5.02,5.24,6.12,6.24,6.68,6.96,7.82])
+line('R2/1',S_+16,.4,0,11,[1.88],["You aim at my throat,","but choke on the same note,"],.24,3.55)
+line('R2/1',S_+24,4.0,11,22,[],["every bar that you spit is a bar that I wrote."],3.98,6.97)
+def quiet(tag,a,b):
+    y=librosa.load(W[tag]['p'],sr=SR)[0]; k=int(.03*SR); s=[np.mean(y[i:i+k]**2) for i in range(int(a*SR),int(b*SR),k)]; return a+(int(np.argmin(s))+.5)*.03
+line('R3/1',S_+32,.6,0,11,[quiet('R3/1',1.85,2.6)],["I came to you soft,","and I called you my kin,"],.41,4.1)
+line('R3/1',S_+40,4.8,11,22,[quiet('R3/1',5.85,6.5)],["you laughed at the peace,","and you let the storm in."],4.6,8.6)
+line('R4/1',S_+48,.9,0,11,[quiet('R4/1',2.15,2.9)],["Now the rain’s on the stones","and the crowd’s gone still,"],.25,4.79)
+line('R4/1',S_+60,5.4,11,21,[6.43,7.71,9.33],["one verse,","one blade,","Prince of Cats:","that’s the kill."],5.28,10.78,[5.28,5.64,6.56,6.9,7.84,8.16,8.56,9.44,9.92,10.12])
+# the hook: the leader and the crowd together, as in v5
+def hook_line(k,l,b,text):
+    global lead,crowd
+    lead=np.zeros(int(14*BEAT*SR)); crowd=np.zeros((len(lead),2)); allsay(k,l,3); i=int(1.4*BEAT*SR); y=wet(lead,crowd)[i:]
+    y0=librosa.load(W[l]['p'],sr=SR)[0]; o=onset(y0,KEY[k](l)[0],*(SR_[k][0] or (-.04,.16))); t=[onset(y0,w[1],-.03,.14) for w in W[l]['w']]
+    if k=='down': t[0]=o
+    a=3*BEAT-i/SR; add('%s-%d'%(k,b),'H',b,[(w,a+x-o) for w,x in zip(text.split(),t)],y,a)
+def names(b0,nm,seg,h,side):
+    global lead,crowd
+    b=b0+16*h+4*side; w=["Capulet!","Montague!"][side]; z=piece(nm,*seg[2*h+side]); add('name-%d'%b,'H',b,[(w,.03)],wet(np.r_[z,np.zeros(int(1.1*SR))]),.03)
+    lead=np.zeros(int(6*BEAT*SR)); crowd=np.zeros((len(lead),2))
+    for i,v in enumerate(VO):
+        sg4=W['hey-%s/1'%v]['seg'][:4]; home=(i<4)==(side==0); a,e=sg4[(h+i)%4]
+        put(crowd,st(lp(hp(piece('hey-%s/1'%v,a,min(e+.12,a+.62)),170),4600),(-1 if side==0 else 1)*rng.uniform(.3,.9) if home else PN[i]*.5),.1-.03+rng.uniform(-.006,.022),.62 if home else .26)
+    add('hey-%d'%b,'C',b+2,[("HEY!",.1)],hp(room(crowd,.5,1.2,3500)*GC,40)*K,.1)
+for b0,nm,seg,aw,yo in ((H1,'names-Orus/2',[(.26,1.15),(1.42,2.4),(3.14,4.05),(4.37,5.27)],'away-Orus/2','you-Orus/2'),(H2,'names-Puck/2',[(.23,1.0),(1.12,1.95),(2.13,2.94),(3.03,3.8)],'away-Puck/2','you-Puck/1')):
+    for h,(k,l,tx) in enumerate((('away',aw,"Two walk in and one walks away!"),('you',yo,"A plague on me and a plague on you!"))):
+        for side in (0,1): names(b0,nm,seg,h,side)
+        hook_line(k,l,b0+16*h+8,tx)
+hook_line('down','down-Puck/1',TAG,"Down with the house of Capulet and Montague!")
+v=np.concatenate(audio); print('band peak',np.abs(band*K).max(),'voice peak',np.abs(v).max(),'voices',len(v)/SR); sf.write('voices.wav',np.clip(v,-.99,.99),SR)
+chords=[]
+for i in range(END//4+2):
+    b=4*i; hk=H1<=b<BRK or b>=H2; brk=BRK<=b<R0; still=R0+48<=b<H2; base=H1 if H1<=b<BRK else H2 if b>=H2 else BRK if brk else R0 if b>=R0 else 0
+    c=(HC if hk else VC)[((b-base)//4)%4]
+    if still and b>=H2-8: c='E'
+    if b>=END: c='Am'
+    chords.append(c)
+json.dump(dict(bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','let ring']],clips=clips),open('song.json','w'),ensure_ascii=False)
+for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)
+for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])

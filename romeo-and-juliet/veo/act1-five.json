@@ -1,0 +1,68 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing close to the camera, people walking backwards, text, cartoon, photographic look, low necklines, cleavage, bare shoulders, over the top",
+ "note": "28 Dec, Ian: 'what else should we animate in act 1 scene 1' → 1-5. Lite, 6 s, two takes each (~$3).",
+ "clips": [
+  {
+   "tag": "ep01-est-rooftops-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-est-rooftops-1.jpg",
+   "seconds": 6,
+   "prompt": "white clouds drift slowly across the blue sky over the bell tower, the cypress and pine trees sway gently in the breeze, a few birds wheel far off above the rooftops, leaves of the potted plants on the terrace stir. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-est-rooftops-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-est-rooftops-1.jpg",
+   "seconds": 6,
+   "prompt": "the clouds sail slowly from left to right over Verona's rooftops, soft cloud shadows cross the distant town, the trees sway a little in the wind, a pair of swallows glide across the sky. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-market-above-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-market-above-1.jpg",
+   "seconds": 6,
+   "prompt": "the white awnings over the market stalls ripple gently in the breeze, the crowd mills slowly between the stalls, people walk, stop and bargain, a few pigeons rise over the square. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-market-above-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-market-above-1.jpg",
+   "seconds": 6,
+   "prompt": "a busy morning market seen from above: shoppers stroll slowly between the stalls, the canvas awnings stir, a cart moves slowly through the crowd, smoke drifts up from a chimney in the distance. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-r-sycamore-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-r-sycamore-2.jpg",
+   "seconds": 6,
+   "prompt": "sunbeams slant through the tall pale sycamore trunks, the leaves high above stir in a light breeze and dapple the grass with moving light, the small distant figure of a young man walks slowly away down the grove, a little morning mist drifts. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-r-sycamore-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-r-sycamore-2.jpg",
+   "seconds": 6,
+   "prompt": "dawn in a grove of tall sycamores: the canopy sways gently, flecks of sunlight move across the grass, the far-off young man walks slowly between the trees, a bird flits across the shafts of light. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-romeo-dawn-pines-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-romeo-dawn-pines-1.jpg",
+   "seconds": 6,
+   "prompt": "morning mist drifts slowly between the tall dark pine trunks, the cypresses sway very slightly, the lone figure in the cloak walks slowly away along the wall towards the pale church in the mist. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-romeo-dawn-pines-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-romeo-dawn-pines-1.jpg",
+   "seconds": 6,
+   "prompt": "soft blue-green mist rolls slowly through the pine wood at dawn, the light behind the church brightens a little, the small cloaked figure walks away down the path, the red flowers at the foot of the trees stir. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-fountain-wide-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-fountain-wide-1.jpg",
+   "seconds": 6,
+   "prompt": "water splashes and runs from the old stone fountain, townspeople walk slowly up and down the sunny street behind, the young men sit at the fountain's rim and talk quietly, a woman with a basket passes, leaves on the trees stir. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  },
+  {
+   "tag": "ep01-fountain-wide-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-fountain-wide-1.jpg",
+   "seconds": 6,
+   "prompt": "the fountain's water spills and sparkles in the sunlight, people stroll through the square in the background, the two young men at the rim shift a little as they talk, a pigeon lands on the cobbles. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic."
+  }
+ ]
+}

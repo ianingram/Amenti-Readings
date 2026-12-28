@@ -36,7 +36,7 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD','FM','RH') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,10,[4.12,5.79],["Tybalt,","Prince of Cats,","they call me a triple threat."],3.35,7.74,[3.35,4.35,4.6,4.92,5.9,6.12,6.4,6.7,6.9,7.3])
@@ -45,6 +45,7 @@ line('VC/2',L+8,3.2,6,15,[],["I descend from the illustrious house of Veronan Ca
 clips[-1]['beat']=24.667   # Ian's placing
 line('T2/1',L+16,.25,0,8,[1.02,2.7],["Halt!","Come now, Romeo,","no need to advance,"],.29,4.46)
 clips[-2]['beat']=33.   # Ian's placing (28 Dec)
+clips[-1]['beat']=35.855   # Ian's placing
 line('T2/1',L+24,5.2,8,20,[7.18],["I can see this battle’s over:","I can tell by your stance."],4.84,9.6)
 line('T3/2',L+32,.5,0,7,[],["This shall not be a glancing blow,"],.23,2.65)
 line('LC/1',L+36,3.74,7,24,[6.45],["Last chance for a handsome foe,","for the house of Romeo is about to be laid low."],3.72,10.99)
@@ -54,8 +55,10 @@ for c,b in zip(clips[-3:],(65,67,70)): c['beat']=round(b-c['words'][-1][1],3)   
 line('T4/1',L+56,5.4,10,17,[],["like Tiberius, I strike with imperious pose."],4.97,9.34)
 clips[-1]['beat']=72.682   # Ian's placing (28 Dec): "like" on beat one
 line('T5/2',L+64,.4,0,9,[2.08],["My name is Tybalt,","I aim at thy throat."],.2,4.3)
-line('FQ/3',L+71.5,.84,2,10,[],["Capulet, we don’t forgive and we don’t forget."],.86,3.22,[.84,1.42,1.55,1.75,2.05,2.25,2.45,2.95])   # half a beat early, so that it is over before bar 24
-line('SW/3',L+76,5.64,9,19,[7.49],["Romeo will be the next","to fall before the sword."],5.61,9.65)
+clips[-1]['beat']=82.52   # "aim" on beat four, to make room
+line('FM/3',L+70,2.52,5,13,[3.2],["Capulet,","we don’t forgive and we don’t forget."],2.42,5.96,[2.49,3.38,3.6,4.02,4.45,4.92,5.1,5.4])
+clips[-1]['beat']=87.25   # his natural pace; over before bar 24
+line('RH/2',L+76,4.76,8,19,[6.85],["Romeo, he will be the next","to fall before the sword."],4.73,8.8)
 clips[-1]['beat']=96
 line('BD/1',L+84,5.38,10,19,[7.75],["Bow down before the lord,","Tybalt, Prince of Cats."],5.34,10.29,[5.36,5.74,6.2,6.7,7.0,8.01,8.92,9.2,9.5])
 clips[-1]['beat']=104   # both where Ian put them
@@ -131,9 +134,13 @@ for i in range(END//4+2):
 # Ian's placing of the last "A plague on me", and his cut: "Down with the house of Capulet" | "and Montague!"
 for c in clips:
     if c['id']=='you-264': c['beat']=264.776
-d=next(c for c in clips if c['id']=='down-272'); r6=d['words'][6][1]; k_=2.9545
-clips.append(dict(id='mont-276',who='H',beat=276.69,at=round(d['at']+k_,4),len=round(d['len']-k_,3),anchor=round(d['anchor']+r6*BEAT-k_,3),words=[[w,round(t-r6,3)] for w,t in d['words'][6:]]))
-d['len']=k_; d['words']=d['words'][:6]
+def split(id,cuts):
+    """Ian's cuts: [(word, seconds into the clip, beat, new id)], last cut first"""
+    d=next(c for c in clips if c['id']==id)
+    for j,k_,bt,nid in cuts:
+        r=d['words'][j][1]; clips.insert(clips.index(d)+1,dict(id=nid,who=d['who'],beat=bt,at=round(d['at']+k_,4),len=round(d['len']-k_,3),anchor=round(d['anchor']+r*BEAT-k_,3),words=[[w,round(t-r,3)] for w,t in d['words'][j:]])); d['len']=k_; d['words']=d['words'][:j]
+split('down-272',[(6,2.9545,276.69,'mont-276')])
+split('LC.1-7-1',[(10,3.9467,62.5,'low-62'),(6,2.1592,60.,'about-60')])
 json.dump(dict(bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','let ring']],clips=clips),open('song.json','w'),ensure_ascii=False)
 for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)
 for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])

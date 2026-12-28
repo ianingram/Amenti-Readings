@@ -215,3 +215,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## I.4 · v17 (28 Dec 2026)
 `scene-ep04-v17.mp3` (`sound/ep04-v17.py`): as v16, with the original recording (v13) from "I dreamt a dream tonight" through Queen Mab to "women of good carriage", Romeo and Mercutio as they were there, so Mercutio's voice no longer changes just before the speech.
+
+## I.4 · v18 (28 Dec 2026)
+`scene-ep04-v18.mp3` (`sound/ep04-v18.py`): as v17, with Mercutio's "True, I talk of dreams" speech in the original take (v13), placed after v14's clean "Peace, peace, Mercutio".

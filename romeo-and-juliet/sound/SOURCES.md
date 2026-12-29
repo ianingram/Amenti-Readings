@@ -239,3 +239,6 @@ Ian: swords unsheathed and slicing the air, the storm bursting before Romeo and 
 - Sword clashes, parries, beats, binds, fast whips, thrust: Freesound, courter, CC0 (the I.1 set, rj-game-*).
 - Thunderclaps: BigSoundBank CC0 3115, 3114. Sword falling on the stones: BigSoundBank CC0 1774 (a steel bar falling).
 - The biggest strike (v4): *Storm thunderbolts* (stephan, PD — the Dracula thunder) with the library's thunder crash (sounds/oneshot/thunder_crash).
+
+## III.1 v6 (29 Dec 2026)
+- scene-ep12-v6.mp3: v2 → ep12-lift.py → ep12-steel.py (v6) → ep12-beat.py → ep12-storm.py (v6). No new sources: the I.1 steel (rj-game-*, Freesound courter, CC0), the Dracula thunderbolt (PD, stephan), BigSoundBank CC0 3114/3115 (thunder) and 1774 (a sword dropped on the ground, used for Tybalt's rapier).

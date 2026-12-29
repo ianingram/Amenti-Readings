@@ -238,3 +238,4 @@ Ian: swords unsheathed and slicing the air, the storm bursting before Romeo and 
 ## III.1 v3 (29 Dec 2026)
 - Sword clashes, parries, beats, binds, fast whips, thrust: Freesound, courter, CC0 (the I.1 set, rj-game-*).
 - Thunderclaps: BigSoundBank CC0 3115, 3114. Sword falling on the stones: BigSoundBank CC0 1774 (a steel bar falling).
+- The biggest strike (v4): *Storm thunderbolts* (stephan, PD — the Dracula thunder) with the library's thunder crash (sounds/oneshot/thunder_crash).

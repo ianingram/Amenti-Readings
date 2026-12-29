@@ -44,7 +44,14 @@ w = x[S(536):S(545.5)].mean(1); spk = float(np.sqrt(np.mean(w[np.abs(w) > .01] *
 EV = [(t, k, 2.0) for t, k in phrases(333.0, 344.4)]                          # duel one, full
 EV += [(t, k, .8) for t, k in phrases(345.2, 358.6, rest=(1.0, 2.2))]         # under Romeo's "beat down their weapons"
 EV += [(t, k, 2.3) for t, k in phrases(546.9, 561.0, rest=(.35, .9), step=(.15, .3))]   # duel two, harder
-EV += [(561.3, 'clash', 2.6), (561.45, 'bind', 2.0)]                              # the last meeting before Tybalt falls
+EV += [(561.3, 'clash', 2.6), (561.45, 'bind', 2.0)]
+# 29 Dec (Ian: "when their swords cross for the first time in the animation, pause for a moment, a strobe, and fire our
+#   biggest thunder strike"): the clip ep12-r-duel-0-c freezes at the first crossing (1.70 s into it, scene 548.45 before
+#   the beat after "I am hurt" is opened) for 1.4 s under a lightning strobe; the steel stops for the freeze but for the one
+#   big crossing, and the biggest strike in our library lands on it (the Dracula thunderbolt crack, PD, stephan, with the
+#   library's long thunder crash under it).
+BIG = 548.45
+EV = [e for e in EV if not (BIG - .35 <= e[0] <= BIG + 1.45)] + [(BIG, 'clash', 3.0), (BIG + .03, 'bind', 1.6)]                              # the last meeting before Tybalt falls
 for t, k, g0 in EV:
     y = K[k][rng.integers(len(K[k]))]; r = rng.choice([.88, .94, 1.0, 1.06, 1.12])
     y = sg.resample_poly(y, 100, int(round(100 * r))).astype(np.float32)
@@ -55,7 +62,13 @@ def clap(f, a, b, pk):
     y[-S(.6):] *= np.linspace(1, 0, S(.6))
     st = np.zeros((len(y) + 800, 2), np.float32); st[:len(y), 0] = y; st[400:400 + len(y), 1] = y * .95
     return st * (10 ** (pk / 20) / np.abs(st).max())
-for f, a, b, t, pk in (('b3115.mp3', 1.30, 13.0, 547.0, -4.0), ('b3114.mp3', 1.50, 10.5, 559.6, -6.0)):
+crack = dec(TD + '/crack.mp3', 1)[S(.45):S(6.4)]; roll = dec(TD + '/crash.mp3', 1)[S(2.15):S(15.5)]
+st = np.zeros((max(len(crack), len(roll) + S(.12)) + 800, 2), np.float32)
+for c_, o_, g_ in ((crack, 0, 1.0), (roll, S(.12), .8)):
+    c_ = sg.sosfilt(sg.butter(2, 35, 'high', fs=SR, output='sos'), c_).astype(np.float32); c_[-S(.8):] *= np.linspace(1, 0, S(.8))
+    c_ = c_ / np.abs(c_).max() * g_; st[o_:o_ + len(c_), 0] += c_; st[o_ + 300:o_ + 300 + len(c_), 1] += c_ * .96
+st *= 10 ** (-1.5 / 20) / np.abs(st).max(); i = S(BIG - .15); x[i:i + len(st)] += st[:len(x) - i]
+for f, a, b, t, pk in (('b3114.mp3', 1.50, 10.5, 559.6, -6.0),):
     c = clap(f, a, b, pk); i = S(t - .25); x[i:i + len(c)] += c[:len(x) - i]
 ceil = 10 ** (-.8 / 20); g = np.minimum(1, ceil / np.maximum(np.abs(x).max(1), 1e-9))
 k_ = S(.005); g = np.minimum(g, -sg.convolve(-np.pad(g, (k_, k_), mode='edge'), np.ones(2 * k_ + 1) / (2 * k_ + 1), mode='valid')[:len(g)])

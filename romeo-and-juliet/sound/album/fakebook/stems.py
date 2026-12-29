@@ -151,6 +151,7 @@ def split(id,cuts):
     for j,k_,bt,nid in cuts:
         r=d['words'][j][1]; clips.insert(clips.index(d)+1,dict(id=nid,who=d['who'],beat=bt,at=round(d['at']+k_,4),len=round(d['len']-k_,3),anchor=round(d['anchor']+r*BEAT-k_,3),words=[[w,round(t-r,3)] for w,t in d['words'][j:]])); d['len']=k_; d['words']=d['words'][:j]
 clips[:]=[c for c in clips if c['id']!='RH.2-8-1']; line('SX/1',L+80,3.1,6,11,[],['to fall before the sword!'],3.07,5.35)
+next(c for c in clips if c['id']=='FM.3-5-0')['beat']=85.573   # Ian's placing
 split('down-272',[(6,2.9545,276.69,'mont-276')])
 split('LC.1-7-1',[(10,3.9467,62.,'low-62'),(6,2.1592,60.,'gone')]); clips[:]=[c for c in clips if c['id'] not in('gone','VL.3-12-1','low-62')]   # the rest of the line is the new take below
 # the marks: exact word starts (align.py). Only the x's move, never the sound

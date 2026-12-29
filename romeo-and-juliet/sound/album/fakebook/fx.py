@@ -16,18 +16,18 @@ def slash(id,f,b,p,db=-19,rate=1.):
     x=src(f); x=_lb.resample(x,orig_sr=int(SR*rate),target_sr=SR) if rate!=1 else x
     x=lp(hp(x,180),7500); fx(id,b,'blade',level(far(pad(x,.9),p,.35,1.,5000),db),pk(x))
 draw('draw-1','rj-sword-draw-a-v1',19.5,-.35,-20)
-for k,(b,f,p,db,r) in enumerate([(23.4,'b1795',-.5,-18,1.),(23.95,'b0128',.4,-18,1.),(47.55,'b1796',.45,-18,1.05),(51.65,'b0128',-.4,-17.5,.92),(79.45,'b1797',.35,-18,1.),(85.75,'b1795',-.35,-18,1.08),(95.6,'b1796',.3,-18,1.05)]): slash('blade-%d'%(k+1),f,b,p,db,r)
+for k,(b,f,p,db,r) in enumerate([(23.4,'b1795',-.5,-18,1.),(23.95,'b0128',.4,-18,1.),(47.55,'b1796',.45,-18,1.05),(51.65,'b0128',-.4,-17.5,.92),(79.,'b1797',.35,-18,1.),(87.,'b1795',-.35,-18,1.08),(95.6,'b1796',.3,-18,1.05)]): slash('blade-%d'%(k+1),f,b,p,db,r)
 def env(n,pts):
     t=np.arange(n)/SR; return 10**(np.interp(t,[a for a,_ in pts],[d for _,d in pts])/20)[:,None]
 # far off first, then it breaks over the square just before Romeo speaks
-x=src('thunder-far'); y=far(lp(x,2500),-.4,.3,1.8,3000); fx('thunder-far',147.5,'thunder far off',level(y,-20.5,.5),pk(x[:4*SR]))
+x=src('thunder-far'); y=far(lp(x,2500),-.4,.3,1.8,3000); fx('thunder-far',148.,'thunder far off',level(y,-20.5,.5),pk(x[:4*SR]))
 def burst(db,pts,crack):
     a=src('thunder'); b=src('thunder-crash'); pa=pk(a[:2*SR]); pb=1.1; n=int(12*SR); y=np.zeros((n,2)); lead_=1.3
     for s,t,g,p,cut in ((a,lead_-pa,crack,.25,7000),(b,lead_-pb+.12,1.,-.1,4000)):
         z=level(pan(lp(s,cut),p),0,.3)*g; i=int(t*SR); i0=max(0,-i); i=max(0,i); z=z[i0:]; m=min(len(z),n-i); y[i:i+m]+=z[:m]
     y=hp(room(y,.25,1.8,5000),38); y=level(y,db,.3)*env(len(y),pts); return .55*np.tanh(y/.55),lead_
 y,l=burst(-13,[(0,0),(1.3,0),(3.2,-2),(4.1,-9),(8,-14),(12,-30)],.9); fx('thunder-1',155.2,'the storm breaks',y,l)
-y,l=burst(-13.5,[(0,-14),(1.0,-8),(1.25,0),(1.5,0),(1.8,-8),(6,-12),(10,-30),(12,-60)],1.1); fx('thunder-2',206.3,'thunder',y,l)
+y,l=burst(-13.5,[(0,-16),(1.0,-10),(1.25,0),(2.2,-1),(3.5,-5),(6,-10),(9,-20),(12,-60)],1.1); fx('thunder-2',225.,'thunder',y,l)   # Ian moved it to the kill; one beat after the word, so the word is heard
 slash('blade-r1','b1797',159.1,-.3,-18); draw('draw-2','rj-sword-draw-b-v1',158.2,.35,-19.5)
 slash('blade-r2','b0128',219.75,-.4,-18.5); slash('blade-r3','b1796',225.6,.2,-15.5,.9)
 def rain(id,b0,b1,db,fi,fo,o):
@@ -53,3 +53,4 @@ flourish('guitar-up',24.,[79,76,74,72,69]); flourish('guitar-down',64.,[79,76,74
 # Ian's copies: the same recording used again at another beat
 def again(id,b,of): c=next(c for c in clips if c['id']=='fx-'+of); clips.append({**c,'id':'fx-'+id,'beat':b,'words':[list(w) for w in c['words']]})
 again('draw-3',51.,'draw-1')
+again('draw-4',84.,'draw-1'); again('draw-5',99.,'draw-1'); again('draw-6',222.5,'draw-1'); again('thunder-far-2',145.,'thunder-far')

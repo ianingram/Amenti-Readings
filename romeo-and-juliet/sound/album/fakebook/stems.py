@@ -162,6 +162,7 @@ for c in clips:
     r=_al.align(_V[int(c['at']*16000):int((c['at']+c['len'])*16000)],[w for w,_ in c['words']]); c['words']=[[w,round((max(0,t-.02)-c['anchor'])/BEAT,3)] for (w,_),(t,_e) in zip(c['words'],r)]
 import time
 json.dump(dict(rev=time.strftime('%Y%m%d%H%M%S'),bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','rain and bells']],clips=clips),open('song.json','w'),ensure_ascii=False)
+sf.write('voices.wav',np.clip(np.concatenate(audio),-.99,.99),SR)   # again: lines added after the first write must be in it
 for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)
 for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])
 

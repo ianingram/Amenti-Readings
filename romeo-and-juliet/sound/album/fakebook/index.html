@@ -4,9 +4,9 @@
 <meta name="claude:search" content="A working fake book lead sheet for the song Heartless Hinds: staff, chord symbols, bar lines and spoken lyrics placed on the beat. Drag a word to land its phrase on another beat, cut a phrase in two, type new lyrics, hear it with the band, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet, chord chart or lyric placement tool.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Music&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#15120f;--soft:#6a645d;--line:#8d867d;--dock:#f1eee9;--t:#ab1128;--r:#154a9f;--h:#6d2b86;--tb:#fbe3e6;--rb:#e0eafb;--hb:#f1e2f6}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151316;--ink:#f4f0ea;--soft:#b3aca4;--line:#7b7570;--dock:#242127;--t:#ff8b97;--r:#97bcff;--h:#dcaef0;--tb:#46202a;--rb:#1f3152;--hb:#3b2546}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#151316;--ink:#f4f0ea;--soft:#b3aca4;--line:#7b7570;--dock:#242127;--t:#ff8b97;--r:#97bcff;--h:#dcaef0;--tb:#46202a;--rb:#1f3152;--hb:#3b2546}
+:root{color-scheme:light dark;--bg:#fff;--ink:#15120f;--soft:#6a645d;--line:#8d867d;--dock:#f1eee9;--t:#ab1128;--r:#154a9f;--h:#6d2b86;--tb:#fbe3e6;--rb:#e0eafb;--hb:#f1e2f6;--s:#0f6156;--sb:#d9efe9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#151316;--ink:#f4f0ea;--soft:#b3aca4;--line:#7b7570;--dock:#242127;--t:#ff8b97;--r:#97bcff;--h:#dcaef0;--tb:#46202a;--rb:#1f3152;--hb:#3b2546;--s:#7fd6c6;--sb:#163d38}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#151316;--ink:#f4f0ea;--soft:#b3aca4;--line:#7b7570;--dock:#242127;--t:#ff8b97;--r:#97bcff;--h:#dcaef0;--tb:#46202a;--rb:#1f3152;--hb:#3b2546;--s:#7fd6c6;--sb:#163d38}
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Kalam,"Comic Sans MS",cursive;overflow-x:clip;padding-bottom:240px}
@@ -19,7 +19,7 @@ header p{margin:0}header p:nth-of-type(2){grid-column:3;text-align:right}
 svg{display:block;width:100%;overflow:visible;-webkit-user-select:none;user-select:none}
 .ph{cursor:grab;touch-action:none;outline:none}.ph:focus-visible .pill,.ph.sel .pill{stroke:currentColor;stroke-width:2}
 .T{color:var(--t);--b:var(--tb)}.R{color:var(--r);--b:var(--rb)}.H,.C{color:var(--h);--b:var(--hb)}
-.pill{fill:var(--b)}.ph text{fill:currentColor}
+.S{color:var(--s);--b:var(--sb)}.pill{fill:var(--b)}.ph text{fill:currentColor}
 #head{position:absolute;width:2px;background:var(--t);pointer-events:none;display:none}
 #dock{position:fixed;inset:auto 0 0 0;background:var(--dock);border-top:2px solid var(--ink);padding:10px max(16px,2.5vw) max(12px,env(safe-area-inset-bottom,0px))}
 #dock>div{max-width:1190px;margin:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -32,19 +32,19 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 </style></head><body>
 <header><h1>Heartless Hinds</h1>
 <p>Medium slow, 104 beats a minute. Spoken.</p><p>Words by Ian Ingram<br>for the band R&amp;J</p>
-<p class="how">Grab the word you want to land and drag it to a beat. Its phrase moves with it. To split a phrase, click a word and press Cut. To change the lyrics, type in the Words box. An x marks where each word is spoken, and a heavy x is right on the beat.</p></header>
+<p class="how">Grab the word you want to land and drag it to a beat. Its phrase moves with it. To split a phrase, click a word and press Cut. To change the lyrics, type in the Words box. An x marks where each word is spoken, and a heavy x is right on the beat. The green boxes under the words are the sound effects. They drag the same way.</p></header>
 <main id="book"></main><div id="head"></div>
 <div id="dock" role="region" aria-label="Playback and placement"><ul id="list" hidden></ul><div>
 <button id="play" disabled>Loading</button><button id="top" disabled>From the top</button><button id="hear" disabled>Hear this phrase</button>
 <button id="left" aria-label="Move phrase earlier">&larr; Earlier</button><button id="right" aria-label="Move phrase later">Later &rarr;</button>
 <select id="snap" aria-label="Move in steps of"><option value="1">Snap to beats</option><option value="0.5" selected>Snap to half beats</option><option value="0.25">Snap to quarter beats</option><option value="0">Move freely</option></select>
-<button id="mute" aria-pressed="false">Band only</button><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="chg" aria-expanded="false" aria-controls="list">What changed</button><button id="back">Put phrase back</button><button id="slice">Cut</button><button id="join">Join back</button><button id="cut">Remove phrase</button></div>
-<div><label for="lyr">Words</label><input id="lyr" maxlength="200" disabled><input id="note" maxlength="300" placeholder="Note for Claude about this phrase" aria-label="Note about this phrase" disabled><button id="copy">Copy placements</button></div><div><span id="what">Tap a phrase to pick it.</span><span id="stat" role="status"></span></div></div>
+<button id="mute" aria-pressed="false">Band only</button><button id="fx" aria-pressed="false">Effects off</button><button id="undo" disabled>Undo</button><button id="redo" disabled>Redo</button><button id="chg" aria-expanded="false" aria-controls="list">What changed</button><button id="back">Put phrase back</button><button id="slice">Cut</button><button id="join">Join back</button><button id="cut">Remove phrase</button></div>
+<div><label for="lyr">Words</label><input id="lyr" maxlength="200" disabled><input id="note" maxlength="300" placeholder="Note for Claude: louder, softer, change it" aria-label="Note about this phrase" disabled><button id="copy">Copy placements</button></div><div><span id="what">Tap a phrase to pick it.</span><span id="stat" role="status"></span></div></div>
 <script>
 {
 const $=i=>document.getElementById(i),book=$('book'),KEY='hinds-fakebook-v1',esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let S,BT,by={},pos={},notes={},texts={},off={},cuts={},selW=0,sel=null,hist=[],future=[],W=0,per=2,ppb,L=54,nsys,ctx,band,vox,srcs=[],playing=null,mute=false,db=null,ready=false,touched={pos:{},notes:{},words:{},off:{},cuts:{}};
-const NAME={T:'Tybalt',R:'Romeo',H:'Leader and crowd',C:'Crowd'},meas=document.createElement('canvas').getContext('2d');
+let S,BT,by={},pos={},notes={},texts={},off={},cuts={},selW=0,sel=null,hist=[],future=[],W=0,per=2,ppb,L=54,nsys,ctx,band,vox,srcs=[],playing=null,mute=false,nofx=false,db=null,ready=false,touched={pos:{},notes:{},words:{},off:{},cuts:{}};
+const NAME={T:'Tybalt',R:'Romeo',H:'Leader and crowd',C:'Crowd',S:'Sound effect'},meas=document.createElement('canvas').getContext('2d');
 /* new words keep the old phrase's place and length until they are recorded */
 function setWords(c){const t=(texts[c.id]||'').trim().split(/\s+/).filter(Boolean),o=c.orig;if(!t.length){c.words=o;return}
   if(t.length===o.length){c.words=t.map((w,i)=>[w,o[i][1]]);return}const a=o[0][1],z=Math.max(o[o.length-1][1],a+.55*(t.length-1));c.words=t.map((w,i)=>[w,t.length>1?a+(z-a)*i/(t.length-1):a])}
@@ -63,7 +63,7 @@ function seam(c,j){const t=x=>c.at+c.anchor+c.all[x][1]*BT,b=t(j)+.01,a=Math.max
   for(let i=Math.round(a*sr);i+w<b*sr;i+=Math.round(w/2)){let e=0;for(let k=i;k<i+w;k+=2)e+=L0[k]*L0[k]+R0[k]*R0[k];if(e<best){best=e;at=(i+w/2)/sr}}return +(at-c.at).toFixed(4)}
 const beatOf=c=>c.id in pos?pos[c.id]:c.beat;
 const where=b=>{const r=Math.round(b*100)/100,bar=Math.floor(r/4);return 'bar '+(bar+1)+', beat '+(+(r-bar*4+1).toFixed(2))};
-const busyBar=n=>S.clips.some(c=>{if(off[c.id])return false;const b=beatOf(c);return c.words.some(w=>Math.floor((b+w[1]+.02)/4)===n)});
+const busyBar=n=>S.clips.some(c=>{if(off[c.id]||c.who==='S')return false;const b=beatOf(c);return c.words.some(w=>Math.floor((b+w[1]+.02)/4)===n)});
 function sys(i){
   const el=book.children[i],b0=i*per*4,b1=b0+per*4,X=b=>L+(b-b0)*ppb,top=62,sp=9,bot=top+4*sp,ly=bot+48;let h='',o='';
   for(let k=0;k<5;k++)h+=`<line x1="4" x2="${W-4}" y1="${top+k*sp}" y2="${top+k*sp}" stroke="var(--line)"/>`;
@@ -77,11 +77,11 @@ function sys(i){
   h+=`<line x1="${W-4}" x2="${W-4}" y1="${top}" y2="${bot}" stroke="var(--ink)" stroke-width="${i===nsys-1?5:1.6}"/>`;
   const fs=W<560?14:W<900?15:18;meas.font=fs+'px Kalam';let end=-99;
   const list=S.clips.filter(c=>!off[c.id]).map(c=>({c,b:beatOf(c)})).filter(p=>p.b+p.c.words[p.c.words.length-1][1]>=b0-.02&&p.b+p.c.words[0][1]<b1-.02).sort((a,b)=>a.b-b.b);
-  let rowEnd=[-99,-99],deep=0;
-  for(const {c,b} of list){let g='',m='',x0=1e9,x1=0;const first=X(b+c.words[0][1]);const row=first+6<rowEnd[0]?1:0;end=rowEnd[row];const y=ly+row*(fs+12);if(row)deep=fs+12;
+  let rowEnd=[-99,-99],deep=0;const fxs=list.filter(p=>p.c.who==='S'),say2=list.filter(p=>p.c.who!=='S');
+  for(const {c,b} of say2.concat(fxs)){let g='',m='',x0=1e9,x1=0;const first=X(b+c.words[0][1]);const snd=c.who==='S';if(snd&&rowEnd.length<4){rowEnd.base=deep?2:1;rowEnd.push(-99,-99)}const row=snd?(first+2<rowEnd[2]?3:2):first+6<rowEnd[0]?1:0;end=rowEnd[row];const y=snd?ly+(rowEnd.base+row-2)*(fs+14):ly+row*(fs+12);deep=Math.max(deep,y-ly);
     c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const x=X(t),wd=meas.measureText(w).width;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
       const on=Math.abs(t-Math.round(t))<.13,z=on?5.5:4,yy=top+2*sp;
-      m+=`<path d="M${x-z} ${yy-z}L${x+z} ${yy+z}M${x+z} ${yy-z}L${x-z} ${yy+z}M${x+z} ${yy-z}V${yy-21}" stroke="currentColor" stroke-width="${on?3:1.5}" fill="none" stroke-linecap="round"/>`;
+      m+=snd?`<path d="M${x} ${bot+2}l-5 -8h10z" fill="currentColor"/>`:`<path d="M${x-z} ${yy-z}L${x+z} ${yy+z}M${x+z} ${yy-z}L${x-z} ${yy+z}M${x+z} ${yy-z}V${yy-21}" stroke="currentColor" stroke-width="${on?3:1.5}" fill="none" stroke-linecap="round"/>`;
       g+=`<text data-w="${j}"${sel===c.id&&selW===j&&c.words.length>1?' text-decoration="underline"':''} x="${tx}" y="${y}" font-size="${fs}">${esc(w)}</text>`});
     rowEnd[row]=end+4;if(!g)continue;
     o+=`<g class="ph ${c.who}${sel===c.id?' sel':''}${texts[c.id]?' new':''}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(NAME[c.who]+': '+c.words.map(w=>w[0]).join(' ')+', '+where(b))}">${m}<rect class="pill" x="${x0-5}" y="${y-fs-3}" width="${x1-x0+10}" height="${fs+11}" rx="7"/>${g}${notes[c.id]?`<circle cx="${x1+4}" cy="${y-fs-2}" r="5" fill="currentColor"/>`:''}</g>`}
@@ -90,7 +90,7 @@ function layout(){const w=book.clientWidth-parseFloat(getComputedStyle(book).pad
 const span=(c,b)=>[Math.floor((b+c.words[0][1]+.02)/(per*4)),Math.floor((b+c.words[c.words.length-1][1]+.02)/(per*4))];
 function redraw(c,...bs){const u=new Set();for(const b of bs){const [a,z]=span(c,b);for(let i=a;i<=z;i++)if(i>=0&&i<nsys)u.add(i)}u.forEach(sys)}
 function pick(id,w=0){const old=sel&&by[sel];sel=id;selW=w;const c=by[id];if(old&&old!==c)redraw(old,beatOf(old));redraw(c,beatOf(c));info()}
-function info(){list();const c=by[sel];$('note').disabled=$('lyr').disabled=!c;$('hear').disabled=!c||!band;for(const i of['left','right','back','cut'])$(i).disabled=!c;if(!c)$('slice').disabled=$('join').disabled=true;if(!c)return;
+function info(){list();const c=by[sel];$('note').disabled=!c;$('lyr').disabled=!c||c.who==='S';$('hear').disabled=!c||!band;for(const i of['left','right','back','cut'])$(i).disabled=!c;if(!c)$('slice').disabled=$('join').disabled=true;if(!c)return;
   const sl=$('slice'),wd=c.words[selW];sl.disabled=!vox||selW<1||!!texts[c.id]||!wd;sl.textContent=selW>0&&wd?'Cut before “'+wd[0].replace(/[.,:!…]+$/,'')+'”':'Cut';$('join').disabled=!c.j0;const m=beatOf(c)-c.beat;$('what').textContent=`${NAME[c.who]}: “${c.words.map(w=>w[0]).join(' ')}” ${where(beatOf(c))}`+(Math.abs(m)>.01?`, moved ${Math.abs(+m.toFixed(2))} ${m>0?'later':'earlier'}`:'');$('what').textContent+=texts[sel]?'. New words, not recorded yet.':'';if(document.activeElement!==$('note'))$('note').value=notes[sel]||'';if(document.activeElement!==$('lyr'))$('lyr').value=c.words.map(w=>w[0]).join(' ')}
 function move(c,b,rec=true){const lo=.1-c.words[0][1],hi=(S.chords.length-1)*4;b=Math.min(hi,Math.max(lo,b));const old=beatOf(c);if(Math.abs(old-b)<1e-4)return;if(rec)commit('move '+say(c));pos[c.id]=+b.toFixed(4);touched.pos[c.id]=1;redraw(c,old,b);info();save()}
 /* dragging: the word you hold is the word that lands */
@@ -125,7 +125,7 @@ $('lyr').onblur=info;$('lyr').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 /* sound */
 const decode=b=>new Promise((y,n)=>ctx.decodeAudioData(b,y,n));
 const kill=a=>{a.forEach(s=>{try{s.stop()}catch(e){}});a.length=0};
-function voices(from,t0){if(mute)return;for(const c of S.clips){if(off[c.id])continue;const at=(beatOf(c)*BT)-c.anchor-from;if(at+c.len<=0)continue;const s=ctx.createBufferSource(),g=ctx.createGain(),a=t0+Math.max(0,at),z=t0+at+c.len;s.buffer=vox;s.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(1,a+.006);if(z-a>.05){g.gain.setValueAtTime(1,z-.02);g.gain.linearRampToValueAtTime(0,z)}at>=0?s.start(a,c.at,c.len):s.start(a,c.at-at,c.len+at);srcs.push(s)}}
+function voices(from,t0){for(const c of S.clips){if(off[c.id]||(c.who==='S'?nofx:mute))continue;const at=(beatOf(c)*BT)-c.anchor-from;if(at+c.len<=0)continue;const s=ctx.createBufferSource(),g=ctx.createGain(),a=t0+Math.max(0,at),z=t0+at+c.len;s.buffer=vox;s.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(1,a+.006);if(z-a>.05){g.gain.setValueAtTime(1,z-.02);g.gain.linearRampToValueAtTime(0,z)}at>=0?s.start(a,c.at,c.len):s.start(a,c.at-at,c.len+at);srcs.push(s)}}
 function start(from,to){stop();ctx.resume();const t0=ctx.currentTime+.08,s=ctx.createBufferSource();s.buffer=band;s.connect(ctx.destination);s.start(t0,from);playing={t0,from,to:to||band.duration,s};voices(from,t0);$('play').textContent='Stop';tick()}
 function resched(){const now=ctx.currentTime+.03,at=playing.from+now-playing.t0;kill(srcs);if(at>=0)voices(at,now)}
 function stop(){if(!playing)return;try{playing.s.stop()}catch(e){}kill(srcs);playing=null;$('play').textContent='Play';$('head').style.display='none'}
@@ -136,7 +136,8 @@ function tick(){if(!playing)return;const t=playing.from+Math.max(0,ctx.currentTi
 function toggle(){if(!band)return;if(playing){stop();return}const c=by[sel];start(c?Math.max(0,Math.floor((beatOf(c)+c.words[0][1])/4)*4-4)*BT:0)}
 function hear(){const c=by[sel];if(!c||!band)return;const b=beatOf(c),z=b+c.words[c.words.length-1][1];start(Math.max(0,(Math.floor((b+c.words[0][1])/4)-1)*4)*BT,(Math.floor(z/4)+1)*4*BT+1.2)}
 $('play').onclick=toggle;$('top').onclick=()=>{if(!band)return;last=-1;scrollTo(0,0);start(0)};$('hear').onclick=hear;
-$('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$('mute').textContent=mute?'Bring voices back':'Band only';if(playing)mute?kill(srcs):resched()};
+$('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$('mute').textContent=mute?'Bring voices back':'Band only';if(playing)resched()};
+$('fx').onclick=()=>{nofx=!nofx;$('fx').setAttribute('aria-pressed',nofx);$('fx').textContent=nofx?'Effects on':'Effects off';if(playing)resched()};
 /* saving */
 let timer,busy=false,again=false;
 const stat=t=>$('stat').textContent=t;

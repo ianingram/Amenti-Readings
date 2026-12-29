@@ -37,7 +37,7 @@ def line(tag,b,stress,i0,i1,cuts,text,a,e,starts=None):
         for j in range(1,len(t)): t[j]=max(t[j],t[j-1]+.07)
         an=o if any(abs(x-o)<.12 for x in t) and k==0 else t[0]
         if k==0: j=min(range(len(t)),key=lambda j:abs(t[j]-o)); t[j]=o; an=o
-        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD','FM','RH','HC','DS','VL','DT','LW','AZ','AT') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
+        add('%s-%d-%d'%(tag.replace('/','.'),i0,k),'T' if tag[0]=='T' or tag[:2] in('NT','LC','PC','WC','SW','VC','FQ','BD','FM','RH','HC','DS','VL','DT','LW','AZ','AT','SX') else 'R',b+(an-o)/BEAT,[(x,v-s0) for x,v in zip(w,t)],wet(np.r_[z,np.zeros(int(1.1*SR))]),an-s0)
     assert n==len(ws),(tag,n,len(ws))
 L=V0; S_=R0
 line('PC/1',L+0,3.38,0,6,[4.12],["Tybalt,","Prince of Cats,"],3.35,5.67,[3.35,4.35,4.6,4.92])
@@ -131,9 +131,11 @@ for b0,nm,seg,aw,yo in ((H1,'names-Orus/2',[(.26,1.15),(1.42,2.4),(3.14,4.05),(4
         for side in (0,1): names(b0,nm,seg,h,side)
         stomp('st-Orus/1' if b0==H1 else 'st-Puck/1',b0+8) if k=='away' else hook_line(k,l,b0+16*h+8,tx)
 hook_line('down','down-Puck/1',TAG,"Down with the house of Capulet and Montague!")
+FIN=314; band=np.r_[band,np.zeros((max(0,int(FIN*BEAT*SR)-len(band)),2))]; sf.write('band.wav',band*K,SR)   # room for the rain and the bells
+exec(open('/home/claude/fakebook/fx.py').read())
 v=np.concatenate(audio); print('band peak',np.abs(band*K).max(),'voice peak',np.abs(v).max(),'voices',len(v)/SR); sf.write('voices.wav',np.clip(v,-.99,.99),SR)
 chords=[]
-for i in range(END//4+2):
+for i in range(FIN//4+1):
     b=4*i; hk=H1<=b<BRK or b>=H2; brk=BRK<=b<R0; still=R0+48<=b<H2; base=H1 if H1<=b<BRK else H2 if b>=H2 else BRK if brk else R0 if b>=R0 else 0
     c=(HC if hk else VC)[((b-base)//4)%4]
     if still and b>=H2-8: c='E'
@@ -147,16 +149,17 @@ def split(id,cuts):
     d=next(c for c in clips if c['id']==id)
     for j,k_,bt,nid in cuts:
         r=d['words'][j][1]; clips.insert(clips.index(d)+1,dict(id=nid,who=d['who'],beat=bt,at=round(d['at']+k_,4),len=round(d['len']-k_,3),anchor=round(d['anchor']+r*BEAT-k_,3),words=[[w,round(t-r,3)] for w,t in d['words'][j:]])); d['len']=k_; d['words']=d['words'][:j]
+clips[:]=[c for c in clips if c['id']!='RH.2-8-1']; line('SX/1',L+80,3.1,6,11,[],['to fall before the sword!'],3.07,5.35)
 split('down-272',[(6,2.9545,276.69,'mont-276')])
 split('LC.1-7-1',[(10,3.9467,62.,'low-62'),(6,2.1592,60.,'gone')]); clips[:]=[c for c in clips if c['id'] not in('gone','VL.3-12-1','low-62')]   # the rest of the line is the new take below
 # the marks: exact word starts (align.py). Only the x's move, never the sound
 import librosa as _l, align as _al
 _V=_l.resample(np.concatenate(audio).mean(1),orig_sr=SR,target_sr=16000)
 for c in clips:
-    if c['who']=='C' or c['id'][:5] in('stomp','name-','AZ.1-'): continue
+    if c['who'] in 'CS' or c['id'][:5] in('stomp','name-','AZ.1-'): continue
     r=_al.align(_V[int(c['at']*16000):int((c['at']+c['len'])*16000)],[w for w,_ in c['words']]); c['words']=[[w,round((max(0,t-.02)-c['anchor'])/BEAT,3)] for (w,_),(t,_e) in zip(c['words'],r)]
 import time
-json.dump(dict(rev=time.strftime('%Y%m%d%H%M%S'),bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','let ring']],clips=clips),open('song.json','w'),ensure_ascii=False)
+json.dump(dict(rev=time.strftime('%Y%m%d%H%M%S'),bpm=BPM,chords=chords,sections=[[0,'Intro','guitar, drums from bar 3'],[V0//4,'Tybalt',''],[H1//4,'Hook','Tybalt and the crowd'],[BRK//4,'Break','guitar and flute'],[R0//4,'Romeo',''],[(R0+48)//4,'The rain','drums stop'],[H2//4,'Hook','Romeo and the crowd'],[TAG//4,'Tag','everyone'],[END//4,'End','rain and bells']],clips=clips),open('song.json','w'),ensure_ascii=False)
 for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.wav','-b:a','128k' if f=='band' else '112k',f+'.mp3'],check=True)
 for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])
 
@@ -164,7 +167,8 @@ for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w
 bd=band*K; GN={'LC.1-7-0':1.2}; M=bd.copy(); vv=np.zeros_like(bd); V_=np.concatenate(audio)
 def seg(c):
     z=V_[int(c['at']*SR):int((c['at']+c['len'])*SR)].copy(); z[:260]*=np.linspace(0,1,260)[:,None]; z[-880:]*=np.linspace(1,0,880)[:,None]; return z
-for c in clips: put(vv,seg(c),c['beat']*BEAT-c['anchor'],GN.get(c['id'],1.))
+ss=np.zeros_like(bd)
+for c in clips: put(ss if c['who']=='S' else vv,seg(c),c['beat']*BEAT-c['anchor'],GN.get(c['id'],1.))
 en=np.sqrt(np.maximum(lp(vv.mean(1)**2,5,1),0)); du=(1-.25*np.minimum(1,en/(.5*np.percentile(en,95))))[:,None]
-M=bd*du*10**(1/20)+vv; f=int(2*SR); M[-f:]*=np.linspace(1,0,f)[:,None]; sf.write('mix.wav',M*.9/np.abs(M).max(),SR)
+M=bd*du*10**(1/20)+vv+ss; sf.write('fxonly.wav',ss,SR); f=int(2*SR); M[-f:]*=np.linspace(1,0,f)[:,None]; sf.write('mix.wav',M*.9/np.abs(M).max(),SR)
 

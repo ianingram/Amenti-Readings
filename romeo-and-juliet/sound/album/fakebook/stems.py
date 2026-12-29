@@ -166,7 +166,7 @@ for f in('band','voices'): subprocess.run(['ffmpeg','-v','error','-y','-i',f+'.w
 for c in clips: print(c['id'],c['who'],c['beat'],[(w,round(c['beat']+x,2)) for w,x in c['words']])
 
 # the finished mix: the band, and every phrase exactly where the page has it
-bd=band*K; GN={'LC.1-7-0':1.2}; M=bd.copy(); vv=np.zeros_like(bd); V_=np.concatenate(audio)
+bd=band*K; GN={'LC.1-7-0':1.2,'NR4.1-6-3':1.35}; M=bd.copy(); vv=np.zeros_like(bd); V_=np.concatenate(audio)
 def seg(c):
     z=V_[int(c['at']*SR):int((c['at']+c['len'])*SR)].copy(); z[:260]*=np.linspace(0,1,260)[:,None]; z[-880:]*=np.linspace(1,0,880)[:,None]; return z
 ss=np.zeros_like(bd)

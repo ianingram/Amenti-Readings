@@ -27,7 +27,7 @@ def burst(db,pts,crack):
         z=level(pan(lp(s,cut),p),0,.3)*g; i=int(t*SR); i0=max(0,-i); i=max(0,i); z=z[i0:]; m=min(len(z),n-i); y[i:i+m]+=z[:m]
     y=hp(room(y,.25,1.8,5000),38); y=level(y,db,.3)*env(len(y),pts); return .55*np.tanh(y/.55),lead_
 y,l=burst(-13,[(0,0),(1.3,0),(3.2,-2),(4.1,-9),(8,-14),(12,-30)],.9); fx('thunder-1',155.2,'the storm breaks',y,l)
-y,l=burst(-13.5,[(0,-16),(1.0,-10),(1.25,0),(2.2,-1),(3.5,-5),(6,-10),(9,-20),(12,-60)],1.1); fx('thunder-2',225.,'thunder',y,l)   # Ian moved it to the kill; one beat after the word, so the word is heard
+y,l=burst(-13.5,[(0,-50),(.9,-40),(1.2,0),(2.2,-1),(3.5,-5),(6,-10),(9,-20),(12,-60)],1.1); fx('thunder-2',225.,'thunder',y,l)   # Ian moved it to the kill; one beat after the word, so the word is heard
 slash('blade-r1','b1797',159.1,-.3,-18); draw('draw-2','rj-sword-draw-b-v1',158.2,.35,-19.5)
 slash('blade-r2','b0128',219.75,-.4,-18.5); slash('blade-r3','b1796',225.6,.2,-15.5,.9)
 def rain(id,b0,b1,db,fi,fo,o):
@@ -53,4 +53,4 @@ flourish('guitar-up',24.,[79,76,74,72,69]); flourish('guitar-down',64.,[79,76,74
 # Ian's copies: the same recording used again at another beat
 def again(id,b,of): c=next(c for c in clips if c['id']=='fx-'+of); clips.append({**c,'id':'fx-'+id,'beat':b,'words':[list(w) for w in c['words']]})
 again('draw-3',51.,'draw-1')
-again('draw-4',84.,'draw-1'); again('draw-5',99.,'draw-1'); again('draw-6',222.5,'draw-1'); again('thunder-far-2',145.,'thunder-far')
+again('draw-4',84.,'draw-1'); again('draw-5',99.,'draw-1'); again('draw-6',222.5,'draw-1'); clips[-1]['len']=.95; again('thunder-far-2',145.,'thunder-far')

@@ -1,0 +1,116 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing, doubled figures, people walking towards the camera, faces coming close to the camera, photographic look, low necklines, text, cartoon, over the top",
+ "note": "28 Dec, Ian: 'ok' — animate the rest of the dream song so the whole song plays as moving pictures. Lite, 6 s, two takes each (~$5.40).",
+ "clips": [
+  {
+   "tag": "ep04-lady-mask-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lady-mask-3.jpg",
+   "seconds": 6,
+   "prompt": "a masked ball: the woman in the blue velvet gown slowly lowers the golden mask from her face and smiles, glancing to the side, her pearls catch the candlelight, guests behind her talk and turn, candle flames flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-lady-mask-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lady-mask-3.jpg",
+   "seconds": 6,
+   "prompt": "the woman in blue velvet turns her head a little and laughs softly, holding the golden mask beside her face, the candles flicker, the guests behind her murmur and move. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-stair-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-stair-3.jpg",
+   "seconds": 6,
+   "prompt": "at the foot of the grand stair two masked guests in silk gowns look back over their shoulders and smile, one lifts her mask on its stick, guests climb the stair behind them, banners stir, torches flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-stair-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-stair-3.jpg",
+   "seconds": 6,
+   "prompt": "two ladies at the foot of the stair turn their heads and laugh together, the gold mask lowered, guests pass up and down the stair behind, torch flames sway. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-pillar-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-pillar-1.jpg",
+   "seconds": 6,
+   "prompt": "in the torchlit hall a group of ladies in silk gowns stroll slowly between the great pillars, talking and laughing, one waves a fan, dancers move in the distance, torches flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-pillar-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-pillar-1.jpg",
+   "seconds": 6,
+   "prompt": "ladies in rich gowns walk gently past the pillars and turn to one another, gowns swaying, a fan opens, figures in the background dance, candlelight glows. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-guests-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-guests-2.jpg",
+   "seconds": 6,
+   "prompt": "the vast hall fills: guests in gowns and masks walk slowly across the patterned floor and bow to each other, couples begin to dance at the far end, candles and torches flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-guests-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-guests-2.jpg",
+   "seconds": 6,
+   "prompt": "guests mingle and greet each other across the grand hall, a couple bows, others stroll toward the red dais, the chandeliers glow and the torch flames sway. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-behind-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-behind-3.jpg",
+   "seconds": 6,
+   "prompt": "seen from behind the musicians: masked guests in feathered caps watch the crowded hall, the crowd dances and sways in the torchlight, feathers stir, a lute player strums. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-behind-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-behind-3.jpg",
+   "seconds": 6,
+   "prompt": "from behind a row of masked guests the great hall dances and swirls in torchlight, the guests nod their heads to the music, plumes swaying, flames flickering. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-play-b-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-b-1.jpg",
+   "seconds": 6,
+   "prompt": "five masked musicians in red and gold play together: the lute player strums, the fiddlers bow, the piper plays, the drummer taps his drum, plumes nodding to the beat, candle flames flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-play-b-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-b-1.jpg",
+   "seconds": 6,
+   "prompt": "the masked band plays a lively tune: fingers move on the lute strings, bows draw across the fiddles, the drummer beats, they sway together in time, candlelight on their silks. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-behind-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-behind-1.jpg",
+   "seconds": 6,
+   "prompt": "seen from behind masked guests in feathered caps: the crowded torchlit hall dances, couples turn and step together, torches flicker, feathers stir. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-behind-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-behind-1.jpg",
+   "seconds": 6,
+   "prompt": "from the edge of the crowd the guests watch the dancers spin and step in the torchlit hall, heads turning, plumes swaying, flames flickering. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-lady-mask-0-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lady-mask-0.jpg",
+   "seconds": 6,
+   "prompt": "the smiling woman in dark velvet slowly lifts the golden mask toward her face and peeks over it with a playful look, candles flicker, guests behind her talk and turn. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-lady-mask-0-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lady-mask-0.jpg",
+   "seconds": 6,
+   "prompt": "the woman in dark velvet tilts her head and smiles, lowering the golden mask, her pearls glint, guests behind murmur and move, candle flames flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-doors-open-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-doors-open-2.jpg",
+   "seconds": 6,
+   "prompt": "the great doors stand open on the glowing hall: guests walk slowly in and greet one another, couples dance far inside under the chandeliers, candle flames flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-doors-open-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-doors-open-2.jpg",
+   "seconds": 6,
+   "prompt": "through the open doors the hall glows: guests stroll across the floor, a couple bows, dancers turn in the distance, the torches flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  }
+ ]
+}

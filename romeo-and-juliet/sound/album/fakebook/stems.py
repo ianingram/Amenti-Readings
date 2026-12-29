@@ -63,6 +63,7 @@ clips[-1]['beat']=68.   # "priest" on beat one, to make room
 line('TS/3',L+54.75,.3,0,9,[2.82],["like Tiberius, ever serious,","I strike with imperious pose."],.27,5.45)
 clips[-1]['beat']=75.15
 line('AT/3',L+64,.5,0,11,[1.78],["My name is Tybalt,","and I aim at thy throat."],.24,3.8,[.24,.5,.75,.95,1.93,2.1,2.3,2.6,2.9,3.12])
+clips[-1]['beat']=82.308   # Ian's placing
 line('FM/3',L+70,2.52,5,13,[3.2],["Capulet,","we don’t forgive and we don’t forget."],2.42,5.96,[2.49,3.38,3.6,4.02,4.45,4.92,5.1,5.4])
 clips[-1]['beat']=87.25   # his natural pace; over before bar 24
 line('RH/2',L+76,4.76,8,19,[6.85],["Romeo, he will be the next","to fall before the sword."],4.73,8.8)
@@ -168,7 +169,9 @@ bd=band*K; GN={'LC.1-7-0':1.2}; M=bd.copy(); vv=np.zeros_like(bd); V_=np.concate
 def seg(c):
     z=V_[int(c['at']*SR):int((c['at']+c['len'])*SR)].copy(); z[:260]*=np.linspace(0,1,260)[:,None]; z[-880:]*=np.linspace(1,0,880)[:,None]; return z
 ss=np.zeros_like(bd)
-for c in clips: put(ss if c['who']=='S' else vv,seg(c),c['beat']*BEAT-c['anchor'],GN.get(c['id'],1.))
+OFF={'fx-blade-1','fx-blade-2'}   # left out where the guitar answers; also off on the page, where Put back restores them
+for c in clips:
+    if c['id'] not in OFF: put(ss if c['who']=='S' else vv,seg(c),c['beat']*BEAT-c['anchor'],GN.get(c['id'],1.))
 en=np.sqrt(np.maximum(lp(vv.mean(1)**2,5,1),0)); du=(1-.25*np.minimum(1,en/(.5*np.percentile(en,95))))[:,None]
 M=bd*du*10**(1/20)+vv+ss; sf.write('fxonly.wav',ss,SR); f=int(2*SR); M[-f:]*=np.linspace(1,0,f)[:,None]; sf.write('mix.wav',M*.9/np.abs(M).max(),SR)
 

@@ -15,7 +15,7 @@ def draw(id,f,b,p,db=-19):
 def slash(id,f,b,p,db=-19,rate=1.):
     x=src(f); x=_lb.resample(x,orig_sr=int(SR*rate),target_sr=SR) if rate!=1 else x
     x=lp(hp(x,180),7500); fx(id,b,'blade',level(far(pad(x,.9),p,.35,1.,5000),db),pk(x))
-draw('draw-1','rj-sword-draw-a-v1',19.2,-.35,-20)
+draw('draw-1','rj-sword-draw-a-v1',19.,-.35,-20)
 for k,(b,f,p,db,r) in enumerate([(23.4,'b1795',-.5,-18,1.),(23.95,'b0128',.4,-18,1.),(47.55,'b1796',.45,-18,1.05),(51.65,'b0128',-.4,-17.5,.92),(79.45,'b1797',.35,-18,1.),(85.75,'b1795',-.35,-18,1.08),(95.6,'b1796',.3,-18,1.05)]): slash('blade-%d'%(k+1),f,b,p,db,r)
 def env(n,pts):
     t=np.arange(n)/SR; return 10**(np.interp(t,[a for a,_ in pts],[d for _,d in pts])/20)[:,None]
@@ -42,3 +42,11 @@ def toll(id,b,small,db,p):
     if not small: h=_lb.resample(src('toll-v2'),orig_sr=int(SR*2**(7/12)),target_sr=SR); x[:len(h)]+=.35*h
     x=lp(x,3200); x[:200]*=np.linspace(0,1,200); fx(id,b,'bell',level(far(pad(x,1.),p,.45,2.4,3500),db,.4),.03)
 for k,(b,s,db) in enumerate([(228,0,-19),(232,1,-23),(236,0,-20),(284,0,-19),(288,1,-23),(292,0,-19.5),(296,1,-24),(300,0,-20.5)]): toll('bell-%d'%(k+1),b,s,db,.3 if s else -.2)
+
+# Ian: "a simple 5 note flourish, minor pentatonic, like what's already in the score ahead of us": the break's guitar, A C D E G.
+# The box sits on the LAST note, so that is the one that lands on the beat.
+def flourish(id,b,notes,db=-15.5,gap=.2,p=.25):
+    y=np.zeros(int((len(notes)*gap+3.2)*BEAT*SR),np.float32); t0=.06; k=len(notes)-1
+    for i,m in enumerate(notes): G.pick(y,t0+i*gap*BEAT+(0 if i==k else rng.uniform(-.005,.005)),m,.62+.06*i+(.12 if i==k else 0),dur=2.6*BEAT if i==k else gap*BEAT*1.6)
+    z=level(hp(room(pan(y.astype(float),p),.3,1.1,5000),90),db); fx(id,b,'guitar flourish',z,t0+k*gap*BEAT)
+flourish('guitar-up',24.,[72,74,76,79,81]); flourish('guitar-down',64.,[79,76,74,72,69])

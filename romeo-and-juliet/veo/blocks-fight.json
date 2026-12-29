@@ -1,0 +1,20 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing, doubled figures, people walking towards the camera, photographic look, blood, gore, text, cartoon, over the top",
+ "note": "28 Dec: Benvolio parting the fighters, Standard (fights), two takes (~$2.40).",
+ "clips": [
+  {
+   "tag": "ep01-benvolio-parts-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-benvolio-parts-1.jpg",
+   "seconds": 6,
+   "prompt": "Benvolio in blue stands between two swordsmen with his arms spread wide, a blade in each hand holding them apart, the swordsmen circle slowly and lower their swords, dust drifts in the hazy sunlight. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-benvolio-parts-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-benvolio-parts-1.jpg",
+   "seconds": 6,
+   "prompt": "Benvolio keeps the two fighters apart with outstretched blades, they edge back step by step, his sleeves stir, the misty sun glows over the square. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  }
+ ]
+}

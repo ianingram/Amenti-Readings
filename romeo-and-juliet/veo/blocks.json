@@ -1,0 +1,188 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing, doubled figures, people walking towards the camera, photographic look, blood, gore, text, cartoon, over the top",
+ "note": "28 Dec, Ian: surround each existing animation so there are three or more in a row — five targets: prologue, the Prince, Romeo at dawn, I.2 courtyard and orchard, II.4 geese. Lite, two takes each (~$8.40).",
+ "clips": [
+  {
+   "tag": "ep01-vra-castelvecchio-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-vra-castelvecchio-1.jpg",
+   "seconds": 6,
+   "prompt": "Verona from the hills in morning sun: the river Adige flows and glints under the old bridge, small boats drift, clouds' shadows slide slowly over the roofs and fields, trees stir in the breeze. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-vra-castelvecchio-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-vra-castelvecchio-1.jpg",
+   "seconds": 6,
+   "prompt": "morning over Verona: the river runs and sparkles past the castle and the bridge, a boat glides, a light breeze moves the trees, soft clouds drift across the sky. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-prologue-piazza-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prologue-piazza-1.jpg",
+   "seconds": 6,
+   "prompt": "a hazy morning piazza in Verona: market folk walk between the stalls, awnings flap gently, pigeons rise and settle, mist drifts between the towers and cypresses. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-prologue-piazza-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prologue-piazza-1.jpg",
+   "seconds": 6,
+   "prompt": "the misty market square: small figures stroll and bargain at the stalls, a cart rolls slowly, birds wheel over the domes, the haze drifts in the sunlight. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-prologue-civil-blood-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prologue-civil-blood-1.jpg",
+   "seconds": 6,
+   "prompt": "far off in the hazy square a street brawl breaks out: small figures scuffle and scatter, dust rises and swirls in the sunlight, people at the windows lean out to watch. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-prologue-civil-blood-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prologue-civil-blood-1.jpg",
+   "seconds": 6,
+   "prompt": "a distant crowd surges and scuffles across the smoky piazza, dust clouds roll and drift in the morning light, onlookers run to the edges. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-s-shells-wide-4-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-s-shells-wide-4.jpg",
+   "seconds": 6,
+   "prompt": "fireworks smoke hangs in the blue sky over the piazza: small white puffs bloom and drift, sparks fall, the crowd in the square mills and looks up, banners stir. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-s-shells-wide-4-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-s-shells-wide-4.jpg",
+   "seconds": 6,
+   "prompt": "white firework bursts open softly high over the square and drift apart on the breeze, the market crowd below moves and points upward, smoke drifts past the tower. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-capulet-sword-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-capulet-sword-1.jpg",
+   "seconds": 6,
+   "prompt": "old Capulet in his red gown stands in the misty street holding out his sword, his gown stirs, dust and haze drift through the shafts of light, the men behind him shift and turn. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-capulet-sword-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-capulet-sword-1.jpg",
+   "seconds": 6,
+   "prompt": "in the hazy street the old man in red lowers his long sword slowly, his robe sways, light rays move through the drifting dust, figures in the shadows step back. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-prince-rebuke-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prince-rebuke-1.jpg",
+   "seconds": 6,
+   "prompt": "the Prince on his white horse before the palace: the horse tosses its head and shifts its feet, the crowd murmurs and sways, banners stir, pigeons flutter from the roofs. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-prince-rebuke-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-prince-rebuke-1.jpg",
+   "seconds": 6,
+   "prompt": "the crowd fills the square before the Prince on his white horse, heads turning, the horse stamps and swishes its tail, a breeze moves the banners and cloaks. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-vra-castelvecchio-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-vra-castelvecchio-2.jpg",
+   "seconds": 6,
+   "prompt": "Verona in the afternoon: the river winds and glitters under the bridge, small boats drift with the current, cloud shadows slide across the red roofs, smoke rises from chimneys. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-vra-castelvecchio-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-vra-castelvecchio-2.jpg",
+   "seconds": 6,
+   "prompt": "the river Adige curves through the city, sunlight shimmering on the water, a boat glides under the bridge, trees sway softly, clouds drift slowly. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-romeo-dawn-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-romeo-dawn-1.jpg",
+   "seconds": 6,
+   "prompt": "dawn in a grove of tall cypresses: mist drifts slowly between the trees, a lone young man in a cloak walks slowly away through the haze, the light grows, the cypress tops sway. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-romeo-dawn-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-romeo-dawn-1.jpg",
+   "seconds": 6,
+   "prompt": "early morning mist rolls through the cypress grove outside the city, the lone figure stands still, the trees sway gently, birds cross the pale sky. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-r-dew-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-r-dew-1.jpg",
+   "seconds": 6,
+   "prompt": "a young man sits alone under a great tree at dawn, head bowed, the grass and leaves stir in the breeze, sunlight flickers through the branches, dew glints, mist drifts behind. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-r-dew-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-r-dew-1.jpg",
+   "seconds": 6,
+   "prompt": "the young man sits under the tree lost in thought, he slowly lifts his head and sighs, leaves move in the breeze, light and shadow shift across the grass. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-shuttered-room-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-shuttered-room-1.jpg",
+   "seconds": 6,
+   "prompt": "a shuttered room: a young man lies on the bed in his clothes, a thin shaft of daylight through the shutter moves slowly, dust motes float in the light, the curtain stirs. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep01-shuttered-room-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep01-shuttered-room-1.jpg",
+   "seconds": 6,
+   "prompt": "in the dim shuttered room the light through the shutter flickers as a breeze moves it, dust drifts in the beam, the young man on the bed turns his head slightly. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep02-feast-ready-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-feast-ready-1.jpg",
+   "seconds": 6,
+   "prompt": "the Capulet courtyard prepares for the feast: servants carry tables and baskets across the sunny square, red banners stir on the balconies, figures walk under the arches. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep02-feast-ready-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-feast-ready-1.jpg",
+   "seconds": 6,
+   "prompt": "servants bustle in the sunlit courtyard, hanging banners ripple in the breeze, a man carries a basket, others set out tables, pigeons cross the square. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep02-courtyard-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-courtyard-2.jpg",
+   "seconds": 6,
+   "prompt": "a sunny palace courtyard under a great tree: leaves sway in the breeze, light flickers through the branches, small figures stroll and talk across the square, birds flit. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep02-courtyard-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-courtyard-2.jpg",
+   "seconds": 6,
+   "prompt": "the big tree's leaves rustle and move, dappled sunlight shifts on the courtyard stones, people walk slowly under the arcades, a fountain splashes. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep02-orchard-ladies-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-orchard-ladies-1.jpg",
+   "seconds": 6,
+   "prompt": "a blossoming orchard in spring sunshine: blossom petals drift down on the breeze, the branches sway, the ladies in their long gowns stroll slowly and talk on the grass path. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep02-orchard-ladies-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep02-orchard-ladies-1.jpg",
+   "seconds": 6,
+   "prompt": "white blossom falls slowly through the sunny orchard, branches stir, the young women in modest long gowns walk gently along the path and turn to each other laughing. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep09-h-jests-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep09-h-jests-3.jpg",
+   "seconds": 6,
+   "prompt": "three young men laugh together in a Verona street, heads tipping back with laughter, shoulders shaking, cloaks stirring, people pass in the background. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep09-h-jests-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep09-h-jests-3.jpg",
+   "seconds": 6,
+   "prompt": "the three friends share a joke and laugh, one claps another on the shoulder, they sway with laughter, the street behind them bustles gently. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep09-h-geese-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep09-h-geese-2.jpg",
+   "seconds": 6,
+   "prompt": "a skein of wild geese flies across the blue sky over the towers and roofs of Verona, wings beating, the flock moving steadily, smoke rising from chimneys, clouds drifting. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep09-h-geese-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep09-h-geese-2.jpg",
+   "seconds": 6,
+   "prompt": "wild geese fly in a long line high over the city, wings flapping, the line rippling across the sky, sunlight on the roofs and towers below. The painting keeps its oil-painting look, brushwork and light; still camera, no zoom, no pan; slow, gentle, natural movement, nothing dramatic; nobody walks towards the camera."
+  }
+ ]
+}

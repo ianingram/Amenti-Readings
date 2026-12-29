@@ -15,7 +15,7 @@ def draw(id,f,b,p,db=-19):
 def slash(id,f,b,p,db=-19,rate=1.):
     x=src(f); x=_lb.resample(x,orig_sr=int(SR*rate),target_sr=SR) if rate!=1 else x
     x=lp(hp(x,180),7500); fx(id,b,'blade',level(far(pad(x,.9),p,.35,1.,5000),db),pk(x))
-draw('draw-1','rj-sword-draw-a-v1',19.,-.35,-20)
+draw('draw-1','rj-sword-draw-a-v1',19.5,-.35,-20)
 for k,(b,f,p,db,r) in enumerate([(23.4,'b1795',-.5,-18,1.),(23.95,'b0128',.4,-18,1.),(47.55,'b1796',.45,-18,1.05),(51.65,'b0128',-.4,-17.5,.92),(79.45,'b1797',.35,-18,1.),(85.75,'b1795',-.35,-18,1.08),(95.6,'b1796',.3,-18,1.05)]): slash('blade-%d'%(k+1),f,b,p,db,r)
 def env(n,pts):
     t=np.arange(n)/SR; return 10**(np.interp(t,[a for a,_ in pts],[d for _,d in pts])/20)[:,None]
@@ -49,4 +49,7 @@ def flourish(id,b,notes,db=-15.5,gap=.2,p=.25):
     y=np.zeros(int((len(notes)*gap+3.2)*BEAT*SR),np.float32); t0=.06; k=len(notes)-1
     for i,m in enumerate(notes): G.pick(y,t0+i*gap*BEAT+(0 if i==k else rng.uniform(-.005,.005)),m,.62+.06*i+(.12 if i==k else 0),dur=2.6*BEAT if i==k else gap*BEAT*1.6)
     z=level(hp(room(pan(y.astype(float),p),.3,1.1,5000),90),db); fx(id,b,'guitar flourish',z,t0+k*gap*BEAT)
-flourish('guitar-up',24.,[72,74,76,79,81]); flourish('guitar-down',64.,[79,76,74,72,69])
+flourish('guitar-up',24.,[79,76,74,72,69]); flourish('guitar-down',64.,[79,76,74,72,69])
+# Ian's copies: the same recording used again at another beat
+def again(id,b,of): c=next(c for c in clips if c['id']=='fx-'+of); clips.append({**c,'id':'fx-'+id,'beat':b,'words':[list(w) for w in c['words']]})
+again('draw-3',51.,'draw-1')

@@ -234,3 +234,7 @@ Ian: swords unsheathed and slicing the air, the storm bursting before Romeo and 
 
 ## I.4 · v21 (28 Dec 2026)
 `scene-ep04-v21.mp3` (`sound/ep04-flourish.py`): v19 plus a quick rising E-minor run on the song's own synthesized nylon guitar, landing on an Em strum, over the hiccup before "She rides across the soldier's neck" (replaces v20's snare roll). Same timing and marks.
+
+## III.1 v3 (29 Dec 2026)
+- Sword clashes, parries, beats, binds, fast whips, thrust: Freesound, courter, CC0 (the I.1 set, rj-game-*).
+- Thunderclaps: BigSoundBank CC0 3115, 3114. Sword falling on the stones: BigSoundBank CC0 1774 (a steel bar falling).

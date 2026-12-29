@@ -1,0 +1,64 @@
+# R&J III.1 · 29 Dec 2026 · v3 = v2 + the steel and the storm (Ian: "there is no thunder … wasn't there supposed to be a
+#   thunder clap and lightning during the duel" · "I also heard no blade sounds or sword clashing in either scene").
+#   v2's swords sat so far back that the drums and the rain covered them. Both duels now get the real recorded clashes,
+#   parries, beats, binds and whips (Freesound, courter, CC0 — the I.1 set), each cut to its impact so nothing rings,
+#   a few paces off (HP 150, LP 6 kHz, stone reflections): duel one (Mercutio and Tybalt) from "They fight" through
+#   Romeo's "beat down their weapons", lighter under his words; duel two (Romeo and Tybalt) hard and fast to Tybalt's fall.
+#   The storm: a real thunderclap as the second fight breaks, and another before Tybalt falls (BigSoundBank CC0 3115,
+#   3114), wide across the sky, on top of v2's far rumbles.
+# usage: ep12-steel.py <v2.mp3> <dir of rj-game-*.mp3> <dir of b3114/b3115.mp3> <out.mp3>
+import sys, subprocess, numpy as np, scipy.signal as sg
+V2, SD, TD, OUT = sys.argv[1:5]; SR = 44100; S = lambda t: int(round(t * SR))
+rng = np.random.default_rng(1229)
+def dec(p, ch=2):
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-f', 'f32le', '-ac', str(ch), '-ar', str(SR), '-'],
+                                     capture_output=True, check=True).stdout, np.float32)
+    return x.reshape(-1, ch).copy() if ch > 1 else x.copy()
+def flt(x, lo, hi): return sg.sosfilt(sg.butter(2, [lo, hi], 'band', fs=SR, output='sos'), x).astype(np.float32)
+x = dec(V2)
+def hit(name, keep=.22, tau=.05):
+    y = dec('%s/rj-game-%s-v1.mp3' % (SD, name), 1); i = int(np.argmax(np.abs(y)))
+    y = y[max(0, i - S(.004)):i + S(keep)].copy(); y *= np.exp(-np.arange(len(y)) / (tau * SR)); y[-S(.03):] *= np.linspace(1, 0, S(.03))
+    return y / (np.abs(y).max() + 1e-9)
+K = {'clash': [hit('clash-%d' % i) for i in range(3)], 'parry': [hit('parry-%d' % i, .16, .035) for i in range(3)],
+     'beat': [hit('beat-%d' % i, .14, .03) for i in range(3)], 'bind': [hit('bind', .45, .2)],
+     'swish': [hit('whip-fast-%d' % i, .3, .12) for i in range(3)]}
+GAIN = {'clash': 1.0, 'parry': .8, 'beat': .6, 'bind': .55, 'swish': .35}
+def place(y):
+    y = flt(y, 150, 6000); out = np.zeros((len(y) + S(.5), 2), np.float32)
+    out[:len(y), 0] += y * .9; out[:len(y), 1] += y * .9
+    for d, g, p in [(.017, .32, -.5), (.029, .27, .6), (.047, .2, -.3), (.071, .14, .4), (.11, .08, 0)]:
+        i = S(d); z = flt(y, 200, 3500) * g; out[i:i + len(y), 0] += z * (1 - p) / 2; out[i:i + len(y), 1] += z * (1 + p) / 2
+    return out
+PH = [['swish', 'clash', 'parry', 'beat'], ['beat', 'beat', 'clash', 'parry'], ['clash', 'bind', 'swish', 'clash'],
+      ['parry', 'clash', 'beat'], ['swish', 'clash', 'clash', 'parry', 'beat'], ['bind', 'swish', 'clash']]
+def phrases(a, b, rest=(.5, 1.2), step=(.18, .34)):
+    ev, t = [], a
+    while t < b:
+        for k in PH[rng.integers(len(PH))]:
+            if t >= b: break
+            ev.append((t, k)); t += rng.uniform(*step)
+        t += rng.uniform(*rest)
+    return ev
+w = x[S(536):S(545.5)].mean(1); spk = float(np.sqrt(np.mean(w[np.abs(w) > .01] ** 2)))
+EV = [(t, k, 2.0) for t, k in phrases(333.0, 344.4)]                          # duel one, full
+EV += [(t, k, .8) for t, k in phrases(345.2, 358.6, rest=(1.0, 2.2))]         # under Romeo's "beat down their weapons"
+EV += [(t, k, 2.3) for t, k in phrases(546.9, 561.0, rest=(.35, .9), step=(.15, .3))]   # duel two, harder
+EV += [(561.3, 'clash', 2.6), (561.45, 'bind', 2.0)]                              # the last meeting before Tybalt falls
+for t, k, g0 in EV:
+    y = K[k][rng.integers(len(K[k]))]; r = rng.choice([.88, .94, 1.0, 1.06, 1.12])
+    y = sg.resample_poly(y, 100, int(round(100 * r))).astype(np.float32)
+    z = place(y) * (spk * 10.0 * GAIN[k] * g0 * rng.uniform(.85, 1.1)); i = S(t + rng.uniform(-.015, .015)); x[i:i + len(z)] += z
+def clap(f, a, b, pk):
+    y = dec('%s/%s' % (TD, f), 1)[S(a):S(b)].copy()
+    y = sg.sosfilt(sg.butter(2, 50, 'high', fs=SR, output='sos'), y); y = sg.sosfilt(sg.butter(2, 7000, 'low', fs=SR, output='sos'), y)
+    y[-S(.6):] *= np.linspace(1, 0, S(.6))
+    st = np.zeros((len(y) + 800, 2), np.float32); st[:len(y), 0] = y; st[400:400 + len(y), 1] = y * .95
+    return st * (10 ** (pk / 20) / np.abs(st).max())
+for f, a, b, t, pk in (('b3115.mp3', 1.30, 13.0, 547.0, -4.0), ('b3114.mp3', 1.50, 10.5, 559.6, -6.0)):
+    c = clap(f, a, b, pk); i = S(t - .25); x[i:i + len(c)] += c[:len(x) - i]
+ceil = 10 ** (-.8 / 20); g = np.minimum(1, ceil / np.maximum(np.abs(x).max(1), 1e-9))
+k_ = S(.005); g = np.minimum(g, -sg.convolve(-np.pad(g, (k_, k_), mode='edge'), np.ones(2 * k_ + 1) / (2 * k_ + 1), mode='valid')[:len(g)])
+x *= g[:, None]; print('events', len(EV), 'peak', round(float(np.abs(x).max()), 3))
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-c:a', 'libmp3lame', '-b:a', '192k', OUT],
+               input=x.astype(np.float32).tobytes(), check=True)

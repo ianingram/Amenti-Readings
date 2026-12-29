@@ -169,7 +169,7 @@ bd=band*K; GN={'LC.1-7-0':1.2}; M=bd.copy(); vv=np.zeros_like(bd); V_=np.concate
 def seg(c):
     z=V_[int(c['at']*SR):int((c['at']+c['len'])*SR)].copy(); z[:260]*=np.linspace(0,1,260)[:,None]; z[-880:]*=np.linspace(1,0,880)[:,None]; return z
 ss=np.zeros_like(bd)
-OFF={'fx-blade-1','fx-blade-2'}   # left out where the guitar answers; also off on the page, where Put back restores them
+OFF={'fx-blade-1','fx-blade-2','fx-blade-4'}   # left out where the guitar answers; also off on the page, where Put back restores them
 for c in clips:
     if c['id'] not in OFF: put(ss if c['who']=='S' else vv,seg(c),c['beat']*BEAT-c['anchor'],GN.get(c['id'],1.))
 en=np.sqrt(np.maximum(lp(vv.mean(1)**2,5,1),0)); du=(1-.25*np.minimum(1,en/(.5*np.percentile(en,95))))[:,None]

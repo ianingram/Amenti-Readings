@@ -27,3 +27,6 @@ The three play songs were split into band and voices from their own builds (`bui
 - Words are spoken over simple minor chords, guitar and plain 4/4 drums. No jazz, breakbeats or bass guitar.
 - A sound at the voice's level on top of a word hides it: check the word, then lower the sound.
 - Everything in `song.json` must be inside `voices.wav` (one line was silent on the page from v18 to v22).
+
+## Song two: how to say it
+- "Benvolino" is Ian's choice, to rhyme with San Zeno (29 Dec 2026). Say ben-vo-LEE-no and san ZEE-no, so the two rhyme fully.

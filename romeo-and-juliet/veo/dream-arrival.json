@@ -1,0 +1,44 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, people walking towards the camera, faces coming close to the camera, photographic look, horses walking backwards, extra people appearing, low necklines, cleavage, bare shoulders, text, cartoon, over the top",
+ "note": "28 Dec, Ian: animate the arrival block of the dream song back to back — the doorway, the hall, the ladies at the carriage — so a run of moving pictures makes one scene. Lite, 6 s, two takes each (~$1.80).",
+ "clips": [
+  {
+   "tag": "ep04-band-doors-street-0-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-doors-street-0.jpg",
+   "seconds": 6,
+   "prompt": "night at the great carved doorway of the palazzo: masked guests climb the steps and pass in through the open doors into the glowing hall, the musicians in the street play their lute and fiddles, the torches flicker, a lady lifts her skirt on the steps. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-band-doors-street-0-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-doors-street-0.jpg",
+   "seconds": 6,
+   "prompt": "guests stream slowly up the steps and in through the lit doorway, a couple greets the host at the door, the street musicians play, torch flames sway, warm light spills out of the hall. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-band-hall-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-hall-3.jpg",
+   "seconds": 6,
+   "prompt": "the great candlelit hall before the feast: servants on tall ladders light the last candles on the chandeliers, the chandeliers sway gently, the torches flicker, guests walk slowly across the floor and greet each other, musicians tune at the foot of the stair. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-band-hall-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-hall-3.jpg",
+   "seconds": 6,
+   "prompt": "inside the vast hall the candle flames flicker and glow, a servant on a ladder reaches up to light a chandelier, guests in gowns and masks stroll and mingle on the patterned floor, a fiddler plays as he walks. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-band-carriage-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-carriage-3.jpg",
+   "seconds": 6,
+   "prompt": "beside the gilded carriage the young ladies in silk gowns laugh and talk together as they gather by the door, one lifts her skirt to step forward, the white horse shifts its head, the torch on the wall flickers, the footman stands by; the ladies stay where they are, only small natural movements. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  },
+  {
+   "tag": "ep04-band-carriage-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-carriage-3.jpg",
+   "seconds": 6,
+   "prompt": "the ladies who have just stepped down from the carriage laugh together and smooth their gowns, pearls glinting in the torchlight, the horse stamps and nods, the coachman on the box adjusts the reins; gentle small movements, nobody comes closer. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; slow, natural movement; everyone stays at their distance from the camera, nobody walks towards the camera."
+  }
+ ]
+}

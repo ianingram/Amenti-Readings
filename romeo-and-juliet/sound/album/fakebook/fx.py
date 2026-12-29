@@ -54,3 +54,5 @@ flourish('guitar-up',24.,[79,76,74,72,69]); flourish('guitar-down',64.,[79,76,74
 def again(id,b,of): c=next(c for c in clips if c['id']=='fx-'+of); clips.append({**c,'id':'fx-'+id,'beat':b,'words':[list(w) for w in c['words']]})
 again('draw-3',51.,'draw-1')
 again('draw-4',84.,'draw-1'); again('draw-5',99.,'draw-1'); again('draw-6',222.5,'draw-1'); clips[-1]['len']=.95; again('thunder-far-2',145.,'thunder-far')
+# Ian meant a copy: the burst after "let the storm in" stays too, dipping for "Now the rain's"
+y,l=burst(-13.5,[(0,-14),(1.0,-8),(1.25,0),(1.5,0),(1.8,-8),(6,-12),(10,-30),(12,-60)],1.1); fx('thunder-3',206.3,'thunder',y,l)

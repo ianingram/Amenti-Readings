@@ -1,0 +1,44 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing, doubled figures, kissing, embracing, people walking towards the camera, photographic look, low necklines, text, cartoon",
+ "note": "29 Dec, Ian: the bow and two more dancing pictures, back to back with the whirl clip — I.5 song. Lite, two takes each (~$1.80).",
+ "clips": [
+  {
+   "tag": "ep05-o-linedance-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-linedance-2.jpg",
+   "seconds": 6,
+   "prompt": "a masked ball in a great torchlit hall: long lines of dancers in silk gowns and doublets step forward and back and turn in time to the music, skirts swinging, the torches flicker, guests watch from the sides. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; lively but natural movement in time to music; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep05-o-linedance-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-linedance-2.jpg",
+   "seconds": 6,
+   "prompt": "the lines of masked dancers weave and turn across the hall floor in time to a lively tune, gowns swirling, partners changing places, candles and torches flickering. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; lively but natural movement in time to music; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep05-o-feet-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-feet-1.jpg",
+   "seconds": 6,
+   "prompt": "close on dancers' feet on a polished stone floor: soft shoes step, turn and tap in time to the music, a red silk skirt swirls and swings, reflections move on the floor. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; lively but natural movement in time to music; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep05-o-feet-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-feet-1.jpg",
+   "seconds": 6,
+   "prompt": "dancing feet step and spin on the gleaming floor, the red skirt flares out and falls, a heel taps, the reflections shimmer in candlelight. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; lively but natural movement in time to music; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep05-o-bow-0-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-bow-0.jpg",
+   "seconds": 6,
+   "prompt": "at a masked ball a masked gentleman in black bows low to a laughing lady in her twenties in a gold silk gown, she curtsies and turns away smiling, couples dance and whirl behind them, torches flicker. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; lively but natural movement in time to music; nobody walks towards the camera."
+  },
+  {
+   "tag": "ep05-o-bow-0-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep05-o-bow-0.jpg",
+   "seconds": 6,
+   "prompt": "the masked gentleman sweeps a deep bow, the lady in the gold gown dips a curtsy and laughs, her skirt swaying; behind them the dancers spin and the candles flicker; they do not touch. The painting keeps its oil-painting look, brushwork and warm torch and candle light; still camera, no zoom, no pan; lively but natural movement in time to music; nobody walks towards the camera."
+  }
+ ]
+}

@@ -228,3 +228,6 @@ Ian: "something is off" in the opening preview; the fencers "just puppets going 
 
 ## The album: "Heartless Hinds" effects, 28 Dec 2026 (`album/fakebook/fx.py`)
 Ian: swords unsheathed and slicing the air, the storm bursting before Romeo and again on "let the storm in", light rain and tolling bells at the end, bells after "that's a kill". Draws: `rj-sword-draw-a/b-v1` (Freesound CC0, credited above). Blades through the air: BigSoundBank (CC0) 0128, 1795, 1796, 1797. Rain: BigSoundBank (CC0) 1019, 1289. Thunder: library `thunder`, `thunder_crash`, `thunder_far`. Bell: library `toll` (A Christmas Carol), dropped a fourth to A minor.
+
+## I.4 · v20 (28 Dec 2026)
+`scene-ep04-v20.mp3` (`sound/ep04-snare.py`): v19 plus a light, rapid snare roll (VSCO 1 Percussion OldSnare pp/p, CC0) over the hiccup at the join of verse 1 into verse 2 of the dream song, before "She rides across the soldier's neck". Same timing and marks.

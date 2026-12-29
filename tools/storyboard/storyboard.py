@@ -28,6 +28,12 @@ for b in sheet['beats']:
             body['refs'] = [b['edit']] + refs[:3]
             body['prompt'] = ('Edit the first image, a finished oil painting. ' + b['text'] + ' Change nothing else: keep the same '
                               'composition, framing, people, faces, light, colours, brushwork and aspect ratio. No text, signature or border.')
+        if b.get('repaint'):   # 29 Dec: a layout repainted (the fencing academy's poses): keep the poses and framing, paint it anew
+            body['refs'] = [b['repaint']] + refs[:3]
+            body['prompt'] = ('The first image is a rough paste-up layout. Keep exactly the positions, poses, sword lines and camera '
+                              'framing of the figures in it, but repaint the whole picture as one finished oil painting. '
+                              + ('Paint it in the style, palette and light of the second image. ' if R.get('style') else '')
+                              + b['text'] + ' Style: ' + sheet['style'])
         time.sleep(float(os.environ.get('PACE', '12')))  # Vertex's per-minute image quota
         for attempt in range(10):   # 20 Nov: Google's shared image capacity refuses at peak; wait it out (~20 min) rather than lose the beat
             req = urllib.request.Request(URL, json.dumps(body).encode(), {'Content-Type': 'application/json', 'x-amenti-render': KEY, 'User-Agent': 'Mozilla/5.0 amenti-storyboard'})

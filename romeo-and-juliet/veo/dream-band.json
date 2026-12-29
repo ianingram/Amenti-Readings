@@ -1,0 +1,80 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra fingers, extra limbs, instruments changing shape, extra people appearing close to the camera, text, cartoon, photographic look, over the top",
+ "note": "28 Dec, Ian: the dream song at the end of I.4 — 'the song as the musicians play … we should animate this'. Lite, 6 s, two takes each (~$3.60).",
+ "clips": [
+  {
+   "tag": "ep04-band-play-a-3-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-a-3.jpg",
+   "seconds": 6,
+   "prompt": "the masked musicians play together in the candlelit hall: the lute player strums, the fiddler draws his bow back and forth, the drummer taps the drum, the piper plays, candle flames flicker. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-play-a-3-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-a-3.jpg",
+   "seconds": 6,
+   "prompt": "the band plays a lively tune: bows and fingers move, the drummer beats softly, heads nod to the rhythm, feathers on their caps stir, warm candlelight flickers. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-lute-1-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lute-1.jpg",
+   "seconds": 6,
+   "prompt": "the masked lute player plucks the strings, his fingers moving over the frets, his head tilting gently with the music, candlelight flickers behind him. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-lute-1-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lute-1.jpg",
+   "seconds": 6,
+   "prompt": "close on the lute player in the gold mask: his right hand plucks and strums the strings, his left hand shifts along the neck, he sways slightly to the tune. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-recorder-0-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-recorder-0.jpg",
+   "seconds": 6,
+   "prompt": "the masked musician plays the recorder, his fingers lifting and covering the holes, his shoulders moving with his breath, dancers turn in the background. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-recorder-0-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-recorder-0.jpg",
+   "seconds": 6,
+   "prompt": "the recorder player plays a quick tune, fingers dancing on the pipe, the feather on his hat stirs, guests move in the candlelit hall behind him. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-play-b-2-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-b-2.jpg",
+   "seconds": 6,
+   "prompt": "the masked band plays at the table: the fiddler bows, the recorder player blows, the drummer strikes the tambour, the lute player strums, candlelight flickers. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-play-b-2-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-b-2.jpg",
+   "seconds": 6,
+   "prompt": "the musicians play together, swaying to the rhythm, bows and fingers moving, the tambourine drum is struck, their feathered caps nod. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-play-a-0-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-a-0.jpg",
+   "seconds": 6,
+   "prompt": "the five masked musicians on the low stage play together, the fiddler bows, the piper plays, the drummer beats the drum, the lute player strums, they sway and step to the music. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-play-a-0-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-play-a-0.jpg",
+   "seconds": 6,
+   "prompt": "on the red-draped stage the band plays a lively tune, stepping and swaying in time, the drummer beating, the fiddle bow flashing, candlelight flickering. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-lute-0-a",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lute-0.jpg",
+   "seconds": 6,
+   "prompt": "the masked lute player strums and plucks the lute, his fingers moving on the strings and frets, his head nodding with the song, guests move in the warm background. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  },
+  {
+   "tag": "ep04-band-lute-0-b",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep04-band-lute-0.jpg",
+   "seconds": 6,
+   "prompt": "close on the lute player: his hands play a quick passage on the strings, the lute rocks gently against his body, the feather in his cap trembles. The painting keeps its oil-painting look, brushwork and warm candlelight; still camera, no zoom, no pan; natural playing movement, nothing over the top."
+  }
+ ]
+}

@@ -26,7 +26,7 @@ sl = np.zeros(S(.8), np.float32); sl[:len(wh)] += wh / np.abs(wh).max() * .7; j 
 sl = flt(sl, 300, 12000); sl[-S(.05):] *= np.linspace(1, 0, S(.05))
 z = place(sl, .6) * spk * 9.0; k = S(360.62 - .11); x[k:k + len(z)] += z
 # the beat after "I am hurt." (ends 367.16; "A plague" starts 367.88): cut at the quietest point between, open 1.8 s
-a, b = S(367.2), S(367.85); e = np.convolve(np.abs(x[a:b]).mean(1), np.ones(S(.03)) / S(.03), 'same'); cut = a + int(np.argmin(e))
+a, b = S(367.2), S(367.85); w_ = S(.05); e = np.convolve(np.abs(x[a - w_:b + w_]).mean(1), np.ones(S(.03)) / S(.03), 'same')[w_:-w_]; cut = a + int(np.argmin(e))   # v6: no edge bias
 GAP = 1.8; fill = x[S(363.0):S(363.0 + GAP + .24)].copy(); f = S(.12)
 fill[:f] *= np.linspace(0, 1, f)[:, None]; fill[-f:] *= np.linspace(1, 0, f)[:, None]
 pre = x[:cut + f].copy(); pre[-f:] *= np.linspace(1, 0, f)[:, None]

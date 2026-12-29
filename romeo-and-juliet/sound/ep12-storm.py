@@ -26,12 +26,14 @@ def wide(m, d=380):
     st = np.zeros((len(m) + d, 2), np.float32); st[:len(m), 0] = m; st[d:d + len(m), 1] = m * .95; return st
 def thunder(f, a, b, cut, fo=1.0):
     m = dec('%s/%s' % (TD, f), 1)[S(a):S(b)]; m = lp(sg.sosfilt(sg.butter(2, 40, 'high', fs=SR, output='sos'), m).astype(np.float32), cut)
-    m[-S(fo):] *= np.linspace(1, 0, S(fo)); return wide(m)
+    m[-S(fo):] *= np.linspace(1, 0, S(fo)); m = m / np.abs(m).max()
+    m = (np.tanh(m * 3.0) / np.tanh(3.0)).astype(np.float32)          # v6: driven, so the thunder has body, not just a peak
+    return wide(m)
 # 1. the roll on "brave Mercutio's dead!" (488.32)
-add(thunder('b3114.mp3', 0.0, 11.0, 2600, 2.0), 488.6, -13.0)
+add(thunder('b3114.mp3', 0.0, 11.0, 3800, 2.0), 488.6, -6.0)          # v6: louder (Ian: 'the thunder is still very soft')
 # 2. Romeo in the rain: lightning at 497.2 and 501.0 (the clip), each answered by a medium thunder
-add(thunder('crack.mp3', 0.45, 6.4, 4200), 497.2 + .85, -9.0); add(thunder('b3115.mp3', 2.0, 13.0, 2400, 2.5), 497.2 + 1.3, -15.0)
-add(thunder('crack.mp3', 0.45, 6.4, 3600), 501.0 + .7, -10.0)
+add(thunder('crack.mp3', 0.45, 6.4, 5500), 497.2 + .85, -3.0); add(thunder('b3115.mp3', 2.0, 13.0, 3200, 2.5), 497.2 + 1.3, -8.0)
+add(thunder('crack.mp3', 0.45, 6.4, 5000), 501.0 + .7, -4.0)
 # 3. the strings build from Tybalt's return (509.04) into the fight (548.55)
 T0, T1 = 509.04, 548.55
 ter = dec(TER); need = S(T1 - T0 + 2)

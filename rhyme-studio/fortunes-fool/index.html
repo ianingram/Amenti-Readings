@@ -34,7 +34,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .cd{cursor:pointer}.cd:focus-visible{outline:3px solid var(--r)}.cdsel{text-decoration:underline}#bpm{width:84px}#sec{width:170px}[hidden]{display:none!important}
 .bk #title{pointer-events:none}.bk .ph,.bk .cd{cursor:pointer}#bk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--bg)}#bk a:focus-visible{outline:3px solid var(--r)}
 @page{size:letter portrait;margin:.5in}
-@media print{:root{--bg:#fff;--ink:#000;--soft:#444;--line:#777}#dock,#head,.how{display:none!important}body{padding:0!important}header,main{max-width:none!important;padding:0!important;margin:0!important}.sys{break-inside:avoid;page-break-inside:avoid}.sys svg{width:100%;height:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media print{:root{--bg:#fff;--ink:#000;--soft:#444;--line:#777}#dock,#head,.how{display:none!important}body{padding:0!important}header,main{max-width:none!important;padding:0!important;margin:0!important}.sys{break-inside:avoid;page-break-inside:avoid}.sys svg{width:100%;height:auto;overflow:visible}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:600px){header{grid-template-columns:1fr}header p:nth-of-type(2){grid-column:1;text-align:left}#dock{max-height:46vh;overflow:auto}#dock>div{gap:6px}#dock button,#dock select{padding-inline:8px;font-size:15px}#play{min-width:70px}#copy{display:none}#what{flex-basis:100%}body{padding-bottom:340px}}
 </style></head><body>
 <header><h1 id="h1"></h1>
@@ -207,7 +207,7 @@ async function cloud(){if(BOOK){try{const r=await fetch('placement.json');if(r.o
 function bookBar(){document.body.classList.add('bk');for(const i of ['left','right','snap','soft','loud','undo','redo','snd','say','dup','slice','join','cut','back','chg','copy','lyr','note'])$(i).hidden=true;document.querySelector('label[for=lyr]').hidden=true;$('write').hidden=true;
   const u=$('bk'),a=(t,h,x)=>{const e=document.createElement('a');e.textContent=t;e.href=h;Object.assign(e,x||{});u.append(e)};u.hidden=false;a('All songs','../');if(S.mp3)a('Download the mp3',S.mp3,{target:'_blank',rel:'noopener'});if(S.edit)a('Edit this sheet',S.edit,{target:'_blank',rel:'noopener'});const b=document.createElement('button');b.textContent='Print or save as PDF';b.onclick=()=>print();u.append(b);$('how').textContent='Press Play to follow the song. Click a line to hear it, or a bar to start there.'}
 /* on paper: two bars a line at a fixed width, whatever the size of the window */
-addEventListener('beforeprint',()=>{sel=null;PW=920;W=0;layout()});addEventListener('afterprint',()=>{PW=0;W=0;layout()});
+addEventListener('beforeprint',()=>{sel=null;PW=940;W=0;layout()});addEventListener('afterprint',()=>{PW=0;W=0;layout()});
 function feel(){const v=D.meta.bpm||S.bpm;$('feel').textContent=(v<76?'Slow':v<112?'Medium slow':v<132?'Medium':'Fast')+', '+v+' beats a minute. '+(S.feel||'')}
 (async()=>{
   const j=async f=>(await fetch(f)).json();[S,TRAY,KIT]=await Promise.all([j('song.json'),j('tray.json'),j('kit.json')]);S.base=S.clips.map(c=>({...c,all:c.words}));setBT();rebuild();

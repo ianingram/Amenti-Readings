@@ -99,10 +99,10 @@ function sys(i){
   const list=S.clips.filter(c=>!D.off[c.id]).map(c=>({c,b:beatOf(c)})).filter(p=>p.b+p.c.words[p.c.words.length-1][1]>=b0-.02&&p.b+p.c.words[0][1]<b1-.02).sort((a,b)=>a.b-b.b);
   const words=list.filter(p=>!isFx(p.c)),fxs=list.filter(p=>isFx(p.c));let deep=0;
   const lay=(ps,y0,gap)=>{const rows=[];for(const {c,b} of ps){let g='',m='',x0=1e9,x1=0;const first=X(Math.max(b0,b+c.words[0][1]));let row=rows.findIndex(e=>first+4>=e);if(row<0){row=rows.length<4?rows.length:rows.indexOf(Math.min(...rows))}let end=rows[row]===undefined?-99:rows[row];const y=y0+row*gap;
-    c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const x=X(t),wd=meas.measureText(w).width;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
+    c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const sp_=c.spoken?.74:1,x=X(t),wd=meas.measureText(w).width*sp_;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
       const on=Math.abs(t-Math.round(t))<.13,z=on?5.5:4,yy=top+2*sp;
       m+=isFx(c)?`<path d="M${x} ${bot+2}l-5 -8h10z" fill="currentColor"/>`:`<path d="M${x-z} ${yy-z}L${x+z} ${yy+z}M${x+z} ${yy-z}L${x-z} ${yy+z}M${x+z} ${yy-z}V${yy-21}" stroke="currentColor" stroke-width="${on?3:1.5}" fill="none" stroke-linecap="round"/>`;
-      g+=`<text data-w="${j}"${sel===c.id&&selW===j&&c.words.length>1?' text-decoration="underline"':''} x="${tx}" y="${y}" font-size="${fs}">${esc(w)}</text>`});
+      g+=`<text data-w="${j}"${sel===c.id&&selW===j&&c.words.length>1?' text-decoration="underline"':''} x="${tx}" y="${y}" font-size="${c.spoken?Math.round(fs*.74):fs}">${esc(w)}</text>`});
     if(!g)continue;rows[row]=end+6;deep=Math.max(deep,y-ly);
     o+=`<g class="ph c${S.roles[c.who][1]}${sel===c.id?' sel':''}${D.words[c.id]||c.silent?' new':''}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(name(c)+': '+c.words.map(w=>w[0]).join(' ')+', '+where(b))}">${m}<rect class="pill" x="${x0-5}" y="${y-fs-3}" width="${x1-x0+10}" height="${fs+11}" rx="7"/>${g}${D.notes[c.id]?`<circle cx="${x1+4}" cy="${y-fs-2}" r="5" fill="currentColor"/>`:''}</g>`}return rows.length};
   const n=lay(words,ly,fs+12);lay(fxs,ly+Math.max(1,n)*(fs+14),fs+14);

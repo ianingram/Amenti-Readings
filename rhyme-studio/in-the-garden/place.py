@@ -11,11 +11,8 @@ def take(i):
     if sr != SR: y = librosa.resample(y, orig_sr=sr, target_sr=SR)
     on = np.where(np.abs(y) > .01)[0]; a = max(0, on[0] - int(.06 * SR)); b = min(len(y), on[-1] + int(.25 * SR)); y = y[a:b].copy()
     y = S.sosfilt(S.butter(2, 110, 'hp', fs=SR, output='sos'), y)
-    # her balcony: a few paces from the mic, the house wall behind her (never point-blank)
-    out = np.zeros(len(y) + int(1.2 * SR)); out[:len(y)] += .8 * y
-    for d, g in ((.011, .2), (.023, .15), (.041, .1), (.067, .07)): k = int(d * SR); out[k:k + len(y)] += g * y
-    t = np.arange(int(1.0 * SR)) / SR; ir = np.random.default_rng(7).standard_normal(len(t)) * np.exp(-t / .3) * .035
-    r = S.fftconvolve(y, ir); out[:len(r)] += r[:len(out)]
+    # dry (30 Dec): the page adds her balcony room live, after any cut; same length as before so placements hold
+    out = np.zeros(len(y) + int(1.2 * SR)); out[:len(y)] += y
     out = S.sosfilt(S.butter(2, 7500, 'lp', fs=SR, output='sos'), out)
     act = np.abs(out) > np.abs(out).max() * .05; out *= 10 ** (-16.5 / 20) / np.sqrt(np.mean(out[act] ** 2))
     return out, a / SR

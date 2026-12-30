@@ -246,3 +246,6 @@ Ian: swords unsheathed and slicing the air, the storm bursting before Romeo and 
 ## III.1 v7 (29 Dec 2026)
 - scene-ep12-v7.mp3: v6 → ep12-hinds.py. Heartless Hinds band track (our own song for the band R&J, Rhyme Studio); VSCO 2 CE timpani rolls and VSCO 1 marching snare (CC0); heavy rain BigSoundBank 0124 (CC0); the I.1 steel and the Dracula thunderbolt as before.
 - scene-ep12-v8.mp3: v7 → ep12-aftermath.py. Alarm bells and cannon from our sound library (sounds/oneshot); crowd BigSoundBank 3515 and fireworks 0831 (CC0); Heartless Hinds band (rain section).
+
+## II.2 · scene-ep07-v4.mp3 (30 Dec 2026)
+v3 with Juliet's song "In the Garden" (take 1) set after Romeo's "He jests at scars that never felt a wound." — C. Austin Miles, 1912 (public domain), harp and strings from VSCO 2 CE (CC0), Ian's spoken lines; the nightingale (BigSoundBank 3086–3088), wind and creaking wood (1051), chimes (2087, 2088), the creaking door (3206) and the breeze (0659), all BigSoundBank (CC0). The song sits 5.2 dB under its fake-book mix, so her spoken lines match her dialogue in the scene. Built in rhyme-studio/in-the-garden (build.py, place.py, tune_to_melody.py, end.py, fakebook/mixdown.py).

@@ -1,5 +1,5 @@
 {
- "rev": "20261230150554",
+ "rev": "20261230152400",
  "bpm": 92.0,
  "chords": [
   "Ab",
@@ -12,6 +12,16 @@
   "Ab",
   "Bb7",
   "Eb7",
+  "Ab",
+  "Eb7",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Db",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Ab",
   "Ab",
   "Eb7",
   "Eb7",
@@ -41,6 +51,16 @@
   ],
   [
    18,
+   "Ring",
+   "the harp lets the chord ring"
+  ],
+  [
+   20,
+   "Spoken",
+   "Juliet speaks, two lines to a bar; the harp plays the refrain again softly under her"
+  ],
+  [
+   28,
    "End",
    "the harp lets the chord ring"
   ]
@@ -385,6 +405,346 @@
    "silent": true
   },
   {
+   "id": "J-s1",
+   "who": "J",
+   "beat": 80,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "Romeo,",
+     0.0
+    ],
+    [
+     "Romeo,",
+     0.333
+    ],
+    [
+     "wherefore",
+     0.667
+    ],
+    [
+     "art",
+     1.0
+    ],
+    [
+     "thou,",
+     1.333
+    ],
+    [
+     "Romeo?",
+     1.667
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s2",
+   "who": "J",
+   "beat": 82,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "My",
+     0.0
+    ],
+    [
+     "heart",
+     0.286
+    ],
+    [
+     "and",
+     0.571
+    ],
+    [
+     "soul",
+     0.857
+    ],
+    [
+     "is",
+     1.143
+    ],
+    [
+     "with",
+     1.429
+    ],
+    [
+     "thee,",
+     1.714
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s3",
+   "who": "J",
+   "beat": 84,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "But",
+     0.0
+    ],
+    [
+     "my",
+     0.286
+    ],
+    [
+     "heart",
+     0.571
+    ],
+    [
+     "is",
+     0.857
+    ],
+    [
+     "still",
+     1.143
+    ],
+    [
+     "lonely.",
+     1.429
+    ],
+    [
+     "Oh...",
+     1.714
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s4",
+   "who": "J",
+   "beat": 86,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "conjure",
+     0.5
+    ],
+    [
+     "thee,",
+     1.0
+    ],
+    [
+     "Romeo,",
+     1.5
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s5",
+   "who": "J",
+   "beat": 88,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "By",
+     0.0
+    ],
+    [
+     "the",
+     0.286
+    ],
+    [
+     "light",
+     0.571
+    ],
+    [
+     "of",
+     0.857
+    ],
+    [
+     "this",
+     1.143
+    ],
+    [
+     "sick",
+     1.429
+    ],
+    [
+     "moon,",
+     1.714
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s6",
+   "who": "J",
+   "beat": 90,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "Wherefore",
+     0.0
+    ],
+    [
+     "art",
+     0.5
+    ],
+    [
+     "thou,",
+     1.0
+    ],
+    [
+     "love?",
+     1.5
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s7",
+   "who": "J",
+   "beat": 92,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "am",
+     0.333
+    ],
+    [
+     "alone",
+     0.667
+    ],
+    [
+     "in",
+     1.0
+    ],
+    [
+     "my",
+     1.333
+    ],
+    [
+     "room,",
+     1.667
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s8",
+   "who": "J",
+   "beat": 94,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "With",
+     0.0
+    ],
+    [
+     "the",
+     0.4
+    ],
+    [
+     "night",
+     0.8
+    ],
+    [
+     "passing",
+     1.2
+    ],
+    [
+     "fair,",
+     1.6
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
+   "id": "J-s9",
+   "who": "J",
+   "beat": 96,
+   "at": 0.0,
+   "len": 1.304,
+   "anchor": 0.0,
+   "words": [
+    [
+     "With",
+     0.0
+    ],
+    [
+     "a",
+     0.167
+    ],
+    [
+     "song,",
+     0.333
+    ],
+    [
+     "and",
+     0.5
+    ],
+    [
+     "my",
+     0.667
+    ],
+    [
+     "breast,",
+     0.833
+    ],
+    [
+     "and",
+     1.0
+    ],
+    [
+     "my",
+     1.167
+    ],
+    [
+     "breath",
+     1.333
+    ],
+    [
+     "in",
+     1.5
+    ],
+    [
+     "the",
+     1.667
+    ],
+    [
+     "air.",
+     1.833
+    ]
+   ],
+   "silent": true,
+   "spoken": true
+  },
+  {
    "id": "ng-intro",
    "who": "S",
    "beat": 0.5,
@@ -429,7 +789,7 @@
   {
    "id": "ng-end",
    "who": "S",
-   "beat": 72.5,
+   "beat": 112.5,
    "at": 15.636,
    "len": 8.992,
    "anchor": 0.0,
@@ -444,13 +804,13 @@
  "title": "In the Garden",
  "store": "rj-in-the-garden-fakebook-v1",
  "feel": "A♭ major, 6/8, slow and tender. One 6/8 bar per bar of the sheet: its four marks are not beats.",
- "credit": "C. Austin Miles, 1912 (public domain); the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2",
+ "credit": "C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2",
  "desc": "A working fake book for Juliet's song on her balcony in Romeo and Juliet II.2: \"In the Garden\" (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.",
  "audio": {
   "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
   "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
-  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-9d8207d6.mp3",
-  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-96d10feb.mp3"
+  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-fbad69a3.mp3",
+  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-fb3b5d00.mp3"
  },
  "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b"
 }

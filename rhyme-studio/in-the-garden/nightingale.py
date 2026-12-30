@@ -17,14 +17,14 @@ def bird(n,a=0,b=None):
     r=S.fftconvolve(x,ir); y[:len(r)]+=r[:len(y)]
     st=np.stack([y*.78,y*.55],1)  # off to the left of the balcony, in the trees
     return st
-band=load('/tmp/ng/band.mp3'); hr=np.sqrt(np.mean(band[int(5*SR):int(40*SR)]**2))
+band=load('/home/claude/ngb/band.wav'); hr=np.sqrt(np.mean(band[int(5*SR):int(40*SR)]**2))
 def level(y,db): return y*(hr*10**(db/20))/np.sqrt(np.mean(y[np.abs(y).max(1)>np.abs(y).max()*.08]**2))
 song=json.load(open('song.json')); song['clips']=[c for c in song['clips'] if c['who']!='S']
 parts=[np.zeros((SR,2))]; pos=1.0
 for cid,beat,(n,a,b),db,name in (('ng-intro',0.5,('3087',0,None),-13,'nightingale'),
                                  ('ng-answer-1',20.5,('3086',0,2.4),-16,'nightingale, answering'),
                                  ('ng-answer-2',36.0,('3088',0,2.6),-16,'nightingale, answering'),
-                                 ('ng-end',72.5,('3088',0,None),-12,'nightingale')):
+                                 ('ng-end',[x for x in json.load(open('song.json'))['sections'] if x[1]=='End'][0][0]*4+.5,('3088',0,None),-12,'nightingale')):
     y=level(bird(n,a,b),db); song['clips'].append(dict(id=cid,who='S',beat=beat,at=round(pos,4),len=round(len(y)/SR,3),anchor=0.0,words=[[name,0.0]]))
     parts+= [y,np.zeros((int(.5*SR),2))]; pos+=len(y)/SR+.5
 v=np.concatenate(parts); print('peak',round(float(np.abs(v).max()),3),'len',round(len(v)/SR,1)); sf.write('/home/claude/ngb/voices.wav',np.clip(v,-.99,.99),SR)

@@ -720,65 +720,79 @@
    ]
   },
   {
-   "id": "J-s9",
+   "id": "J-known",
    "who": "J",
-   "beat": 116,
-   "at": 109.0855,
-   "len": 5.255,
-   "anchor": -0.196,
+   "beat": 68.5,
+   "at": 115.1407,
+   "len": 6.03,
+   "anchor": 0.03,
    "words": [
     [
-     "With",
+     "known.",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "J-s9",
+   "who": "J",
+   "beat": 116.0,
+   "at": 121.5707,
+   "len": 5.223,
+   "anchor": -0.188,
+   "words": [
+    [
+     "with",
      0.0
     ],
     [
      "a",
-     0.705
+     0.736
     ],
     [
-     "song,",
+     "song",
      1.012
     ],
     [
-     "and",
-     2.3
+     "in",
+     1.656
     ],
     [
      "my",
-     2.453
+     2.269
     ],
     [
-     "breast,",
-     2.791
+     "breast",
+     2.576
     ],
     [
      "and",
-     3.925
+     3.22
     ],
     [
      "my",
-     4.048
+     3.987
     ],
     [
      "breath",
-     4.447
+     4.324
     ],
     [
      "in",
-     4.937
+     4.815
     ],
     [
      "the",
-     5.459
+     5.367
     ],
     [
      "air.",
-     5.704
+     5.643
     ]
    ]
   }
  ],
- "title": "In the Garden",
+ "title": "In the Garden — take 1",
  "store": "rj-in-the-garden-fakebook-v1",
  "feel": "A♭ major, 92. Sung in 6/8 (bars 1-20: one 6/8 bar per bar of the sheet, its marks are not beats), then spoken in 4/4 (bar 21 on: the marks are the beats).",
  "credit": "C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2",
@@ -787,7 +801,7 @@
   "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
   "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
   "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-ab650043.mp3",
-  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-10aa9c99.mp3"
+  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-bc847931.mp3"
  },
  "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b",
  "room": 1

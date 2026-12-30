@@ -175,9 +175,11 @@ $('lyr').oninput=()=>{const c=by[sel];if(!c)return;if(typed!==sel){commit('chang
 $('lyr').onblur=()=>{typed='';info()};$('lyr').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 /* sound */
 const kill=a=>{a.forEach(s=>{try{s.stop()}catch(e){}});a.length=0};
-function shot(b,at,len,when,skip,g,into,fade=.02){if(skip>=len)return;const s=ctx.createBufferSource(),v=ctx.createGain(),a=when,z=when+len-skip;s.buffer=b;s.connect(v);v.connect(ctx.destination);v.gain.setValueAtTime(0,a);v.gain.linearRampToValueAtTime(g,a+.004);if(z-a>fade+.02){v.gain.setValueAtTime(g,z-fade);v.gain.linearRampToValueAtTime(0,z)}s.start(a,at+skip,len-skip);into.push(s)}
-const play1=(b,at,len,t,from,t0,g,into,f)=>shot(b,at,len,t0+Math.max(0,t-from),Math.max(0,from-t),g,into,f);
-function voices(from,t0){for(const c of S.clips){if(c.silent||!buf[c.src]||D.off[c.id]||(isFx(c)?nofx:mute))continue;const t=beatOf(c)*BT-c.anchor;if(t+c.len<=from)continue;play1(buf[c.src],c.at,c.len,t,from,t0,10**((c.g+vol(c))/20),srcs)}}
+/* a room for the voices, added live after any cut (30 Dec 2026): dry takes, so a cut piece never carries the echo of the word before it */
+let ROOM=null;function room(){if(ROOM)return ROOM;const n=Math.round(ctx.sampleRate*1.2),ir=ctx.createBuffer(2,n,ctx.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(const [t,g] of [[.011,.25],[.023,.19],[.041,.125],[.067,.09]])d[Math.round((t+ch*.0013)*ctx.sampleRate)]+=g;for(let i=0;i<n;i++)d[i]+=(Math.random()*2-1)*Math.exp(-i/ctx.sampleRate/.3)*.044}ROOM=ctx.createConvolver();ROOM.normalize=false;ROOM.buffer=ir;ROOM.connect(ctx.destination);return ROOM}
+function shot(b,at,len,when,skip,g,into,fade=.02,wet=0){if(skip>=len)return;const s=ctx.createBufferSource(),v=ctx.createGain(),a=when,z=when+len-skip;s.buffer=b;s.connect(v);v.connect(ctx.destination);if(wet)v.connect(room());v.gain.setValueAtTime(0,a);v.gain.linearRampToValueAtTime(g,a+.004);if(z-a>fade+.02){v.gain.setValueAtTime(g,z-fade);v.gain.linearRampToValueAtTime(0,z)}s.start(a,at+skip,len-skip);into.push(s)}
+const play1=(b,at,len,t,from,t0,g,into,f,w)=>shot(b,at,len,t0+Math.max(0,t-from),Math.max(0,from-t),g,into,f,w);
+function voices(from,t0){for(const c of S.clips){if(c.silent||!buf[c.src]||D.off[c.id]||(isFx(c)?nofx:mute))continue;const t=beatOf(c)*BT-c.anchor;if(t+c.len<=from)continue;play1(buf[c.src],c.at,c.len,t,from,t0,10**((c.g+vol(c))/20),srcs,undefined,S.room&&!isFx(c)?1:0)}}
 /* the sketch band: guitar on every beat, bass drum on 1 and 3, snare on 2 and 4 */
 const PAT=[[0,'',1,1],[1,'',.62,.5],[1.5,'^',.4,.5],[2,'',.8,1],[3,'',.62,.5],[3.5,'^',.4,.5]];
 function sketch(from,t0){const N=bars();for(let n=0;n<N;n++){const c=KIT[chord(n)]?chord(n):'Am';for(const [q,u,g,d] of PAT){const t=(n*4+q)*BT,[at,len]=KIT[c+u];if(t+len>from)play1(buf.kit,at,Math.min(len,n===N-1&&q===3?len:d*BT*1.25),t,from,t0,g,bsrc,.06)}

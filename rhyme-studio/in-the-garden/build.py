@@ -128,7 +128,7 @@ for i, text in enumerate(SPOKEN):                                 # beats 1 and 
 chords += chords[10:18] + ['Ab', 'Ab']
 song = dict(rev=time.strftime('%Y%m%d%H%M%S'), bpm=BPM, chords=chords,
             sections=[[0, 'Intro', 'the harp alone (the end of the refrain)'], [2, 'Verse', 'Juliet, alone on her balcony at night; lines 3-4 optional'],
-                      [10, 'Refrain', 'softly, to herself'], [18, 'Ring', 'the harp lets the chord ring'], [20, 'Spoken', 'Juliet speaks, two lines to a bar; the harp plays the refrain again softly under her'], [28, 'End', 'the harp lets the chord ring']],
+                      [10, 'Refrain', 'softly, to herself'], [18, 'Ring', 'the harp lets the chord ring'], [20, 'Spoken', 'Juliet speaks over the harp'], [28, 'End', 'the harp lets the chord ring']],
             roles={'J': ['Juliet', 1], 'S': ['Sound effect', 4]}, clips=clips, title='In the Garden',
             store='rj-in-the-garden-fakebook-v1', feel='A♭ major, 6/8, slow and tender. One 6/8 bar per bar of the sheet: its four marks are not beats.',
             credit='C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2',

@@ -19,6 +19,7 @@ The fake book is the studio's standard tool (Ian, 28 Dec 2026): one page per son
 | Star-crossed lover (the party band, I.5) | `star-crossed-lover/` | https://claude.ai/artifact/AoPgfqSGptn6rbcEhsz8sr |
 | I dreamt a dream (the feast band, I.4) | `i-dreamt-a-dream/` | https://claude.ai/artifact/G2dAgmQXbyYy3p3ZNiKJPg |
 | Fortune's Fool (new; from the III.1 duel scores, words to come) | `fortunes-fool/` | https://claude.ai/artifact/YCAUw2RF28HW6VTahwfbpQ |
+| In the Garden (C. Austin Miles, 1912, public domain; Juliet sings it on her balcony, II.2; harp from the hymn's own four-part score) | `in-the-garden/` | https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b |
 
 ## How a song is made
 1. **Write:** a page with `"sketch": true` in `song.json` plays guitar and drums from the chords on the page (any chord, any tempo). Ian changes chords, names parts, types lines on beats, adds sounds.

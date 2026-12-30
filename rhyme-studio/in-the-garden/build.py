@@ -1,0 +1,122 @@
+# "In the Garden" (C. Austin Miles, 1912, public domain) — Juliet sings it alone on her balcony, before "O Romeo, Romeo"
+#   (Ian, 30 Dec 2026). The tune and its four-part harmony from the Timeless Truths MusicXML (public domain), played on the
+#   harp (VSCO 2 CE, CC0): every chord of the hymn rolled gently, the tune a little louder on top so it is recognisable under
+#   the singer. A♭ major, 6/8, slow (a dotted quarter = 46). The fake book's bar = one 6/8 bar (its four marks are not 6/8's
+#   beats): 2 bars of harp alone (the end of the refrain), verse 1, the refrain, 2 bars to end.
+#   usage: build.py score.xml harp_dir OUT_DIR   (writes band.wav, voices.wav, song.json)
+import sys, json, time, numpy as np, scipy.signal as sg, soundfile as sf, xml.etree.ElementTree as ET, glob, re, os
+XML, HD, OUT = sys.argv[1:4]; SR = 44100; BPM = 92.0; BT = 60 / BPM; E8 = 4 * BT / 6        # an eighth note, in seconds
+STEP = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
+def midi(p): return 12 * (int(p.findtext('octave')) + 1) + STEP[p.findtext('step')] + int(float(p.findtext('alter') or 0))
+notes = []
+for part in ET.parse(XML).getroot().findall('part'):
+    ms = 0
+    for m in part.findall('measure'):
+        t = ms; last = t; mx = 0
+        for el in m:
+            if el.tag == 'backup': t -= int(el.findtext('duration'))
+            elif el.tag == 'forward': t += int(el.findtext('duration'))
+            elif el.tag == 'note':
+                d = int(el.findtext('duration') or 0); ch = el.find('chord') is not None; on = last if ch else t
+                p = el.find('pitch'); ties = [x.get('type') for x in el.findall('tie')]
+                if p is not None:
+                    ly = {l.get('number'): l.findtext('text') for l in el.findall('lyric')}
+                    notes.append(dict(part=part.get('id'), on=on / 128, dur=d / 128, midi=midi(p), ly=ly, tie=ties))
+                if not ch: last = t; t += d
+                mx = max(mx, t - ms)
+        ms += mx
+# merge tied notes
+notes.sort(key=lambda n: (n['part'], n['midi'], n['on'])); merged = []
+for n in notes:
+    if merged and 'stop' in n['tie'] and merged[-1]['part'] == n['part'] and merged[-1]['midi'] == n['midi'] and abs(merged[-1]['on'] + merged[-1]['dur'] - n['on']) < 1e-6:
+        merged[-1]['dur'] += n['dur']; continue
+    merged.append(dict(n))
+notes = merged
+END = max(n['on'] + n['dur'] for n in notes)                     # 96 eighths: a pickup, then 16 bars of 6/8
+INTRO_E = 12                                                     # two bars of harp alone
+def T(e): return (INTRO_E - 1 + e) * E8                          # eighth 1 of the score (the first downbeat) = bar 2
+# the harp
+files = {}
+for f in glob.glob(HD + '/KSHarp_*.wav'):
+    m = re.search(r'KSHarp_([A-G])(\d)_', f); files[12 * (int(m.group(2)) + 1) + STEP[m.group(1)]] = f
+cache = {}
+def pluck(n, dur, vel):
+    k = min(files, key=lambda x: abs(x - n))
+    if k not in cache:
+        y, sr = sf.read(files[k], dtype='float32'); y = y.mean(1) if y.ndim > 1 else y; cache[k] = y / np.abs(y).max()
+    y = cache[k]; r = 2 ** ((n - k) / 12)
+    y = sg.resample_poly(y, 1000, int(round(1000 * r))).astype(np.float32) if abs(r - 1) > 1e-3 else y.copy()
+    L = min(len(y), int((dur + 1.6) * SR)); y = y[:L]; y[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); return y * vel
+total = T(END) + 2 * 6 * E8 + 4.0
+band = np.zeros(int(total * SR) + SR, np.float32)
+def put(y, t, pan=0.0):
+    i = int(t * SR); n = min(len(y), len(band) - i); band[i:i + n] += y[:n]
+rng = np.random.default_rng(1912)
+def play(seq, shift):
+    by_on = {}
+    for n in seq: by_on.setdefault(round(n['on'], 3), []).append(n)
+    for on, grp in sorted(by_on.items()):
+        grp.sort(key=lambda n: n['midi'])
+        top = max(n['midi'] for n in grp if n['part'] == 'P1')
+        for j, n in enumerate(grp):                                # roll the chord upward, the tune on top
+            is_tune = n['part'] == 'P1' and n['midi'] == top
+            vel = .55 if is_tune else .26 + (.06 if n['midi'] < 52 else 0)
+            put(pluck(n['midi'], n['dur'] * E8, vel), shift(on) + j * .028 + rng.uniform(0, .006))
+        if min(n['midi'] for n in grp) >= 43:                       # a low octave under the bass for warmth
+            b = min(grp, key=lambda n: n['midi']); put(pluck(b['midi'] - 12, b['dur'] * E8, .18), shift(on))
+play(notes, T)
+# the intro: the last two bars of the refrain ("none other has ever known"), harp alone
+tail = [n for n in notes if n['on'] >= END - 13 + 1e-6]
+play(tail, lambda e: (e - (END - 12)) * E8)
+# the end: a rolled A♭ chord, let ring
+for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .3 if n != 68 else .45), T(END) + 6 * E8 * .0 + j * .05 + .2)
+# a small hall: two short reflections and a soft tail
+ir = rng.standard_normal(int(1.8 * SR)).astype(np.float32) * np.exp(-np.arange(int(1.8 * SR)) / (.45 * SR)); ir /= np.sqrt((ir ** 2).sum())
+wet = sg.fftconvolve(band, ir)[:len(band)] * .22
+st = np.stack([band + wet, np.roll(band, 90) * .97 + np.roll(wet, 40)], 1)
+st = st[:int(total * SR)]; st *= .7 / np.abs(st).max()
+os.makedirs(OUT, exist_ok=True); sf.write(OUT + '/band.wav', st, SR); sf.write(OUT + '/voices.wav', np.zeros((SR, 2), np.float32), SR)
+# the sheet: chords per bar, sections, the lines to be sung (empty until recorded)
+PC = {'Ab': 8, 'Bbm': 10, 'Cm': 0, 'Db': 1, 'Eb': 3, 'Eb7': 3, 'Fm': 5, 'Bb7': 10, 'Ab7': 8, 'Dbm': 1, 'Gdim': 7}
+CH = {'Ab': {8, 0, 3}, 'Bbm': {10, 1, 5}, 'Cm': {0, 3, 7}, 'Db': {1, 5, 8}, 'Eb': {3, 7, 10}, 'Eb7': {3, 7, 10, 1}, 'Fm': {5, 8, 0}, 'Bb7': {10, 2, 5, 8}, 'Ab7': {8, 0, 3, 6}, 'Dbm': {1, 4, 8}}
+def chord_of(a, b):
+    w = np.zeros(12)
+    for n in notes:
+        o = max(0, min(b, n['on'] + n['dur']) - max(a, n['on']))
+        if o > 0: w[n['midi'] % 12] += o * (1.6 if n['midi'] < 52 else 1)
+    best = max(CH, key=lambda c: sum(w[p] for p in CH[c]) - .7 * sum(w[p] for p in range(12) if p not in CH[c]) + (1.2 * w[PC[c]]) - (.4 if len(CH[c]) > 3 else 0))
+    return best
+NB = 2 + 16 + 2
+chords = ['Ab', 'Eb7'] + [chord_of(1 + 6 * k, 7 + 6 * k) for k in range(16)] + ['Ab', 'Ab']
+LINES = [('v1', 'I come to the garden alone,', 0, 'verse'), ('v2', 'While the dew is still on the roses;', 11, 'verse'),
+         ('v3', 'And the voice I hear falling on my ear,', 24, 'verse'), ('v4', 'The Son of God discloses.', 36, 'verse'),
+         ('r1', 'And he walks with me, and he talks with me,', 47, 'refrain'), ('r2', 'And he tells me I am his own;', 60, 'refrain'),
+         ('r3', 'And the joy we share as we tarry there,', 72, 'refrain'), ('r4', 'None other has ever known.', 84, 'refrain')]
+syl = sorted({(round(n['on'], 3), n['ly'].get('part1verse1') or n['ly'].get('part1verse0')) for n in notes if n['part'] == 'P1' and (n['ly'].get('part1verse1') or n['ly'].get('part1verse0'))})
+def beat(e): return round((INTRO_E - 1 + e) * 2 / 3, 4)
+clips = []
+for i, (cid, text, e0, _) in enumerate(LINES):
+    e1 = LINES[i + 1][2] if i + 1 < len(LINES) else END
+    ons = [o for o, s in syl if e0 - 1e-6 <= o < e1 - 1e-6 and not s.startswith(('2.', '3.'))]
+    words = text.split(); starts = []
+    sy = [(o, s) for o, s in syl if e0 - 1e-6 <= o < e1 - 1e-6]
+    # word starts: a syllable that does not continue the word before it (MusicXML syllabic is lost here, so join by count)
+    k = 0; wi = 0
+    W = [w.strip(',.;').lower() for w in words]
+    for o, s in sy:
+        s2 = re.sub(r'^\d+\.\s*', '', s).strip(',.;').lower()
+        if wi < len(W) and W[wi].startswith(s2) or wi < len(W) and s2 and W[wi][:2] == s2[:2]:
+            starts.append(o); wi += 1
+    starts = (starts + [starts[-1] + 1] * len(words))[:len(words)] if starts else [e0 + j for j in range(len(words))]
+    b0 = beat(starts[0])
+    clips.append(dict(id='J-' + cid, who='J', beat=b0, at=0.0, len=round((beat(e1) - b0) * BT, 3), anchor=0.0,
+                      words=[[w, round(beat(o) - b0, 3)] for w, o in zip(words, starts)], silent=True))
+song = dict(rev=time.strftime('%Y%m%d%H%M%S'), bpm=BPM, chords=chords,
+            sections=[[0, 'Intro', 'the harp alone (the end of the refrain)'], [2, 'Verse', 'Juliet, alone on her balcony at night; lines 3-4 optional'],
+                      [10, 'Refrain', 'softly, to herself'], [18, 'End', 'the harp lets the chord ring']],
+            roles={'J': ['Juliet', 1], 'S': ['Sound effect', 4]}, clips=clips, title='In the Garden',
+            store='rj-in-the-garden-fakebook-v1', feel='A♭ major, 6/8, slow and tender. One 6/8 bar per bar of the sheet: its four marks are not beats.',
+            credit='C. Austin Miles, 1912 (public domain)|Juliet sings it on her balcony, II.2',
+            desc='A working fake book for Juliet\'s song on her balcony in Romeo and Juliet II.2: "In the Garden" (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.')
+json.dump(song, open(OUT + '/song.json', 'w'), indent=1, ensure_ascii=False)
+print('bars', NB, 'length', round(total, 1), 's'); print(chords); [print(c['id'], c['beat'], c['words']) for c in clips]

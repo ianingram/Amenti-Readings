@@ -1,0 +1,400 @@
+{
+ "rev": "20261230144139",
+ "bpm": 92.0,
+ "chords": [
+  "Ab",
+  "Eb7",
+  "Ab",
+  "Ab7",
+  "Db",
+  "Ab",
+  "Eb7",
+  "Ab",
+  "Bb7",
+  "Eb7",
+  "Ab",
+  "Eb7",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Db",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Ab"
+ ],
+ "sections": [
+  [
+   0,
+   "Intro",
+   "the harp alone (the end of the refrain)"
+  ],
+  [
+   2,
+   "Verse",
+   "Juliet, alone on her balcony at night; lines 3-4 optional"
+  ],
+  [
+   10,
+   "Refrain",
+   "softly, to herself"
+  ],
+  [
+   18,
+   "End",
+   "the harp lets the chord ring"
+  ]
+ ],
+ "roles": {
+  "J": [
+   "Juliet",
+   1
+  ],
+  "S": [
+   "Sound effect",
+   4
+  ]
+ },
+ "clips": [
+  {
+   "id": "J-v1",
+   "who": "J",
+   "beat": 7.3333,
+   "at": 0.0,
+   "len": 4.783,
+   "anchor": 0.0,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "come",
+     0.667
+    ],
+    [
+     "to",
+     1.333
+    ],
+    [
+     "the",
+     2.0
+    ],
+    [
+     "garden",
+     2.667
+    ],
+    [
+     "alone,",
+     4.0
+    ]
+   ],
+   "silent": true
+  },
+  {
+   "id": "J-v2",
+   "who": "J",
+   "beat": 14.6667,
+   "at": 0.0,
+   "len": 5.652,
+   "anchor": 0.0,
+   "words": [
+    [
+     "While",
+     0.0
+    ],
+    [
+     "the",
+     0.667
+    ],
+    [
+     "dew",
+     1.333
+    ],
+    [
+     "is",
+     2.667
+    ],
+    [
+     "still",
+     3.333
+    ],
+    [
+     "on",
+     4.0
+    ],
+    [
+     "the",
+     4.667
+    ],
+    [
+     "roses;",
+     5.333
+    ]
+   ],
+   "silent": true
+  },
+  {
+   "id": "J-v3",
+   "who": "J",
+   "beat": 23.3333,
+   "at": 0.0,
+   "len": 5.217,
+   "anchor": 0.0,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "the",
+     0.333
+    ],
+    [
+     "voice",
+     0.667
+    ],
+    [
+     "I",
+     2.0
+    ],
+    [
+     "hear",
+     2.667
+    ],
+    [
+     "falling",
+     4.0
+    ],
+    [
+     "on",
+     4.667
+    ],
+    [
+     "my",
+     6.0
+    ],
+    [
+     "ear,",
+     6.667
+    ]
+   ],
+   "silent": true
+  },
+  {
+   "id": "J-v4",
+   "who": "J",
+   "beat": 31.3333,
+   "at": 0.0,
+   "len": 4.783,
+   "anchor": 0.0,
+   "words": [
+    [
+     "The",
+     0.0
+    ],
+    [
+     "Son",
+     0.667
+    ],
+    [
+     "of",
+     2.0
+    ],
+    [
+     "God",
+     2.667
+    ],
+    [
+     "discloses.",
+     4.0
+    ]
+   ],
+   "silent": true
+  },
+  {
+   "id": "J-r1",
+   "who": "J",
+   "beat": 38.6667,
+   "at": 0.0,
+   "len": 5.652,
+   "anchor": 0.0,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "he",
+     1.0
+    ],
+    [
+     "walks",
+     1.333
+    ],
+    [
+     "with",
+     2.667
+    ],
+    [
+     "me,",
+     3.333
+    ],
+    [
+     "and",
+     4.0
+    ],
+    [
+     "he",
+     4.667
+    ],
+    [
+     "talks",
+     5.333
+    ],
+    [
+     "with",
+     6.667
+    ],
+    [
+     "me,",
+     7.333
+    ]
+   ],
+   "silent": true
+  },
+  {
+   "id": "J-r2",
+   "who": "J",
+   "beat": 47.3333,
+   "at": 0.0,
+   "len": 5.217,
+   "anchor": 0.0,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "he",
+     0.333
+    ],
+    [
+     "tells",
+     0.667
+    ],
+    [
+     "me",
+     2.0
+    ],
+    [
+     "I",
+     2.667
+    ],
+    [
+     "am",
+     3.333
+    ],
+    [
+     "his",
+     4.0
+    ],
+    [
+     "own;",
+     4.667
+    ]
+   ],
+   "silent": true
+  },
+  {
+   "id": "J-r3",
+   "who": "J",
+   "beat": 55.3333,
+   "at": 0.0,
+   "len": 5.217,
+   "anchor": 0.0,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "the",
+     0.333
+    ],
+    [
+     "joy",
+     0.667
+    ],
+    [
+     "we",
+     2.0
+    ],
+    [
+     "share",
+     2.667
+    ],
+    [
+     "as",
+     3.333
+    ],
+    [
+     "we",
+     4.0
+    ],
+    [
+     "tarry",
+     4.667
+    ],
+    [
+     "there,",
+     6.667
+    ]
+   ],
+   "silent": true
+  },
+  {
+   "id": "J-r4",
+   "who": "J",
+   "beat": 63.3333,
+   "at": 0.0,
+   "len": 5.217,
+   "anchor": 0.0,
+   "words": [
+    [
+     "None",
+     0.0
+    ],
+    [
+     "other",
+     0.667
+    ],
+    [
+     "has",
+     2.0
+    ],
+    [
+     "ever",
+     2.667
+    ],
+    [
+     "known.",
+     4.667
+    ]
+   ],
+   "silent": true
+  }
+ ],
+ "title": "In the Garden",
+ "store": "rj-in-the-garden-fakebook-v1",
+ "feel": "A♭ major, 6/8, slow and tender. One 6/8 bar per bar of the sheet: its four marks are not beats.",
+ "credit": "C. Austin Miles, 1912 (public domain)|Juliet sings it on her balcony, II.2",
+ "desc": "A working fake book for Juliet's song on her balcony in Romeo and Juliet II.2: \"In the Garden\" (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.",
+ "audio": {
+  "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
+  "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
+  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-9d8207d6.mp3",
+  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-4739331f.mp3"
+ },
+ "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b"
+}

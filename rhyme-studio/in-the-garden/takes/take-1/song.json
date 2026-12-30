@@ -34,6 +34,12 @@
   "Db",
   "Eb7",
   "Ab",
+  "Ab",
+  "Db",
+  "Ab",
+  "Eb7",
+  "Ab",
+  "Ab",
   "Ab"
  ],
  "sections": [
@@ -66,6 +72,16 @@
    31,
    "End",
    "the last chord rings; Juliet: \"Romeo, Romeo, my love, can you hear?\""
+  ],
+  [
+   33,
+   "Harp solo",
+   "finger-picked harp, the strings under it"
+  ],
+  [
+   37,
+   "Final chord",
+   "harp and strings end together on A-flat"
   ]
  ],
  "roles": {
@@ -838,7 +854,7 @@
  "audio": {
   "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
   "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
-  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-ab650043.mp3",
+  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-a3132ed5.mp3",
   "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-c70aa658.mp3"
  },
  "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b",

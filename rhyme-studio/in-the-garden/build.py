@@ -48,7 +48,8 @@ def pluck(n, dur, vel):
     y = sg.resample_poly(y, 1000, int(round(1000 * r))).astype(np.float32) if abs(r - 1) > 1e-3 else y.copy()
     L = min(len(y), int((dur + 1.6) * SR)); y = y[:L]; y[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); return y * vel
 total = T(END) + 2 * 6 * E8 + 4.0
-total = 33 * 4 * BT + 4.0                                          # 4/4 groove under her spoken lines (bars 21-25), the last chord 26-27
+OLDT = 33 * 4 * BT + 4.0
+total = 39 * 4 * BT + 4.0                                          # 4/4 groove under her spoken lines (bars 21-25), the last chord 26-27
 band = np.zeros(int(total * SR) + SR, np.float32)
 def put(y, t, pan=0.0):
     i = int(t * SR); n = min(len(y), len(band) - i); band[i:i + n] += y[:n]
@@ -97,11 +98,41 @@ for k, (nm, (root, *up)) in enumerate(GROOVE):
     for q, n in ((1.5, up[-1]), (2.75, up[1]), (3.5, up[2])): put(pluck(n, BT * .8, .14), t0 + q * BT)
 band[:] = band0 + (band - band0) * 1.26                             # the groove +2 dB, so it carries her flow
 for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .26 if n != 68 else .38), 31 * 4 * BT + j * .05)   # bar 32: the last chord, alone
+# a trailing solo (Ian, 30 Dec): after her closing line, ~10 s of finger-picked harp (bars 34-37: Db Ab Eb7 Ab), the score
+# under it (viola and cello sections, soft, sustained, swelling and falling), ending together on A-flat (bar 38). Own rng, so the
+# rest of the track stays sample-for-sample as before.
+r2 = np.random.default_rng(2026)
+SOLO = [('Db', [37, 49, 56, 61, 65, 68]), ('Ab', [32, 44, 51, 56, 60, 63]), ('Eb7', [39, 51, 55, 58, 61, 67]), ('Ab', [32, 44, 51, 56, 60, 63])]
+PICK = [0, 2, 3, 4, 5, 4, 3, 2]                                      # bass, then up and back down the chord, eighth notes
+for k, (nm, ch) in enumerate(SOLO):
+    t0 = 33 * 4 * BT + k * 4 * BT
+    for e, ix in enumerate(PICK):
+        n = ch[ix]; sw = .018 if e % 2 else 0                       # a little swing, a little human
+        put(pluck(n, BT * (2.2 if e == 0 else 1.2), (.34 if e == 0 else .2 + .04 * (ix == 5)) * r2.uniform(.88, 1.05)), t0 + e * BT / 2 + sw + r2.uniform(0, .01))
+    put(pluck(ch[1] + 12, BT * 1.5, .1), t0 + 3 * BT + .02)           # a high answer on beat 4
+for j, n in enumerate([32, 44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .24 if n != 68 else .34), 37 * 4 * BT + j * .06)   # bar 38
+SD = '/tmp/vsco/Strings/'
+def held(sec, mid, dur, g):
+    fs = glob.glob(SD + sec + '/*.wav'); best = None
+    for f in fs:
+        mm = re.search(r'_([A-G]#?)(\d)_v1', f)
+        if not mm: continue
+        k = 12 * (int(mm.group(2)) + 1) + {'C': 0, 'C#': 1, 'D': 2, 'D#': 3, 'E': 4, 'F': 5, 'F#': 6, 'G': 7, 'G#': 8, 'A': 9, 'A#': 10, 'B': 11}[mm.group(1)]
+        if best is None or abs(k - mid) < abs(best[0] - mid): best = (k, f)
+    y, sr = sf.read(best[1], dtype='float32'); y = y.mean(1) if y.ndim > 1 else y
+    r = 2 ** ((mid - best[0]) / 12); y = sg.resample_poly(y, 1000, int(round(1000 * r))).astype(np.float32) if abs(r - 1) > 1e-3 else y
+    y = y[int(.05 * sr):]; L = int(dur * SR); y = np.pad(y, (0, max(0, L - len(y))))[:L]
+    a = int(.9 * SR); y[:a] *= np.linspace(0, 1, a) ** 1.5; f2 = int(.9 * SR); y[-f2:] *= np.linspace(1, 0, f2)
+    return y / (np.abs(y).max() + 1e-9) * g
+for k, (nm, ch) in enumerate(SOLO + [('Ab', [32, 44, 51, 56, 60, 63])]):
+    t0 = 33 * 4 * BT + k * 4 * BT - .4; last = k == 4; d = 4 * BT + (5.5 if last else 1.0); sw = [.55, .75, .9, .8, .7][k]
+    put(held('Cello Section/susvib', ch[1] - 12 if ch[1] - 12 >= 36 else ch[1], d, .085 * sw), t0)
+    for n in (ch[3], ch[4]): put(held('Viola Section/susvib', n, d, .06 * sw), t0 + .05)
 # a small hall: two short reflections and a soft tail
 ir = rng.standard_normal(int(1.8 * SR)).astype(np.float32) * np.exp(-np.arange(int(1.8 * SR)) / (.45 * SR)); ir /= np.sqrt((ir ** 2).sum())
 wet = sg.fftconvolve(band, ir)[:len(band)] * .22
 st = np.stack([band + wet, np.roll(band, 90) * .97 + np.roll(wet, 40)], 1)
-st = st[:int(total * SR)]; st *= .7 / np.abs(st).max()
+st = st[:int(total * SR)]; st *= .7 / np.abs(st[:int(OLDT * SR)]).max()          # the old part's level fixes the scale
 os.makedirs(OUT, exist_ok=True); sf.write(OUT + '/band.wav', st, SR); sf.write(OUT + '/voices.wav', np.zeros((SR, 2), np.float32), SR)
 # the sheet: chords per bar, sections, the lines to be sung (empty until recorded)
 PC = {'Ab': 8, 'Bbm': 10, 'Cm': 0, 'Db': 1, 'Eb': 3, 'Eb7': 3, 'Fm': 5, 'Bb7': 10, 'Ab7': 8, 'Dbm': 1, 'Gdim': 7}

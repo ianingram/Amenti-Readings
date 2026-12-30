@@ -77,6 +77,8 @@ def scene(n):
 
 
 eps_n = sorted(int(k) for k in art['episodes'])
+ONLY = [int(v) for v in sys.argv[sys.argv.index('--eps') + 1].split(',')] if '--eps' in sys.argv else None   # 29 Dec: a one-scene board (Ian: "the production board and tray for the scene")
+if ONLY: eps_n = [n for n in eps_n if n in ONLY]
 eps = [scene(n) for n in eps_n]
 used = {i for e in art['episodes'].values() for x in e for i in x['images']}
 door = json.load(GET('https://amenti-media.ingram-ian.workers.dev/list?prefix=romeo-and-juliet/site/art/'))
@@ -264,13 +266,18 @@ NEW141 = ['ep08-h-%s-%d.jpg' % (k, i) for k in ('dawn', 'basket', 'flower', 'sti
 for f_ in reversed(NEW141):
     hit = [t for t in tray if t['file'] == f_]
     if hit: t = hit[0]; tray.remove(t); t['ep'] = 8; t['cap'] = 'new · II.3 the Friar'; tray.insert(0, t)
+if ONLY: tray = [t for t in tray if t.get('ep') in ONLY]
 allf = list(dict.fromkeys([f for e in eps for s in e['spots'] for f in s['images']] + [t['file'] for t in tray]))
 
 
 def fetch(f):
     out_ = os.path.join(thumbs, os.path.basename(src.get(f, f)) + '.%d.jpg' % TW)
     if not (os.path.exists(out_) and os.path.getsize(out_)):
-        if f.endswith('.mp4'): return f, None
+        if f.endswith('.mp4'):   # 29 Dec: a clip shows its still (the picture it was made from) as its thumbnail
+            twin = re.sub(r'(-[lcmb])?\.mp4$', '.jpg', f)
+            try: data = GET(DOOR + twin).read()
+            except Exception: return f, None
+            Image.open(io.BytesIO(data)).convert('RGB').resize((TW, TH)).save(out_, quality=80); return f, out_
         try:
             data = open(src[f], 'rb').read() if f in src else GET(DOOR + f).read()
             Image.open(io.BytesIO(data)).convert('RGB').resize((TW, TH)).save(out_, quality=80)

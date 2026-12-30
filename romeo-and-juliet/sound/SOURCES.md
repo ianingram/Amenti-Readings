@@ -242,3 +242,6 @@ Ian: swords unsheathed and slicing the air, the storm bursting before Romeo and 
 
 ## III.1 v6 (29 Dec 2026)
 - scene-ep12-v6.mp3: v2 → ep12-lift.py → ep12-steel.py (v6) → ep12-beat.py → ep12-storm.py (v6). No new sources: the I.1 steel (rj-game-*, Freesound courter, CC0), the Dracula thunderbolt (PD, stephan), BigSoundBank CC0 3114/3115 (thunder) and 1774 (a sword dropped on the ground, used for Tybalt's rapier).
+
+## III.1 v7 (29 Dec 2026)
+- scene-ep12-v7.mp3: v6 → ep12-hinds.py. Heartless Hinds band track (our own song for the band R&J, Rhyme Studio); VSCO 2 CE timpani rolls and VSCO 1 marching snare (CC0); heavy rain BigSoundBank 0124 (CC0); the I.1 steel and the Dracula thunderbolt as before.

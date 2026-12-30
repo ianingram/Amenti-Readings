@@ -2839,27 +2839,46 @@
     "from": 60,
     "images": [
      "ep12-r-duel-0-c.mp4",
-     "ep12-r-blades-0.jpg",
-     "ep12-r-duel-3.jpg",
-     "ep12-r-blades-2.jpg",
-     "ep12-r-falls-1-l.mp4"
+     "ep12-dlx-circle-1-l.mp4",
+     "ep12-acw-highcut-1.jpg",
+     "ep12-dlx-highcut-4-l.mp4",
+     "ep12-acw-low-3.jpg",
+     "ep12-dlx-locked-2.jpg",
+     "ep12-acw-low-1.jpg",
+     "ep12-dlx-draws-1-l.mp4",
+     "ep12-acw-lunge-3.jpg",
+     "ep12-dlx-locked-4.jpg",
+     "ep12-acw-lunge-4-l.mp4",
+     "ep12-dlx-blow-2-l.mp4",
+     "ep12-dlx-rapier-1.jpg"
     ],
     "caption": "Romeo and Tybalt",
     "durs": [
-     6.0,
-     2.6,
-     2.4,
-     1.8
-    ]
+     6.165,
+     2.3077,
+     2.3077,
+     2.3077,
+     2.3077,
+     2.3077,
+     2.3077,
+     2.3077,
+     2.3077,
+     2.3077,
+     3.265,
+     3.0
+    ],
+    "cuts": true
    },
    {
     "from": 61,
     "images": [
-     "ep12-r-still-1.jpg",
+     "ep12-dlx-falls-3.jpg",
+     "ep12-dlx-over-4.jpg",
      "ep12-r-away-0.jpg"
     ],
     "durs": [
-     6.5
+     2.5,
+     5.0
     ]
    },
    {

@@ -49,7 +49,7 @@ def pluck(n, dur, vel):
     L = min(len(y), int((dur + 1.6) * SR)); y = y[:L]; y[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); return y * vel
 total = T(END) + 2 * 6 * E8 + 4.0
 OLDT = 33 * 4 * BT + 4.0
-total = 39 * 4 * BT + 4.0                                          # 4/4 groove under her spoken lines (bars 21-25), the last chord 26-27
+total = 47 * 4 * BT + 1.5                                          # 4/4 groove under her spoken lines (bars 21-25), the last chord 26-27
 band = np.zeros(int(total * SR) + SR, np.float32)
 def put(y, t, pan=0.0):
     i = int(t * SR); n = min(len(y), len(band) - i); band[i:i + n] += y[:n]
@@ -98,6 +98,18 @@ for k, (nm, (root, *up)) in enumerate(GROOVE):
     for q, n in ((1.5, up[-1]), (2.75, up[1]), (3.5, up[2])): put(pluck(n, BT * .8, .14), t0 + q * BT)
 band[:] = band0 + (band - band0) * 1.26                             # the groove +2 dB, so it carries her flow
 for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .26 if n != 68 else .38), 31 * 4 * BT + j * .05)   # bar 32: the last chord, alone
+# bars 19-20 (Ian, 30 Dec: "between ever known and Romeo is silence"): the harp keeps picking softly in the hymn's 6/8 lilt
+# (A-flat, then E-flat 7), and a shaker and soft kick lead into the 4/4 beat at bar 21. Own rng; nothing else moves.
+r3 = np.random.default_rng(1919)
+for k, ch in enumerate(([32, 44, 51, 56, 60, 63], [39, 51, 55, 58, 61, 63])):
+    t0 = 18 * 4 * BT + k * 4 * BT + .35 * (k == 0) * 0
+    for e, ix in enumerate([0, 2, 3, 5, 3, 2]):                      # six eighths of 6/8 across the bar
+        if k == 0 and e < 2: continue                                # let "known" land before the harp moves
+        put(pluck(ch[ix], E8 * 2.2, (.38 if e == 0 else .25 + .05 * (ix == 5)) * r3.uniform(.9, 1.04)), t0 + e * E8 + r3.uniform(0, .008))
+t1 = 19 * 4 * BT
+for q, g in ((2.0, .35), (2.5, .5), (3.0, .65), (3.25, .75), (3.5, .85), (3.75, 1.)):
+    put(SHK[int(q * 4) % 4] * g, t1 + q * BT)
+put(KICK[0] * .55, t1 + 3.5 * BT)
 # a trailing solo (Ian, 30 Dec): after her closing line, ~10 s of finger-picked harp (bars 34-37: Db Ab Eb7 Ab), the score
 # under it (viola and cello sections, soft, sustained, swelling and falling), ending together on A-flat (bar 38). Own rng, so the
 # rest of the track stays sample-for-sample as before.

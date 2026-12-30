@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>In the Garden fake book</title>
+<title>In the Garden — take 2 fake book</title>
 <meta name="claude:search" content="A working fake book for Juliet&#x27;s song on her balcony in Romeo and Juliet II.2: &quot;In the Garden&quot; (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Music&display=swap">
 <style>
@@ -57,7 +57,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 {
 /* Rhyme Studio fake book. One page per song: song.json says what the song is; tray and kit are shared by every song.
    Everything Ian changes lives in D and is saved in the database document song/placement. */
-const BOOK=/github\.io$/.test(location.hostname)||new URLSearchParams(location.search).has('book'),$=i=>document.getElementById(i),book=$('book'),KEY='rj-in-the-garden-fakebook-v1',HK=KEY+'-history',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const BOOK=/github\.io$/.test(location.hostname)||new URLSearchParams(location.search).has('book'),$=i=>document.getElementById(i),book=$('book'),KEY='rj-in-the-garden-fakebook-v2',HK=KEY+'-history',esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const KS=['pos','notes','words','off','cuts','copies','vol','chords','secs','meta'],J=o=>JSON.parse(JSON.stringify(o)),fresh=()=>Object.fromEntries(KS.map(k=>[k,{}]));
 let S,TRAY=[],KIT={},BT,D=fresh(),touched=fresh(),by={},arm=null,sel=null,selW=0,selBar=null,hist=[],future=[],W=0,per=2,ppb,L=54,nsys,ctx,band,buf={},srcs=[],bsrc=[],playing=null,mute=false,nofx=false,db=null,ready=false,stale=false;
 const meas=document.createElement('canvas').getContext('2d'),name=c=>S.roles[c.who][0],isFx=c=>c.who==='S',put=(k,id,v)=>{D[k][id]=v;touched[k][id]=1},drop1=(k,id)=>{delete D[k][id];touched[k][id]=1};

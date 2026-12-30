@@ -1,0 +1,26 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, walking, running, turning away, the fallen man moving, morphing, warped faces, extra limbs, extra people appearing, doubled figures, photographic look, text, cartoon, gore",
+ "note": "29 Dec, Ian approved (~90¢): Romeo stands after Tybalt falls, three Lite clips back to back.",
+ "clips": [
+  {
+   "tag": "ep12-dlx-over-4",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep12-dlx-over-4.jpg",
+   "seconds": 6,
+   "prompt": "night, a downpour in a stone square: the young man in blue stands motionless over the fallen man in crimson, rain streaming down and splashing in the puddles, his wet curls and soaked sleeves stir in the wind, his chest rises and falls, lightning flickers faintly far behind, the townsfolk under the arcades barely move. The painting keeps its oil-painting look and brushwork; still camera, no zoom, no pan; only the rain, the light and the cloth move — Romeo stays where he is."
+  },
+  {
+   "tag": "ep12-dlx-face-2",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep12-dlx-face-2.jpg",
+   "seconds": 6,
+   "prompt": "close on the young man's stricken face in a thunderstorm: rain runs down his face and drips from his hair, his eyes stay fixed, he breathes hard, lightning flashes behind him and lights his face, his wet sleeve stirs. The painting keeps its oil-painting look and brushwork; still camera, no zoom, no pan; only the rain, the light and the cloth move — Romeo stays where he is."
+  },
+  {
+   "tag": "ep12-rmb-alone-1",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep12-rmb-alone-1.jpg",
+   "seconds": 6,
+   "prompt": "a dark rain-soaked square at night: the young man stands alone and still, rain falling through the warm lamplight and shining on the stones, his cloak and hair stir in the wind, distant figures under the arches stand watching. The painting keeps its oil-painting look and brushwork; still camera, no zoom, no pan; only the rain, the light and the cloth move — Romeo stays where he is."
+  }
+ ]
+}

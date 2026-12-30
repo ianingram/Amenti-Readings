@@ -40,7 +40,15 @@
   "Eb7",
   "Ab",
   "Ab",
-  "Ab"
+  "Ab",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
  ],
  "sections": [
   [
@@ -82,6 +90,16 @@
    37,
    "Final chord",
    "harp and strings end together on A-flat"
+  ],
+  [
+   37,
+   "Final chord",
+   "harp and strings end together on A-flat"
+  ],
+  [
+   38,
+   "The wind",
+   "the wind rises, chimes; Juliet stops; the balcony door; a light breeze. The song ends here and the play goes on"
   ]
  ],
  "roles": {
@@ -750,64 +768,6 @@
    ]
   },
   {
-   "id": "J-s9",
-   "who": "J",
-   "beat": 116.0,
-   "at": 121.5707,
-   "len": 5.223,
-   "anchor": -0.188,
-   "words": [
-    [
-     "with",
-     0.0
-    ],
-    [
-     "a",
-     0.736
-    ],
-    [
-     "song",
-     1.012
-    ],
-    [
-     "in",
-     1.656
-    ],
-    [
-     "my",
-     2.269
-    ],
-    [
-     "breast",
-     2.576
-    ],
-    [
-     "and",
-     3.22
-    ],
-    [
-     "my",
-     3.987
-    ],
-    [
-     "breath",
-     4.324
-    ],
-    [
-     "in",
-     4.815
-    ],
-    [
-     "the",
-     5.367
-    ],
-    [
-     "air.",
-     5.643
-    ]
-   ]
-  },
-  {
    "id": "J-end",
    "who": "J",
    "beat": 125.0,
@@ -844,18 +804,204 @@
      7.237
     ]
    ]
+  },
+  {
+   "id": "fx-wind",
+   "who": "S",
+   "beat": 146.0,
+   "at": 134.3249,
+   "len": 23.28,
+   "anchor": 0.0,
+   "words": [
+    [
+     "the wind rises, the shutters strain",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "fx-chime-1",
+   "who": "S",
+   "beat": 150.5,
+   "at": 158.0049,
+   "len": 4.317,
+   "anchor": 0.0,
+   "words": [
+    [
+     "wind chimes",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "fx-chime-2",
+   "who": "S",
+   "beat": 154.0,
+   "at": 162.7218,
+   "len": 4.529,
+   "anchor": 0.0,
+   "words": [
+    [
+     "wind chimes",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "fx-door",
+   "who": "S",
+   "beat": 163.0,
+   "at": 167.6508,
+   "len": 7.355,
+   "anchor": 0.0,
+   "words": [
+    [
+     "the balcony door opens",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "fx-breeze",
+   "who": "S",
+   "beat": 164.5,
+   "at": 175.4061,
+   "len": 14.96,
+   "anchor": 0.0,
+   "words": [
+    [
+     "a light breeze",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "J-s9",
+   "who": "J",
+   "beat": 116.0,
+   "at": 191.1661,
+   "len": 7.01,
+   "anchor": 0,
+   "words": [
+    [
+     "With",
+     0.0
+    ],
+    [
+     "a",
+     0.92
+    ],
+    [
+     "song",
+     1.472
+    ],
+    [
+     "in",
+     2.239
+    ],
+    [
+     "my",
+     3.22
+    ],
+    [
+     "breast",
+     3.649
+    ],
+    [
+     "and",
+     4.539
+    ],
+    [
+     "my",
+     5.643
+    ],
+    [
+     "breath",
+     6.133
+    ],
+    [
+     "on",
+     6.9
+    ],
+    [
+     "the",
+     7.667
+    ],
+    [
+     "air",
+     7.973
+    ]
+   ]
+  },
+  {
+   "id": "J-warm",
+   "who": "J",
+   "beat": 156.0,
+   "at": 198.5757,
+   "len": 6.199,
+   "anchor": 0,
+   "words": [
+    [
+     "Oh,",
+     0.0
+    ],
+    [
+     "the",
+     1.227
+    ],
+    [
+     "room",
+     1.533
+    ],
+    [
+     "grows",
+     2.116
+    ],
+    [
+     "warm.",
+     2.729
+    ],
+    [
+     "I",
+     4.508
+    ],
+    [
+     "will",
+     4.692
+    ],
+    [
+     "stand",
+     4.999
+    ],
+    [
+     "in",
+     5.704
+    ],
+    [
+     "the",
+     6.103
+    ],
+    [
+     "night",
+     6.317
+    ],
+    [
+     "air.",
+     6.839
+    ]
+   ]
   }
  ],
  "title": "In the Garden — take 1",
  "store": "rj-in-the-garden-fakebook-v1",
  "feel": "A♭ major, 92. Sung in 6/8 (bars 1-20: one 6/8 bar per bar of the sheet, its marks are not beats), then spoken in 4/4 (bar 21 on: the marks are the beats).",
- "credit": "C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2",
+ "credit": "C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale, wind, chimes and door from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2",
  "desc": "A working fake book for Juliet's song on her balcony in Romeo and Juliet II.2: \"In the Garden\" (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.",
  "audio": {
   "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
   "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
-  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-a3132ed5.mp3",
-  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-c70aa658.mp3"
+  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-53851b5a.mp3",
+  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-ce7e143a.mp3"
  },
  "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b",
  "room": 1

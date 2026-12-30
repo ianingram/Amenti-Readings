@@ -35,5 +35,6 @@ json.dump(song,open('song.json','w'),indent=1,ensure_ascii=False)
 mix=np.stack([band,band],1)[:int(60*SR)].copy() if band.ndim==1 else band
 for c in song['clips']:
     if c['who']!='S': continue
-    i=int((c['beat']*BT+0)*SR); y=v[int(c['at']*SR):int((c['at']+c['len'])*SR)]; j=min(len(mix),i+len(y)); mix[i:j]+=y[:j-i]
+    i=int((c["beat"]*BT+0)*SR); y=v[int(c['at']*SR):int((c['at']+c['len'])*SR)]; j=min(len(mix),i+len(y))
+    if j>i: mix[i:j]+=y[:j-i]
 sf.write('/home/claude/ngb/preview.wav',np.clip(mix,-.99,.99),SR)

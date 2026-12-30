@@ -48,7 +48,7 @@ def pluck(n, dur, vel):
     y = sg.resample_poly(y, 1000, int(round(1000 * r))).astype(np.float32) if abs(r - 1) > 1e-3 else y.copy()
     L = min(len(y), int((dur + 1.6) * SR)); y = y[:L]; y[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); return y * vel
 total = T(END) + 2 * 6 * E8 + 4.0
-total = 30 * 4 * BT + 4.0                                          # the harp plays the refrain again under her spoken lines (bars 21-28), ends 29-30
+total = 27 * 4 * BT + 4.0                                          # 4/4 groove under her spoken lines (bars 21-25), the last chord 26-27
 band = np.zeros(int(total * SR) + SR, np.float32)
 def put(y, t, pan=0.0):
     i = int(t * SR); n = min(len(y), len(band) - i); band[i:i + n] += y[:n]
@@ -71,10 +71,31 @@ tail = [n for n in notes if n['on'] >= END - 13 + 1e-6]
 play(tail, lambda e: (e - (END - 12)) * E8)
 # the end: a rolled A♭ chord, let ring
 for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .3 if n != 68 else .45), T(END) + 6 * E8 * .0 + j * .05 + .2)
-# under Juliet's spoken lines (Ian, 30 Dec): the refrain again from its first downbeat (eighth 49 = bar 10) at bar 21, softly, the tune held back
-SH = 40 * BT
-play([n for n in notes if n['on'] >= 49 - 1e-6], lambda e: T(e) + SH, g=.62, tv=.36)
-for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .24 if n != 68 else .34), 28 * 4 * BT + j * .05 + .2)
+# under Juliet's spoken lines (Ian, 30 Dec): from bar 21 a 4/4 groove at the same 92, the harp on the hymn's chords,
+# a muted bass drum on 1 and 3, a soft snare tap with claves on 2 and 4, a shaker on the eighths; it stops dead after bar 25
+PD = '/tmp/vsco/VSCO 1 Percussion/'
+def hit(f, g):
+    y, sr = sf.read(f, dtype='float32'); y = y.mean(1) if y.ndim > 1 else y
+    if sr != SR: y = sg.resample_poly(y, SR, sr).astype(np.float32)
+    return y / np.abs(y).max() * g
+KICK = [hit(PD + 'drums/bass/bdrum_muted_pp_%d.wav' % k, .42) for k in (1, 2)]
+TAP = [hit('/tmp/vsco/Percussion/Snare2-HitNS_v6_rr1_Sum.wav', .13)]; CLV = [hit(PD + 'varWood/claves_pp1.wav', .10), hit(PD + 'varWood/claves_mp.wav', .08)]
+SHK = [hit(PD + 'varWood/maraca%d.wav' % k, .05) for k in (1, 2, 3, 4)]
+GROOVE = [('Ab', [44, 56, 60, 63]), ('Db', [49, 56, 61, 65]), ('Eb7', [51, 55, 58, 61]), ('Ab', [44, 56, 60, 63]), ('Ab', [44, 56, 60, 63])]
+G0 = 20 * 4 * BT; band0 = band.copy()                                                    # bar 21, beat 1
+for k, (nm, (root, *up)) in enumerate(GROOVE):
+    t0 = G0 + k * 4 * BT
+    for q in (0, 2):                                                # kick on 1 and 3 (and a push into 3 every other bar)
+        put(KICK[q // 2] * rng.uniform(.9, 1.05), t0 + q * BT)
+    if k % 2: put(KICK[1] * .6, t0 + 1.75 * BT)
+    for q in (1, 3): put(TAP[0] * rng.uniform(.85, 1.), t0 + q * BT); put(CLV[q // 2 - (q == 1) * 0], t0 + q * BT + .004)
+    for e in range(8): put(SHK[(e + k) % 4] * (1. if e % 2 else .7), t0 + e * BT / 2 + rng.uniform(0, .008))
+    put(pluck(root - 12, 2 * BT, .34), t0); put(pluck(root, 2 * BT, .22), t0 + .01)          # the harp: low root on 1, the fifth on 3
+    put(pluck(root + 7 - 12, 2 * BT, .26), t0 + 2 * BT)
+    for j, n in enumerate(up): put(pluck(n, BT, .16), t0 + .03 + j * .028)                  # the chord on 1, rolled
+    for q, n in ((1.5, up[-1]), (2.75, up[1]), (3.5, up[2])): put(pluck(n, BT * .8, .14), t0 + q * BT)
+band[:] = band0 + (band - band0) * 1.26                             # the groove +2 dB, so it carries her flow
+for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .26 if n != 68 else .38), 25 * 4 * BT + j * .05)   # bar 26: the last chord, alone
 # a small hall: two short reflections and a soft tail
 ir = rng.standard_normal(int(1.8 * SR)).astype(np.float32) * np.exp(-np.arange(int(1.8 * SR)) / (.45 * SR)); ir /= np.sqrt((ir ** 2).sum())
 wet = sg.fftconvolve(band, ir)[:len(band)] * .22
@@ -98,10 +119,11 @@ LINES = [('v1', 'I come to the garden alone,', 0, 'verse'), ('v2', 'While the de
          ('r1', 'And he walks with me, and he talks with me,', 47, 'refrain'), ('r2', 'And he tells me I am his own;', 60, 'refrain'),
          ('r3', 'And the joy we share as we tarry there,', 72, 'refrain'), ('r4', 'None other has ever known.', 84, 'refrain')]
 # Ian's own lines (30 Dec 2026), SPOKEN by Juliet after the harp's last bar (bar 20): two lines to a bar, no harp
-SPOKEN = ['Romeo, Romeo, wherefore art thou, Romeo?', 'My heart and soul is with thee,', 'But my heart is still lonely. Oh...',
-          'I conjure thee, Romeo,', 'By the light of this sick moon,', 'Wherefore art thou, love?', 'I am alone in my room,',
-          'With the night passing fair,', 'With a song, and my breast, and my breath in the air.']
-SPB = (len(SPOKEN) + 1) // 2                                       # bars of speech after bar 20
+SPOKEN = [('Romeo, Romeo, wherefore art thou, Romeo?', [3, 3, 2, 1, 1, 3]), ('My heart and soul is with thee,', [1] * 7),
+          ('But my heart is still lonely. Oh...', [1, 1, 1, 1, 1, 2, 1]), ('I conjure thee, Romeo,', [1, 2, 1, 3]),
+          ('By the light of this sick moon,', [1] * 7), ('Wherefore art thou, love?', [2, 1, 1, 1]),
+          ('I am alone in my room,', [1, 1, 2, 1, 1, 1]), ('With the night passing fair,', [1, 1, 1, 2, 1]),
+          ('With a song, and my breast, and my breath in the air.', [1] * 12)]
 syl = sorted({(round(n['on'], 3), n['ly'].get('part1verse1') or n['ly'].get('part1verse0')) for n in notes if n['part'] == 'P1' and (n['ly'].get('part1verse1') or n['ly'].get('part1verse0'))})
 def beat(e): return round((INTRO_E - 1 + e) * 2 / 3, 4)
 clips = []
@@ -121,16 +143,23 @@ for i, (cid, text, e0, _) in enumerate(LINES):
     b0 = beat(starts[0])
     clips.append(dict(id='J-' + cid, who='J', beat=b0, at=0.0, len=round((beat(e1) - b0) * BT, 3), anchor=0.0,
                       words=[[w, round(beat(o) - b0, 3)] for w, o in zip(words, starts)], silent=True))
-for i, text in enumerate(SPOKEN):                                 # beats 1 and 3 of bars 21, 22, ...
-    words = text.split(); b0 = 80 + 2 * i
-    clips.append(dict(id='J-s%d' % (i + 1), who='J', beat=b0, at=0.0, len=round(2 * BT, 3), anchor=0.0,
-                      words=[[w, round(2 * j / len(words), 3)] for j, w in enumerate(words)], silent=True, spoken=True))
-chords += chords[10:18] + ['Ab', 'Ab']
+for k in range(0, len(SPOKEN), 2):                                  # Ian: two lines to every bar (a rhyming pair), from bar 21
+    pair = SPOKEN[k:k + 2]; bar0 = 80 + 2 * k; n = sum(sum(sc) for _, sc in pair)
+    step = min(.25, 4 / n) if len(pair) == 2 else .25                # sixteenths when they fit, else even across the bar
+    pos = 0.0
+    for i, (text, sc) in enumerate(pair):
+        words = text.split(); st = []; q = pos
+        for c in sc: st.append(q); q += c * step
+        b0 = bar0 + st[0]; ln = (q - pos) if i == 0 else (len(pair) == 1 and q - pos or 4 - pos)
+        clips.append(dict(id='J-s%d' % (k + i + 1), who='J', beat=round(b0, 4), at=0.0, len=round(ln * BT, 3), anchor=0.0,
+                          words=[[w, round(t - st[0], 3)] for w, t in zip(words, st)], silent=True, spoken=True))
+        pos = q if len(pair) == 2 and 4 / n < .25 else max(q, 2.0)
+chords += [g for g, _ in GROOVE] + ['Ab', 'Ab']
 song = dict(rev=time.strftime('%Y%m%d%H%M%S'), bpm=BPM, chords=chords,
             sections=[[0, 'Intro', 'the harp alone (the end of the refrain)'], [2, 'Verse', 'Juliet, alone on her balcony at night; lines 3-4 optional'],
-                      [10, 'Refrain', 'softly, to herself'], [18, 'Ring', 'the harp lets the chord ring'], [20, 'Spoken', 'Juliet speaks over the harp'], [28, 'End', 'the harp lets the chord ring']],
+                      [10, 'Refrain', 'softly, to herself'], [18, 'Ring', 'the harp lets the chord ring'], [20, 'Spoken 4/4', 'two lines a bar, on the beat'], [25, 'End', 'the last chord rings']],
             roles={'J': ['Juliet', 1], 'S': ['Sound effect', 4]}, clips=clips, title='In the Garden',
-            store='rj-in-the-garden-fakebook-v1', feel='A♭ major, 6/8, slow and tender. One 6/8 bar per bar of the sheet: its four marks are not beats.',
+            store='rj-in-the-garden-fakebook-v1', feel='A♭ major, 92. Sung in 6/8 (bars 1-20: one 6/8 bar per bar of the sheet, its marks are not beats), then spoken in 4/4 (bar 21 on: the marks are the beats).',
             credit='C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2',
             desc='A working fake book for Juliet\'s song on her balcony in Romeo and Juliet II.2: "In the Garden" (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.')
 json.dump(song, open(OUT + '/song.json', 'w'), indent=1, ensure_ascii=False)

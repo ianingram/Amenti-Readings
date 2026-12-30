@@ -245,3 +245,4 @@ Ian: swords unsheathed and slicing the air, the storm bursting before Romeo and 
 
 ## III.1 v7 (29 Dec 2026)
 - scene-ep12-v7.mp3: v6 → ep12-hinds.py. Heartless Hinds band track (our own song for the band R&J, Rhyme Studio); VSCO 2 CE timpani rolls and VSCO 1 marching snare (CC0); heavy rain BigSoundBank 0124 (CC0); the I.1 steel and the Dracula thunderbolt as before.
+- scene-ep12-v8.mp3: v7 → ep12-aftermath.py. Alarm bells and cannon from our sound library (sounds/oneshot); crowd BigSoundBank 3515 and fireworks 0831 (CC0); Heartless Hinds band (rain section).

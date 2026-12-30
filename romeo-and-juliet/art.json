@@ -2850,7 +2850,13 @@
      "ep12-dlx-locked-4.jpg",
      "ep12-acw-lunge-4-l.mp4",
      "ep12-dlx-blow-2-l.mp4",
-     "ep12-dlx-rapier-1.jpg"
+     "ep12-dlx-rapier-1.jpg",
+     "ep12-dlx-over-4.jpg",
+     "ep12-dlx-face-2.jpg",
+     "ep12-rmb-alone-1.jpg",
+     "ep12-dlx-tower-2.jpg",
+     "ep12-rmb-crowd-1.jpg",
+     "ep12-rmb-fires-1-l.mp4"
     ],
     "caption": "Romeo and Tybalt",
     "durs": [
@@ -2865,7 +2871,13 @@
      2.3077,
      2.3077,
      3.265,
-     3.0
+     3.0,
+     0.7,
+     4.0,
+     2.5,
+     1.5,
+     3.0,
+     3.5
     ],
     "cuts": true
    },
@@ -2873,12 +2885,10 @@
     "from": 61,
     "images": [
      "ep12-dlx-falls-3.jpg",
-     "ep12-dlx-over-4.jpg",
      "ep12-r-away-0.jpg"
     ],
     "durs": [
-     2.5,
-     5.0
+     3.0
     ]
    },
    {

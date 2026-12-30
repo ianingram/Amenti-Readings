@@ -1,5 +1,5 @@
 {
- "rev": "20261230144139",
+ "rev": "20261230150554",
  "bpm": 92.0,
  "chords": [
   "Ab",
@@ -383,18 +383,74 @@
     ]
    ],
    "silent": true
+  },
+  {
+   "id": "ng-intro",
+   "who": "S",
+   "beat": 0.5,
+   "at": 1.0,
+   "len": 4.936,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "ng-answer-1",
+   "who": "S",
+   "beat": 20.5,
+   "at": 6.436,
+   "len": 4.0,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale, answering",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "ng-answer-2",
+   "who": "S",
+   "beat": 36.0,
+   "at": 10.936,
+   "len": 4.2,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale, answering",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "ng-end",
+   "who": "S",
+   "beat": 72.5,
+   "at": 15.636,
+   "len": 8.992,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale",
+     0.0
+    ]
+   ]
   }
  ],
  "title": "In the Garden",
  "store": "rj-in-the-garden-fakebook-v1",
  "feel": "A♭ major, 6/8, slow and tender. One 6/8 bar per bar of the sheet: its four marks are not beats.",
- "credit": "C. Austin Miles, 1912 (public domain)|Juliet sings it on her balcony, II.2",
+ "credit": "C. Austin Miles, 1912 (public domain)|Juliet sings it on her balcony, II.2. Nightingale: BigSoundBank 3086-3088 (CC0).",
  "desc": "A working fake book for Juliet's song on her balcony in Romeo and Juliet II.2: \"In the Garden\" (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.",
  "audio": {
   "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
   "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
   "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-9d8207d6.mp3",
-  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-4739331f.mp3"
+  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-96d10feb.mp3"
  },
  "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b"
 }

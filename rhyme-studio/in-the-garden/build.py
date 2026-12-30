@@ -105,7 +105,7 @@ for k, ch in enumerate(([32, 44, 51, 56, 60, 63], [39, 51, 55, 58, 61, 63])):
     t0 = 18 * 4 * BT + k * 4 * BT + .35 * (k == 0) * 0
     for e, ix in enumerate([0, 2, 3, 5, 3, 2]):                      # six eighths of 6/8 across the bar
         if k == 0 and e < 2: continue                                # let "known" land before the harp moves
-        put(pluck(ch[ix], E8 * 2.2, (.38 if e == 0 else .25 + .05 * (ix == 5)) * r3.uniform(.9, 1.04)), t0 + e * E8 + r3.uniform(0, .008))
+        put(pluck(ch[ix], E8 * 2.2, (.55 if e == 0 else .38 + .06 * (ix == 5)) * r3.uniform(.9, 1.04)), t0 + e * E8 + r3.uniform(0, .008))
 t1 = 19 * 4 * BT
 for q, g in ((2.0, .35), (2.5, .5), (3.0, .65), (3.25, .75), (3.5, .85), (3.75, 1.)):
     put(SHK[int(q * 4) % 4] * g, t1 + q * BT)
@@ -140,6 +140,10 @@ for k, (nm, ch) in enumerate(SOLO + [('Ab', [32, 44, 51, 56, 60, 63])]):
     t0 = 33 * 4 * BT + k * 4 * BT - .4; last = k == 4; d = 4 * BT + (5.5 if last else 1.0); sw = [.55, .75, .9, .8, .7][k]
     put(held('Cello Section/susvib', ch[1] - 12 if ch[1] - 12 >= 36 else ch[1], d, .085 * sw), t0)
     for n in (ch[3], ch[4]): put(held('Viola Section/susvib', n, d, .06 * sw), t0 + .05)
+for k, ch in enumerate(([32, 44, 51, 56, 60, 63], [39, 51, 55, 58, 61, 63])):   # bars 19-20: the score holds them up (Ian: no silence)
+    t0 = 18 * 4 * BT + k * 4 * BT + (.6 if k == 0 else -.3); d = 4 * BT + (1.0 if k == 0 else 1.4)
+    put(held('Cello Section/susvib', ch[1] - 12 if ch[1] - 12 >= 36 else ch[1], d, .11), t0)
+    for n in (ch[3], ch[4]): put(held('Viola Section/susvib', n, d, .08), t0 + .05)
 # a small hall: two short reflections and a soft tail
 ir = rng.standard_normal(int(1.8 * SR)).astype(np.float32) * np.exp(-np.arange(int(1.8 * SR)) / (.45 * SR)); ir /= np.sqrt((ir ** 2).sum())
 wet = sg.fftconvolve(band, ir)[:len(band)] * .22

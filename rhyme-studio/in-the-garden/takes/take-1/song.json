@@ -1,0 +1,794 @@
+{
+ "rev": "20261230161511",
+ "bpm": 92.0,
+ "chords": [
+  "Ab",
+  "Eb7",
+  "Ab",
+  "Ab7",
+  "Db",
+  "Ab",
+  "Eb7",
+  "Ab",
+  "Bb7",
+  "Eb7",
+  "Ab",
+  "Eb7",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Db",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Ab",
+  "Ab",
+  "Db",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Db",
+  "Eb7",
+  "Ab",
+  "Ab",
+  "Db",
+  "Eb7",
+  "Ab",
+  "Ab"
+ ],
+ "sections": [
+  [
+   0,
+   "Intro",
+   "the harp alone (the end of the refrain)"
+  ],
+  [
+   2,
+   "Verse",
+   "Juliet, alone on her balcony at night; lines 3-4 optional"
+  ],
+  [
+   10,
+   "Refrain",
+   "softly, to herself"
+  ],
+  [
+   18,
+   "Ring",
+   "the harp lets the chord ring"
+  ],
+  [
+   20,
+   "Spoken 4/4",
+   "a rhyming pair to each line of the beat"
+  ],
+  [
+   31,
+   "End",
+   "the last chord rings"
+  ]
+ ],
+ "roles": {
+  "J": [
+   "Juliet",
+   1
+  ],
+  "S": [
+   "Sound effect",
+   4
+  ]
+ },
+ "clips": [
+  {
+   "id": "ng-intro",
+   "who": "S",
+   "beat": 0.5,
+   "at": 1.0,
+   "len": 4.936,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "ng-answer-1",
+   "who": "S",
+   "beat": 20.5,
+   "at": 6.436,
+   "len": 4.0,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale, answering",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "ng-answer-2",
+   "who": "S",
+   "beat": 36.0,
+   "at": 10.936,
+   "len": 4.2,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale, answering",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "ng-end",
+   "who": "S",
+   "beat": 124.5,
+   "at": 15.636,
+   "len": 8.992,
+   "anchor": 0.0,
+   "words": [
+    [
+     "nightingale",
+     0.0
+    ]
+   ]
+  },
+  {
+   "id": "J-v1",
+   "who": "J",
+   "beat": 7.3333,
+   "at": 25.628,
+   "len": 5.051,
+   "anchor": 0.0,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "come",
+     1.411
+    ],
+    [
+     "to",
+     2.116
+    ],
+    [
+     "the",
+     2.76
+    ],
+    [
+     "garden",
+     3.097
+    ],
+    [
+     "alone.",
+     4.048
+    ]
+   ]
+  },
+  {
+   "id": "J-v2",
+   "who": "J",
+   "beat": 14.6667,
+   "at": 31.079,
+   "len": 7.574,
+   "anchor": -0.197,
+   "words": [
+    [
+     "While",
+     0.0
+    ],
+    [
+     "the",
+     1.165
+    ],
+    [
+     "dew",
+     2.116
+    ],
+    [
+     "is",
+     3.649
+    ],
+    [
+     "still",
+     3.987
+    ],
+    [
+     "on",
+     5.428
+    ],
+    [
+     "the",
+     6.256
+    ],
+    [
+     "roses",
+     6.839
+    ]
+   ]
+  },
+  {
+   "id": "J-v3",
+   "who": "J",
+   "beat": 23.3333,
+   "at": 39.0531,
+   "len": 8.025,
+   "anchor": -0.217,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "the",
+     1.012
+    ],
+    [
+     "voice",
+     1.595
+    ],
+    [
+     "I",
+     2.76
+    ],
+    [
+     "hear",
+     3.711
+    ],
+    [
+     "falling",
+     4.723
+    ],
+    [
+     "on",
+     5.888
+    ],
+    [
+     "my",
+     7.115
+    ],
+    [
+     "ear",
+     8.004
+    ]
+   ]
+  },
+  {
+   "id": "J-v4",
+   "who": "J",
+   "beat": 31.3333,
+   "at": 47.4782,
+   "len": 5.673,
+   "anchor": -0.178,
+   "words": [
+    [
+     "The",
+     0.0
+    ],
+    [
+     "Son",
+     0.736
+    ],
+    [
+     "of",
+     1.564
+    ],
+    [
+     "God",
+     2.699
+    ],
+    [
+     "discloses.",
+     3.833
+    ]
+   ]
+  },
+  {
+   "id": "J-r1",
+   "who": "J",
+   "beat": 38.6667,
+   "at": 53.5509,
+   "len": 6.565,
+   "anchor": -0.206,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "he",
+     0.951
+    ],
+    [
+     "walks",
+     1.349
+    ],
+    [
+     "with",
+     2.116
+    ],
+    [
+     "me,",
+     2.852
+    ],
+    [
+     "and",
+     4.447
+    ],
+    [
+     "he",
+     4.815
+    ],
+    [
+     "talks",
+     5.213
+    ],
+    [
+     "with",
+     5.949
+    ],
+    [
+     "me.",
+     6.716
+    ]
+   ]
+  },
+  {
+   "id": "J-r2",
+   "who": "J",
+   "beat": 47.3333,
+   "at": 60.5163,
+   "len": 6.522,
+   "anchor": -0.209,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "he",
+     0.92
+    ],
+    [
+     "tells",
+     1.533
+    ],
+    [
+     "me",
+     2.515
+    ],
+    [
+     "I",
+     3.864
+    ],
+    [
+     "am",
+     5.183
+    ],
+    [
+     "his",
+     5.857
+    ],
+    [
+     "own",
+     6.593
+    ]
+   ]
+  },
+  {
+   "id": "J-r3",
+   "who": "J",
+   "beat": 55.3333,
+   "at": 67.4382,
+   "len": 5.322,
+   "anchor": -0.208,
+   "words": [
+    [
+     "And",
+     0.0
+    ],
+    [
+     "the",
+     0.92
+    ],
+    [
+     "joy",
+     1.227
+    ],
+    [
+     "we",
+     1.932
+    ],
+    [
+     "share",
+     2.515
+    ],
+    [
+     "as",
+     3.435
+    ],
+    [
+     "we",
+     4.293
+    ],
+    [
+     "tarry",
+     4.723
+    ],
+    [
+     "there.",
+     5.52
+    ]
+   ]
+  },
+  {
+   "id": "J-r4",
+   "who": "J",
+   "beat": 63.3333,
+   "at": 73.1607,
+   "len": 5.832,
+   "anchor": -0.179,
+   "words": [
+    [
+     "None",
+     0.0
+    ],
+    [
+     "other",
+     1.104
+    ],
+    [
+     "has",
+     2.545
+    ],
+    [
+     "ever",
+     3.803
+    ],
+    [
+     "known.",
+     4.907
+    ]
+   ]
+  },
+  {
+   "id": "J-s1",
+   "who": "J",
+   "beat": 80,
+   "at": 79.3925,
+   "len": 4.264,
+   "anchor": -0.036,
+   "words": [
+    [
+     "Romeo,",
+     0.0
+    ],
+    [
+     "Romeo,",
+     2.76
+    ],
+    [
+     "wherefore",
+     3.557
+    ],
+    [
+     "art",
+     4.201
+    ],
+    [
+     "thou,",
+     4.723
+    ],
+    [
+     "Romeo?",
+     5.551
+    ]
+   ]
+  },
+  {
+   "id": "J-s2",
+   "who": "J",
+   "beat": 87.0533,
+   "at": 84.0565,
+   "len": 4.021,
+   "anchor": 0.37,
+   "words": [
+    [
+     "My",
+     0.0
+    ],
+    [
+     "heart",
+     0.307
+    ],
+    [
+     "and",
+     0.951
+    ],
+    [
+     "soul",
+     1.441
+    ],
+    [
+     "is",
+     2.085
+    ],
+    [
+     "with",
+     2.637
+    ],
+    [
+     "thee.",
+     3.005
+    ]
+   ]
+  },
+  {
+   "id": "J-s3",
+   "who": "J",
+   "beat": 92,
+   "at": 88.4774,
+   "len": 3.422,
+   "anchor": -0.178,
+   "words": [
+    [
+     "But",
+     0.0
+    ],
+    [
+     "my",
+     0.675
+    ],
+    [
+     "heart",
+     1.012
+    ],
+    [
+     "is",
+     1.656
+    ],
+    [
+     "still",
+     2.177
+    ],
+    [
+     "lonely,",
+     2.699
+    ],
+    [
+     "oh,",
+     4.569
+    ]
+   ]
+  },
+  {
+   "id": "J-s4",
+   "who": "J",
+   "beat": 97.704,
+   "at": 92.2997,
+   "len": 3.241,
+   "anchor": 0.19,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "conjure",
+     0.092
+    ],
+    [
+     "thee,",
+     1.073
+    ],
+    [
+     "Romeo.",
+     1.84
+    ]
+   ]
+  },
+  {
+   "id": "J-s5",
+   "who": "J",
+   "beat": 100,
+   "at": 95.9407,
+   "len": 2.453,
+   "anchor": -0.217,
+   "words": [
+    [
+     "By",
+     0.0
+    ],
+    [
+     "the",
+     0.736
+    ],
+    [
+     "light",
+     1.012
+    ],
+    [
+     "of",
+     1.441
+    ],
+    [
+     "this",
+     1.963
+    ],
+    [
+     "sick",
+     2.269
+    ],
+    [
+     "moon,",
+     2.791
+    ]
+   ]
+  },
+  {
+   "id": "J-s6",
+   "who": "J",
+   "beat": 104.6,
+   "at": 98.7935,
+   "len": 3.451,
+   "anchor": 0.4,
+   "words": [
+    [
+     "wherefore",
+     0.0
+    ],
+    [
+     "art",
+     0.644
+    ],
+    [
+     "thou,",
+     1.135
+    ],
+    [
+     "love?",
+     1.993
+    ]
+   ]
+  },
+  {
+   "id": "J-s7",
+   "who": "J",
+   "beat": 108,
+   "at": 102.6445,
+   "len": 2.15,
+   "anchor": 0.0,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "am",
+     0.644
+    ],
+    [
+     "alone",
+     0.889
+    ],
+    [
+     "in",
+     1.625
+    ],
+    [
+     "my",
+     2.239
+    ],
+    [
+     "room",
+     2.576
+    ]
+   ]
+  },
+  {
+   "id": "J-s8",
+   "who": "J",
+   "beat": 111.22,
+   "at": 105.1945,
+   "len": 3.491,
+   "anchor": 0.02,
+   "words": [
+    [
+     "with",
+     0.0
+    ],
+    [
+     "the",
+     0.613
+    ],
+    [
+     "night",
+     0.859
+    ],
+    [
+     "passing",
+     1.441
+    ],
+    [
+     "fair.",
+     2.269
+    ]
+   ]
+  },
+  {
+   "id": "J-s9",
+   "who": "J",
+   "beat": 116,
+   "at": 109.0855,
+   "len": 5.255,
+   "anchor": -0.196,
+   "words": [
+    [
+     "With",
+     0.0
+    ],
+    [
+     "a",
+     0.705
+    ],
+    [
+     "song,",
+     1.012
+    ],
+    [
+     "and",
+     2.3
+    ],
+    [
+     "my",
+     2.453
+    ],
+    [
+     "breast,",
+     2.791
+    ],
+    [
+     "and",
+     3.925
+    ],
+    [
+     "my",
+     4.048
+    ],
+    [
+     "breath",
+     4.447
+    ],
+    [
+     "in",
+     4.937
+    ],
+    [
+     "the",
+     5.459
+    ],
+    [
+     "air.",
+     5.704
+    ]
+   ]
+  }
+ ],
+ "title": "In the Garden",
+ "store": "rj-in-the-garden-fakebook-v1",
+ "feel": "A♭ major, 92. Sung in 6/8 (bars 1-20: one 6/8 bar per bar of the sheet, its marks are not beats), then spoken in 4/4 (bar 21 on: the marks are the beats).",
+ "credit": "C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2",
+ "desc": "A working fake book for Juliet's song on her balcony in Romeo and Juliet II.2: \"In the Garden\" (C. Austin Miles, 1912), on the harp, with her lines waiting to be sung. Move lines, add sounds, set levels, leave notes. White manuscript paper with handwritten jazz lettering. Also called a lead sheet or songwriting tool.",
+ "audio": {
+  "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
+  "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
+  "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-ab650043.mp3",
+  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-10aa9c99.mp3"
+ },
+ "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b",
+ "room": 1
+}

@@ -11,6 +11,7 @@ __ROBOTS__<meta name="claude:search" content="__DESC__">
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Kalam,"Comic Sans MS",cursive;overflow-x:clip;padding-bottom:240px}
 header,main{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
+#lnsec{max-width:1240px;margin:auto;padding:28px max(16px,2.5vw) 10px;box-sizing:border-box}#lnsec h2{font:700 26px Kalam,cursive;margin:0 0 4px}.lnhow{color:var(--soft);font-size:16px;margin:0 0 10px}#lnotes{width:100%;box-sizing:border-box;font:20px/1.55 Kalam,cursive;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:10px;padding:14px 16px;resize:vertical;min-height:260px}#lnotes:focus{outline:3px solid var(--r);outline-offset:2px}#lnstat{color:var(--soft);font-size:15px;min-height:1.4em;margin:6px 0 0}@media print{#lnsec{display:none}}
 header{padding-top:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:4px 16px}
 h1{grid-column:1/-1;margin:0;text-align:center;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700}
 header p{margin:0}header p:nth-of-type(2){grid-column:3;text-align:right}
@@ -41,6 +42,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p id="feel"></p><p id="cred"></p>
 <p class="how" id="how"></p></header>
 <main id="book"></main><div id="head"></div>
+<section id="lnsec" aria-labelledby="lnh"><h2 id="lnh">Lyrics and notes</h2><p class="lnhow">Write lyrics, new lines, ideas and notes for Claude here. They save by themselves.</p><textarea id="lnotes" rows="14" spellcheck="true" aria-label="Lyrics and notes"></textarea><p id="lnstat" aria-live="polite"></p></section>
 <div id="dock" role="region" aria-label="Playback and placement"><ul id="list" hidden></ul><div id="tray" hidden></div>
 <div id="bk" hidden></div><div>
 <button id="play" disabled>Loading</button><button id="top" disabled>From the top</button><button id="hear" disabled>Hear this phrase</button>
@@ -219,5 +221,12 @@ function feel(){const v=D.meta.bpm||S.bpm;$('feel').textContent=(v<76?'Slow':v<1
   layout();new ResizeObserver(layout).observe(book);new ResizeObserver(()=>{document.body.style.paddingBottom=$('dock').offsetHeight+50+'px'}).observe($('dock'));writing();feel();const f=S.clips.find(c=>!D.off[c.id]);if(f)pick(f.id);else info();hbtn();cloud();
   try{ctx=new (window.AudioContext||window.webkitAudioContext)();const fs=S.sketch?['kit','tray']:['band','voices','tray'];let got=0;await Promise.all(fs.map(async n=>{const r=await fetch(BOOK&&S.audio&&S.audio[n]||n+'.mp3');if(!r.ok)throw 0;const b=await new Promise((y,z)=>r.arrayBuffer().then(a=>ctx.decodeAudioData(a,y,z),z));got++;$('play').textContent='Loading '+got+'/'+fs.length;if(n==='band')band=b;else buf[n]=b}));$('play').disabled=$('top').disabled=false;$('play').textContent='Play';info()}catch(e){$('play').textContent='Sound failed';stat('The sound did not load. Reload the page to try again.')}
 })();
+/* 30 Dec 2026 (Ian: "a notes section for adding lyrics"): free text under the sheet, its own document song/lyrics, saved as you type */
+(async()=>{const ta=$('lnotes'),st=t=>{$('lnstat').textContent=t};if(BOOK){$('lnsec').hidden=true;return}
+let u;try{u=window.claude&&await claude.use('db')}catch(e){}
+const LK=KEY+'-lyrics';if(!u){try{ta.value=localStorage.getItem(LK)||''}catch(e){}st('Saved in this browser only.');ta.addEventListener('input',()=>{try{localStorage.setItem(LK,ta.value)}catch(e){}});return}
+const ref=u.doc('song/lyrics');try{const s=await ref.get();if(s.exists)ta.value=s.data().text||''}catch(e){st('Could not load the notes. Reload to try again.')}
+let t;ta.addEventListener('input',()=>{clearTimeout(t);st('Saving…');t=setTimeout(async()=>{try{await ref.set({text:ta.value,at:Date.now()});st('Saved')}catch(e){st('Not saved. Copy your text somewhere safe and reload.')}},800)})})();
+
 }
 </script></body></html>

@@ -65,7 +65,7 @@
   [
    31,
    "End",
-   "the last chord rings"
+   "the last chord rings; Juliet: \"Romeo, Romeo, my love, can you hear?\""
   ]
  ],
  "roles": {
@@ -790,6 +790,44 @@
      5.643
     ]
    ]
+  },
+  {
+   "id": "J-end",
+   "who": "J",
+   "beat": 125.0,
+   "at": 127.5934,
+   "len": 6.331,
+   "anchor": 0.0,
+   "words": [
+    [
+     "Romeo,",
+     0.0
+    ],
+    [
+     "Romeo,",
+     3.281
+    ],
+    [
+     "my",
+     4.631
+    ],
+    [
+     "love,",
+     4.907
+    ],
+    [
+     "can",
+     6.839
+    ],
+    [
+     "you",
+     6.961
+    ],
+    [
+     "hear?",
+     7.237
+    ]
+   ]
   }
  ],
  "title": "In the Garden — take 1",
@@ -801,7 +839,7 @@
   "tray": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/tray-b1b7e030.mp3",
   "kit": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/shared/kit-be10f7d2.mp3",
   "band": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/band-ab650043.mp3",
-  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-f70b87b1.mp3"
+  "voices": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/in-the-garden/voices-c70aa658.mp3"
  },
  "edit": "https://claude.ai/artifact/7YDWAPvTeTrQxwAjiVAG1b",
  "room": 1

@@ -48,7 +48,7 @@ def pluck(n, dur, vel):
     y = sg.resample_poly(y, 1000, int(round(1000 * r))).astype(np.float32) if abs(r - 1) > 1e-3 else y.copy()
     L = min(len(y), int((dur + 1.6) * SR)); y = y[:L]; y[-int(.3 * SR):] *= np.linspace(1, 0, int(.3 * SR)); return y * vel
 total = T(END) + 2 * 6 * E8 + 4.0
-total = 27 * 4 * BT + 4.0                                          # 4/4 groove under her spoken lines (bars 21-25), the last chord 26-27
+total = 33 * 4 * BT + 4.0                                          # 4/4 groove under her spoken lines (bars 21-25), the last chord 26-27
 band = np.zeros(int(total * SR) + SR, np.float32)
 def put(y, t, pan=0.0):
     i = int(t * SR); n = min(len(y), len(band) - i); band[i:i + n] += y[:n]
@@ -72,7 +72,7 @@ play(tail, lambda e: (e - (END - 12)) * E8)
 # the end: a rolled A♭ chord, let ring
 for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .3 if n != 68 else .45), T(END) + 6 * E8 * .0 + j * .05 + .2)
 # under Juliet's spoken lines (Ian, 30 Dec): from bar 21 a 4/4 groove at the same 92, the harp on the hymn's chords,
-# a muted bass drum on 1 and 3, a soft snare tap with claves on 2 and 4, a shaker on the eighths; it stops dead after bar 25
+# a muted bass drum on 1 and 3, a soft snare tap with claves on 2 and 4, a shaker on the eighths; it stops dead after bar 31
 PD = '/tmp/vsco/VSCO 1 Percussion/'
 def hit(f, g):
     y, sr = sf.read(f, dtype='float32'); y = y.mean(1) if y.ndim > 1 else y
@@ -81,7 +81,8 @@ def hit(f, g):
 KICK = [hit(PD + 'drums/bass/bdrum_muted_pp_%d.wav' % k, .42) for k in (1, 2)]
 TAP = [hit('/tmp/vsco/Percussion/Snare2-HitNS_v6_rr1_Sum.wav', .13)]; CLV = [hit(PD + 'varWood/claves_pp1.wav', .10), hit(PD + 'varWood/claves_mp.wav', .08)]
 SHK = [hit(PD + 'varWood/maraca%d.wav' % k, .05) for k in (1, 2, 3, 4)]
-GROOVE = [('Ab', [44, 56, 60, 63]), ('Db', [49, 56, 61, 65]), ('Eb7', [51, 55, 58, 61]), ('Ab', [44, 56, 60, 63]), ('Ab', [44, 56, 60, 63])]
+CH4 = {'Ab': [44, 56, 60, 63], 'Db': [49, 56, 61, 65], 'Eb7': [51, 55, 58, 61]}
+GROOVE = [(c, CH4[c]) for c in ['Ab', 'Db', 'Eb7', 'Ab'] * 2 + ['Ab', 'Db', 'Eb7']]          # 11 bars (21-31): her couplets as recorded need ~2 bars each
 G0 = 20 * 4 * BT; band0 = band.copy()                                                    # bar 21, beat 1
 for k, (nm, (root, *up)) in enumerate(GROOVE):
     t0 = G0 + k * 4 * BT
@@ -95,7 +96,7 @@ for k, (nm, (root, *up)) in enumerate(GROOVE):
     for j, n in enumerate(up): put(pluck(n, BT, .16), t0 + .03 + j * .028)                  # the chord on 1, rolled
     for q, n in ((1.5, up[-1]), (2.75, up[1]), (3.5, up[2])): put(pluck(n, BT * .8, .14), t0 + q * BT)
 band[:] = band0 + (band - band0) * 1.26                             # the groove +2 dB, so it carries her flow
-for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .26 if n != 68 else .38), 25 * 4 * BT + j * .05)   # bar 26: the last chord, alone
+for j, n in enumerate([44, 51, 56, 60, 63, 68]): put(pluck(n, 4 * BT * 2, .26 if n != 68 else .38), 31 * 4 * BT + j * .05)   # bar 32: the last chord, alone
 # a small hall: two short reflections and a soft tail
 ir = rng.standard_normal(int(1.8 * SR)).astype(np.float32) * np.exp(-np.arange(int(1.8 * SR)) / (.45 * SR)); ir /= np.sqrt((ir ** 2).sum())
 wet = sg.fftconvolve(band, ir)[:len(band)] * .22
@@ -157,7 +158,7 @@ for k in range(0, len(SPOKEN), 2):                                  # Ian: two l
 chords += [g for g, _ in GROOVE] + ['Ab', 'Ab']
 song = dict(rev=time.strftime('%Y%m%d%H%M%S'), bpm=BPM, chords=chords,
             sections=[[0, 'Intro', 'the harp alone (the end of the refrain)'], [2, 'Verse', 'Juliet, alone on her balcony at night; lines 3-4 optional'],
-                      [10, 'Refrain', 'softly, to herself'], [18, 'Ring', 'the harp lets the chord ring'], [20, 'Spoken 4/4', 'two lines a bar, on the beat'], [25, 'End', 'the last chord rings']],
+                      [10, 'Refrain', 'softly, to herself'], [18, 'Ring', 'the harp lets the chord ring'], [20, 'Spoken 4/4', 'a rhyming pair to each line of the beat'], [31, 'End', 'the last chord rings']],
             roles={'J': ['Juliet', 1], 'S': ['Sound effect', 4]}, clips=clips, title='In the Garden',
             store='rj-in-the-garden-fakebook-v1', feel='A♭ major, 92. Sung in 6/8 (bars 1-20: one 6/8 bar per bar of the sheet, its marks are not beats), then spoken in 4/4 (bar 21 on: the marks are the beats).',
             credit='C. Austin Miles, 1912 (public domain); spoken lines by Ian Ingram; the nightingale from BigSoundBank (CC0)|Juliet sings it on her balcony, II.2',

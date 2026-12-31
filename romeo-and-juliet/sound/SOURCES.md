@@ -259,3 +259,5 @@ v3 with Juliet's song "In the Garden" (take 1) set after Romeo's "He jests at sc
 `scene-ep12-v11.mp3` (31 Dec): as v10, Heartless Hinds from the carriage ~8 dB louder, nearer when far off and dipping less under the voices (Ian: still very low).
 
 `scene-ep12-v12.mp3` (31 Dec): over v11 (`ep12-prince.py`) — Ian: the Prince weak and dry, the crowd's murmur low. The Prince's four speeches lifted ~4 dB with the square's stone reflections and a ~1.6 s tail; a murmur of townsfolk from "Enter Citizens" to the end (BigSoundBank CC0 3515, 2968–2970, cut into shuffled grains, low-passed, no words), swelling at his entrance, hushed while he speaks, stirring under the others.
+
+`scene-ep12-v13.mp3` (31 Dec): as v12, the crowd's murmur pulled down (-34 dBFS at full swell, ducking 10 dB under any words, kept below 1 kHz) — Ian: after the crowd shows up the dialogue was hard to hear. The Prince's lift and reverb unchanged.

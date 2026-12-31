@@ -8,6 +8,7 @@
 #     (stone 1022, clay 1645) — all a few paces off in the garden walls, never at the mic;
 #   · music floats out of the house: the song's own harp (In the Garden band, the harp solo, bars 34–37), far and muffled,
 #     growing over the last eight seconds and handing over to the song's opening harp.
+#   · the song then fades in: -12 dB at its first note, full over six seconds as Juliet begins.
 #   Marks after 7.25 s move 18 s later.  usage: ep07-garden-approach.py v4.mp3 bsb_dir band.mp3 out.wav
 import sys, subprocess, numpy as np, scipy.signal as sg
 V, B, BAND, OUT = sys.argv[1:5]; SR = 44100; S = lambda t: int(round(t * SR)); CUT, G = 7.25, 18.0
@@ -52,10 +53,14 @@ bar = 4 * 60 / 92; harp = dec(BAND, 2)[S(33 * bar):S(37 * bar)].mean(1)
 h = garden(lp(harp, 1400), 1400, .55, seed=13)
 t = np.arange(len(h)) / SR; hl = np.interp(t, [0, 7.5, len(h) / SR - 1.6, len(h) / SR], [0, 1, 1, 0]).astype(np.float32)
 song_lvl = float(np.sqrt(np.mean(x[S(CUT):S(CUT + 6)] ** 2)))
-h = h / (np.sqrt(np.mean(h ** 2)) + 1e-9) * song_lvl * 10 ** (-9 / 20) * hl[:, None]
+h = h / (np.sqrt(np.mean(h ** 2)) + 1e-9) * song_lvl * 10 ** (-13 / 20) * hl[:, None]   # meets the song's faded-in start
 i0 = S(G) - len(h); gap[max(0, i0):] += h[max(0, -i0):]
 gap[:S(.05)] *= np.linspace(0, 1, S(.05))[:, None]
 out = np.concatenate([x[:S(CUT)], gap, x[S(CUT):]])
+# the song fades in (Ian, 31 Dec: "her song should fade in instead of starting at a high volume"): from -12 dB at its first
+# note to full over 6 s, full as Juliet's first words come
+F0, FL = S(CUT + G), S(6.0); fade = 10 ** (-12 * (0.5 + 0.5 * np.cos(np.linspace(0, np.pi, FL))) / 20)
+out[F0:F0 + FL] *= fade[:, None].astype(np.float32)
 pk = float(np.abs(gap).max())
 if pk > .95: out[S(CUT):S(CUT + G)] *= .95 / pk
 print('gap %.1f s at %.2f | gap peak %.3f, line rms %.4f' % (G, CUT, pk, vref))

@@ -2892,15 +2892,12 @@
    {
     "from": 51,
     "images": [
-     "ep12-f-alone-1.jpg",
      "ep12-r-storm-2.jpg",
-     "ep12-r-alone-2.jpg"
+     "ep12-r-free-a-0.jpg",
+     "ep12-r-alone-2.jpg",
+     "ep12-studios-rain-0.jpg"
     ],
-    "caption": "Romeo alone",
-    "durs": [
-     7.3,
-     7.3
-    ]
+    "caption": "Romeo alone"
    },
    {
     "from": 52,
@@ -2921,11 +2918,7 @@
    {
     "from": 54,
     "images": [
-     "ep12-r-alone-0-l.mp4",
-     "ep12-studios-rain-0.jpg"
-    ],
-    "durs": [
-     5.4
+     "ep12-r-alone-0-l.mp4"
     ]
    },
    {
@@ -2935,14 +2928,9 @@
     ]
    },
    {
-    "from": 56,
-    "images": [
-     "ep12-r-tybalt-back-2.jpg"
-    ]
-   },
-   {
     "from": 57,
     "images": [
+     "ep12-r-tybalt-back-2.jpg",
      "ep12-f-fury-1.jpg",
      "ep12-f-fury-3.jpg"
     ]
@@ -2963,6 +2951,7 @@
     "from": 60,
     "images": [
      "ep12-r-duel-0-c.mp4",
+     "ep12-r-falls-0.jpg",
      "ep12-dlx-circle-1-l.mp4",
      "ep12-acw-highcut-1.jpg",
      "ep12-dlx-highcut-4-l.mp4",
@@ -2973,18 +2962,19 @@
      "ep12-acw-lunge-3.jpg",
      "ep12-dlx-locked-4.jpg",
      "ep12-acw-lunge-4-l.mp4",
-     "ep12-dlx-blow-2-l.mp4",
-     "ep12-dlx-rapier-1.jpg",
+     "ep12-r-falls-2.jpg",
+     "ep12-r-free-a-3.jpg",
      "ep12-dlx-over-4-v.mp4",
      "ep12-dlx-face-2-v.mp4",
      "ep12-rmb-alone-1-v.mp4",
-     "ep12-dlx-tower-2.jpg",
      "ep12-rmb-crowd-1.jpg",
-     "ep12-rmb-fires-1-l.mp4"
+     "ep12-r-alone-0.jpg",
+     "ep12-r-still-1.jpg"
     ],
     "caption": "Romeo and Tybalt",
     "durs": [
-     6.165,
+     3.857,
+     2.3077,
      2.3077,
      2.3077,
      2.3077,
@@ -3008,8 +2998,8 @@
    {
     "from": 61,
     "images": [
-     "ep12-dlx-falls-3.jpg",
-     "ep12-r-away-0.jpg"
+     "ep12-r-away-0.jpg",
+     "ep12-r-away-3.jpg"
     ],
     "durs": [
      3.0
@@ -3018,13 +3008,7 @@
    {
     "from": 62,
     "images": [
-     "ep12-r-fool-3.jpg"
-    ]
-   },
-   {
-    "from": 63,
-    "images": [
-     "ep12-r-away-3.jpg"
+     "ep12-r-fool-1.jpg"
     ]
    },
    {
@@ -3054,7 +3038,8 @@
    {
     "from": 68,
     "images": [
-     "ep12-h-citizens-1.jpg"
+     "ep12-h-citizens-1.jpg",
+     "ep12-r-prince-0.jpg"
     ]
    },
    {
@@ -3280,7 +3265,6 @@
     "images": [
      "ep13-c-stricken-2.jpg",
      "ep13-d-anger-2.jpg",
-     "ep12-r-fool-3.jpg",
      "ep13-c-stricken-3.jpg"
     ]
    },

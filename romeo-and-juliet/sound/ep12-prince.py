@@ -1,4 +1,5 @@
-# R&J III.1 · 31 Dec 2026 · v12 over v11 (Ian: "when the Prince enters his voice sounds weak, there is no reverb… the
+# R&J III.1 · 31 Dec 2026 · v13 over v11 (v12's murmur masked the dialogue — Ian: "after the crowd shows up it is difficult to hear the dialog")
+#   first built as v12 over v11 (Ian: "when the Prince enters his voice sounds weak, there is no reverb… the
 #   murmur of the crowd is low… 'Where are the vile beginners of this fray?' — there is no reverb or volume in the Prince's
 #   voice"). From "Enter Citizens" to the end:
 #   · the Prince (cues 70, 73, 76, 78): his voice band lifted ~4 dB where he speaks (gated by his own speech energy, as in
@@ -43,7 +44,7 @@ wet = zf(sg.butter(2, 4500, 'low', fs=SR, output='sos'), wet)
 out += wet[:N] * 10 ** (-7 / 20) * 1.6                                         # the square answers him
 # ── the crowd's murmur ────────────────────────────────────────────────────────────────────────────────────────────
 src = np.concatenate([dec(f'{BSB}/b{k}.mp3', 1) for k in ('3515', '2968', '2969', '2970')])
-src = zf(sg.butter(2, [180, 1500], 'band', fs=SR, output='sos'), src)
+src = zf(sg.butter(2, [160, 1000], 'band', fs=SR, output='sos'), src)                 # v13: kept below the voices' range
 A, B = 624.0, N / SR; L = S(B - A); mur = np.zeros(L, np.float32); r = np.random.default_rng(31); pos = 0
 while pos < L:
     gl = S(r.uniform(.6, 1.8)); st = r.integers(0, len(src) - gl); gr = src[st:st + gl].copy(); f = S(.08)
@@ -57,9 +58,9 @@ shape = [(624.0, 0), (627.0, .55), (646.0, .6), (650.0, 1.0), (660.5, 1.0)]     
 for a, b in PRINCE: shape += [(a - .3, .75), (a + .6, .35), (b - .4, .35), (b + .8, .7)]  # hushed while he speaks
 shape += [(876.3, .6), (878.0, .95), (B, .95)]
 shape.sort(); lvl = np.interp(tt, *zip(*shape)).astype(np.float32)
-talk = np.clip((edb[S(A):S(A) + L] - (-46)) / 10, 0, 1); duck = 10 ** (-5 * talk / 20)
+talk = np.clip((edb[S(A):S(A) + L] - (-46)) / 10, 0, 1); duck = 10 ** (-10 * talk / 20)                                                   # v13: gives way 10 dB under any words
 vref = float(np.sqrt(np.mean(x[S(661):S(700)] ** 2)))
-out[S(A):S(A) + L] += mur * (lvl * duck)[:, None] * 10 ** (-27 / 20)                     # ~-27 dBFS at full swell
+out[S(A):S(A) + L] += mur * (lvl * duck)[:, None] * 10 ** (-34 / 20)                     # ~-34 dBFS at full swell (v13; -27 masked the dialogue)
 win = out[S(620):]; pk = np.abs(win).max()
 if pk > .985:
     over = np.abs(win) > .985; win[over] = np.sign(win[over]) * (.985 + (np.abs(win[over]) - .985) * .2)

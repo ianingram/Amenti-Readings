@@ -74,12 +74,20 @@ for q in json.load(open('/home/claude/studio/solo/solo.json')):
 sf.write(OUT+'/voices.wav',v,SR); print('peak',np.abs(v).max())
 # Ian's cuts so far (30 Dec 22:19): 'Romeo, | Romeo, wherefore | art thou Romeo?'
 sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/fakebook'); from bake import merge
-S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3':{'1':.164},'J-7':{'2':1.0609}},'pos':{'J-1~1':18.329,'J-1~3':20.969,'J-3':30,'J-3~1':30.5,'J-6':40,'J-7~2':45.116}})[0]
+S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3':{'1':.164},'J-7':{'2':1.0609}},'pos':{'J-1~1':18.329,'J-1~3':20.969,'J-3':30,'J-3~1':30.5,'J-6':40,'J-7~2':45.5}})[0]
 # the opening (storm.py): two bars of rain and thunder, then the 12-string alone for four and over the band for four; the song comes SH beats later
 SH=24
 for c in S['clips']: c['beat']=round(c['beat']+SH,3)
 o=[]
 for q in json.load(open('/home/claude/studio/storm/storm.json')):
     z=sf.read('/home/claude/studio/storm/%s.wav'%q['id'])[0]; o.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
+# the storm comes back where Ian copied it (31 Dec 02:29), and the 12-string plays again after 'poureth my chorus on' (he had 199; on the bar at 200)
+by={c['id']:c for c in o}
+for id,of,b,g in (('s-rain-2','s-rain',84,0),('s-thunder-4','s-thunder-3',90,3),('s-thunder-5','s-thunder-3',155,3),('s-thunder-6','s-thunder-3',165,3),('s-rain-3','s-rain',192,0),('s-12string-2','s-12string',200,0),('s-thunder-7','s-thunder-3',202.5,3)): o.append(dict(by[of],id=id,beat=b,g=g))
+# the Latin choir and its strings (choir.py), from bar 60
+S['roles']['C']=['Choir',3]
+for q in json.load(open('/home/claude/studio/choir/choir.json')):
+    z=sf.read('/home/claude/studio/choir/%s.wav'%q['id'])[0]; s_=q['id']=='c-strings'; ws=q['word'].split(); lb=dict(A1=6,A2=6,A3=7,O1=14,O2=8).get(q['id'][2:],0)
+    o.append(dict(id=q['id'],who='S' if s_ else 'C',beat=236+q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]] if s_ else [[w,round(i*lb/len(ws),2)] for i,w in enumerate(ws)])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
 S['clips']=o+S['clips']; sf.write(OUT+'/voices.wav',v,SR)
-S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'Hook','']]; [S.pop(k,None) for k in ('pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14+['Am','C','Dm','F','Am','F','C','Dm','G','Am','F','F','Dm','C','Dm','Am','Am','Am']; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'12-string again',''],[59,'Latin choir',''],[66,'O lux beatissima',''],[73,'End','']]; [S.pop(k,None) for k in ('pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

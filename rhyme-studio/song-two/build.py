@@ -6,6 +6,7 @@ D,OUT=sys.argv[1:3]; SR=44100; S=json.load(open(OUT+'/song.json')); BT=60/S['bpm
 TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 take 3, 'your cousin Mercutio, and meet me at dawn' (Ian)
     'p1':D[:-1]+'6/05','p2':D[:-1]+'6/09',      # Ian's corrections, 31 Dec: 'my cousin, good Mercutio' (rhymes with Romeo), 'Call me thy love and ye know...'
     's1':D[:-1]+'7/03','m1':D[:-1]+'8/03',      # Ian, 31 Dec 01:26: 'standing at the church | of San Zeno'; the verse ends 'if ye will be mine'
+    'j2':D[:-1]+'11/04',      # Ian, 31 Dec 02:12: 'My only love, ye know' (sampler song-two-11)
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
     'r1':D[:-1]+'4/05','r2':D[:-1]+'4/06','r2b':D[:-1]+'4/10','r3':D[:-1]+'4/12'}      # Romeo's answer: sampler song-two-4, his Heartless Hinds voice
 #        id   take  from   to    first word on beat   words
@@ -14,7 +15,7 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('J-2b','y1','your',3.70, 24.944,'your promise to your cousin Mercutio,'),
    ('J-3','y1',3.86,5.50, 29.5,'and meet me at dawn,'),        # Ian: 29.5
    ('J-4','y1',5.50,None, 32.,'the church of San Zeno.'),
-   ('J-5','z3', .20,1.72, 36.,'My only love,'),
+   ('J-5','j2', .20,2.60, 36.,'My only love, ye know'),
    ('J-6','z3',1.72,4.35, None,'sprang from my only hate.'),
    ('J-7','z3',4.50,None, 44.,'Here still I wait'),
    ('J-8','z3',None,None, 48.,'while the hour groweth late,'),
@@ -73,5 +74,12 @@ for q in json.load(open('/home/claude/studio/solo/solo.json')):
 sf.write(OUT+'/voices.wav',v,SR); print('peak',np.abs(v).max())
 # Ian's cuts so far (30 Dec 22:19): 'Romeo, | Romeo, wherefore | art thou Romeo?'
 sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/fakebook'); from bake import merge
-S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3':{'1':.164}},'pos':{'J-1~1':18.329,'J-1~3':20.969,'J-3':30,'J-3~1':30.5,'J-6':39}})[0]
-S['voiced']=True; S['chords']=['Am','Dm','Am','E']*13; S['sections']=[[0,'Intro',''],[4,'Juliet',''],[16,'Guitar solo',''],[20,'Romeo',''],[32,'Second solo',''],[36,'Romeo: Hark',''],[44,'Hook','']]; [S.pop(k,None) for k in ('drumsFrom','ease','pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3':{'1':.164},'J-7':{'2':1.0609}},'pos':{'J-1~1':18.329,'J-1~3':20.969,'J-3':30,'J-3~1':30.5,'J-6':40,'J-7~2':45.116}})[0]
+# the opening (storm.py): two bars of rain and thunder, then the 12-string alone for four and over the band for four; the song comes SH beats later
+SH=24
+for c in S['clips']: c['beat']=round(c['beat']+SH,3)
+o=[]
+for q in json.load(open('/home/claude/studio/storm/storm.json')):
+    z=sf.read('/home/claude/studio/storm/%s.wav'%q['id'])[0]; o.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
+S['clips']=o+S['clips']; sf.write(OUT+'/voices.wav',v,SR)
+S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'Hook','']]; [S.pop(k,None) for k in ('pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

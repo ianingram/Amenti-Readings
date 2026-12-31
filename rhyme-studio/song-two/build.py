@@ -3,20 +3,35 @@
 import sys, json, time, numpy as np, soundfile as sf, librosa, scipy.signal as sg
 sys.path.insert(0,'/home/claude/fakebook'); from align import align
 D,OUT=sys.argv[1:3]; SR=44100; S=json.load(open(OUT+'/song.json')); BT=60/S['bpm']
-TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'2/06'}      # y1: sampler song-two-2 take 6, Ian's 'your cousin Benvolino, and meet me at dawn'
+TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 take 3, 'your cousin Mercutio, and meet me at dawn' (Ian)
+    'r1':D[:-1]+'4/05','r2':D[:-1]+'4/06','r2b':D[:-1]+'4/10','r3':D[:-1]+'4/12'}      # Romeo's answer: sampler song-two-4, his Heartless Hinds voice
 #        id   take  from   to    first word on beat   words
 L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
-   ('J-2a','y1',.30,'your',24.,'Forswear'),
-   ('J-2b','y1','your',3.46, 24.944,'your promise to your cousin Benvolino,'),
-   ('J-3','y1',3.46,5.36, 28.95,'and meet me at dawn,'),
-   ('J-4','y1',5.36,None, 32.,'the church of San Zeno.'),
+   ('J-2a','y1',.36,'your',24.,'Forswear'),
+   ('J-2b','y1','your',3.70, 24.944,'your promise to your cousin Mercutio,'),
+   ('J-3','y1',3.86,5.50, 29.5,'and meet me at dawn,'),        # Ian: 29.5
+   ('J-4','y1',5.50,None, 32.,'the church of San Zeno.'),
    ('J-5','z3', .20,1.72, 36.,'My only love,'),
    ('J-6','z3',1.72,4.35, None,'sprang from my only hate.'),
    ('J-7','z3',4.50,None, 44.,'Here still I wait'),
    ('J-8','z3',None,None, 48.,'while the hour groweth late,'),
    ('J-9','z4', .18,2.32, 52.,'and the moon mounts the sky,'),
    ('J-10','z4',2.60,4.80,56.,'wherefore or therefore'),
-   ('J-11','z4',4.86,None,60.,'to thee I would fly.')]
+   ('J-11','z4',4.86,None,60.,'to thee I would fly.'),
+# Romeo under the balcony, from bar 21. A beat of None = where it falls naturally after the piece before it.
+   ('R-1','r1', .22,1.88, 80.,'Juliet, Juliet,'),
+   ('R-2','r1',1.88,4.12, None,'the world calls me Romeo,'),
+   ('R-3','r1',4.20,7.32, 88.,'I swore I would stand by my cousin Mercutio,'),
+   ('R-4','r1',7.42,8.40, 94.,'but at dawn'),
+   ('R-5','r1',8.42,None, None,"I'll be first at the church of San Zeno."),
+   ('R-6','r2', .16,3.35, 102.,"Call me but love, and I'll bury the hate."),
+   ('R-7','r2b',.30,2.40, 108.,"I climbed o'er thy wall,"),
+   ('R-8','r2b',2.45,None, None,"and thou say'st I am late?"),
+   ('R-9','r3', .24,2.36, 116.,'So let the moon climb,'),
+   ('R-10','r3',2.40,4.95, None,'let her have the whole sky,'),
+   ('R-11','r3',5.10,7.20, 124.,'thou art my wherefore,'),
+   ('R-12','r3',7.22,8.44, None,'my therefore,'),
+   ('R-13','r3',8.46,None, None,'my why.')]
 def take(k):
     y,_=librosa.load((TK[k]+'.wav' if isinstance(TK[k],str) else '%s/%02d.wav'%(D,TK[k])),sr=SR); y=sg.sosfilt(sg.butter(2,110,'hp',fs=SR,output='sos'),y.astype(float)); y=sg.sosfilt(sg.butter(2,7500,'lp',fs=SR,output='sos'),y)
     a=np.abs(y)>np.abs(y).max()*.05; return y*10**(-16.5/20)/np.sqrt(np.mean(y[a]**2))
@@ -25,7 +40,7 @@ def marks(k,a,b,ws): z=librosa.resample(T[k][int(a*SR):int(b*SR)],orig_sr=SR,tar
 # where "wait" ends and "while" begins
 m=marks('z3',4.5,len(T['z3'])/SR,'Here still I wait while the hour groweth late'.split()); y=T['z3']; i=np.arange(int((m[3][0]+.12)*SR),int((m[4][0]+.02)*SR),200); cut=i[np.argmin([np.mean(y[q-300:q+300]**2) for q in i])]/SR
 print('wait|while',[tuple(round(q,2) for q in p) for p in m[3:5]],round(cut,3))
-yc=marks('y1',.3,3.46,'Forswear your promise to your cousin Benvolino'.split())[1][0]-.03
+yc=marks('y1',.36,3.70,'Forswear your promise to your cousin Mercutio'.split())[1][0]-.03
 clips=[]; parts=[np.zeros(int(.3*SR))]; pos=.3
 for id,k,a,b,beat,t in L:
     a,b=[yc if q=='your' else q for q in (a,b)]
@@ -34,10 +49,11 @@ for id,k,a,b,beat,t in L:
     b=b or len(T[k])/SR; ws=t.split(); m=marks(k,a,b,ws); z=T[k][int(a*SR):int(b*SR)].copy(); e=np.flatnonzero(np.abs(z)>.006); z=z[:min(len(z),e[-1]+int(.12*SR))]; f=int(.012*SR); z[:f]*=np.linspace(0,1,f); f=int(.06*SR); z[-f:]*=np.linspace(1,0,f)
     r=np.array([np.sqrt(np.mean(z[q:q+441]**2)) for q in range(0,len(z)-441,441)]); on=np.flatnonzero(r>.05*r.max()); t0=a+on[0]*.01; m[0]=(t0,m[0][1]); end=on[-1]*.01
     if id=='J-6': beat=38.5             # half a beat after Ian's mark, so 'love' can finish
-    clips.append(dict(id=id,who='J',beat=round(beat,3),at=round(pos,4),len=round(len(z)/SR,3),anchor=round(t0-a,3),words=[[w,round((x-t0)/BT,3)] for w,(x,_) in zip(ws,m)]))
+    if beat is None: beat=prev[0]+(t0-prev[1])/BT
+    prev=(beat,t0); clips.append(dict(id=id,who=id[0],beat=round(beat,3),at=round(pos,4),len=round(len(z)/SR,3),anchor=round(t0-a,3),words=[[w,round((x-t0)/BT,3)] for w,(x,_) in zip(ws,m)]))
     parts+=[z,np.zeros(int(.35*SR))]; pos+=(len(z)+int(.35*SR))/SR; print('%-5s %.2f-%.2f'%(id,beat,beat+(end-(t0-a))/BT),[(w,round(beat+x,2)) for w,x in clips[-1]['words']])
 v=np.concatenate(parts); sf.write(OUT+'/voices.wav',np.stack([v,v],1),SR); print('peak',np.abs(v).max())
 # Ian's cuts so far (30 Dec 22:19): 'Romeo, | Romeo, wherefore | art thou Romeo?'
 sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/fakebook'); from bake import merge
 S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825}},'pos':{'J-1~1':18.329,'J-1~3':20.969}})[0]
-S['voiced']=True; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['voiced']=True; S['chords']=['Am','Dm','Am','E']*11; S['sections']=[[0,'Intro',''],[4,'Juliet',''],[16,'Guitar',''],[20,'Romeo',''],[34,'Hook','']]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

@@ -40,4 +40,5 @@ The three play songs were split into band and voices from their own builds (`bui
 - Everything in `song.json` must be inside `voices.wav` (one line was silent on the page from v18 to v22).
 
 ## Song two: how to say it
-- "Benvolino" is Ian's choice, to rhyme with San Zeno (29 Dec 2026). Say ben-vo-LEE-no and san ZEE-no, so the two rhyme fully.
+- San Zeno is said "san ZEE-no". The cousin is Mercutio (Ian, 30 Dec 2026; it was "Benvolino" first): the promise is to stand with him in the feud, which ties the song to Heartless Hinds.
+- Romeo speaks in his Heartless Hinds direction (light young tenor, ~160 Hz); "low" or "close" in the direction drops him to ~125 and he sounds too old.

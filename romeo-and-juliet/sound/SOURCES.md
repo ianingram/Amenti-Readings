@@ -263,3 +263,5 @@ v3 with Juliet's song "In the Garden" (take 1) set after Romeo's "He jests at sc
 `scene-ep12-v13.mp3` (31 Dec): as v12, the crowd's murmur pulled down (-34 dBFS at full swell, ducking 10 dB under any words, kept below 1 kHz) — Ian: after the crowd shows up the dialogue was hard to hear. The Prince's lift and reverb unchanged.
 
 `scene-ep07-v5.mp3` (31 Dec): over v4 (`ep07-garden-approach.py`) — Ian: time between Romeo's "He jests at scars" and Juliet's song, Romeo stumbling through the garden. 18 s opened at 7.25 s: night insects (BigSoundBank CC0 0425/0426) that stop at the clatter; slow steps in the grass (1253), twigs (1299, 1301), a metal pail kicked over (0543) and a half stumble (2455), a dog far off (2954), a roof tile sliding and smashing (1022, 1645); the song's own harp (In the Garden, harp solo bars 34–37) floating out of the house, far and muffled, handing over to the song. Marks after 7.25 s +18 s.
+
+`scene-ep07-v6.mp3` (31 Dec): as v5, the song fades in — -12 dB at its first note to full over 6 s, full as Juliet begins; the harp from the house meets it at that level (Ian).

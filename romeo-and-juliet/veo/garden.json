@@ -1,0 +1,38 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra people appearing, doubled figures, changing clothes, photographic look, text, cartoon",
+ "note": "30 Dec, Ian approved (~$1.50): II.2, Juliet's song 'In the Garden': the orchard, her window, the candlelit room, Juliet at the harp, Juliet stepping onto the balcony.",
+ "clips": [
+  {
+   "tag": "ep07-gdn-orchard-0",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-gdn-orchard-0.jpg",
+   "seconds": 6,
+   "prompt": "a moonlit orchard at night before a dark house with one warm lit window: the dark fruit trees stir gently in a night breeze, leaves trembling, thin clouds drift slowly across the moon, the lit window glows and flickers softly. The painting keeps its oil-painting look, candlelight and brushwork; still camera, no zoom, no pan. Only the leaves, the clouds and the light move."
+  },
+  {
+   "tag": "ep07-gdn-window-0",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-gdn-window-0.jpg",
+   "seconds": 6,
+   "prompt": "a high window of a dark house at night: warm candlelight flickers through the slats of the half-closed wooden shutters, the glow breathing brighter and softer, the leaves and twigs around the window stir in the breeze. The painting keeps its oil-painting look, candlelight and brushwork; still camera, no zoom, no pan. Only the light and the leaves move."
+  },
+  {
+   "tag": "ep07-gdn-candles-0",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-gdn-candles-0.jpg",
+   "seconds": 6,
+   "prompt": "a candlelit room at night: the candle flames flicker and sway, the warm light trembles over the faces, the table and the walls, the women move only slightly and slowly as they tend the candles, smoke curls up from a wick. The painting keeps its oil-painting look, candlelight and brushwork; still camera, no zoom, no pan. Only the flames, the light and the smoke move; no one walks."
+  },
+  {
+   "tag": "ep07-gdn-harp-0",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-gdn-harp-0.jpg",
+   "seconds": 6,
+   "prompt": "a candlelit chamber at night: the girl at the tall gilded harp keeps playing, her fingers gently plucking the strings, the strings trembling, she stays seated in the same pose and her high-necked long-sleeved ivory gown stays exactly as it is, the candle flames on both candelabras flicker and the warm light breathes on the tapestries. The painting keeps its oil-painting look, candlelight and brushwork; still camera, no zoom, no pan. Only her fingers, the strings and the candlelight move."
+  },
+  {
+   "tag": "ep07-gdn-door-1",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/ep07-gdn-door-1.jpg",
+   "seconds": 6,
+   "prompt": "a candlelit chamber at night: the long curtains billow into the room on a gust of wind, the candle flames lean and flicker, the clouds slide past the moon beyond the open balcony door, and the girl in the long ivory gown, seen from behind, takes a slow step forward through the doorway onto the balcony, her gown unchanged. The painting keeps its oil-painting look, candlelight and brushwork; still camera, no zoom, no pan. She does not turn around."
+  }
+ ]
+}

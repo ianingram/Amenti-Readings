@@ -6,6 +6,7 @@ D,OUT=sys.argv[1:3]; SR=44100; S=json.load(open(OUT+'/song.json')); BT=60/S['bpm
 TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 take 3, 'your cousin Mercutio, and meet me at dawn' (Ian)
     'p1':D[:-1]+'6/05','p2':D[:-1]+'6/09',      # Ian's corrections, 31 Dec: 'my cousin, good Mercutio' (rhymes with Romeo), 'Call me thy love and ye know...'
     's1':D[:-1]+'7/03','m1':D[:-1]+'8/03',      # Ian, 31 Dec 01:26: 'standing at the church | of San Zeno'; the verse ends 'if ye will be mine'
+    'u1':D[:-1]+'13/16','v1':D[:-1]+'13/02','v7':D[:-1]+'13/07','v9':D[:-1]+'13/09','v10':D[:-1]+'13/10','v11':D[:-1]+'13/11',      # sampler song-two-13
     'q2':D[:-1]+'12/02',      # Ian, 31 Dec 03:07: 'I will meet thee at Zeno. Does the moon also fall?' (sampler song-two-12)
     'j2':D[:-1]+'11/04',      # Ian, 31 Dec 02:12: 'My only love, ye know' (sampler song-two-11)
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
@@ -28,9 +29,8 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('R-2','p1',2.36,5.50, 83.,'the world calls me Romeo,'),
    ('R-3','p1',5.70,'good', 88.,'I swore I would stand by my cousin,'),
    ('R-3b','p1','good',None, 92.2,'good Mercutio,'),
-   ('R-4','r1',7.42,8.40, 95.,'but at dawn'),
-   ('R-5','s1',1.46,2.80, 96.5,"I'll be first"),
-   ('R-5b','s1',2.84,4.58, 99.5,'standing at the church'),      # Ian: 100; half a beat earlier, so it is over before 'of San Zeno' at his 102.187
+   ('R-4','u1', .12,2.24, 95.,"but at dawn I'll be first,"),
+   ('R-5b','u1',2.28,None, 99.5,'standing forth at the church'),      # Ian, 31 Dec 17:00
    # 'of San Zeno.' (R-5c, s1 from 4.60) taken out by Ian, 31 Dec 03:07
    ('R-6','q2', .16,2.46, 104.,'Call me thy love, and ye know'),
    ('R-7','q2',2.62,4.42, 108.,'I will meet thee at Zeno.'),
@@ -46,7 +46,20 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('R-18','h2', .16,2.20, 160.,'Die, envious moon,'),
    ('R-19','h2',2.25,4.65, 164.,'Juliet is the sun.'),
    ('R-20','h2',4.85,6.68, 168.,'Love giveth me wings,'),
-   ('R-21','h2',6.70,None, None,'and poureth my chorus on.')]
+   ('R-21','h2',6.70,None, None,'and poureth my chorus on.'),
+# The truce with Tybalt (Ian's verse, 31 Dec 17:49), after the choir's 'Veni sancte Spiritus'; each phrase from the take that sat nearest Romeo's usual voice
+   ('R-22','v1', .10,2.02, 208.,'Greetings, cousin Tybalt,'),
+   ('R-23','v1',2.20,3.70, 212.,'we can make a truce.'),
+   ('R-24','v1',3.86,5.54, 216.,'My heart hath wings,'),
+   ('R-25','v1',5.64,7.14, 219.,'and if I let it loose,'),
+   ('R-26','v1',7.22,None, 224.,'we can fly into the sky, and you can call me goose.'),
+   ('R-27','v7', .12,3.00, 232.,'Spiritus Sanctus a Domino,'),
+   ('R-28','v9',3.48,6.42, 237.,'meet me at the church of San Zeno.'),
+   ('R-29','v11',5.46,7.84, 242.,'Put up thy sword upon the portico,'),
+   ('R-30','v11',7.85,9.85, 246.,'and study war no more.'),
+   ('R-31','v9',12.24,14.50,252.,"Here's much to do with hate."),
+   ('R-32','v7',15.90,17.52,256.,'Good day, gentlemen.'),
+   ('R-33','v10',14.38,None,260.,'My Juliet waits.')]
 def take(k):
     y,_=librosa.load((TK[k]+'.wav' if isinstance(TK[k],str) else '%s/%02d.wav'%(D,TK[k])),sr=SR); y=sg.sosfilt(sg.butter(2,110,'hp',fs=SR,output='sos'),y.astype(float)); y=sg.sosfilt(sg.butter(2,7500,'lp',fs=SR,output='sos'),y)
     a=np.abs(y)>np.abs(y).max()*.05; return y*10**(-16.5/20)/np.sqrt(np.mean(y[a]**2))
@@ -89,6 +102,6 @@ for id,of,b,g in (('s-rain-2','s-rain',84,0),('s-thunder-4','s-thunder-3',90,3),
 S['roles']['C']=['Choir',3]
 for q in json.load(open('/home/claude/studio/choir/choir.json')):
     z=sf.read('/home/claude/studio/choir/%s.wav'%q['id'])[0]; s_=q['id']=='c-strings'; ws=q['word'].split(); lb=dict(A1=6,A2=6,A3=7,O1=14,O2=8).get(q['id'][2:],0)
-    o.append(dict(id=q['id'],who='S' if s_ else 'C',beat=236+q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]] if s_ else [[w,round(i*lb/len(ws),2)] for i,w in enumerate(ws)])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
+    o.append(dict(id=q['id'],who='S' if s_ else 'C',beat=222 if q['id']=='c-A1' else 236+q['beat'],g=-2 if q['id'] in ('c-A2','c-A3') else 0,at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]] if s_ else [[w,round(i*lb/len(ws),2)] for i,w in enumerate(ws)])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
 S['clips']=o+S['clips']; sf.write(OUT+'/voices.wav',v,SR)
-S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14+['Am','C','Dm','F','Am','F','C','Dm','G','Am','F','F','Dm','C','Dm','Am','Am','Am']; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'12-string again',''],[59,'Latin choir',''],[66,'O lux beatissima',''],[73,'End','']]; [S.pop(k,None) for k in ('pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14+['Am','C','Dm','F','Am','F','C','Dm','Am','F','C','E','Am','F','G','Am','F','F','Dm','C','Dm','Am','Am','Am']; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'12-string again',''],[55,'Latin choir',''],[58,'Romeo: the truce',''],[72,'O lux beatissima',''],[79,'End','']]; [S.pop(k,None) for k in ('pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

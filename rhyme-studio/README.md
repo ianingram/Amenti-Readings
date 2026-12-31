@@ -15,7 +15,7 @@ The fake book is the studio's standard tool (Ian, 28 Dec 2026): one page per son
 | song | folder | page |
 |---|---|---|
 | Heartless Hinds (Tybalt vs Romeo), finished at v23 | `heartless-hinds/` | https://claude.ai/artifact/5rLWUhdVnTK3k95MdXhLsH |
-| Song two (Juliet; "the church of San Zeno") | `song-two/` | artifact "Song two fake book" |
+| **Meet Me at Zeno** (song two, named by Ian 31 Dec 2026; Juliet and Romeo) | `song-two/` | artifact "Meet Me at Zeno fake book" |
 | It was the roar of the crowd (the yard band, I.1) | `roar-of-the-crowd/` | https://claude.ai/artifact/SJYLHvVJSv1yKnevB32USZ |
 | Star-crossed lover (the party band, I.5) | `star-crossed-lover/` | https://claude.ai/artifact/AoPgfqSGptn6rbcEhsz8sr |
 | I dreamt a dream (the feast band, I.4) | `i-dreamt-a-dream/` | https://claude.ai/artifact/G2dAgmQXbyYy3p3ZNiKJPg |
@@ -39,7 +39,7 @@ The three play songs were split into band and voices from their own builds (`bui
 - A sound at the voice's level on top of a word hides it: check the word, then lower the sound.
 - Everything in `song.json` must be inside `voices.wav` (one line was silent on the page from v18 to v22).
 
-## Song two: how to say it
+## Meet Me at Zeno (song two): how to say it
 - San Zeno is said "san ZEE-no". The cousin is Mercutio (Ian, 30 Dec 2026; it was "Benvolino" first): the promise is to stand with him in the feud, which ties the song to Heartless Hinds.
 - Romeo speaks in his Heartless Hinds direction (light young tenor, ~160 Hz); "low" or "close" in the direction drops him to ~125 and he sounds too old.
 - Mercutio rhymes with Romeo (Ian, 31 Dec 2026): four syllables, mer-KYOO-shee-oh. In the sampler write "Mercue-shee-oh".

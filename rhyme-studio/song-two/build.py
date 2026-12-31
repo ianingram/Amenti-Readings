@@ -40,4 +40,4 @@ v=np.concatenate(parts); sf.write(OUT+'/voices.wav',np.stack([v,v],1),SR); print
 # Ian's cuts so far (30 Dec 22:19): 'Romeo, | Romeo, wherefore | art thou Romeo?'
 sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/fakebook'); from bake import merge
 S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825}},'pos':{'J-1~1':18.329,'J-1~3':20.969}})[0]
-S['voiced']=True; S['room']=1; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['voiced']=True; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

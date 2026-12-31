@@ -19,7 +19,8 @@ for i,s in enumerate(K['songs'],1):
     M=P.get('meta') or {}; title=M.get('title') or S['title']; bpm=M.get('bpm') or S['bpm']; bars=len(S['chords'])+(M.get('bars') or 0); sec=round(bars*240/bpm)
     open(d+'/index.html','w').write(T.replace('__ROBOTS__','<meta name="robots" content="noindex">').replace('__TITLE__',e(title)).replace('__DESC__',e(S['desc'])).replace('__STORE__',re.sub(r'[^\w-]','',S['store'])))
     key=re.search(r'[A-G]b? (minor|major)',S.get('feel') or ''); facts=', '.join(x for x in (key and key[0],'%d beats a minute'%bpm,'%d bars'%bars,'%d:%02d'%divmod(sec,60)) if x)
-    rows.append(f'''<li><a class="t" href="{s['dir']}/"><span class="n">{i}</span><span class="b"><strong>{e(title)}</strong><em>{e(s['where'])}</em><span class="f">{e(facts)}</span></span></a><span class="s">{e(s['state'])}{' <a href="%s" target="_blank" rel="noopener">Download the mp3</a>'%e(s['mp3']) if s.get('mp3') else ''}</span></li>''')
+    if s.get('hide'): continue          # unfinished: its sheet is kept, but not listed
+    rows.append(f'''<li><a class="t" href="{s['dir']}/"><span class="n">{len(rows)+1}</span><span class="b"><strong>{e(title)}</strong><em>{e(s['where'])}</em><span class="f">{e(facts)}</span></span></a><span class="s">{e(s['state'])}{' <a href="%s" target="_blank" rel="noopener">Download the mp3</a>'%e(s['mp3']) if s.get('mp3') else ''}</span></li>''')
 open(R+'/index.html','w').write('''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'''+e(K['title'])+'''</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Noto+Music&display=swap">
@@ -31,4 +32,4 @@ ol{list-style:none}li{border-top:1px solid var(--line);padding:18px 0 20px;displ
 .t:hover strong{color:var(--r)}a:focus-visible{outline:3px solid var(--r);outline-offset:4px}.s{color:var(--soft)}.s a{color:var(--r);display:block}footer{padding-top:24px;padding-bottom:60px;color:var(--soft);font-size:17px}</style></head><body>
 <header><h1>'''+e(K['title'])+'''</h1><p>Words by Ian Ingram, '''+e(K['band'])+'''</p></header>
 <main><ol>'''+''.join(rows)+'''</ol></main><footer>Open a song to play it, follow the words on the beat, or print its sheet.</footer></body></html>''')
-print(len(rows),'sheets'); os.system('find %s -type f | xargs ls -la'%ST)
+print(len(K['songs']),'sheets,',len(rows),'listed'); os.system('find %s -type f | xargs ls -la'%ST)

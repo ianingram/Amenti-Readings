@@ -5,6 +5,7 @@ The fake book is the studio's standard tool (Ian, 28 Dec 2026): one page per son
 ## The songbook (the permanent home)
 **https://ianingram.github.io/Amenti-Readings/rhyme-studio/** (Ian, 29 Dec 2026: "save the fake book to the repo so it has a permanent home; songs will stay on their individual sheets, so we can have a book of songs; when ready we can export the finished mp3s or their sheets").
 - `songs.json` lists the songs in order: folder, where it belongs, state, Claude page (`edit`), finished `mp3`. Contents page and sheets are written by `fakebook/book.py`; never edit them by hand.
+- `"hide": true` in `songs.json` keeps an unfinished song off the contents page (Ian, 30 Dec 2026); its sheet still opens by its link. Remove it when the song is done.
 - **Editing happens only on the song's Claude page.** The book's sheets play, print and download; they do not save changes, so there is one set of edits.
 - **Every time a song changes** ("check the fake book", new song, new words): save its database document as `<song>/placement.json`, put its page's `band.mp3` and `voices.mp3` in an audio folder, run `book.py`, send the stage folder to the Media Door (`to-door.yml`, folder `rhyme-studio`), unstage, commit, check the page live. All six songs' audio is needed by each run; fetch it from the door by the URLs in `song.json` (`audio`).
 - **Finished song:** its mp3 goes to the door as `rhyme-studio/<song>/<song>-vN.mp3` and into `songs.json`; lossless band, voices and tray go to `rhyme-studio/masters/`.

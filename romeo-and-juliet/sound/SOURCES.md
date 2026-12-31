@@ -267,3 +267,5 @@ v3 with Juliet's song "In the Garden" (take 1) set after Romeo's "He jests at sc
 `scene-ep07-v6.mp3` (31 Dec): as v5, the song fades in — -12 dB at its first note to full over 6 s, full as Juliet begins; the harp from the house meets it at that level (Ian).
 
 `scene-ep07-v7.mp3` (31 Dec): over v6 (`ep07-verse-twice.py`) — Ian: repeat the first verse, and the chorus as well. Juliet sings verse and refrain twice (the second pass laid in on the bar after the first refrain, 41.74 s), then the ringing chord into the spoken rhyme as before; the song is now about 2:44. Marks after 71.23 s +41.74 s.
+
+`scene-ep07-v8.mp3` (31 Dec): over v7 (`ep07-new-couplets.py`) — Ian's new spoken lines for In the Garden take 1 ("By my own self I swear before the envious moon… to thee I sing, and wait for your warm arms"), Juliet (sampler rj-garden-5, takes 3 and 4) over six bars of the band's own groove (bars 24–26, 28–30) laid in after "…my breath on the air", before "Romeo, Romeo, my love, can you hear?"; the fake book's room on her voice. Marks after 147.86 s +15.65 s.

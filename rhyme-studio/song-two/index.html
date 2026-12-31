@@ -11,6 +11,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 Kalam,"Comic Sans MS",cursive;overflow-x:clip;padding-bottom:240px}
 header,main{max-width:1240px;margin:auto;padding-inline:max(16px,2.5vw)}
+#lnsec{max-width:1240px;margin:auto;padding:28px max(16px,2.5vw) 10px;box-sizing:border-box}#lnsec h2{font:700 26px Kalam,cursive;margin:0 0 4px}.lnhow{color:var(--soft);font-size:16px;margin:0 0 10px}#lnotes{width:100%;box-sizing:border-box;font:20px/1.55 Kalam,cursive;color:var(--ink);background:transparent;border:1.5px solid var(--ink);border-radius:10px;padding:14px 16px;resize:vertical;min-height:260px}#lnotes:focus{outline:3px solid var(--r);outline-offset:2px}#lnstat{color:var(--soft);font-size:15px;min-height:1.4em;margin:6px 0 0}@media print{#lnsec{display:none}}
 header{padding-top:26px;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:4px 16px}
 h1{grid-column:1/-1;margin:0;text-align:center;font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:700}
 header p{margin:0}header p:nth-of-type(2){grid-column:3;text-align:right}
@@ -41,6 +42,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p id="feel"></p><p id="cred"></p>
 <p class="how" id="how"></p></header>
 <main id="book"></main><div id="head"></div>
+<section id="lnsec" aria-labelledby="lnh"><h2 id="lnh">Lyrics and notes</h2><p class="lnhow">Write lyrics, new lines, ideas and notes for Claude here. They save by themselves.</p><textarea id="lnotes" rows="14" spellcheck="true" aria-label="Lyrics and notes"></textarea><p id="lnstat" aria-live="polite"></p></section>
 <div id="dock" role="region" aria-label="Playback and placement"><ul id="list" hidden></ul><div id="tray" hidden></div>
 <div id="bk" hidden></div><div>
 <button id="play" disabled>Loading</button><button id="top" disabled>From the top</button><button id="hear" disabled>Hear this phrase</button>
@@ -97,10 +99,10 @@ function sys(i){
   const list=S.clips.filter(c=>!D.off[c.id]).map(c=>({c,b:beatOf(c)})).filter(p=>p.b+p.c.words[p.c.words.length-1][1]>=b0-.02&&p.b+p.c.words[0][1]<b1-.02).sort((a,b)=>a.b-b.b);
   const words=list.filter(p=>!isFx(p.c)),fxs=list.filter(p=>isFx(p.c));let deep=0;
   const lay=(ps,y0,gap)=>{const rows=[];for(const {c,b} of ps){let g='',m='',x0=1e9,x1=0;const first=X(Math.max(b0,b+c.words[0][1]));let row=rows.findIndex(e=>first+4>=e);if(row<0){row=rows.length<4?rows.length:rows.indexOf(Math.min(...rows))}let end=rows[row]===undefined?-99:rows[row];const y=y0+row*gap;
-    c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const x=X(t),wd=meas.measureText(w).width;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
+    c.words.forEach(([w,r],j)=>{const t=b+r;if(t<b0-.02||t>=b1-.02)return;const sp_=c.spoken?.74:1,x=X(t),wd=meas.measureText(w).width*sp_;let tx=Math.max(x-6,end+4);if(tx+wd>W-2)tx=Math.max(end+3,W-2-wd);end=tx+wd;x0=Math.min(x0,tx);x1=end;
       const on=Math.abs(t-Math.round(t))<.13,z=on?5.5:4,yy=top+2*sp;
       m+=isFx(c)?`<path d="M${x} ${bot+2}l-5 -8h10z" fill="currentColor"/>`:`<path d="M${x-z} ${yy-z}L${x+z} ${yy+z}M${x+z} ${yy-z}L${x-z} ${yy+z}M${x+z} ${yy-z}V${yy-21}" stroke="currentColor" stroke-width="${on?3:1.5}" fill="none" stroke-linecap="round"/>`;
-      g+=`<text data-w="${j}"${sel===c.id&&selW===j&&c.words.length>1?' text-decoration="underline"':''} x="${tx}" y="${y}" font-size="${fs}">${esc(w)}</text>`});
+      g+=`<text data-w="${j}"${sel===c.id&&selW===j&&c.words.length>1?' text-decoration="underline"':''} x="${tx}" y="${y}" font-size="${c.spoken?Math.round(fs*.74):fs}">${esc(w)}</text>`});
     if(!g)continue;rows[row]=end+6;deep=Math.max(deep,y-ly);
     o+=`<g class="ph c${S.roles[c.who][1]}${sel===c.id?' sel':''}${D.words[c.id]||c.silent?' new':''}" data-id="${c.id}" tabindex="0" role="button" aria-label="${esc(name(c)+': '+c.words.map(w=>w[0]).join(' ')+', '+where(b))}">${m}<rect class="pill" x="${x0-5}" y="${y-fs-3}" width="${x1-x0+10}" height="${fs+11}" rx="7"/>${g}${D.notes[c.id]?`<circle cx="${x1+4}" cy="${y-fs-2}" r="5" fill="currentColor"/>`:''}</g>`}return rows.length};
   const n=lay(words,ly,fs+12);lay(fxs,ly+Math.max(1,n)*(fs+14),fs+14);
@@ -173,9 +175,11 @@ $('lyr').oninput=()=>{const c=by[sel];if(!c)return;if(typed!==sel){commit('chang
 $('lyr').onblur=()=>{typed='';info()};$('lyr').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 /* sound */
 const kill=a=>{a.forEach(s=>{try{s.stop()}catch(e){}});a.length=0};
-function shot(b,at,len,when,skip,g,into,fade=.02){if(skip>=len)return;const s=ctx.createBufferSource(),v=ctx.createGain(),a=when,z=when+len-skip;s.buffer=b;s.connect(v);v.connect(ctx.destination);v.gain.setValueAtTime(0,a);v.gain.linearRampToValueAtTime(g,a+.004);if(z-a>fade+.02){v.gain.setValueAtTime(g,z-fade);v.gain.linearRampToValueAtTime(0,z)}s.start(a,at+skip,len-skip);into.push(s)}
-const play1=(b,at,len,t,from,t0,g,into,f)=>shot(b,at,len,t0+Math.max(0,t-from),Math.max(0,from-t),g,into,f);
-function voices(from,t0){for(const c of S.clips){if(c.silent||!buf[c.src]||D.off[c.id]||(isFx(c)?nofx:mute))continue;const t=beatOf(c)*BT-c.anchor;if(t+c.len<=from)continue;play1(buf[c.src],c.at,c.len,t,from,t0,10**((c.g+vol(c))/20),srcs)}}
+/* a room for the voices, added live after any cut (30 Dec 2026): dry takes, so a cut piece never carries the echo of the word before it */
+let ROOM=null;function room(){if(ROOM)return ROOM;const n=Math.round(ctx.sampleRate*1.2),ir=ctx.createBuffer(2,n,ctx.sampleRate);for(let ch=0;ch<2;ch++){const d=ir.getChannelData(ch);for(const [t,g] of [[.011,.25],[.023,.19],[.041,.125],[.067,.09]])d[Math.round((t+ch*.0013)*ctx.sampleRate)]+=g;for(let i=0;i<n;i++)d[i]+=(Math.random()*2-1)*Math.exp(-i/ctx.sampleRate/.3)*.044}ROOM=ctx.createConvolver();ROOM.normalize=false;ROOM.buffer=ir;ROOM.connect(ctx.destination);return ROOM}
+function shot(b,at,len,when,skip,g,into,fade=.02,wet=0){if(skip>=len)return;const s=ctx.createBufferSource(),v=ctx.createGain(),a=when,z=when+len-skip;s.buffer=b;s.connect(v);v.connect(ctx.destination);if(wet)v.connect(room());v.gain.setValueAtTime(0,a);v.gain.linearRampToValueAtTime(g,a+.004);if(z-a>fade+.02){v.gain.setValueAtTime(g,z-fade);v.gain.linearRampToValueAtTime(0,z)}s.start(a,at+skip,len-skip);into.push(s)}
+const play1=(b,at,len,t,from,t0,g,into,f,w)=>shot(b,at,len,t0+Math.max(0,t-from),Math.max(0,from-t),g,into,f,w);
+function voices(from,t0){for(const c of S.clips){if(c.silent||!buf[c.src]||D.off[c.id]||(isFx(c)?nofx:mute))continue;const t=beatOf(c)*BT-c.anchor;if(t+c.len<=from)continue;play1(buf[c.src],c.at,c.len,t,from,t0,10**((c.g+vol(c))/20),srcs,undefined,S.room&&!isFx(c)?1:0)}}
 /* the sketch band: guitar on every beat, bass drum on 1 and 3, snare on 2 and 4 */
 const PAT=[[0,'',1,1],[1,'',.62,.5],[1.5,'^',.4,.5],[2,'',.8,1],[3,'',.62,.5],[3.5,'^',.4,.5]];
 function sketch(from,t0){const N=bars();for(let n=0;n<N;n++){const c=KIT[chord(n)]?chord(n):'Am';for(const [q,u,g,d] of PAT){const t=(n*4+q)*BT,[at,len]=KIT[c+u];if(t+len>from)play1(buf.kit,at,Math.min(len,n===N-1&&q===3?len:d*BT*1.25),t,from,t0,g,bsrc,.06)}
@@ -205,7 +209,7 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringi
 async function cloud(){if(BOOK){try{const r=await fetch('placement.json');if(r.ok){const d=await r.json();for(const k of KS)Object.assign(D[k],d[k]||{});setBT();rebuild();W=0;layout();sel=null;writing();feel();info()}}catch(e){}if(D.meta.title){$('h1').textContent=D.meta.title;document.title=D.meta.title}return}let u;try{u=window.claude&&await claude.use('db')}catch(e){}if(!u){alone();return}db=u;try{const s=await db.doc('song/placement').get(),fromCache=s.metadata&&s.metadata.fromCache;if(s.exists){const d=s.data();if(d.rev&&d.rev>S.rev){old();return}for(const k of KS)for(const i in d[k]||{})if(!touched[k][i])D[k][i]=J(d[k][i]);setBT();rebuild();W=0;layout();writing();if(!by[sel])sel=null;info();hbtn();ready=true;stat('Saved')}else if(!fromCache)ready=true;if(ready&&KS.some(k=>Object.keys(touched[k]).length))save()}catch(e){alone()}}
 /* the songbook's copy of a sheet (GitHub Pages): it plays, prints and exports. Editing stays on the song's Claude page */
 function bookBar(){document.body.classList.add('bk');for(const i of ['left','right','snap','soft','loud','undo','redo','snd','say','dup','slice','join','cut','back','chg','copy','lyr','note'])$(i).hidden=true;document.querySelector('label[for=lyr]').hidden=true;$('write').hidden=true;
-  const u=$('bk'),a=(t,h,x)=>{const e=document.createElement('a');e.textContent=t;e.href=h;Object.assign(e,x||{});u.append(e)};u.hidden=false;a('All songs','../');if(S.mp3)a('Download the mp3',S.mp3,{target:'_blank',rel:'noopener'});if(S.edit)a('Edit this sheet',S.edit,{target:'_blank',rel:'noopener'});const b=document.createElement('button');b.textContent='Print or save as PDF';b.onclick=()=>print();u.append(b);$('how').textContent='Press Play to follow the song. Click a line to hear it, or a bar to start there.'}
+  const u=$('bk'),a=(t,h,x)=>{const e=document.createElement('a');e.textContent=t;e.href=h;Object.assign(e,x||{});u.append(e)};u.hidden=false;a('All songs',S.home||'../');if(S.mp3)a('Download the mp3',S.mp3,{target:'_blank',rel:'noopener'});if(S.edit)a('Edit this sheet',S.edit,{target:'_blank',rel:'noopener'});const b=document.createElement('button');b.textContent='Print or save as PDF';b.onclick=()=>print();u.append(b);$('how').textContent='Press Play to follow the song. Click a line to hear it, or a bar to start there.'}
 /* on paper: two bars a line at a fixed width, whatever the size of the window */
 addEventListener('beforeprint',()=>{sel=null;PW=940;W=0;layout()});addEventListener('afterprint',()=>{PW=0;W=0;layout()});
 function feel(){const v=D.meta.bpm||S.bpm;$('feel').textContent=(v<76?'Slow':v<112?'Medium slow':v<132?'Medium':'Fast')+', '+v+' beats a minute. '+(S.feel||'')}
@@ -219,5 +223,12 @@ function feel(){const v=D.meta.bpm||S.bpm;$('feel').textContent=(v<76?'Slow':v<1
   layout();new ResizeObserver(layout).observe(book);new ResizeObserver(()=>{document.body.style.paddingBottom=$('dock').offsetHeight+50+'px'}).observe($('dock'));writing();feel();const f=S.clips.find(c=>!D.off[c.id]);if(f)pick(f.id);else info();hbtn();cloud();
   try{ctx=new (window.AudioContext||window.webkitAudioContext)();const fs=S.sketch?['kit','tray']:['band','voices','tray'];let got=0;await Promise.all(fs.map(async n=>{const r=await fetch(BOOK&&S.audio&&S.audio[n]||n+'.mp3');if(!r.ok)throw 0;const b=await new Promise((y,z)=>r.arrayBuffer().then(a=>ctx.decodeAudioData(a,y,z),z));got++;$('play').textContent='Loading '+got+'/'+fs.length;if(n==='band')band=b;else buf[n]=b}));$('play').disabled=$('top').disabled=false;$('play').textContent='Play';info()}catch(e){$('play').textContent='Sound failed';stat('The sound did not load. Reload the page to try again.')}
 })();
+/* 30 Dec 2026 (Ian: "a notes section for adding lyrics"): free text under the sheet, its own document song/lyrics, saved as you type */
+(async()=>{const ta=$('lnotes'),st=t=>{$('lnstat').textContent=t};if(BOOK){$('lnsec').hidden=true;return}
+let u;try{u=window.claude&&await claude.use('db')}catch(e){}
+const LK=KEY+'-lyrics';if(!u){try{ta.value=localStorage.getItem(LK)||''}catch(e){}st('Saved in this browser only.');ta.addEventListener('input',()=>{try{localStorage.setItem(LK,ta.value)}catch(e){}});return}
+const ref=u.doc('song/lyrics');try{const s=await ref.get();if(s.exists)ta.value=s.data().text||''}catch(e){st('Could not load the notes. Reload to try again.')}
+let t;ta.addEventListener('input',()=>{clearTimeout(t);st('Saving…');t=setTimeout(async()=>{try{await ref.set({text:ta.value,at:Date.now()});st('Saved')}catch(e){st('Not saved. Copy your text somewhere safe and reload.')}},800)})})();
+
 }
 </script></body></html>

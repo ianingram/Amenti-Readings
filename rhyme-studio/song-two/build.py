@@ -5,6 +5,7 @@ sys.path.insert(0,'/home/claude/fakebook'); from align import align
 D,OUT=sys.argv[1:3]; SR=44100; S=json.load(open(OUT+'/song.json')); BT=60/S['bpm']
 TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 take 3, 'your cousin Mercutio, and meet me at dawn' (Ian)
     'p1':D[:-1]+'6/05','p2':D[:-1]+'6/09',      # Ian's corrections, 31 Dec: 'my cousin, good Mercutio' (rhymes with Romeo), 'Call me thy love and ye know...'
+    's1':D[:-1]+'7/03','m1':D[:-1]+'8/03',      # Ian, 31 Dec 01:26: 'standing at the church | of San Zeno'; the verse ends 'if ye will be mine'
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
     'r1':D[:-1]+'4/05','r2':D[:-1]+'4/06','r2b':D[:-1]+'4/10','r3':D[:-1]+'4/12'}      # Romeo's answer: sampler song-two-4, his Heartless Hinds voice
 #        id   take  from   to    first word on beat   words
@@ -26,15 +27,15 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('R-3','p1',5.70,'good', 88.,'I swore I would stand by my cousin,'),
    ('R-3b','p1','good',None, 92.2,'good Mercutio,'),
    ('R-4','r1',7.42,8.40, 95.,'but at dawn'),
-   ('R-5','r1',8.42,None, 96.5,"I'll be first at the church of San Zeno."),
-   ('R-6','p2', .16,2.68, 101.,'Call me thy love, and ye know'),
-   ('R-7','p2',2.72,4.90, 106.,"I'll climb o'er thy wall,"),
+   ('R-5','s1',1.46,2.80, 96.5,"I'll be first"),
+   ('R-5b','s1',2.84,4.58, 99.5,'standing at the church'),      # Ian: 100; half a beat earlier, so it is over before 'of San Zeno' at his 102.187
+   ('R-5c','s1',4.60,None, 102.187,'of San Zeno.'),
+   ('R-6','p2', .16,2.68, 104.,'Call me thy love, and ye know'),
+   ('R-7','p2',2.72,4.90, 108.,"I'll climb o'er thy wall,"),
    ('R-8','p2',4.92,None, 111.,'the moon does also fall.'),
    ('R-9','r3', .24,2.36, 116.,'So let the moon climb,'),
    ('R-10','r3',2.40,4.95, None,'let her have the whole sky,'),
-   ('R-11','r3',5.10,7.20, 124.,'thou art my wherefore,'),
-   ('R-12','r3',7.22,8.44, None,'my therefore,'),
-   ('R-13','r3',8.46,None, None,'my why.'),
+   ('R-11','m1',4.34,None, 124.,'if ye will be mine.'),
 # "Hark" (Ian's words, 31 Dec), from bar 39, straight out of the second solo
    ('R-14','h1', .18, .95, 152.,'Hark!'),
    ('R-15','h1',1.00,3.75, 154.,'Beyond what yonder window breaks,'),

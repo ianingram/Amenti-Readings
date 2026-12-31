@@ -2,14 +2,16 @@
 # Dry takes, natural pace, cut only at her breaths; the page adds her balcony room. Writes voices.wav and song.json's clips.
 import sys, json, time, numpy as np, soundfile as sf, librosa, scipy.signal as sg
 sys.path.insert(0,'/home/claude/fakebook'); from align import align
-D,OUT=sys.argv[1:3]; SR=44100; S=json.load(open(OUT+'/song.json')); BT=60/S['bpm']
+D,OUT=sys.argv[1:3]; SR=44100; SH=16; S=json.load(open(OUT+'/song.json')); BT=60/S['bpm']
 TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 take 3, 'your cousin Mercutio, and meet me at dawn' (Ian)
     'p1':D[:-1]+'6/05','p2':D[:-1]+'6/09',      # Ian's corrections, 31 Dec: 'my cousin, good Mercutio' (rhymes with Romeo), 'Call me thy love and ye know...'
     's1':D[:-1]+'7/03','m1':D[:-1]+'8/03',      # Ian, 31 Dec 01:26: 'standing at the church | of San Zeno'; the verse ends 'if ye will be mine'
+    'g1':D[:-1]+'10/01',      # sampler song-two-10
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
     'r1':D[:-1]+'4/05','r2':D[:-1]+'4/06','r2b':D[:-1]+'4/10','r3':D[:-1]+'4/12'}      # Romeo's answer: sampler song-two-4, his Heartless Hinds voice
 #        id   take  from   to    first word on beat   words
-L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
+L=[('R-0','g1',.80,None,-6.,'He jests at scars, that never felt a wound.'),      # beat 10 of the garden
+   ('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('J-2a','y1',.36,'your',24.,'Forswear'),
    ('J-2b','y1','your',3.70, 24.944,'your promise to your cousin Mercutio,'),
    ('J-3','y1',3.86,5.50, 29.5,'and meet me at dawn,'),        # Ian: 29.5
@@ -32,18 +34,18 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('R-5c','s1',4.60,None, 102.187,'of San Zeno.'),
    ('R-6','p2', .16,2.68, 104.,'Call me thy love, and ye know'),
    ('R-7','p2',2.72,4.90, 108.,"I'll climb o'er thy wall,"),
-   ('R-8','p2',4.92,None, 111.,'the moon does also fall.'),
+   ('R-8','p2',4.92,None, 112.,'the moon does also fall.'),
    ('R-9','r3', .24,2.36, 116.,'So let the moon climb,'),
    ('R-10','r3',2.40,4.95, None,'let her have the whole sky,'),
    ('R-11','m1',4.34,None, 124.,'if ye will be mine.'),
-# "Hark" (Ian's words, 31 Dec), from bar 39, straight out of the second solo
-   ('R-14','h1', .18, .95, 152.,'Hark!'),
-   ('R-15','h1',1.00,3.75, 154.,'Beyond what yonder window breaks,'),
-   ('R-16','h1',3.80,5.46, 160.,"I'm crying out to heaven,"),
+# "Hark" (Ian's words, 31 Dec), from bar 41, straight out of the second solo
+   ('R-14','h1', .18, .95, 144.,'Hark!'),
+   ('R-15','h1',1.00,3.75, 146.,'Beyond what yonder window breaks,'),
+   ('R-16','h1',3.80,5.46, 152.,"I'm crying out to heaven,"),
    ('R-17','h1',5.48,None, None,'and raising all of the stakes.'),
-   ('R-18','h2', .16,2.20, 168.,'Die, envious moon,'),
-   ('R-19','h2',2.25,4.65, 172.,'Juliet is the sun.'),
-   ('R-20','h2',4.85,6.68, 176.,'Love giveth me wings,'),
+   ('R-18','h2', .16,2.20, 160.,'Die, envious moon,'),
+   ('R-19','h2',2.25,4.65, 164.,'Juliet is the sun.'),
+   ('R-20','h2',4.85,6.68, 168.,'Love giveth me wings,'),
    ('R-21','h2',6.70,None, None,'and poureth my chorus on.')]
 def take(k):
     y,_=librosa.load((TK[k]+'.wav' if isinstance(TK[k],str) else '%s/%02d.wav'%(D,TK[k])),sr=SR); y=sg.sosfilt(sg.butter(2,110,'hp',fs=SR,output='sos'),y.astype(float)); y=sg.sosfilt(sg.butter(2,7500,'lp',fs=SR,output='sos'),y)
@@ -69,9 +71,14 @@ for id,k,a,b,beat,t in L:
 v=np.concatenate(parts); v=np.stack([v,v],1)
 # the guitar solo (solo.py), in two halves
 for q in json.load(open('/home/claude/studio/solo/solo.json')):
-    z=sf.read('/home/claude/studio/solo/%s.wav'%q['id'])[0]*1.4; clips.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[dict(a='guitar solo',b='solo climbs',c='second solo',d='solo rolls up')[q['id'][-1]],0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
-sf.write(OUT+'/voices.wav',v,SR); print('peak',np.abs(v).max())
+    z=sf.read('/home/claude/studio/solo/%s.wav'%q['id'])[0]*1.4; q['beat']={'solo-c':128.,'solo-d':136.}.get(q['id'],q['beat']); clips.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[dict(a='guitar solo',b='solo climbs',c='second solo',d='solo rolls up')[q['id'][-1]],0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
+# the garden before the band (garden.py) and Romeo's first words; the song itself starts four bars later (Ian, 31 Dec)
+for c in clips: c['beat']=round(c['beat']+SH,3)
+gc=[]
+for q in json.load(open('/home/claude/studio/garden/garden.json')):
+    z=sf.read('/home/claude/studio/garden/%s.wav'%q['id'])[0]*1.4; gc.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
+clips=gc+clips; sf.write(OUT+'/voices.wav',v,SR); print('peak',np.abs(v).max())
 # Ian's cuts so far (30 Dec 22:19): 'Romeo, | Romeo, wherefore | art thou Romeo?'
 sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/fakebook'); from bake import merge
-S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3':{'1':.164}},'pos':{'J-1~1':18.329,'J-1~3':20.969,'J-3':30,'J-3~1':30.5,'J-6':39}})[0]
-S['voiced']=True; S['chords']=['Am','Dm','Am','E']*8+['Am','Dm']+['Am','Dm','Am','E']*5; S['sections']=[[0,'Intro',''],[4,'Juliet',''],[16,'Guitar solo',''],[20,'Romeo',''],[34,'Second solo',''],[38,'Romeo: Hark',''],[46,'Hook','']]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3':{'1':.164}},'pos':{'J-1~1':34.329,'J-1~3':36.969,'J-3':46,'J-3~1':46.5,'J-6':55}})[0]
+S['voiced']=True; S['chords']=['NC']*4+['Am','Dm','Am','E']*13; S['drumsFrom']=6; S['ease']=[4,8]; S['sections']=[[0,'The garden',''],[4,'Guitar',''],[8,'Juliet',''],[20,'Guitar solo',''],[24,'Romeo',''],[36,'Second solo',''],[40,'Romeo: Hark',''],[48,'Hook','']]; S['room']=1; sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/song-two'); from pics import PICS; S['pics']=PICS; S['picbase']='https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/'; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

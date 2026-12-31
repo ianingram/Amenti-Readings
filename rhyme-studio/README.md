@@ -43,3 +43,5 @@ The three play songs were split into band and voices from their own builds (`bui
 - San Zeno is said "san ZEE-no". The cousin is Mercutio (Ian, 30 Dec 2026; it was "Benvolino" first): the promise is to stand with him in the feud, which ties the song to Heartless Hinds.
 - Romeo speaks in his Heartless Hinds direction (light young tenor, ~160 Hz); "low" or "close" in the direction drops him to ~125 and he sounds too old.
 - Mercutio rhymes with Romeo (Ian, 31 Dec 2026): four syllables, mer-KYOO-shee-oh. In the sampler write "Mercue-shee-oh".
+
+**Song two's garden opening and pictures (31 Dec 2026).** `song-two/garden.py SFX_DIR OUT_DIR` makes the four bars before the band (BigSoundBank CC0: 1470 crickets, 0426 insects, 2452 a fall into grass, 3216 gravel steps, 3088 nightingale); `build.py` puts them on the sheet and moves the song four bars later (`SH`). In any song.json: a bar of `NC` is silent ("N.C."), `drumsFrom` = the drums' first bar, `ease: [bar, bar]` = the guitar comes up from soft, `pics: [[beat, file]]` + `picbase` = "Watch with pictures" (song two's list is `song-two/pics.py`, all from Romeo and Juliet episodes 6 and 7).

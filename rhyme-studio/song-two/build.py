@@ -52,8 +52,12 @@ for id,k,a,b,beat,t in L:
     if beat is None: beat=prev[0]+(t0-prev[1])/BT
     prev=(beat,t0); clips.append(dict(id=id,who=id[0],beat=round(beat,3),at=round(pos,4),len=round(len(z)/SR,3),anchor=round(t0-a,3),words=[[w,round((x-t0)/BT,3)] for w,(x,_) in zip(ws,m)]))
     parts+=[z,np.zeros(int(.35*SR))]; pos+=(len(z)+int(.35*SR))/SR; print('%-5s %.2f-%.2f'%(id,beat,beat+(end-(t0-a))/BT),[(w,round(beat+x,2)) for w,x in clips[-1]['words']])
-v=np.concatenate(parts); sf.write(OUT+'/voices.wav',np.stack([v,v],1),SR); print('peak',np.abs(v).max())
+v=np.concatenate(parts); v=np.stack([v,v],1)
+# the guitar solo (solo.py), in two halves
+for q in json.load(open('/home/claude/studio/solo/solo.json')):
+    z=sf.read('/home/claude/studio/solo/%s.wav'%q['id'])[0]*1.4; clips.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[['guitar solo' if q['id'][-1]=='a' else 'solo climbs',0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
+sf.write(OUT+'/voices.wav',v,SR); print('peak',np.abs(v).max())
 # Ian's cuts so far (30 Dec 22:19): 'Romeo, | Romeo, wherefore | art thou Romeo?'
 sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/fakebook'); from bake import merge
-S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825}},'pos':{'J-1~1':18.329,'J-1~3':20.969}})[0]
-S['voiced']=True; S['chords']=['Am','Dm','Am','E']*11; S['sections']=[[0,'Intro',''],[4,'Juliet',''],[16,'Guitar',''],[20,'Romeo',''],[34,'Hook','']]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3':{'1':.164}},'pos':{'J-1~1':18.329,'J-1~3':20.969,'J-3':30,'J-3~1':30.5,'J-6':39}})[0]
+S['voiced']=True; S['chords']=['Am','Dm','Am','E']*11; S['sections']=[[0,'Intro',''],[4,'Juliet',''],[16,'Guitar solo',''],[20,'Romeo',''],[34,'Hook','']]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

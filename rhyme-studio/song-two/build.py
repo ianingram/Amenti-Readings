@@ -4,6 +4,7 @@ import sys, json, time, numpy as np, soundfile as sf, librosa, scipy.signal as s
 sys.path.insert(0,'/home/claude/fakebook'); from align import align
 D,OUT=sys.argv[1:3]; SR=44100; S=json.load(open(OUT+'/song.json')); BT=60/S['bpm']
 TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 take 3, 'your cousin Mercutio, and meet me at dawn' (Ian)
+    'p1':D[:-1]+'6/05','p2':D[:-1]+'6/09',      # Ian's corrections, 31 Dec: 'my cousin, good Mercutio' (rhymes with Romeo), 'Call me thy love and ye know...'
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
     'r1':D[:-1]+'4/05','r2':D[:-1]+'4/06','r2b':D[:-1]+'4/10','r3':D[:-1]+'4/12'}      # Romeo's answer: sampler song-two-4, his Heartless Hinds voice
 #        id   take  from   to    first word on beat   words
@@ -20,14 +21,15 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('J-10','z4',2.60,4.80,56.,'wherefore or therefore'),
    ('J-11','z4',4.86,None,60.,'to thee I would fly.'),
 # Romeo under the balcony, from bar 21. A beat of None = where it falls naturally after the piece before it.
-   ('R-1','r1', .22,1.88, 80.,'Juliet, Juliet,'),
-   ('R-2','r1',1.88,4.12, None,'the world calls me Romeo,'),
-   ('R-3','r1',4.20,7.32, 88.,'I swore I would stand by my cousin Mercutio,'),
-   ('R-4','r1',7.42,8.40, 94.,'but at dawn'),
-   ('R-5','r1',8.42,None, None,"I'll be first at the church of San Zeno."),
-   ('R-6','r2', .16,3.35, 102.,"Call me but love, and I'll bury the hate."),
-   ('R-7','r2b',.30,2.40, 108.,"I climbed o'er thy wall,"),
-   ('R-8','r2b',2.45,None, None,"and thou say'st I am late?"),
+   ('R-1','p1', .20,2.34, 80.,'Juliet, Juliet,'),
+   ('R-2','p1',2.36,5.50, 83.,'the world calls me Romeo,'),
+   ('R-3','p1',5.70,'good', 88.,'I swore I would stand by my cousin,'),
+   ('R-3b','p1','good',None, 92.2,'good Mercutio,'),
+   ('R-4','r1',7.42,8.40, 95.,'but at dawn'),
+   ('R-5','r1',8.42,None, 96.5,"I'll be first at the church of San Zeno."),
+   ('R-6','p2', .16,2.68, 101.,'Call me thy love, and ye know'),
+   ('R-7','p2',2.72,4.90, 106.,"I'll climb o'er thy wall,"),
+   ('R-8','p2',4.92,None, 111.,'the moon does also fall.'),
    ('R-9','r3', .24,2.36, 116.,'So let the moon climb,'),
    ('R-10','r3',2.40,4.95, None,'let her have the whole sky,'),
    ('R-11','r3',5.10,7.20, 124.,'thou art my wherefore,'),
@@ -51,9 +53,10 @@ def marks(k,a,b,ws): z=librosa.resample(T[k][int(a*SR):int(b*SR)],orig_sr=SR,tar
 m=marks('z3',4.5,len(T['z3'])/SR,'Here still I wait while the hour groweth late'.split()); y=T['z3']; i=np.arange(int((m[3][0]+.12)*SR),int((m[4][0]+.02)*SR),200); cut=i[np.argmin([np.mean(y[q-300:q+300]**2) for q in i])]/SR
 print('wait|while',[tuple(round(q,2) for q in p) for p in m[3:5]],round(cut,3))
 yc=marks('y1',.36,3.70,'Forswear your promise to your cousin Mercutio'.split())[1][0]-.03
+gm=marks('p1',5.7,len(T['p1'])/SR,'I swore I would stand by my cousin good Mercutio'.split()); y=T['p1']; i=np.arange(int(gm[7][1]*SR),int((gm[8][0]+.03)*SR),200); gd=float(i[np.argmin([np.mean(y[q-300:q+300]**2) for q in i])]/SR); print('cousin|good',round(gd,2))
 clips=[]; parts=[np.zeros(int(.3*SR))]; pos=.3
 for id,k,a,b,beat,t in L:
-    a,b=[yc if q=='your' else q for q in (a,b)]
+    a,b=[yc if q=='your' else gd if q=='good' else q for q in (a,b)]
     if id=='J-7': b=cut
     if id=='J-8': a=cut
     b=b or len(T[k])/SR; ws=t.split(); m=marks(k,a,b,ws); z=T[k][int(a*SR):int(b*SR)].copy(); e=np.flatnonzero(np.abs(z)>.006); z=z[:min(len(z),e[-1]+int(.12*SR))]; f=int(.012*SR); z[:f]*=np.linspace(0,1,f); f=int(.06*SR); z[-f:]*=np.linspace(1,0,f)

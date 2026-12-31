@@ -13,7 +13,7 @@ for i,s in enumerate(K['songs'],1):
     sd=s['dir']+('/'+s['sheet'] if s.get('sheet') else ''); d=R+'/'+sd; S=json.load(open(d+'/song.json')); S['edit']=s['edit']; S.pop('mp3',None)
     if s.get('mp3'): S['mp3']=s['mp3']
     was=S.get('audio') or {}; S['audio']=dict(sh); S['home']='../'*(sd.count('/')+1)
-    if not S.get('sketch'): S['audio'].update({n:door(f,s['dir']) if os.path.exists(f:='%s/%s/%s.mp3'%(A,s['dir'],n)) else was[n] for n in ('band','voices')})   # no new recording: the one already on the door
+    if not S.get('sketch') or S.get('voiced'): S['audio'].update({n:door(f,s['dir']) if os.path.exists(f:='%s/%s/%s.mp3'%(A,s['dir'],n)) else was[n] for n in (('voices',) if S.get('sketch') else ('band','voices'))})   # no new recording: the one already on the door
     json.dump(S,open(d+'/song.json','w'),ensure_ascii=False)
     for f in ('tray.json','kit.json'): shutil.copy(here+'/shared/'+f,d+'/'+f)
     P=json.load(open(d+'/placement.json')) if os.path.exists(d+'/placement.json') else {}

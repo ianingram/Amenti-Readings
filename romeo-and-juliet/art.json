@@ -1306,28 +1306,43 @@
     "from": 28,
     "images": [
      "ep05-tyb-master-1.jpg",
-     "ep05-cuff-slap-2.jpg"
+     "ep05-tyb-master-0.jpg",
+     "ep05-tyb-master-2.jpg"
     ]
    },
    {
     "from": 30,
     "images": [
+     "ep05-tyb-chest-2.jpg",
+     "ep05-tyb-chest-0.jpg",
+     "ep05-cuff-slap-0.jpg"
+    ]
+   },
+   {
+    "from": 30,
+    "at": "go: Be quiet, or",
+    "images": [
+     "ep05-cuff-slap-2.jpg",
      "ep05-cuff-fall-2.jpg",
      "ep05-cuff-knee-2.jpg"
     ],
-    "at": "Be quiet, or",
     "durs": [
-     2
-    ]
+     1.4,
+     3.2
+    ],
+    "cut": true,
+    "cuts": true
    },
    {
     "from": 31,
     "images": [
+     "ep05-cuff-rise-3.jpg",
      "ep05-tyb-door-0.jpg",
      "ep05-tyb-romeo-0.jpg"
     ],
     "durs": [
-     4.5
+     3.2,
+     2.8
     ]
    },
    {

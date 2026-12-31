@@ -1,4 +1,5 @@
-# R&J III.1 · 31 Dec 2026 · v10 over v9 (Ian: "the new street scene with Tybalt's coach… I thought the point was to have
+# R&J III.1 · 31 Dec 2026 · v11 over v9 (v10 was 8 dB quieter: Ian, "the music is still very low")
+#   first built as v10 over v9 (Ian: "the new street scene with Tybalt's coach… I thought the point was to have
 #   Heartless Hinds playing in the background during this"). Under Benvolio and Mercutio's talk of the heat and of
 #   quarrelling (24.5–137.4 s), while Tybalt's carriage scene runs in the pictures, his song plays from the carriage:
 #   Heartless Hinds, band only (from bar 1: the intro, the Tybalt verse, the hook — no singer), following the pictures:
@@ -28,7 +29,7 @@ x = dec(V); T0, T1 = 24.5, 137.4; L = S(T1 - T0); tt = np.arange(L) / SR + T0
 # the carriage's path, from the pictures: (time, distance 0 near .. 1 far)
 PATH = [(24.5, 1.0), (43, .85), (57, .55), (66, .12), (80, .15), (90, .6), (98, .65), (104, .25), (118, .1), (137.4, .05)]
 dist = np.interp(tt, *zip(*PATH)).astype(np.float32)
-lvl = (10 ** (-14 * dist ** 1.3 / 20)).astype(np.float32)                              # 14 dB quieter far off
+lvl = (10 ** (-10 * dist ** 1.3 / 20)).astype(np.float32)                              # 10 dB quieter far off (31 Dec, Ian: 'still very low')
 lvl *= np.clip((tt - T0) / 3.0, 0, 1) * np.clip((T1 - tt) / .6, 0, 1)                 # in from silence; stops for Tybalt
 pan = np.interp(tt, [24.5, 60, 72, 84, 96, 137.4], [-.5, -.45, 0, .55, .3, .1]).astype(np.float32)
 def place(m, cut_far=900, cut_near=3400):
@@ -37,10 +38,10 @@ def place(m, cut_far=900, cut_near=3400):
 sp = bp(x[S(T0):S(T1)].mean(1), 300, 3000); w = S(.05)
 e = np.sqrt(np.convolve(sp ** 2, np.ones(w) / w, 'same')); e = np.convolve(e, np.ones(S(.25)) / S(.25), 'same')
 talk = np.clip((20 * np.log10(e + 1e-9) - (-46)) / 10, 0, 1).astype(np.float32)
-duck = 10 ** (-6 * talk / 20)
+duck = 10 ** (-4.5 * talk / 20)
 vref = float(np.sqrt(np.mean(x[S(38):S(125)] ** 2)))
 band = dec(BAND)[:L].mean(1); band = band / float(np.sqrt(np.mean(band[S(10):] ** 2)))
-mus = place(band) * duck[:, None] * vref * 10 ** (-13 / 20)
+mus = place(band) * duck[:, None] * vref * 10 ** (-5 / 20)
 # the horses and the wheels: passing at ~72 s, and close again with the horses' pictures ~104 s
 h = dec(HORSE, 1); hc = 10.0; hooves = np.zeros(L, np.float32)
 for centre, gain in ((72.0, 1.0), (104.0, .8)):
@@ -51,7 +52,7 @@ while len(c) < L: c = np.concatenate([c, c[S(.5):]])
 wheels = c[:L] * .45 * np.interp(tt, [24.5, 55, 62, 112, 120, 137.4], [0, 0, 1, 1, .4, .3]).astype(np.float32)
 hw = hooves + wheels; hw = np.tanh(hw / (np.percentile(np.abs(hw), 99.5) + 1e-9) * .8)
 hw = hw / float(np.sqrt(np.mean(hw[S(68 - T0):S(76 - T0)] ** 2)))
-hor = place(hw, 1200, 4200) * duck[:, None] * vref * 10 ** (-17 / 20)
+hor = place(hw, 1200, 4200) * duck[:, None] * vref * 10 ** (-11 / 20)
 add = mus + hor; out = x.copy(); win = out[S(T0):S(T0) + L]; win += add
 pk = np.abs(win).max()                                                         # only inside the carriage stretch: v9's own peaks
 if pk > .985:                                                                  # (the storm's thunder) are left exactly as they were

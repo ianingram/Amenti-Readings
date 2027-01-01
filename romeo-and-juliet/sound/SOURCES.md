@@ -272,3 +272,6 @@ v3 with Juliet's song "In the Garden" (take 1) set after Romeo's "He jests at sc
 
 ## scene-ep07-v9.mp3 (31 Dec 2026) — II.2, the band practising on a rooftop
 v8 plus, from Juliet's return to the end of the scene, a band on a neighbouring roof practising In the Garden (C. Austin Miles, 1912, public domain; the hymn's four parts from the Timeless Truths MusicXML). No harp (Ian). Fiddle = VSCO 2 CE solo violin arco; lute = VSCO 2 CE solo violin and cello pizzicato; viol = VSCO 2 CE cello section; frame drum = VSCO 2 CE conga, low-passed (all CC0). Built by `ep07-rooftop-band.py`.
+
+## scene-ep07-v10.mp3 (31 Dec 2026) — II.2, the band's tail
+v8 plus the rooftop band as in v9, but the last run plays the whole song as Romeo leaves (verse under his last lines, refrain alone after his exit, a final rolled A-flat chord); the scene runs to 946 s (was 921.8). Same VSCO 2 CE sources (CC0). `ep07-rooftop-band.py`.

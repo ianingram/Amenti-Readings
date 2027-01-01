@@ -13,6 +13,9 @@
 #   and, as Romeo leaves, the refrain played right through, rising as the scene ends.
 #   Open air across the roofs: high-cut by distance (3 kHz), slaps off tiles and walls, an open tail, off to the right;
 #   under the lovers (−17 dB), ducked under their words, up to −8 dB once Romeo has gone. Nothing before 720 s changes.
+#   31 Dec, v10 (Ian: "add the tail"): as Romeo leaves the band plays the song through — the verse under his last lines,
+#   the refrain alone after his exit, a final rolled A-flat chord — so the scene now runs on ~24 s past its old end, the band's
+#   and the rooftop pictures' own time. Nothing before the last run changes.
 #   usage: ep07-rooftop-band.py v8.mp3 vsco_dir score.xml out.wav
 import sys, re, glob, subprocess, numpy as np, scipy.signal as sg, soundfile as sf, xml.etree.ElementTree as ET
 V, VS, XML, OUT = sys.argv[1:5]; SR = 44100; S = lambda t: int(round(t * SR))
@@ -85,7 +88,7 @@ CPZ = bank('Strings/Cello Section/pizzT/*.wav', r'_([A-G]#?)(\d)_v1_RR')
 VIOL = bank('Strings/Cello Section/susvib/*.wav', r'_([A-G]#?)(\d)_v1_')
 CONGA = [load(f) for f in sorted(glob.glob(VS + 'Percussion/Conga-HitN_v1_rr*_Sum.wav'))]
 TAP = [load(f) for f in sorted(glob.glob(VS + 'Percussion/Conga-Tap1_v1_rr*_Sum.wav'))]
-LEN = S(TE(END) + 4)
+LEN = S(TE(END) + 8)
 stems = {k: np.zeros(LEN, np.float32) for k in ('fid', 'lute', 'viol', 'drum')}
 def put(k, y, t):
     i = S(t); n = min(len(y), LEN - i); stems[k][i:i + n] += y[:n]
@@ -102,6 +105,11 @@ for e in np.arange(0, END, 3):
     for j, m in enumerate(up[:2]):
         put('lute', note(pz(m), m, E8, .34, rel=.2, atk=.003, ring=.3), TE(e + 1 + j) + rng.uniform(0, .012))
     if len(up) > 2: put('lute', note(pz(up[2]), up[2], E8, .26, rel=.2, atk=.003, ring=.3), TE(e + 2) + .03)
+# the last chord: the lute rolls A-flat and lets it ring, the viol holds the low A-flat, the fiddle's last note rings on
+t_last = TE(max(n['on'] for n in BASS))
+for j, m in enumerate([44, 51, 56, 60, 63, 68]):
+    put('lute', note(VPZ if m >= 55 else CPZ, m, 2.5, .42 if m != 68 else .5, rel=1.2, atk=.003, ring=1.5), t_last + .02 + j * .06)
+put('viol', note(VIOL, 32 + 12, 4.0, .22, rel=1.5, atk=.15), t_last)
 # viol: the bass line held, soft
 for n in BASS:
     put('viol', note(VIOL, n['midi'], n['dur'] * E8, .2, rel=.35, atk=.12), TE(n['on']))
@@ -119,12 +127,14 @@ PLAN = [(728.5, 0, 4.4, ALL, .25),             # from the top; they break off
         (812.0, 8, 11.0, ('lute',), .6),       # the lute alone, working out the refrain's chords
         (825.0, 0, 8.0, DRUM, 1.2),            # the verse with the drum
         (857.0, 12, 16.0, ('fid',), 1.8),      # the fiddle alone, the end of the refrain, near "'Tis almost morning"
-        (897.2, 8, 16.0, DRUM, 2.5)]           # the refrain right through as Romeo leaves, ringing out
+        (897.2, 0, 16.0, DRUM, 3.5)]           # the song through as Romeo leaves: the verse under him, the refrain alone, the last chord
+END_AT = 946.0                                  # the scene's new end (the old end was 921.8)
 x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', V, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
-                                 capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy(); N = len(x)
+                                 capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy(); N0 = len(x)
+x = np.vstack([x, np.zeros((max(0, S(END_AT) - N0), 2), np.float32)]); N = len(x)
 lay = np.zeros(N, np.float32)
 for t0, b0, b1, who, fo in PLAN:
-    a = S(BT0(b0) - E8 - .05) if b0 in (0, 8) else S(BT0(b0)); b = S(min(BT0(b1) if b1 < 16 else TE(END) + 3, LEN / SR))
+    a = S(BT0(b0) - E8 - .05) if b0 in (0, 8) else S(BT0(b0)); b = S(min(BT0(b1) if b1 < 16 else TE(END) + 5.5, LEN / SR))
     seg = sum(stems[k][a:b] * MIXW[k] for k in who).copy(); f = S(.03); seg[:f] *= np.linspace(0, 1, f)
     k = S(fo); seg[-k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
     i = S(t0); n = min(len(seg), N - i); lay[i:i + n] += seg[:n]
@@ -139,7 +149,7 @@ sp = zf(sg.butter(2, [300, 3000], 'band', fs=SR, output='sos'), x.mean(1)); w = 
 e = np.sqrt(np.convolve(sp ** 2, np.ones(w) / w, 'same')); e = np.convolve(e, np.ones(S(.25)) / S(.25), 'same')
 talk = np.clip((20 * np.log10(e + 1e-9) + 46) / 10, 0, 1)
 tt = np.arange(N) / SR
-gdb = np.interp(tt, [0, 727.0, 731.0, 914.5, 917.5, N / SR], [-60, -60, -17, -17, -8, -8]) - 6 * talk
+gdb = np.interp(tt, [0, 727.0, 731.0, 914.5, 917.5, N / SR], [-60, -60, -17, -17, -2.5, -2.5]) - 6 * talk
 vref = float(np.sqrt(np.mean(x[S(729):S(900)] ** 2)))
 act = np.abs(st[S(729):S(900)]).max(1) > 1e-4                       # level the band by when it is playing
 mref = float(np.sqrt(np.mean(st[S(729):S(900)][act] ** 2)) + 1e-9)
@@ -148,6 +158,6 @@ endf = S(1.2); out[-endf:] = x[-endf:] + (out[-endf:] - x[-endf:]) * np.linspace
 win = out[S(720):]; pk = np.abs(win).max()
 if pk > .985:
     over = np.abs(win) > .985; win[over] = np.sign(win[over]) * (.985 + (np.abs(win[over]) - .985) * .2)
-print('peak %.3f | changed before 720 s: %.2e' % (pk, float(np.abs(out[:S(720)] - x[:S(720)]).max())))
+print('peak %.3f | changed before 720 s: %.2e | length %.2f s (was %.2f)' % (pk, float(np.abs(out[:S(720)] - x[:S(720)]).max()), N / SR, N0 / SR))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', OUT],
                input=out.astype(np.float32).tobytes(), check=True)

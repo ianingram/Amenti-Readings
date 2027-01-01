@@ -275,3 +275,5 @@ v8 plus, from Juliet's return to the end of the scene, a band on a neighbouring 
 
 ## scene-ep07-v10.mp3 (31 Dec 2026) — II.2, the band's tail
 v8 plus the rooftop band as in v9, but the last run plays the whole song as Romeo leaves (verse under his last lines, refrain alone after his exit, a final rolled A-flat chord); the scene runs to 946 s (was 921.8). Same VSCO 2 CE sources (CC0). `ep07-rooftop-band.py`.
+
+- II.6 (scene-ep11-v2): Berlin Staats- und Domchor, "Mass in the Eighth Mode (Missa octavi toni)", recorded 1926 — Internet Archive item 78_mass-in-the-eighth-mode-octavi-toni_berlin-staats-und-domchor. A 1926 sound recording, public domain in the US since 1 Jan 2027. Cleaned of surface noise, placed far off in a stone church under the scene (Ian, 1 Jan 2027: "boys choir… latin").

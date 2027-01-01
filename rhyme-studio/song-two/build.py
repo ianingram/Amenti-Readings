@@ -9,6 +9,7 @@ TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 tak
     'u1':D[:-1]+'13/16','v1':D[:-1]+'13/02','v7':D[:-1]+'13/07','v9':D[:-1]+'13/09','v10':D[:-1]+'13/10','v11':D[:-1]+'13/11',      # sampler song-two-13
     'd7':D[:-1]+'14/07','n4':D[:-1]+'16/04',      # 'Dominus' said the church way, to rhyme with goose (song-two-14)
     'e4':D[:-1]+'17/04',      # Juliet's last words (sampler song-two-17)
+    'h4':D[:-1]+'18/04',      # Ian, 1 Jan 00:35: 'Here is' (song-two-18)
     'q2':D[:-1]+'12/02',      # Ian, 31 Dec 03:07: 'I will meet thee at Zeno. Does the moon also fall?' (sampler song-two-12)
     'j2':D[:-1]+'11/04',      # Ian, 31 Dec 02:12: 'My only love, ye know' (sampler song-two-11)
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
@@ -55,11 +56,11 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('R-24','v1',3.86,5.54, 216.,'My heart hath wings,'),
    ('R-25','v1',5.64,7.14, 219.,'and if I let it loose,'),
    ('R-26','v1',7.22,None, 224.,'we can fly into the sky, and you can call me goose.'),
-   ('R-27','d7',4.78,None, 232.,'Spiritus Sanctus Dominus,'),
+   ('R-27','d7',4.78,None, 232.5,'Spiritus Sanctus Dominus,'),
    ('R-28','n4', .14,2.86, 237.,'meet me at the church of San Zeno.'),      # one breath, one take, so Zeno and portico rhyme (song-two-16); the word cut in three was 'speak and spell' (Ian)
    ('R-29','n4',3.02,5.70, 242.,'Put up thy sword upon the portico,'),
    ('R-30','n4',5.76,None, 247.,'and study war no more.'),
-   ('R-31','v9',12.24,14.50,252.,"Here's much to do with hate."),
+   ('R-31','h4', .14,2.40, 251.812,'Here is much to do with hate.'),
    ('R-32','v7',15.90,17.52,256.,'Good day, gentlemen.'),
    ('R-33','v10',14.38,None,260.,'My Juliet waits.'),
 # Juliet has the last words, alone (31 Dec 20:16)
@@ -97,6 +98,7 @@ S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3'
 SH=24
 for c in S['clips']: c['beat']=round(c['beat']+SH,3)
 next(c for c in S['clips'] if c['id']=='J-12')['g']=1.5      # her last words a little nearer the rest of her verse
+S['clips'].append(dict(next(c for c in S['clips'] if c['id']=='R-27'),id='R-27b',beat=254.898))      # Ian doubled 'Spiritus Sanctus Dominus', one and a half beats apart, like an echo in the church (1 Jan 00:34)
 o=[]
 for q in json.load(open('/home/claude/studio/storm/storm.json')):
     z=sf.read('/home/claude/studio/storm/%s.wav'%q['id'])[0]; o.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
@@ -114,4 +116,4 @@ for id,k,b,w,hz,g in (('s-pickup','drum-pickup',288.,'drum pickup',7000,.6),('s-
     q=tj[k]; z=ty[int(q['at']*SR):int((q['at']+q['len'])*SR)]; z=sg.sosfilt(sg.butter(2,hz,'lp',fs=SR,output='sos'),z,axis=0)*g; f=int(.2*SR); z[-f:]*=np.linspace(1,0,f)[:,None]
     o.append(dict(id=id,who='S',beat=b,at=round(len(v)/SR,4),len=round(len(z)/SR,3),anchor=q['anchor'],words=[[w,0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
 S['clips']=o+S['clips']; sf.write(OUT+'/voices.wav',v,SR)
-S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14+['Am','C','Dm','F','Am','F','C','Dm','Am','F','C','E','Am','F','G','Am','F','F','Dm','C','Dm','Am','Am','Am']+['Am']*7; S['rests']={'drums':[[69,72],[79,89]],'guitar':[[71,72],[80,89]]}; S['hits']=[79]; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'12-string again',''],[55,'Latin choir',''],[58,'Romeo: the truce',''],[72,'O lux beatissima',''],[79,'Juliet, alone','']]; sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/song-two'); from pics import PICS; S['pics']=PICS; S['fadeOut']=348; S['picbase']='https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/'; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14+['Am','C','Dm','F','Am','F','C','Dm','Am','F','C','E','Am','F','G','Am','F','F','Dm','C','Dm','Am','Am','Am']+['Am']*7; S['rests']={'drums':[[69,72],[79,89]],'guitar':[[71,72],[80,89]]}; S['hits']=[79]; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'12-string again',''],[55,'Latin choir',''],[58,'Romeo: the truce',''],[72,'O lux beatissima',''],[79,'Juliet, alone','']]; sys.path.insert(0,'/home/claude/amenti-readings/rhyme-studio/song-two'); from pics import PICS; S['pics']=PICS; S['fadeOut']=348; S['picbase']='https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/'; S['room']=1; S['roomset']='some'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

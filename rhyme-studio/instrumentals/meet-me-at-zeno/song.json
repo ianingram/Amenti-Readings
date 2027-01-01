@@ -2,413 +2,466 @@
  "title": "Meet Me at Zeno · instrumental",
  "bpm": 60,
  "picbase": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/",
- "fadeOut": 361,
- "mp3": "meet-me-at-zeno-instrumental-v1.mp3",
+ "fadeOut": 463,
+ "mp3": "meet-me-at-zeno-instrumental-v2.mp3",
  "clips": [],
  "roles": {},
  "pics": [
   [
    0.0,
-   "ep07-holds-juliet-reach-0"
+   "mz-reading-juliet-1"
   ],
   [
-   3.46,
-   "ep07-holds-juliet-rail-1"
+   9.23,
+   "mz-reading-shakespeare-1"
   ],
   [
-   6.92,
-   "zeno-solo-romeob-2"
+   18.46,
+   "mz-reading-shakespeare-5"
   ],
   [
-   10.38,
-   "zeno-solo-romeoc-4"
+   27.69,
+   "mz-reading-table-1"
   ],
   [
-   13.85,
-   "zeno-solo-hands-1.mp4"
-  ],
-  [
-   19.04,
-   "zeno-solo-hands-1b.mp4"
-  ],
-  [
-   23.08,
-   "ep07-holds2-free-0"
-  ],
-  [
-   31.15,
-   "ep07-good-night-1"
-  ],
-  [
-   35.62,
-   "ep07-cheek-hand-1"
-  ],
-  [
-   40.38,
-   "zeno-free-3"
-  ],
-  [
-   41.54,
-   "ep07-jul-startled-2"
+   36.92,
+   "sz-snare-3"
   ],
   [
    46.15,
-   "ep07-jul-sigh-2"
-  ],
-  [
-   47.31,
-   "ep07-jul-blush-0"
-  ],
-  [
-   48.46,
-   "ep07-jul-sigh-0"
-  ],
-  [
-   50.77,
-   "ep07-holds-juliet-turns-3"
-  ],
-  [
-   53.08,
-   "ep07-holds-rosebud-0"
+   "sz-snare-0"
   ],
   [
    55.38,
-   "ep06-leap-top-2"
-  ],
-  [
-   57.69,
-   "ep06-over-wall-1"
-  ],
-  [
-   60.0,
-   "ep06-d-romeo-hid-0"
+   "sz-ring-3"
   ],
   [
    64.62,
-   "ep06-d2-conjure-3"
-  ],
-  [
-   68.65,
-   "ep07-almost-morning-1"
-  ],
-  [
-   71.25,
-   "ep24-vra-sanzeno-1"
+   "sz-ring-1"
   ],
   [
    73.85,
-   "ep06-leap-hands-0"
-  ],
-  [
-   76.15,
-   "ep08-h-dawn-1"
-  ],
-  [
-   78.46,
-   "ep07-holds-falconer-0"
-  ],
-  [
-   80.77,
-   "ep06-leap-top-1"
+   "sz-ring-0"
   ],
   [
    83.08,
-   "ep07-holds-falconer-2"
-  ],
-  [
-   85.38,
-   "ep07-holds-juliet-rail-3"
-  ],
-  [
-   87.69,
-   "zeno-solo-romeoa-1.mp4"
+   "sz-corps-3"
   ],
   [
    92.31,
-   "zeno-solo-romeoa-3.mp4"
-  ],
-  [
-   96.92,
-   "ep06-leap-jump-3"
-  ],
-  [
-   99.23,
-   "ep07-gdn-door-1"
+   "sz-nave-2"
   ],
   [
    101.54,
-   "ep14-a-romeo-out-0"
+   "ep07-holds-juliet-reach-0"
   ],
   [
-   103.85,
-   "ep14-a-romeo-out-3"
-  ],
-  [
-   106.15,
-   "ep07-lightning-1"
+   105.0,
+   "ep07-holds-juliet-rail-1"
   ],
   [
    108.46,
+   "zeno-solo-romeob-2"
+  ],
+  [
+   111.92,
+   "zeno-solo-romeoc-4"
+  ],
+  [
+   115.39,
+   "zeno-solo-hands-1.mp4"
+  ],
+  [
+   120.58,
+   "zeno-solo-hands-1b.mp4"
+  ],
+  [
+   122.04,
+   "mz-reading-shakespeare-6"
+  ],
+  [
+   124.62,
+   "ep07-holds2-free-0"
+  ],
+  [
+   132.69,
+   "ep07-good-night-1"
+  ],
+  [
+   137.16,
+   "ep07-cheek-hand-1"
+  ],
+  [
+   141.92,
+   "zeno-free-3"
+  ],
+  [
+   143.08,
+   "ep07-jul-startled-2"
+  ],
+  [
+   147.69,
+   "ep07-jul-sigh-2"
+  ],
+  [
+   148.85,
+   "ep07-jul-blush-0"
+  ],
+  [
+   150.0,
+   "ep07-jul-sigh-0"
+  ],
+  [
+   152.31,
+   "ep07-holds-juliet-turns-3"
+  ],
+  [
+   154.62,
+   "ep07-holds-rosebud-0"
+  ],
+  [
+   156.92,
+   "ep06-leap-top-2"
+  ],
+  [
+   159.23,
+   "ep06-over-wall-1"
+  ],
+  [
+   161.54,
+   "ep06-d-romeo-hid-0"
+  ],
+  [
+   166.16,
+   "ep06-d2-conjure-3"
+  ],
+  [
+   170.19,
+   "ep07-almost-morning-1"
+  ],
+  [
+   172.79,
+   "ep24-vra-sanzeno-1"
+  ],
+  [
+   175.39,
+   "ep06-leap-hands-0"
+  ],
+  [
+   177.69,
+   "ep08-h-dawn-1"
+  ],
+  [
+   180.0,
+   "ep07-holds-falconer-0"
+  ],
+  [
+   182.31,
+   "ep06-leap-top-1"
+  ],
+  [
+   184.62,
+   "ep07-holds-falconer-2"
+  ],
+  [
+   186.92,
+   "ep07-holds-juliet-rail-3"
+  ],
+  [
+   189.23,
+   "zeno-solo-romeoa-1.mp4"
+  ],
+  [
+   193.85,
+   "zeno-solo-romeoa-3.mp4"
+  ],
+  [
+   198.46,
+   "ep06-leap-jump-3"
+  ],
+  [
+   200.77,
+   "ep07-gdn-door-1"
+  ],
+  [
+   203.08,
+   "ep14-a-romeo-out-0"
+  ],
+  [
+   205.39,
+   "ep14-a-romeo-out-3"
+  ],
+  [
+   207.69,
+   "ep07-lightning-1"
+  ],
+  [
+   210.0,
    "ep08-h-dawn-0"
   ],
   [
-   110.77,
+   212.31,
    "ep08-h-dawn-3"
   ],
   [
-   112.55,
+   214.09,
    "zeno-choir-0"
   ],
   [
-   113.97,
+   215.51,
    "zeno-choir-1"
   ],
   [
-   115.4,
+   216.94,
    "mz-reading-table-0"
   ],
   [
-   124.6,
+   226.14,
    "sz-nave-1"
   ],
   [
-   133.9,
+   235.44,
    "mz-reading-juliet-0"
   ],
   [
-   143.1,
+   244.64,
    "mz-reading-shakespeare-0"
   ],
   [
-   152.4,
+   253.94,
    "mz-reading-juliet-2"
   ],
   [
-   161.6,
+   263.14,
    "mz-reading-romeo-1"
   ],
   [
-   170.8,
+   272.34,
    "mz-reading-shakespeare-3"
   ],
   [
-   180.1,
+   281.64,
    "mz-reading-romeo-2"
   ],
   [
-   189.3,
+   290.84,
    "mz-reading-shoulder-0"
   ],
   [
-   198.5,
+   300.04,
    "mz-reading-table-3"
   ],
   [
-   207.8,
+   309.34,
    "sz-corps-1"
   ],
   [
-   217.0,
+   318.54,
    "sz-snare-2"
   ],
   [
-   226.15,
+   327.69,
    "zeno-solo-romeoc-1.mp4"
   ],
   [
-   231.06,
+   332.6,
    "zeno-solo-romeoc-3.mp4"
   ],
   [
-   235.96,
+   337.5,
    "ep08-h-sunrise-2"
   ],
   [
-   238.27,
+   339.81,
    "ep12-c-romeo-enters-0"
   ],
   [
-   240.58,
+   342.12,
    "ep10-w-bell-2"
   ],
   [
-   242.88,
+   344.42,
    "ep12-b-tybalt-enters-1"
   ],
   [
-   244.62,
+   346.16,
    "ep12-c-tybalt-turns-3"
   ],
   [
-   251.22,
+   352.76,
    "zeno-romeoc-0"
   ],
   [
-   257.83,
+   359.37,
    "zeno-romeob-1"
   ],
   [
-   259.59,
+   361.13,
    "zeno-romeoa-0"
   ],
   [
-   261.35,
+   362.89,
    "ep12-b-tybalt-enters-2"
   ],
   [
-   264.23,
+   365.77,
    "zeno-swords-1"
   ],
   [
-   267.12,
+   368.66,
    "ep12-c-free-0"
   ],
   [
-   270.0,
+   371.54,
    "ep12-c-tybalt-turns-1"
   ],
   [
-   272.31,
+   373.85,
    "zeno-romeoc-3"
   ],
   [
-   274.62,
+   376.16,
    "ep10-w-gate-0"
   ],
   [
-   276.92,
+   378.46,
    "ep08-h-blessing-3"
   ],
   [
-   281.53,
+   383.07,
    "zeno-nave-2"
   ],
   [
-   286.15,
+   387.69,
    "ep08-h-dawn-free-1"
   ],
   [
-   288.46,
+   390.0,
    "ep08-h-arrives-2"
   ],
   [
-   290.77,
+   392.31,
    "ep10-w-bell-1"
   ],
   [
-   293.08,
+   394.62,
    "ep10-w-pacing-2"
   ],
   [
-   295.39,
+   396.93,
    "ep10-w-pacing-0"
   ],
   [
-   298.62,
+   400.16,
    "ep16-a-nightingale-0"
   ],
   [
-   301.85,
+   403.39,
    "ep10-n-garden-free-2"
   ],
   [
-   305.08,
+   406.62,
    "ep08-h-garden-free-0"
   ],
   [
-   308.31,
+   409.85,
    "ep24-fe-bells-0"
   ],
   [
-   312.0,
+   413.54,
    "mz-reading-juliet-3"
   ],
   [
-   323.5,
+   425.04,
    "sz-nave-3"
   ],
   [
-   335.5,
+   437.04,
    "mz-reading-table-2"
   ],
   [
-   348.0,
+   449.54,
    "mz-reading-shoulder-3"
   ]
  ],
  "sections": [
   [
    0.0,
+   "prelude: the company gathers at San Zeno",
+   ""
+  ],
+  [
+   25.375,
    "rain, thunder and the 12-string solo",
    ""
   ],
   [
-   5.775,
+   31.15,
    "Juliet's verse: violin",
    ""
   ],
   [
-   12.7,
+   38.075,
    "Romeo's guitar solo",
    ""
   ],
   [
-   15.0,
+   40.375,
    "Romeo's verse: cello",
    ""
   ],
   [
-   21.925,
+   47.3,
    "the second guitar solo",
    ""
   ],
   [
-   24.225,
+   49.625,
    "Hark: flute",
    ""
   ],
   [
-   28.85,
+   54.225,
    "harp and organ interlude",
    ""
   ],
   [
-   33.45,
+   58.85,
    "Juliet's verse: flute and violin",
    ""
   ],
   [
-   40.375,
+   65.775,
    "Romeo's verse: violin",
    ""
   ],
   [
-   47.3,
+   72.7,
    "Hark: violin and flute",
    ""
   ],
   [
-   51.925,
+   77.3,
    "the drum corps break",
    ""
   ],
   [
-   56.55,
+   81.925,
    "the 12-string, the Latin choir and the truce",
    ""
   ],
   [
-   69.225,
+   94.625,
    "O lux beatissima",
    ""
   ],
   [
-   73.275,
+   98.65,
    "Juliet alone: violin",
    ""
   ],
   [
-   80.875,
+   106.275,
    "the 12-string flourish, the bell, the boys' choir far off",
    ""
   ]

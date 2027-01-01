@@ -69,7 +69,7 @@ def phrase(b0, n, who=None):
     return out
 ROOT = {'Am': 45, 'C': 48, 'Dm': 50, 'E': 52, 'F': 53, 'G': 55}
 TONES = {'Am': [0, 3, 7], 'Dm': [0, 3, 7], 'C': [0, 4, 7], 'E': [0, 4, 7], 'F': [0, 4, 7], 'G': [0, 4, 7]}
-TOTAL = 420; L = int(TOTAL * SR)
+TOTAL = 540; L = int(TOTAL * SR)
 T = ('fl', 'vn', 'vc', 'vcm', 'hp', 'org', 'kit', 'corps', 'clip', 'choir', 'sfx', 'far')
 mix = {k: np.zeros((L, 2)) for k in T}
 def place(track, y, t, pan=0.0, g=1.0):
@@ -132,7 +132,39 @@ def reuse(cid, t0_song_bar, t0, track='clip', g=1.0, src=None, fi=0.0, fo=0.0):
     c = CLIP[cid]; at = t0 + c['beat'] * B - t0_song_bar * BAR - c.get('anchor', 0)
     place(track, fade(clipaudio(cid, src), fi, fo), at, 0.0, g)
 # ================= the arrangement =================
-t = 0.0
+# 0 the prelude (Ian, 1 Jan 2027: "lengthen the opening"): the company gathers at San Zeno. Rain outside, the organ far
+#   off in the nave playing the verse chords slowly, the drum corps warming up (taps, a roll, the tenors checked, the bass
+#   drum), the harp tried, a cello note; then the song's opening.
+PRE = 44 * BAR
+mark('prelude: the company gathers at San Zeno', 0.0)
+rain0 = clipaudio('s-rain'); rl = np.concatenate([rain0, rain0[int(1 * SR):], rain0[int(1 * SR):], rain0[int(1 * SR):]])[:int((PRE + 4) * SR)]
+place('sfx', fade(rl, 6, 3), 0.0, 0, 0.9); reuse('s-thunder-3', 0, 38.0 - 16 * B, 'sfx', 0.35)
+for k, c in enumerate(CH[10:18]):
+    r = ROOT[c] + 12; ns = [n if n >= 55 else n + 12 for n in (r + x for x in TONES[c])]
+    ORG.append((4.0 + k * 2 * BAR, 2 * BAR, ns, [ROOT[c] - 12], 0.4, ['bourdon16', 'principal8']))
+for k, c in enumerate(CH[10:18]):
+    r = ROOT[c] + 12; ns = [n if n >= 55 else n + 12 for n in (r + x for x in TONES[c])]
+    ORG.append((4.0 + 16 * BAR + k * 2 * BAR, 2 * BAR, ns, [ROOT[c] - 12], 0.34, ['bourdon16', 'principal8']))
+for k, c in enumerate(CH[10:14]):
+    r = ROOT[c] + 12; ns = [n if n >= 55 else n + 12 for n in (r + x for x in TONES[c])]
+    ORG.append((4.0 + 32 * BAR + k * 2 * BAR, 2 * BAR + (1.5 if k == 3 else 0), ns, [ROOT[c] - 12], 0.3, ['bourdon16']))
+wr = np.random.default_rng(17); tt = 24.0
+while tt < 70:                                     # the corps warming up, never in time
+    w = wr.random()
+    if w < 0.35: CORPS.hit(tt, DR.capulet(wr.uniform(0.15, 0.5)) * 0.5, 'cap')
+    elif w < 0.6: CORPS.hit(tt, DR.paris(wr.uniform(0.15, 0.45)) * 0.5, 'par')
+    elif w < 0.72:
+        for k in range(3): CORPS.hit(tt + k * 0.22, DR.tenor(k, 0.45) * 0.5, 'ten')
+    elif w < 0.82: CORPS.hit(tt, DR.bass(0.4) * 0.5, 'bd'); CORPS.hit(tt + 0.6, DR.bass(0.5) * 0.5, 'bd')
+    elif w < 0.9: CORPS.roll(tt, wr.uniform(1.0, 2.2), 'cap' if wr.random() < 0.5 else 'par', 0.1, 0.35)
+    else: CORPS.hit(tt, DR.norm(DR.CAP['click'][0]) * 0.35, 'cap')
+    tt += wr.uniform(0.6, 2.8)
+for k, m in enumerate([57, 60, 64, 69, 64, 60, 57, 52]):             # the harp tried
+    place('hp', note(HP, m, 1.6, rel=1.0, att=0.005, vel=0.6), 60 + k * 0.42, -0.2, 0.7)
+for k, m in enumerate([57, 62, 57, 64, 69]): place('hp', note(HP, m, 2.0, rel=1.2, att=0.005, vel=0.55), 71 + k * 0.6, -0.2, 0.7)
+place('vc', note(VC, 45, 5.0, rel=1.5, att=0.4, vel=0.7), 78.0, 0.2, 0.8)                 # a cello note, held
+place('vc', note(VC, 52, 4.0, rel=1.5, att=0.4, vel=0.6), 84.0, 0.2, 0.7)
+t = PRE
 # 1 the opening, as the song opens: rain, thunder far off, Romeo's 12-string (song bars 0-9)
 mark('rain, thunder and the 12-string solo', t)
 reuse('s-rain', 0, t, 'sfx', fi=2.5, fo=6); reuse('s-thunder-1', 0, t, 'sfx', 0.8); reuse('s-thunder-3', 0, t, 'sfx', 0.7)
@@ -220,9 +252,13 @@ for k, x in mix.items():
     w = inside(x, wet=wet[k], dry=0.2 if k == 'far' else 0.8) if wet[k] else x
     out[:len(w)] += w[:len(out)]
 out = out[:int(T_END * SR)]; fo = int(5 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
+# a fixed gain, not loudnorm: loudnorm's single pass rides the gain and lifted the song's opening after the quiet prelude
+out *= 10 ** (-18.0 / 20) / np.sqrt(np.mean(out ** 2))
+env = np.ones(len(out)); a, b = int((PRE - 8) * SR), int((PRE + 1) * SR); env[:a] = 10 ** (8 / 20); env[a:b] = np.linspace(10 ** (8 / 20), 1, b - a)
+out *= env[:, None]                                   # the prelude sits far off, but not so far it disappears
 OUT = sys.argv[1]
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af',
-                'loudnorm=I=-18:TP=-1.5:LRA=14,alimiter=limit=0.86:level=disabled', '-ar', '44100',
+                'alimiter=limit=0.86:level=disabled', '-ar', '44100',
                 *(['-c:a', 'flac'] if OUT.endswith('.flac') else ['-c:a', 'libmp3lame', '-b:a', '192k']), OUT],
                input=out.astype(np.float32).tobytes(), check=True)
 json.dump(SEC, open('/tmp/zi/sections.json', 'w'))

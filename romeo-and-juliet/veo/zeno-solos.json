@@ -1,0 +1,38 @@
+{
+ "book": "romeo-and-juliet",
+ "model": "veo-3.1-lite-generate-001",
+ "negative": "camera movement, zoom, pan, morphing, warped faces, extra limbs, extra fingers, fused fingers, extra people appearing, doubled figures, second guitar, mask coming off, changing clothes, photographic look, text, cartoon",
+ "note": "1 Jan 2027, Ian approved (~$1.50): Meet Me at Zeno, masked Romeo's guitar solos, five clips.",
+ "clips": [
+  {
+   "tag": "zeno-solo-hands-1",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/zeno-solo-hands-1.jpg",
+   "seconds": 6,
+   "prompt": "close view of a musician's two hands playing a twelve-string guitar: the right hand's fingers pluck the strings steadily in a flowing picking pattern, the left hand's fingers press and shift slightly on the neck, the strings shiver, the lace cuffs tremble with each stroke. The painting keeps its oil-painting look, its light and brushwork; still camera, no zoom, no pan. Only the hands, the strings and the lace move."
+  },
+  {
+   "tag": "zeno-solo-romeoa-1",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/zeno-solo-romeoa-1.jpg",
+   "seconds": 6,
+   "prompt": "a young man in a black half-mask kneels in a moonlit garden playing a guitar solo with his head thrown back: his right hand strums and plucks the strings, his left hand shifts along the neck, his shoulders and head rock slowly with the music, his hair stirs, moonlight shimmers on the wet stones. His mask stays on. The painting keeps its oil-painting look, its light and brushwork; still camera, no zoom, no pan. Only the man, his hair and the light on the water move."
+  },
+  {
+   "tag": "zeno-solo-romeoa-3",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/zeno-solo-romeoa-3.jpg",
+   "seconds": 6,
+   "prompt": "a young man in a black half-mask kneels on wet stones at night facing us, playing a guitar solo: his right hand strums and plucks the strings, his left hand shifts on the neck, his head and shoulders sway with the music, his white sleeves ripple, the moon's reflection trembles in the puddle. His mask stays on. The painting keeps its oil-painting look, its light and brushwork; still camera, no zoom, no pan. Only the man, his sleeves and the reflection move."
+  },
+  {
+   "tag": "zeno-solo-romeoc-1",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/zeno-solo-romeoc-1.jpg",
+   "seconds": 6,
+   "prompt": "a young man in a black half-mask sits on a garden wall before a huge full moon, playing the guitar with his head bent over it: his right hand plucks the strings, his left hand shifts on the neck, his head nods gently in time, thin clouds drift slowly across the moon, the vines stir in the breeze. His mask stays on. The painting keeps its oil-painting look, its light and brushwork; still camera, no zoom, no pan. Only the man's hands and head, the clouds and the leaves move."
+  },
+  {
+   "tag": "zeno-solo-romeoc-3",
+   "image": "https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/veo/frames/zeno-solo-romeoc-3.jpg",
+   "seconds": 6,
+   "prompt": "a young man in a black half-mask sits on a garden wall before an enormous full moon, playing the guitar and looking away into the night: his right hand plucks the strings, his left hand shifts on the neck, his shoulders sway gently, his dark cloak and the ivy stir in the night wind. His mask stays on. The painting keeps its oil-painting look, its light and brushwork; still camera, no zoom, no pan. Only the man's hands and shoulders, the cloak and the ivy move."
+  }
+ ]
+}

@@ -2,18 +2,18 @@
  "title": "In the Garden · instrumental",
  "bpm": 60,
  "picbase": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/",
- "fadeOut": 295,
- "mp3": "in-the-garden-instrumental-v2.mp3",
+ "fadeOut": 358,
+ "mp3": "in-the-garden-instrumental-v3.mp3",
  "clips": [],
  "roles": {},
  "pics": [
   [
    0,
-   "itg-band-nave-0"
+   "ep01-est-rooftops-1"
   ],
   [
    9,
-   "itg-band-nave-1"
+   "ep02-buds-3"
   ],
   [
    18,
@@ -25,7 +25,7 @@
   ],
   [
    33,
-   "itg-band-flute-2"
+   "ep08-h-dawn-free-2"
   ],
   [
    44.1,
@@ -33,7 +33,7 @@
   ],
   [
    54,
-   "itg-band-violin-2"
+   "ep02-orchard-ladies-1"
   ],
   [
    65,
@@ -41,7 +41,7 @@
   ],
   [
    75,
-   "itg-band-strings-2"
+   "ep10-doves-1"
   ],
   [
    85.8,
@@ -49,7 +49,7 @@
   ],
   [
    96,
-   "itg-band-cello-2"
+   "ep08-h-garden-free-1"
   ],
   [
    106.7,
@@ -57,7 +57,7 @@
   ],
   [
    117,
-   "itg-band-violin-1"
+   "ep10-garden-noon-1"
   ],
   [
    127.6,
@@ -65,7 +65,7 @@
   ],
   [
    138,
-   "itg-band-strings-1"
+   "ep10-w-doves-1"
   ],
   [
    148.4,
@@ -73,7 +73,7 @@
   ],
   [
    158,
-   "itg-band-cello-3"
+   "ep10-n-garden-free-2"
   ],
   [
    169.3,
@@ -81,7 +81,7 @@
   ],
   [
    180,
-   "itg-band-strings-0"
+   "ep16-a-orchard-1"
   ],
   [
    190.2,
@@ -89,35 +89,63 @@
   ],
   [
    200,
-   "itg-band-harp-2"
+   "ep10-w-garden-free-1"
   ],
   [
    211,
-   "itg-band-table-0"
+   "itg-band-strings-2"
   ],
   [
    221,
-   "itg-band-table-3"
+   "ep10-fountain-sigh-1"
   ],
   [
    231.9,
+   "itg-band-cello-3"
+  ],
+  [
+   242,
+   "ep07-roof-latte-free-1"
+  ],
+  [
+   252.8,
+   "ep07-roof-band-b3"
+  ],
+  [
+   263,
+   "itg-band-table-0"
+  ],
+  [
+   273.7,
+   "itg-band-violin-2"
+  ],
+  [
+   284,
+   "ep08-h-dawn-free-0"
+  ],
+  [
+   294.5,
    "itg-band-harp-3"
   ],
   [
-   243,
+   304,
+   "ep10-w-doves-3"
+  ],
+  [
+   313,
    "itg-band-strings-3"
   ],
   [
-   252,
-   "itg-band-table-2"
-  ],
-  [
-   262,
+   322,
    "itg-band-nave-2"
   ],
   [
-   278,
-   "itg-band-nave-3"
+   334,
+   "ep08-friary-dawn-1"
+  ],
+  [
+   346,
+   "ep10-n-garden-free-0"
   ]
  ],
  "sections": [
@@ -178,16 +206,31 @@
   ],
   [
    52.75,
-   "Verse, a half step up: violin",
+   "Harp and flute interlude",
    ""
   ],
   [
    57.975,
+   "Verse: cello and violin",
+   ""
+  ],
+  [
+   63.2,
+   "Refrain: the whole band",
+   ""
+  ],
+  [
+   68.425,
+   "Verse, a half step up: violin",
+   ""
+  ],
+  [
+   73.625,
    "Last refrain: violin and flute, slowing",
    ""
   ],
   [
-   65.0,
+   80.5,
    "The choir, fading",
    ""
   ]

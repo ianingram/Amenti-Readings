@@ -83,7 +83,7 @@ def legato(ns, end):
 verse = legato(verse, 8 * BAR); refr = legato(refr, 8 * BAR)
 ROOT = {'Ab': 44, 'Eb7': 39, 'Ab7': 44, 'Db': 37, 'Bb7': 34, 'Eb': 39}
 TONES = {'Ab': [0, 4, 7], 'Ab7': [0, 4, 7, 10], 'Eb7': [0, 4, 7, 10], 'Db': [0, 4, 7], 'Bb7': [0, 4, 7, 10], 'Eb': [0, 4, 7]}
-TOTAL = 330
+TOTAL = 400
 L = int(TOTAL * SR); mix = {k: np.zeros((L, 2)) for k in ('fl', 'vn', 'vc', 'vcm', 'hp', 'ch')}
 def place(track, y, t, pan=0.0, g=1.0):
     i = int(t * SR); j = min(L, i + len(y)); l, r = np.sqrt(0.5 * (1 - pan)), np.sqrt(0.5 * (1 + pan))
@@ -141,6 +141,9 @@ mark('refrain: flute'); melody('fl', FL, refr, t, 24, 0.15, 0.95); harp_bars(RCH
 # 8 refrain — the violin alone with the harp, quiet, before the lift
 mark('refrain: violin alone'); melody('vn', VN, refr, t, 12, -0.1, 0.85); harp_bars(RCH, t, 0.8, pat=0); t += 8 * BAR
 # 9 the lift — up a half step: the verse on violin, flute and cello holding
+mark('harp and flute interlude'); harp_bars(VCH, t, 1.0, pat=2, up=0); held('fl', FL, VCH, t, 79, 0.25, 0.5, tone=1); cello_bars(VCH, t, 0.6); t += 8 * BAR
+mark('verse: cello and violin'); melody('vcm', VC, verse, t, 0, 0.1, 1.0); held('vn', VN, VCH, t, 74, -0.15, 0.5, tone=2); harp_bars(VCH, t, 0.9, pat=1); t += 8 * BAR
+mark('refrain: the whole band'); melody('vn', VN, refr, t, 12, -0.15, 1.0); melody('fl', FL, refr, t, 24, 0.2, 0.55); harp_bars(RCH, t, 1.0, pat=3); cello_bars(RCH, t, 1.0); t += 8 * BAR
 KS = 1
 mark('verse, a half step up: violin'); melody('vn', VN, verse, t, 12 + KS, -0.1, 1.0); held('fl', FL, VCH, t, 78, 0.2, 0.55, ks=KS); harp_bars(VCH, t, ks=KS, pat=1); cello_bars(VCH, t, ks=KS); t += 8 * BAR
 # 10 last refrain — violin and flute in octaves, the last phrase slowing

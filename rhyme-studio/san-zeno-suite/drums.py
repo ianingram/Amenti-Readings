@@ -8,7 +8,7 @@
 import numpy as np, soundfile as sf, subprocess, glob, os
 SR = 44100
 rng = np.random.default_rng(11)
-V2 = '/home/claude/sgossner/vsco-2-ce/Percussion'
+V2 = '/tmp/vsco/Percussion'
 def load(f):
     if f.endswith('.mp3'):
         x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', f, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout, np.float32).reshape(-1, 2)

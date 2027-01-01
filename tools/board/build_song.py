@@ -55,8 +55,9 @@ ep = dict(n=1, roman=S.get('title', 'Song'), cues=[dict(n=c['n'], t=c['t'], who=
 tray, src, tag = [], {}, {}
 if trayf:
     for t in json.load(open(trayf)):
-        tray.append(dict(file=t['tag'], cap=t.get('note', ''), ep=1)); src[t['tag']] = t['src']; tag[t['tag']] = t['tag']
-inSong = {f for s in ep_spots for f in s['images']}
+        tray.append(dict(file=t['tag'], cap=t.get('note', ''), ep=1))
+        if t.get('src'): src[t['tag']] = t['src']; tag[t['tag']] = t['tag']
+inSong = {f for s in ep_spots for f in s['images']} | {t['file'] for t in tray}
 try:
     play = json.load(GET('https://raw.githubusercontent.com/ianingram/Amenti-Readings/main/romeo-and-juliet/art.json'))
     used = {f for sp in play['episodes'].values() for s in (sp['scenes'] if isinstance(sp, dict) else sp) for f in s['images']}

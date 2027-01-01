@@ -14,10 +14,12 @@ h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:40px 0 0}header p{marg
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:28px}
 .v{background:#16130f;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .poster{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer;border:0;padding:0;width:100%}
-.poster::after{content:"▶";position:absolute;inset:auto auto 18px 18px;width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid var(--gold);color:var(--gold);font:34px/70px sans-serif;text-align:center;padding-left:6px}
-.poster:hover::after,.poster:focus-visible::after{background:var(--gold);color:#000}
+.poster::before{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(13,11,9,.55);border:1.5px solid rgba(227,181,90,.85);box-shadow:0 6px 24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform .25s ease,background .25s ease}
+.poster::after{content:"";position:absolute;left:50%;top:50%;margin:-15px 0 0 -8px;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent var(--gold);transition:border-color .25s ease}
+.poster:hover::before,.poster:focus-visible::before{transform:scale(1.08);background:var(--gold)}
+.poster:hover::after,.poster:focus-visible::after{border-left-color:#1a140c}
 .poster:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.tag{position:absolute;top:14px;right:14px;background:#a5182c;color:#fff;font-size:15px;padding:2px 12px;border-radius:20px}
+.tag{position:absolute;top:14px;right:14px;z-index:1;font:16px/1 Kalam,cursive;background:rgba(13,11,9,.7);color:var(--r);border:1px solid rgba(255,151,163,.6);padding:7px 14px 6px;border-radius:20px;letter-spacing:.02em}
 .meta{padding:14px 20px 18px}.meta strong{display:block;font-size:32px;line-height:1.1}.meta em{font-style:normal;color:var(--soft)}.meta .f{color:var(--soft);font-size:16px}
 footer{padding:30px 24px 60px;color:var(--soft);font-size:17px}
 /* the screening */
@@ -27,7 +29,9 @@ footer{padding:30px 24px 60px;color:var(--soft);font-size:17px}
 #stage .pic.push{animation:push var(--d,10s) ease-in-out forwards}@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.16)}}
 .bar{position:absolute;left:0;right:0;bottom:0;padding:14px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;gap:16px;align-items:center;color:#fff;opacity:1;transition:opacity .6s}
 #stage.idle .bar{opacity:0}
-.bar button{font:inherit;font-size:18px;background:rgba(0,0,0,.5);color:#fff;border:1px solid #fff6;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+.bar button{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(13,11,9,.55);border:1.5px solid rgba(227,181,90,.8);color:var(--gold);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:background .2s,color .2s}
+.bar button:hover,.bar button:focus-visible{background:var(--gold);color:#1a140c;outline:none}.bar button svg{width:20px;height:20px;fill:currentColor}
+.bar input{height:4px}
 .bar .t{font-size:16px;min-width:96px;text-align:right}.bar .ttl{font-size:18px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
 .bar input{flex:1;accent-color:var(--gold)}
 .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:24px}
@@ -36,8 +40,10 @@ footer{padding:30px 24px 60px;color:var(--soft);font-size:17px}
 <main><div class="grid" id="grid"></div></main>
 <footer>Each video plays from the play itself: the scene's recording with its pictures and moving clips as they are placed today, so it changes when the play changes.</footer>
 <div id="stage"><div class="load" id="load">Loading…</div><audio id="au" preload="auto"></audio>
- <div class="bar"><button id="pp">Pause</button><span class="ttl" id="ttl"></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="t" id="tm">0:00</span><button id="x">Close</button></div></div>
+ <div class="bar"><button id="pp" aria-label="Pause"></button><span class="ttl" id="ttl"></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="t" id="tm">0:00</span><button id="x" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4.2 2.8 10 8.6l5.8-5.8 1.4 1.4L11.4 10l5.8 5.8-1.4 1.4L10 11.4l-5.8 5.8-1.4-1.4L8.6 10 2.8 4.2z"/></svg></button></div></div>
 <script>
+const ICON={Pause:'<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.2" height="14" rx="1"/><rect x="11.8" y="3" width="4.2" height="14" rx="1"/></svg>',Play:'<svg viewBox="0 0 20 20"><path d="M5 3v14l12-7z"/></svg>',again:'<svg viewBox="0 0 20 20"><path d="M10 3a7 7 0 1 0 7 7h-2a5 5 0 1 1-1.5-3.5L11 9h6V3l-2.1 2.1A7 7 0 0 0 10 3z"/></svg>'};
+function setPP(w){const b=document.getElementById('pp');b.innerHTML=w==='Pause'?ICON.Pause:w==='Play again'?ICON.again:ICON.Play;b.setAttribute('aria-label',w)}
 const R='https://ianingram.github.io/Amenti-Readings/', W='romeo-and-juliet';
 const VIDEOS=[
  {id:'garden', title:'In the Garden', sub:"Juliet's song · Act II, Scene 2", ep:7, from:2, to:3, poster:'ep07-gdn-harp-0.jpg'},
@@ -97,17 +103,17 @@ function show(i){if(i===cur||i<0)return;cur=i;const p=P.pics[i], u=P.base+p.f, v
   const nx=P.pics[i+1];if(nx&&!nx.f.endsWith('.mp4')){const im=new Image();im.src=P.base+nx.f}}
 function tick(){const r=au.currentTime-P.t0;let i=-1;for(let k=0;k<P.pics.length;k++){if(P.pics[k].t<=r+0.05)i=k;else break}
   show(i);seek.value=Math.round(1000*r/(P.t1-P.t0));tm.textContent=mm(Math.max(0,r))+' / '+mm(P.t1-P.t0);
-  if(au.currentTime>=P.t1-0.05){au.pause();document.getElementById('pp').textContent='Play again'}
+  if(au.currentTime>=P.t1-0.05){au.pause();setPP('Play again')}
   raf=requestAnimationFrame(tick)}
 async function open(V){st.classList.add('on');document.getElementById('load').style.display='flex';document.getElementById('ttl').textContent=V.title;
   P=await plan(V);cur=-1;layers.forEach(l=>l.remove());layers=[];au.src=P.audio;
   await new Promise(r=>{au.onloadedmetadata=r;au.onerror=r});au.currentTime=P.t0;document.getElementById('load').style.display='none';
-  try{await au.play()}catch(e){}document.getElementById('pp').textContent='Pause';cancelAnimationFrame(raf);tick();wake()}
+  try{await au.play()}catch(e){}setPP('Pause');cancelAnimationFrame(raf);tick();wake()}
 function close(){au.pause();cancelAnimationFrame(raf);st.classList.remove('on');layers.forEach(l=>l.remove());layers=[];if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
 function wake(){st.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>st.classList.add('idle'),2500)}
 grid.addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;const V=VIDEOS.find(x=>x.id===b.dataset.id);if(V.link){location.href=V.link;return}
   if(st.requestFullscreen)st.requestFullscreen().catch(()=>{});open(V)});
-document.getElementById('pp').onclick=()=>{if(au.paused){if(au.currentTime>=P.t1-0.1){au.currentTime=P.t0;cur=-1}au.play();document.getElementById('pp').textContent='Pause';layers.forEach(l=>l.tagName==='VIDEO'&&l.play().catch(()=>{}))}else{au.pause();document.getElementById('pp').textContent='Play';layers.forEach(l=>l.tagName==='VIDEO'&&l.pause())}};
+document.getElementById('pp').onclick=()=>{if(au.paused){if(au.currentTime>=P.t1-0.1){au.currentTime=P.t0;cur=-1}au.play();setPP('Pause');layers.forEach(l=>l.tagName==='VIDEO'&&l.play().catch(()=>{}))}else{au.pause();setPP('Play');layers.forEach(l=>l.tagName==='VIDEO'&&l.pause())}};
 seek.oninput=()=>{au.currentTime=P.t0+(P.t1-P.t0)*seek.value/1000;cur=-1};
 document.getElementById('x').onclick=close;document.addEventListener('keydown',e=>{if(!st.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '){e.preventDefault();document.getElementById('pp').click()}});
 st.addEventListener('mousemove',wake);st.addEventListener('touchstart',wake,{passive:true});

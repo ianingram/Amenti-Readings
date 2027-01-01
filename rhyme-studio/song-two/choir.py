@@ -33,8 +33,8 @@ for bar in range(20):
     m=C[:,int(bar*4*B*SR/1024):int((bar*4+4)*B*SR/1024)].mean(1); m=m/m.max(); print(bar,[N[i] for i in np.argsort(-m)[:4]],sorted(((round(float(sum(m[list(q)])),2),k) for k,q in T.items()),reverse=True)[:4])
 # the strings: one chord a bar, from nothing in the bar before the choir, fuller for 'O lux beatissima', two bars of A minor to end
 VS='/tmp/vsco/Strings/'; NT=dict(C=0,D=2,E=4,F=5,G=7,A=9,B=11); BK={}
-for sec,pat in (('c','Cello Section/susvib/susvib_*_v3_1.wav'),('v','Viola Section/susvib/*_v2_1.wav')):
-    for f in glob.glob(VS+pat): m=re.search(r'_([A-G])(\d)_v',f); BK.setdefault(sec,{})[12*(int(m[2])+2)+NT[m[1]]]=f
+for sec,pat in (('c','Cello Section/susvib/susvib_*_v3_1.wav'),('v','Viola Section/susvib/*_v2_1.wav'),('n','Violin Section/susVib/*_v1.wav')):
+    for f in glob.glob(VS+pat): m=re.search(r'_([A-G])(\d)_v',f); m and BK.setdefault(sec,{}).update({12*(int(m[2])+2)+NT[m[1]]:f})
 SC={}
 def sus(sec,m):
     if (sec,m) not in SC:
@@ -51,4 +51,14 @@ while i<len(CB):
     i=j
 st=bq(bq(st,70,'hp'),4200,'lp'); w=np.stack([sg.fftconvolve(st[:,c],H[:,c])[:len(st)] for c in (0,1)],1)*.8+st*.5; w*=10**(-25/20)/np.sqrt(np.mean(w[int(60*B*SR):int(80*B*SR)]**2))
 w*=10**(np.interp(np.arange(len(w))/SR/B,[0,4,28,48,56,84,90,96,100],[-22,-6,-6,-5,0,0,-3,-16,-45])/20)[:,None]; w=w[:int(100*B*SR)]; sf.write(O+'/c-strings.wav',w,SR); out.insert(0,dict(id='c-strings',word='strings',beat=-4,anchor=0.,len=round(len(w)/SR,3)))
-json.dump(out,open(O+'/choir.json','w')); print(out)
+# more strings from bar 66 (Ian copied the strings there, 31 Dec 19:00): violins above the first ones, on the chords of those bars
+V2={'Am':(72,76,81),'Dm':(69,74,77),'F':(69,72,77),'C':(67,72,76),'G':(67,74,79),'E':(68,71,76)}; i=7; st=np.zeros((int(76*B*SR),2))
+while i<len(CB):
+    j=i
+    while j<len(CB) and CB[j]==CB[i]: j+=1
+    d=int(((j-i)*4+.7)*B*SR)
+    for q,m in enumerate(V2[CB[i]]):
+        y=sus('n',m); y=np.resize(y[:int(4*SR)],d) if len(y)<d else y[:d].copy(); a,r=int(.4*SR),int(.5*SR); y[:a]*=np.linspace(0,1,a)**.7; y[-r:]*=np.linspace(1,0,r); p_=(-.35,.1,.45)[q]; s=int((i-7)*4*B*SR); y=y[:len(st)-s]; st[s:s+len(y),0]+=y*np.sqrt((1-p_)/2); st[s:s+len(y),1]+=y*np.sqrt((1+p_)/2)
+    i=j
+st=bq(bq(st,180,'hp'),5000,'lp'); w=np.stack([sg.fftconvolve(st[:,c],H[:,c])[:len(st)] for c in (0,1)],1)*.8+st*.45; w*=10**(-26/20)/np.sqrt(np.mean(w[int(32*B*SR):int(52*B*SR)]**2)); w*=10**(np.interp(np.arange(len(w))/SR/B,[0,6,24,30,56,62,68,72],[-24,-5,-4,0,0,-3,-16,-45])/20)[:,None]; w=w[:int(72*B*SR)]
+sf.write(O+'/c-strings-2.wav',w,SR); out.insert(1,dict(id='c-strings-2',word='violins',beat=24,anchor=0.,len=round(len(w)/SR,3))); json.dump(out,open(O+'/choir.json','w')); print(out)

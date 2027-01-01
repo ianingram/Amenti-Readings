@@ -14,7 +14,7 @@ n=int(58*BEAT*SR); a=src('b1019',10.,10.+n/SR+.1)[:n]; d=src('b1289',6.,6.+n/SR+
 fit=lambda x:np.resize(x,n); a=fit(a); d=fit(d)
 y=lp(hp(np.stack([a,np.roll(a,int(.61*SR))],1),220),6500); q=np.stack([np.roll(d,int(.37*SR)),d],1); y=y/np.sqrt(np.mean(y**2))+.55*np.clip(lp(hp(q,300),6000)/np.sqrt(np.mean(q**2)),-5,5)
 y*=10**(-28.5/20)/np.sqrt(np.mean(y**2)); t=np.arange(n)/SR/BEAT; y*=10**(np.interp(t,[0,1.5,8,12,24,40,50,58],[-9,0,0,-3,-5,-9,-14,-40])/20)[:,None]; out('s-rain','rain',0.,y)
-x=src('thunder-far'); z=level(far(lp(x,2500),-.4,.3,1.8,3000),-19.5,.5); z*=10**(np.interp(np.arange(len(z))/SR,[0,3.6,5.5,9],[0,0,-10,-24])/20)[:,None]; out('s-thunder-1','thunder far off',3.,z,pk(x[:4*SR]))
+x=src('thunder-far'); z=level(far(lp(x,2500),-.4,.3,1.8,3000),-19.5,.5); z*=10**(np.interp(np.arange(len(z))/SR,[0,3.6,5.5,9],[0,0,-10,-24])/20)[:,None]; out('s-thunder-1','thunder far off',16.,z,pk(x[:4*SR]))
 z,l=burst(-15.5,[(0,-50),(.9,-40),(1.2,0),(2.0,-2),(3.0,-9),(5,-15),(8,-24),(12,-60)],.7)      # out of the way of the guitar's first notes; out('s-thunder-2','thunder',5.5,z,l)
 x=src('thunder-far'); z=level(far(lp(x,1500),.45,.3,1.8,2200),-26,.5); out('s-thunder-3','thunder, further away',33.,z,pk(x[:4*SR]))
 # the 12-string

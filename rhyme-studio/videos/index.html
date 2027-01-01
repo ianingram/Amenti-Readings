@@ -42,7 +42,7 @@ const R='https://ianingram.github.io/Amenti-Readings/', W='romeo-and-juliet';
 const VIDEOS=[
  {id:'garden', title:'In the Garden', sub:"Juliet's song · Act II, Scene 2", ep:7, from:2, to:3, poster:'ep07-gdn-harp-0.jpg'},
  {id:'starcrossed', title:'Star-Crossed Lover', sub:'the party band · Act I, Scene 5', ep:5, from:12, to:13, tail:6},
- {id:'hinds', title:'Heartless Hinds', sub:'Tybalt against Romeo · Act III, Scene 1', song:'heartless-hinds', mp3:'https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/heartless-hinds/heartless-hinds-v23.mp3', poster:'ep12-dlx-locked-2.jpg'},
+ {id:'hinds', title:'Heartless Hinds', sub:'Tybalt against Romeo · Act III, Scene 1', song:'heartless-hinds', mp3:'https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/heartless-hinds/heartless-hinds-v24.mp3', loop:{at:16,add:16}, poster:'ep12-dlx-locked-2.jpg'},
  {id:'finale', title:'The Finale', sub:'the parade and curtain call · Act V', ep:24, from:117, to:null},
  {id:'zeno', title:'Meet Me at Zeno', sub:'before the wedding · still being made', link:'../song-two/', poster:'zeno-romeoc-3.jpg', tag:'in progress'}];
 const v=Date.now().toString(36), mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -56,7 +56,8 @@ async function plan(V){
   if(V.song){ // a finished song: its mix, with the pictures its song.json places on the beat
     const S=await J(R+'rhyme-studio/'+V.song+'/song.json'), spb=60/S.bpm;
     const au=new Audio(); au.preload='metadata'; au.src=V.mp3; await new Promise(r=>{au.onloadedmetadata=r;au.onerror=r});
-    const ps=(S.pics||[]).map(p=>({t:p[0]*spb,f:/\.mp4$/.test(p[1])?p[1]:p[1]+'.jpg'})).sort((a,b)=>a.t-b.t);
+    const L=V.loop, vb=b=>!L?b:(b<L.at?b*(L.at+L.add)/L.at:b+L.add);   // the video's longer intro (Ian: "loop the intro to give the pictures breathing room")
+    const ps=(S.pics||[]).map(p=>({t:vb(p[0])*spb,f:/\.mp4$/.test(p[1])?p[1]:p[1]+'.jpg'})).sort((a,b)=>a.t-b.t);
     ps.forEach((p,i)=>p.len=(i+1<ps.length?ps[i+1].t:au.duration)-p.t);
     return {audio:V.mp3,t0:0,t1:au.duration,pics:ps,base:S.picbase||ART.base};
   } const ep=EPS[V.ep]=EPS[V.ep]||await J(R+W+'/ep'+String(V.ep).padStart(2,'0')+'.json');

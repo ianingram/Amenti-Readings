@@ -47,4 +47,10 @@ for bt,ms,d,v in N:
     for k,m in enumerate(sorted(ms)): course(b,t0+(bt-8)*BEAT+k*.016+(0 if bt%1==0 else rng.uniform(-.01,.01)),m,v*rng.uniform(.94,1.05)*(1. if m==max(ms) else .68),d*BEAT)
 w=np.stack([room(b[:,c].copy(),.0,.1) if False else b[:,c] for c in (0,1)],1); w=hp(room(w,.22,1.5,5200),85) if False else w
 w=hp(globals()['room'](w,.22,1.5,5200),85); w*=10**(-15.5/20)/np.sqrt(np.convolve(w.mean(1)**2,np.ones(5292)/5292,'same').max()); print('12-string peak',round(float(np.abs(w).max()),2)); out('s-12string','12-string solo',8.,w,t0)
+# the same 12-string closes the song after Juliet's last words (Ian, 31 Dec 20:41: "a slow flourish with the guitar at the end"): down the A minor pentatonic, slowing, then one slowly rolled A minor
+F0=324; F=[(324,[57,76],5.,.85,.03),(325,[74],3.2,.64,0),(326,[72],3.2,.62,0),(327.25,[69],3.8,.66,0),(328.75,[67],3.8,.58,0),(330.5,[64],4.5,.6,0),(333,[45,52,57,60,64,69],14.,.72,.11)]
+b=np.zeros((int(30*BEAT*SR),2))
+for bt,ms,d,v,rl in F:
+    for k,m in enumerate(ms): course(b,t0+(bt-F0)*BEAT+k*rl,m,v*rng.uniform(.95,1.04)*(1. if m==max(ms) else .74),d*BEAT)
+w=hp(globals()['room'](b,.26,1.9,4600),85); w*=10**(-18.5/20)/np.sqrt(np.convolve(w.mean(1)**2,np.ones(5292)/5292,'same').max()); out('s-flourish','slow 12-string flourish',float(F0),w,t0)
 json.dump(res,open(OUT+'/storm.json','w')); print(res)

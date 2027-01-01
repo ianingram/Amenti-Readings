@@ -7,7 +7,7 @@ TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 tak
     'p1':D[:-1]+'6/05','p2':D[:-1]+'6/09',      # Ian's corrections, 31 Dec: 'my cousin, good Mercutio' (rhymes with Romeo), 'Call me thy love and ye know...'
     's1':D[:-1]+'7/03','m1':D[:-1]+'8/03',      # Ian, 31 Dec 01:26: 'standing at the church | of San Zeno'; the verse ends 'if ye will be mine'
     'u1':D[:-1]+'13/16','v1':D[:-1]+'13/02','v7':D[:-1]+'13/07','v9':D[:-1]+'13/09','v10':D[:-1]+'13/10','v11':D[:-1]+'13/11',      # sampler song-two-13
-    'd7':D[:-1]+'14/07','t2':D[:-1]+'15/02',      # 'Dominus' said the church way, to rhyme with goose (song-two-14); por-ti-co (song-two-15)
+    'd7':D[:-1]+'14/07','n4':D[:-1]+'16/04',      # 'Dominus' said the church way, to rhyme with goose (song-two-14)
     'q2':D[:-1]+'12/02',      # Ian, 31 Dec 03:07: 'I will meet thee at Zeno. Does the moon also fall?' (sampler song-two-12)
     'j2':D[:-1]+'11/04',      # Ian, 31 Dec 02:12: 'My only love, ye know' (sampler song-two-11)
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
@@ -55,12 +55,9 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('R-25','v1',5.64,7.14, 219.,'and if I let it loose,'),
    ('R-26','v1',7.22,None, 224.,'we can fly into the sky, and you can call me goose.'),
    ('R-27','d7',4.78,None, 232.,'Spiritus Sanctus Dominus,'),
-   ('R-28','v9',3.48,6.42, 237.,'meet me at the church of San Zeno.'),
-   ('R-29','t2',5.14,7.50, 242.,'Put up thy sword upon the'),      # Ian, 31 Dec 19:10: por - ti - co, one to a beat, to answer San Ze - no
-   ('R-29b','t2',7.51,8.17, 246.,'por-'),
-   ('R-29c','t2',8.22,8.94, 247.,'ti-'),
-   ('R-29d','t2',8.98,None, 248.,'co,'),
-   ('R-30','v11',7.85,9.85, 249.,'and study war no more.'),
+   ('R-28','n4', .14,2.86, 237.,'meet me at the church of San Zeno.'),      # one breath, one take, so Zeno and portico rhyme (song-two-16); the word cut in three was 'speak and spell' (Ian)
+   ('R-29','n4',3.02,5.70, 242.,'Put up thy sword upon the portico,'),
+   ('R-30','n4',5.76,None, 247.,'and study war no more.'),
    ('R-31','v9',12.24,14.50,252.,"Here's much to do with hate."),
    ('R-32','v7',15.90,17.52,256.,'Good day, gentlemen.'),
    ('R-33','v10',14.38,None,260.,'My Juliet waits.')]

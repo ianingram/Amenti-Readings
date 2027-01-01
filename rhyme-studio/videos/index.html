@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>The Videos · Amenti Rhyme Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
+<style>
+/* 1 Jan 2027 (Ian: "we need a place for all the videos. The rhyme studio is where we make them"; "A for now, B later —
+   once we have all the edits and polishing in"). Each video plays LIVE from the play: the scene's own recording and
+   the pictures and clips exactly as art.json places them today, so a change on the production board shows here at
+   once. Later each becomes a real mp4. */
+:root{--bg:#0d0b09;--ink:#f3ece0;--soft:#b9ad9b;--line:#3b342c;--r:#ff97a3;--gold:#e3b55a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 Kalam,"Comic Sans MS",cursive}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 24px}
+h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:40px 0 0}header p{margin:6px 0 26px;color:var(--soft)}header a{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:28px}
+.v{background:#16130f;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.poster{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer;border:0;padding:0;width:100%}
+.poster::after{content:"▶";position:absolute;inset:auto auto 18px 18px;width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.6);border:2px solid var(--gold);color:var(--gold);font:34px/70px sans-serif;text-align:center;padding-left:6px}
+.poster:hover::after,.poster:focus-visible::after{background:var(--gold);color:#000}
+.poster:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.tag{position:absolute;top:14px;right:14px;background:#a5182c;color:#fff;font-size:15px;padding:2px 12px;border-radius:20px}
+.meta{padding:14px 20px 18px}.meta strong{display:block;font-size:32px;line-height:1.1}.meta em{font-style:normal;color:var(--soft)}.meta .f{color:var(--soft);font-size:16px}
+footer{padding:30px 24px 60px;color:var(--soft);font-size:17px}
+/* the screening */
+#stage{position:fixed;inset:0;background:#000;display:none;z-index:10}#stage.on{display:block}
+#stage .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 2.6s ease}
+#stage .pic.on{opacity:1}
+#stage .pic.push{animation:push var(--d,10s) ease-in-out forwards}@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.16)}}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:14px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;gap:16px;align-items:center;color:#fff;opacity:1;transition:opacity .6s}
+#stage.idle .bar{opacity:0}
+.bar button{font:inherit;font-size:18px;background:rgba(0,0,0,.5);color:#fff;border:1px solid #fff6;border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+.bar .t{font-size:16px;min-width:96px;text-align:right}.bar .ttl{font-size:18px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.bar input{flex:1;accent-color:var(--gold)}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:24px}
+</style></head><body>
+<header><h1>The Videos</h1><p>Amenti Rhyme Studio · Romeo and Juliet, by the band R&amp;J · <a href="../">back to the songs</a></p></header>
+<main><div class="grid" id="grid"></div></main>
+<footer>Each video plays from the play itself: the scene's recording with its pictures and moving clips as they are placed today, so it changes when the play changes.</footer>
+<div id="stage"><div class="load" id="load">Loading…</div><audio id="au" preload="auto"></audio>
+ <div class="bar"><button id="pp">Pause</button><span class="ttl" id="ttl"></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="t" id="tm">0:00</span><button id="x">Close</button></div></div>
+<script>
+const R='https://ianingram.github.io/Amenti-Readings/', W='romeo-and-juliet';
+const VIDEOS=[
+ {id:'garden', title:'In the Garden', sub:"Juliet's song · Act II, Scene 2", ep:7, from:2, to:3, poster:'ep07-gdn-harp-0.jpg'},
+ {id:'starcrossed', title:'Star-Crossed Lover', sub:'the party band · Act I, Scene 5', ep:5, from:12, to:13, tail:6},
+ {id:'finale', title:'The Finale', sub:'the parade and curtain call · Act V', ep:24, from:117, to:null},
+ {id:'zeno', title:'Meet Me at Zeno', sub:'before the wedding · still being made', link:'../song-two/', poster:'zeno-romeoc-3.jpg', tag:'in progress'}];
+const v=Date.now().toString(36), mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const J=u=>fetch(u+(u.includes('?')?'&':'?')+'v='+v).then(r=>r.json());
+let ART=null; const EPS={};
+const still=f=>f.endsWith('.jpg')?f:f.replace(/(-v|-loop|-pan|-more|-sweep|-close|-[lcmb])?\.mp4$/,'.jpg');
+// the pictures of a window of a scene, as art.js places them: spots by their cue's mark ("at" spots by word position),
+// timed pictures by "durs", the rest spread over the spot; times relative to the window's start
+async function plan(V){
+  ART=ART||await J(R+W+'/art.json'); const ep=EPS[V.ep]=EPS[V.ep]||await J(R+W+'/ep'+String(V.ep).padStart(2,'0')+'.json');
+  const rec=ep.cues.find(c=>c.audio&&c.through), mk={}; let marks=rec.marks; if(typeof marks==='string')marks=JSON.parse(marks);
+  for(const [n,t] of marks)mk[n]=t;
+  const cue={};ep.cues.forEach(c=>cue[+c.n]=c);
+  const au=new Audio(); au.preload='metadata'; au.src=rec.audio; await new Promise(r=>{au.onloadedmetadata=r;au.onerror=r});
+  const dur=au.duration||1e9, t0=mk[V.from], t1=V.to?Math.min(dur,mk[V.to]+(V.tail||0)):dur;
+  const at=(s)=>{const c=cue[s.from]||{}, a=mk[s.from]||0; if(!s.at)return a; const nx=mk[s.from+1]??a; const txt=c.text||''; const i=txt.indexOf(s.at); return i<0?a:a+(nx-a)*i/Math.max(1,txt.length)};
+  let sp=(ART.episodes[String(V.ep)]||[]); sp=sp.scenes||sp;
+  sp=sp.map(s=>({...s,t:at(s)})).sort((a,b)=>a.t-b.t);
+  const pics=[];
+  sp.forEach((s,i)=>{const s1=i+1<sp.length?sp[i+1].t:dur; if(s1<=t0||s.t>=t1)return;
+    const N=s.images.length, d=s.durs||[]; let x=s.t;
+    const nd=Math.min(d.length,N), used=d.slice(0,nd).reduce((a,b)=>a+b,0), rest=N-nd, each=rest?Math.max(0,(s1-s.t-used)/rest):0;
+    s.images.forEach((f,j)=>{const len=j<nd?d[j]:each; const mv=Array.isArray(s.move)?s.move[j]:(typeof s.move==='string'?s.move:null);
+      if(x+len>t0&&x<t1)pics.push({t:Math.max(0,x-t0),f,len,move:mv}); x+=len})});
+  return {audio:rec.audio,t0,t1,pics,base:ART.base};
+}
+// posters and lengths
+const grid=document.getElementById('grid');
+grid.innerHTML=VIDEOS.map(V=>`<article class="v"><button class="poster" data-id="${V.id}" aria-label="Play ${V.title}">${V.tag?`<span class="tag">${V.tag}</span>`:''}</button><div class="meta"><strong>${V.title}</strong><em>${V.sub}</em><div class="f" id="f-${V.id}">&nbsp;</div></div></article>`).join('');
+(async()=>{for(const V of VIDEOS){const b=grid.querySelector(`[data-id="${V.id}"]`);
+  try{ if(V.link){b.style.backgroundImage=`url('https://amenti-media.ingram-ian.workers.dev/m/${W}/site/art/${V.poster}')`;document.getElementById('f-'+V.id).textContent='opens its sheet, with pictures';continue}
+    const P=await plan(V); const p=V.poster||still((P.pics.find(x=>x.f.endsWith('.jpg'))||P.pics[0]).f);
+    b.style.backgroundImage=`url('${P.base+p}')`; document.getElementById('f-'+V.id).textContent=mm(P.t1-P.t0)+' · '+P.pics.length+' pictures and clips';
+  }catch(e){document.getElementById('f-'+V.id).textContent='could not load'}}})();
+// the screening
+const st=document.getElementById('stage'), au=document.getElementById('au'), seek=document.getElementById('seek'), tm=document.getElementById('tm');
+let P=null, cur=-1, layers=[], idle=null, raf=null;
+function show(i){if(i===cur||i<0)return;cur=i;const p=P.pics[i], u=P.base+p.f, vid=p.f.endsWith('.mp4');
+  const el=document.createElement(vid?'video':'img');el.className='pic';if(vid){el.muted=true;el.playsInline=true;el.src=u}else el.src=u;
+  if(p.move==='push'){el.classList.add('push');el.style.setProperty('--d',(p.len+2.6)+'s')}
+  st.insertBefore(el,st.querySelector('.bar'));requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+  if(vid){const go=()=>{el.currentTime=Math.max(0,(au.currentTime-P.t0)-p.t);if(!au.paused)el.play().catch(()=>{})};el.readyState>0?go():el.addEventListener('loadedmetadata',go,{once:true})}
+  const old=layers.slice();layers.push(el);setTimeout(()=>{old.forEach(o=>{if(o!==el){o.remove()}});layers=[el]},2800);
+  const nx=P.pics[i+1];if(nx&&!nx.f.endsWith('.mp4')){const im=new Image();im.src=P.base+nx.f}}
+function tick(){const r=au.currentTime-P.t0;let i=-1;for(let k=0;k<P.pics.length;k++){if(P.pics[k].t<=r+0.05)i=k;else break}
+  show(i);seek.value=Math.round(1000*r/(P.t1-P.t0));tm.textContent=mm(Math.max(0,r))+' / '+mm(P.t1-P.t0);
+  if(au.currentTime>=P.t1-0.05){au.pause();document.getElementById('pp').textContent='Play again'}
+  raf=requestAnimationFrame(tick)}
+async function open(V){st.classList.add('on');document.getElementById('load').style.display='flex';document.getElementById('ttl').textContent=V.title;
+  P=await plan(V);cur=-1;layers.forEach(l=>l.remove());layers=[];au.src=P.audio;
+  await new Promise(r=>{au.onloadedmetadata=r;au.onerror=r});au.currentTime=P.t0;document.getElementById('load').style.display='none';
+  try{await au.play()}catch(e){}document.getElementById('pp').textContent='Pause';cancelAnimationFrame(raf);tick();wake()}
+function close(){au.pause();cancelAnimationFrame(raf);st.classList.remove('on');layers.forEach(l=>l.remove());layers=[];if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+function wake(){st.classList.remove('idle');clearTimeout(idle);idle=setTimeout(()=>st.classList.add('idle'),2500)}
+grid.addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;const V=VIDEOS.find(x=>x.id===b.dataset.id);if(V.link){location.href=V.link;return}
+  if(st.requestFullscreen)st.requestFullscreen().catch(()=>{});open(V)});
+document.getElementById('pp').onclick=()=>{if(au.paused){if(au.currentTime>=P.t1-0.1){au.currentTime=P.t0;cur=-1}au.play();document.getElementById('pp').textContent='Pause';layers.forEach(l=>l.tagName==='VIDEO'&&l.play().catch(()=>{}))}else{au.pause();document.getElementById('pp').textContent='Play';layers.forEach(l=>l.tagName==='VIDEO'&&l.pause())}};
+seek.oninput=()=>{au.currentTime=P.t0+(P.t1-P.t0)*seek.value/1000;cur=-1};
+document.getElementById('x').onclick=close;document.addEventListener('keydown',e=>{if(!st.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '){e.preventDefault();document.getElementById('pp').click()}});
+st.addEventListener('mousemove',wake);st.addEventListener('touchstart',wake,{passive:true});
+</script>
+</body></html>

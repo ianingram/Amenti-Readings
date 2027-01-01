@@ -30,7 +30,7 @@ open(R+'/index.html','w').write('''<!DOCTYPE html>
 h1{font-size:clamp(38px,7vw,64px);line-height:1.1;margin:44px 0 0}header p{margin:6px 0 30px;color:var(--soft)}
 ol{list-style:none}li{border-top:1px solid var(--line);padding:18px 0 20px;display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}li:last-child{border-bottom:1px solid var(--line)}
 .t{flex:1 1 460px;display:flex;gap:20px;color:inherit;text-decoration:none}.n{font-size:34px;line-height:1.15;color:var(--soft);min-width:30px}.b{display:flex;flex-direction:column}strong{font-size:34px;line-height:1.15}em{font-style:normal}.f{color:var(--soft);font-size:17px}
-.t:hover strong{color:var(--r)}a:focus-visible{outline:3px solid var(--r);outline-offset:4px}.s{color:var(--soft)}.s a{color:var(--r);display:block}footer{padding-top:24px;padding-bottom:60px;color:var(--soft);font-size:17px}</style></head><body>
-<header><h1>'''+e(K['title'])+'''</h1><p>Words by Ian Ingram, '''+e(K['band'])+'''</p></header>
+.t:hover strong{color:var(--r)}a:focus-visible{outline:3px solid var(--r);outline-offset:4px}.s{color:var(--soft)}header a.vids{color:var(--r)}.s a{color:var(--r);display:block}footer{padding-top:24px;padding-bottom:60px;color:var(--soft);font-size:17px}</style></head><body>
+<header><h1>'''+e(K['title'])+'''</h1><p>Words by Ian Ingram, '''+e(K['band'])+''' · <a class="vids" href="videos/">▶ Watch the videos</a></p></header>
 <main><ol>'''+''.join(rows)+'''</ol></main><footer>Open a song to play it, follow the words on the beat, or print its sheet.</footer></body></html>''')
 print(len(K['songs']),'sheets,',len(rows),'listed'); os.system('find %s -type f | xargs ls -la'%ST)

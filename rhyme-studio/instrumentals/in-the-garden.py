@@ -177,6 +177,6 @@ out = out[:int(T_ALL * SR)]
 fo = int(3 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
 OUT = sys.argv[1] if len(sys.argv) > 1 else '/home/claude/in-the-garden-instrumental-v1.mp3'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af',
-                'loudnorm=I=-18:TP=-1.5:LRA=14,alimiter=limit=0.86:level=disabled', '-ar', '44100', '-c:a', 'libmp3lame', '-b:a', '192k', OUT],
+                'loudnorm=I=-18:TP=-1.5:LRA=14,alimiter=limit=0.86:level=disabled', '-ar', '44100', *(['-c:a', 'flac'] if OUT.endswith('.flac') else ['-c:a', 'libmp3lame', '-b:a', '192k']), OUT],
                input=out.astype(np.float32).tobytes(), check=True)
 print('length', round(T_ALL, 1), SEC); print('pitches', {k.split('/')[-1]: (round(v, 1) if v else v) for k, v in CACHE.items()})

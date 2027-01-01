@@ -441,7 +441,9 @@
     if (sc.durs && typeof sc.durs[cur.k] === 'number') {
       if (clock - cur.since >= sc.durs[cur.k]) {
         cur.k += 1; cur.since = clock;
-        loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[cur.k]), !!sc.cuts, undefined, moveOf(sc, cur.k), holdOf(sh, list, sc));
+        /* 31 Dec: a timed picture with a move ("push") moves over its own seconds on screen */
+        var dk = (typeof sc.durs[cur.k] === 'number') ? sc.durs[cur.k] + FADE : holdOf(sh, list, sc);
+        loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[cur.k]), !!sc.cuts, undefined, moveOf(sc, cur.k), dk);
         sc.images.slice(cur.k + 1, cur.k + 2).forEach(function (f) { preload(url(work, art, f)); });
       }
       return;

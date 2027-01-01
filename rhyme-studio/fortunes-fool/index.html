@@ -36,6 +36,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .bk #title{pointer-events:none}.bk .ph,.bk .cd{cursor:pointer}#bk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--bg)}#bk a:focus-visible{outline:3px solid var(--r)}
 #watch{border-color:var(--t);color:var(--t);font-weight:700}
 #film{position:fixed;inset:0;z-index:9;background:#050506;color:#f6efe2;display:flex;flex-direction:column}#film figure{position:relative;flex:1;min-height:0;margin:0;overflow:hidden}#film img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}#film img.on{opacity:1}
+#fnote{position:absolute;left:16px;top:16px;background:#f6efe2;color:#17151a;padding:6px 14px;border-radius:8px;font-size:18px}
 #line{min-height:2.6em;margin:0;padding:8px 20px;text-align:center;font-size:clamp(22px,3.2vw,38px);line-height:1.25;display:flex;align-items:center;justify-content:center;text-wrap:balance}#line.f1{color:#ffb0b8}#line.f2{color:#b6d0ff}#line.f3{color:#e8c8f7}
 #film nav{display:flex;gap:8px;justify-content:center;padding:0 12px max(12px,env(safe-area-inset-bottom,0px))}#film button{background:#17151a;color:#f6efe2;border-color:#8d867d}
 @page{size:letter portrait;margin:.5in}
@@ -47,7 +48,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p class="how" id="how"></p></header>
 <main id="book"></main><div id="head"></div>
 <section id="lnsec" aria-labelledby="lnh"><h2 id="lnh">Lyrics and notes</h2><p class="lnhow">Write lyrics, new lines, ideas and notes for Claude here. They save by themselves.</p><textarea id="lnotes" rows="14" spellcheck="true" aria-label="Lyrics and notes"></textarea><p id="lnstat" aria-live="polite"></p></section>
-<div id="film" hidden role="dialog" aria-modal="true" aria-label="The song with its pictures"><figure><img alt=""><img alt=""></figure><p id="line"></p><nav><button id="fplay">Stop</button><button id="ftop">From the top</button><button id="fclose">Close</button></nav></div>
+<div id="film" hidden role="dialog" aria-modal="true" aria-label="The song with its pictures"><figure><img alt=""><img alt=""><figcaption id="fnote" hidden></figcaption></figure><p id="line"></p><nav><button id="fplay">Stop</button><button id="ftop">From the top</button><button id="fclose">Close</button></nav></div>
 <div id="dock" role="region" aria-label="Playback and placement"><ul id="list" hidden></ul><div id="tray" hidden></div>
 <div id="bk" hidden></div><div>
 <button id="play" disabled>Loading</button><button id="top" disabled>From the top</button><button id="watch" disabled hidden>Watch with pictures</button><button id="hear" disabled>Hear this phrase</button>
@@ -214,9 +215,9 @@ function hear(){const c=by[sel];if(!c||$('play').disabled)return;const b=beatOf(
 $('play').onclick=toggle;$('top').onclick=()=>{last=-1;scrollTo(0,0);start(0)};$('hear').onclick=hear;
 $('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$('mute').textContent=mute?'Bring voices back':'Band only';if(playing)resched()};
 $('fx').onclick=()=>{nofx=!nofx;$('fx').setAttribute('aria-pressed',nofx);$('fx').textContent=nofx?'Effects on':'Effects off';if(playing)resched()};
-/* the song with its pictures: S.pics = [[beat, file]], large, with the words under them (Ian, 31 Dec 2026) */
+/* the song with its pictures: S.pics = [[beat, file, note of a picture still to come]], large, with the words under them (Ian, 31 Dec 2026) */
 let filmN=-2,filmI=0;const PB=()=>(BOOK&&S.picbase)||'',pics=()=>S.pics||[];
-function film(b){if($('film').hidden)return;let n=-1;pics().forEach((p,i)=>{if(p[0]<=b+.02)n=i});if(n!==filmN&&n>=0){filmN=n;const im=$('film').querySelectorAll('img'),a=im[filmI^=1],z=im[filmI^1],u=PB()+pics()[n][1]+'.jpg';const go=()=>{if(filmN!==n)return;a.classList.add('on');z.classList.remove('on')};a.src=u;a.decode?a.decode().then(go,go):go()}
+function film(b){if($('film').hidden)return;let n=-1;pics().forEach((p,i)=>{if(p[0]<=b+.02)n=i});if(n!==filmN&&n>=0){filmN=n;const nt=!BOOK&&pics()[n][2]||'';$('fnote').textContent=nt;$('fnote').hidden=!nt;const im=$('film').querySelectorAll('img'),a=im[filmI^=1],z=im[filmI^1],u=PB()+pics()[n][1]+'.jpg';const go=()=>{if(filmN!==n)return;a.classList.add('on');z.classList.remove('on')};a.src=u;a.decode?a.decode().then(go,go):go()}
   let c=null;for(const q of S.clips)if(!isFx(q)&&!D.off[q.id]){const s=beatOf(q),e=s+q.words[q.words.length-1][1]+2.5;if(b>=s-.15&&b<e&&(!c||s>beatOf(c)))c=q}const l=$('line'),x=c?c.words.map(w=>w[0]).join(' '):'';if(l.textContent!==x){l.textContent=x;l.className=c?'f'+S.roles[c.who][1]:''}}
 function openFilm(){const u=playing?0:1;$('film').hidden=false;filmN=-2;for(const p of pics())new Image().src=PB()+p[1]+'.jpg';if(u){start(0)}$('fplay').focus()}
 const closeFilm=()=>{$('film').hidden=true;stop();$('watch').focus()};

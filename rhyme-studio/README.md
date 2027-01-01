@@ -15,7 +15,7 @@ The fake book is the studio's standard tool (Ian, 28 Dec 2026): one page per son
 | song | folder | page |
 |---|---|---|
 | Heartless Hinds (Tybalt vs Romeo), finished at v23 | `heartless-hinds/` | https://claude.ai/artifact/5rLWUhdVnTK3k95MdXhLsH |
-| **Meet Me at Zeno** (song two, named by Ian 31 Dec 2026; Juliet and Romeo) | `song-two/` | artifact "Meet Me at Zeno fake book" |
+| **Meet Me at Zeno** (song two, named by Ian 31 Dec 2026; Juliet and Romeo), finished at v1, 1 Jan 2027 (Ian: "call it finished, any changes can be added later") | `song-two/` | artifact "Meet Me at Zeno fake book" |
 | It was the roar of the crowd (the yard band, I.1) | `roar-of-the-crowd/` | https://claude.ai/artifact/SJYLHvVJSv1yKnevB32USZ |
 | Star-crossed lover (the party band, I.5) | `star-crossed-lover/` | https://claude.ai/artifact/AoPgfqSGptn6rbcEhsz8sr |
 | I dreamt a dream (the feast band, I.4) | `i-dreamt-a-dream/` | https://claude.ai/artifact/G2dAgmQXbyYy3p3ZNiKJPg |

@@ -1,0 +1,63 @@
+# Weekly backup of the Media Door (Ian, 1 Jan 2027: "set up the backup").
+# Copies every file in the Cloudflare buckets amenti-media (the Media Door) and amenti-studios-private (road tracks)
+# to a Google Cloud Storage bucket in Coldline, a second company and a second account from Cloudflare.
+# It only ever ADDS: a file deleted from the Door stays in the backup, so a mistake on the Door cannot empty it.
+# Needs the secret GCS_BACKUP_KEY (the JSON key of the Google service account "amenti-backup", role Storage Admin).
+# The backup bucket is made on the first run if it does not exist.
+name: Back up the Media Door
+on:
+  schedule:
+    - cron: '13 7 * * 0'        # Sundays, 07:13 UTC (2:13 am New York)
+  workflow_dispatch:
+    inputs:
+      dry:
+        description: 'Only list what would be copied'
+        type: boolean
+        default: false
+concurrency: backup-door
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    env:
+      DEST_BUCKET: amenti-media-backup-ingram
+      GCS_KEY: ${{ secrets.GCS_BACKUP_KEY }}
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      RCLONE_CONFIG_R2_TYPE: s3
+      RCLONE_CONFIG_R2_PROVIDER: Cloudflare
+      RCLONE_CONFIG_R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      RCLONE_CONFIG_R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      RCLONE_CONFIG_R2_NO_CHECK_BUCKET: 'true'
+      RCLONE_CONFIG_GCS_TYPE: google cloud storage
+      RCLONE_CONFIG_GCS_BUCKET_POLICY_ONLY: 'true'
+      RCLONE_CONFIG_GCS_STORAGE_CLASS: COLDLINE
+      RCLONE_CONFIG_GCS_LOCATION: us-east1
+    steps:
+      - name: Check the key is there
+        run: |
+          if [ -z "$GCS_KEY" ]; then echo "::error::The secret GCS_BACKUP_KEY is not set yet (Settings → Secrets and variables → Actions in Amenti-Readings)."; exit 1; fi
+      - name: Install rclone
+        run: curl -fsSL https://rclone.org/install.sh | sudo bash
+      - name: Configure
+        run: |
+          printf '%s' "$GCS_KEY" > "$RUNNER_TEMP/gcs.json"
+          echo "RCLONE_CONFIG_GCS_SERVICE_ACCOUNT_FILE=$RUNNER_TEMP/gcs.json" >> "$GITHUB_ENV"
+          echo "RCLONE_CONFIG_GCS_PROJECT_NUMBER=$(jq -r .project_id "$RUNNER_TEMP/gcs.json")" >> "$GITHUB_ENV"
+          echo "RCLONE_CONFIG_R2_ENDPOINT=https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com" >> "$GITHUB_ENV"
+      - name: Make the backup bucket (first run only)
+        run: rclone lsd "gcs:$DEST_BUCKET" >/dev/null 2>&1 || rclone mkdir "gcs:$DEST_BUCKET"
+      - name: Copy the Media Door
+        run: |
+          DRY=""; [ "${{ inputs.dry }}" = "true" ] && DRY="--dry-run"
+          for b in amenti-media amenti-studios-private; do
+            echo "== $b"
+            rclone copy "r2:$b" "gcs:$DEST_BUCKET/$b" $DRY --transfers 16 --checkers 32 --fast-list --stats 60s --stats-one-line --retries 5 --low-level-retries 20
+          done
+      - name: Report
+        if: always()
+        run: |
+          for b in amenti-media amenti-studios-private; do
+            echo "== $b"; echo -n "Door:   "; rclone size "r2:$b" --fast-list 2>/dev/null | tr '\n' ' '; echo
+            echo -n "Backup: "; rclone size "gcs:$DEST_BUCKET/$b" --fast-list 2>/dev/null | tr '\n' ' '; echo
+          done | tee -a "$GITHUB_STEP_SUMMARY"
+          rm -f "$RUNNER_TEMP/gcs.json"

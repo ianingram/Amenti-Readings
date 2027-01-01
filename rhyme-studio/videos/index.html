@@ -1,27 +1,55 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>The Videos · Amenti Rhyme Studio</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&display=swap">
+<title>Romeo &amp; Juliet · The Videos · Amenti Rhyme Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap">
 <style>
 /* 1 Jan 2027 (Ian: "we need a place for all the videos. The rhyme studio is where we make them"; "A for now, B later —
    once we have all the edits and polishing in"). Each video plays LIVE from the play: the scene's own recording and
    the pictures and clips exactly as art.json places them today, so a change on the production board shows here at
-   once. Later each becomes a real mp4. */
-:root{--bg:#0d0b09;--ink:#f3ece0;--soft:#b9ad9b;--line:#3b342c;--r:#ff97a3;--gold:#e3b55a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.4 Kalam,"Comic Sans MS",cursive}
-header,main,footer{max-width:1240px;margin:0 auto;padding:0 24px}
-h1{font-size:clamp(40px,7vw,68px);line-height:1.05;margin:40px 0 0}header p{margin:6px 0 26px;color:var(--soft)}header a{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:28px}
-.v{background:#16130f;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.poster{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer;border:0;padding:0;width:100%}
-.poster::before{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(13,11,9,.55);border:1.5px solid rgba(227,181,90,.85);box-shadow:0 6px 24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform .25s ease,background .25s ease}
+   once. Later each becomes a real mp4.
+   Styling (Ian, same night: "make the video page look more like an R&J tribute page, with Verona styling"): the misty
+   Verona sunrise from the R&J landing page, Cinzel capitals as on Roman stone, rosso Verona marble and gold, the
+   Scaliger ladder of Verona's lords as the ornament, the videos in the order of the story with the act colours. */
+:root{--bg:#0b0907;--ink:#f1e7d6;--soft:#bfb09a;--line:rgba(227,181,90,.28);--gold:#e3b55a;--dawn:#e8c48a;--rosso:#9e3b2e;--r:#e89a8a;
+ --roman:'Cinzel','Trajan Pro',Georgia,serif;--serif:'Cormorant Garamond',Georgia,serif}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--ink);font:21px/1.45 var(--serif);
+ background:radial-gradient(1200px 600px at 50% 0,rgba(158,59,46,.16),transparent 70%),var(--bg)}
+a{color:var(--gold)}
+.hero{position:relative;min-height:min(74vh,660px);display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;
+ background:url('https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/verona-3-sunrise.jpg') center 40%/cover no-repeat}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,9,7,.15),rgba(11,9,7,.05) 35%,rgba(11,9,7,.75) 78%,var(--bg))}
+.hero .in{position:relative;padding:0 24px 46px;max-width:980px}
+.eyebrow{font:500 15px/1 var(--roman);letter-spacing:.42em;color:var(--dawn);text-transform:uppercase;margin:0 0 18px}
+h1{font:500 clamp(46px,8vw,98px)/1 var(--roman);letter-spacing:.06em;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.6)}
+h1 .amp{color:var(--gold);font-weight:400}
+.sub{font:italic 400 clamp(22px,2.6vw,30px)/1.3 var(--serif);color:var(--ink);margin:14px 0 0;opacity:.92}
+.quote{font:italic 20px/1.5 var(--serif);color:var(--soft);margin:22px auto 0;max-width:640px}
+.quote b{display:block;font:500 12px/1 var(--roman);letter-spacing:.3em;font-style:normal;color:var(--gold);margin-top:10px}
+.orn{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px auto 10px;color:var(--gold);max-width:1240px;padding:0 24px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.orn svg{width:26px;height:40px}
+nav.top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;padding:18px 26px;z-index:2;font:500 13px/1 var(--roman);letter-spacing:.24em;text-transform:uppercase}
+nav.top a{color:var(--ink);text-decoration:none;opacity:.85}nav.top a:hover{color:var(--gold);opacity:1}
+main{max-width:1240px;margin:0 auto;padding:0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(520px,1fr));gap:34px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.v{position:relative;background:linear-gradient(#17120d,#110d0a);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;
+ box-shadow:0 0 0 5px #0b0907,0 0 0 6px rgba(227,181,90,.14),0 18px 40px rgba(0,0,0,.5)}
+.v::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ac,var(--gold));z-index:2}
+.poster{position:relative;aspect-ratio:16/9;background:#000 center/cover no-repeat;cursor:pointer;border:0;padding:0;width:100%;display:block}
+.poster::before{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(11,9,7,.55);border:1.5px solid rgba(227,181,90,.85);box-shadow:0 6px 24px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);transition:transform .25s ease,background .25s ease}
 .poster::after{content:"";position:absolute;left:50%;top:50%;margin:-15px 0 0 -8px;border-style:solid;border-width:15px 0 15px 25px;border-color:transparent transparent transparent var(--gold);transition:border-color .25s ease}
 .poster:hover::before,.poster:focus-visible::before{transform:scale(1.08);background:var(--gold)}
 .poster:hover::after,.poster:focus-visible::after{border-left-color:#1a140c}
-.poster:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.tag{position:absolute;top:14px;right:14px;z-index:1;font:16px/1 Kalam,cursive;background:rgba(13,11,9,.7);color:var(--r);border:1px solid rgba(255,151,163,.6);padding:7px 14px 6px;border-radius:20px;letter-spacing:.02em}
-.meta{padding:14px 20px 18px}.meta strong{display:block;font-size:32px;line-height:1.1}.meta em{font-style:normal;color:var(--soft)}.meta .f{color:var(--soft);font-size:16px}
-footer{padding:30px 24px 60px;color:var(--soft);font-size:17px}
+.poster:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.tag{position:absolute;top:16px;right:16px;z-index:1;font:500 12px/1 var(--roman);letter-spacing:.2em;text-transform:uppercase;background:rgba(11,9,7,.72);color:var(--r);border:1px solid rgba(232,154,138,.55);padding:8px 13px 7px;border-radius:2px}
+.meta{padding:18px 24px 22px;text-align:center}
+.act{font:500 12px/1 var(--roman);letter-spacing:.34em;text-transform:uppercase;color:var(--ac,var(--gold))}
+.meta strong{display:block;font:500 30px/1.15 var(--roman);letter-spacing:.04em;margin:10px 0 6px}
+.meta em{display:block;font-style:italic;color:var(--soft);font-size:21px}
+.meta .f{color:var(--soft);font:500 12px/1 var(--roman);letter-spacing:.18em;text-transform:uppercase;margin-top:12px;opacity:.8}
+footer{max-width:1240px;margin:0 auto;padding:10px 24px 70px;text-align:center;color:var(--soft);font-size:18px}
+footer .fin{font:500 14px/1 var(--roman);letter-spacing:.4em;color:var(--gold);margin:0 0 14px}
 /* the screening */
 #stage{position:fixed;inset:0;background:#000;display:none;z-index:10}#stage.on{display:block}
 #stage .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 2.6s ease}
@@ -32,13 +60,13 @@ footer{padding:30px 24px 60px;color:var(--soft);font-size:17px}
 .bar button{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:rgba(13,11,9,.55);border:1.5px solid rgba(227,181,90,.8);color:var(--gold);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:background .2s,color .2s}
 .bar button:hover,.bar button:focus-visible{background:var(--gold);color:#1a140c;outline:none}.bar button svg{width:20px;height:20px;fill:currentColor}
 .bar input{height:4px}
-.bar .t{font-size:16px;min-width:96px;text-align:right}.bar .ttl{font-size:18px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.bar .t{font:500 13px/1 var(--roman);letter-spacing:.12em;min-width:96px;text-align:right}.bar .ttl{font:500 15px/1 var(--roman);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
 .bar input{flex:1;accent-color:var(--gold)}
-.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font-size:24px}
+.load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font:500 16px/1 var(--roman);letter-spacing:.3em;text-transform:uppercase}
 </style></head><body>
-<header><h1>The Videos</h1><p>Amenti Rhyme Studio · Romeo and Juliet, by the band R&amp;J · <a href="../">back to the songs</a></p></header>
+<header class="hero"><nav class="top"><a href="../">← The Rhyme Studio</a><a href="https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/">The Play →</a></nav><div class="in"><p class="eyebrow">Amenti Studios · the band R&amp;J</p><h1>Romeo <span class="amp">&amp;</span> Juliet</h1><p class="sub">The Videos — songs from fair Verona</p><p class="quote">“For never was a story of more woe<br>Than this of Juliet and her Romeo.”<b>Act V · Scene III</b></p></div></header><div class="orn"><svg viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v36M19 2v36M7 8h12M7 16h12M7 24h12M7 32h12"/></svg></div>
 <main><div class="grid" id="grid"></div></main>
-<footer>Each video plays from the play itself: the scene's recording with its pictures and moving clips as they are placed today, so it changes when the play changes.</footer>
+<div class="orn"><svg viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v36M19 2v36M7 8h12M7 16h12M7 24h12M7 32h12"/></svg></div><footer><p class="fin">IN FAIR VERONA, WHERE WE LAY OUR SCENE</p>Each video plays from the play itself: the scene’s recording with its pictures and moving clips as they are placed today, so it changes when the play changes.</footer>
 <div id="stage"><div class="load" id="load">Loading…</div><audio id="au" preload="auto"></audio>
  <div class="bar"><button id="pp" aria-label="Pause"></button><span class="ttl" id="ttl"></span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position"><span class="t" id="tm">0:00</span><button id="x" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M4.2 2.8 10 8.6l5.8-5.8 1.4 1.4L11.4 10l5.8 5.8-1.4 1.4L10 11.4l-5.8 5.8-1.4-1.4L8.6 10 2.8 4.2z"/></svg></button></div></div>
 <script>
@@ -46,11 +74,11 @@ const ICON={Pause:'<svg viewBox="0 0 20 20"><rect x="4" y="3" width="4.2" height
 function setPP(w){const b=document.getElementById('pp');b.innerHTML=w==='Pause'?ICON.Pause:w==='Play again'?ICON.again:ICON.Play;b.setAttribute('aria-label',w)}
 const R='https://ianingram.github.io/Amenti-Readings/', W='romeo-and-juliet';
 const VIDEOS=[
- {id:'garden', title:'In the Garden', sub:"Juliet's song · Act II, Scene 2", ep:7, from:2, to:3, poster:'ep07-gdn-harp-0.jpg'},
- {id:'starcrossed', title:'Star-Crossed Lover', sub:'the party band · Act I, Scene 5', ep:5, from:12, to:13, tail:6},
- {id:'hinds', title:'Prince of Cats', sub:'Tybalt against Romeo · Act III, Scene 1', song:'heartless-hinds', mp3:'https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/heartless-hinds/heartless-hinds-v25-video.mp3', loop:{at:16,add:16}, poster:'ep12-dlx-locked-2.jpg'},
- {id:'finale', title:'The Finale', sub:'the parade and curtain call · Act V', ep:24, from:117, to:null},
- {id:'zeno', title:'Meet Me at Zeno', sub:'before the wedding · still being made', link:'../song-two/', poster:'zeno-romeoc-3.jpg', tag:'in progress'}];
+ {id:'starcrossed', act:'Act I · Scene V', ac:'#d9b365', title:'Star-Crossed Lover', sub:'the party band at the Capulet feast', ep:5, from:12, to:13, tail:6},
+ {id:'garden', act:'Act II · Scene II', ac:'#d08a86', title:'In the Garden', sub:"Juliet's song from her balcony", ep:7, from:2, to:3, poster:'ep07-gdn-harp-0.jpg'},
+ {id:'zeno', act:'Act II', ac:'#d08a86', title:'Meet Me at Zeno', sub:'before the wedding', link:'../song-two/', poster:'zeno-romeoc-3.jpg', tag:'in progress'},
+ {id:'hinds', act:'Act III · Scene I', ac:'#c0503f', title:'Prince of Cats', sub:'Tybalt against Romeo', song:'heartless-hinds', mp3:'https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/heartless-hinds/heartless-hinds-v25-video.mp3', loop:{at:16,add:16}, poster:'ep12-dlx-locked-2.jpg'},
+ {id:'finale', act:'Act V', ac:'#a08cc0', title:'The Finale', sub:'the parade and curtain call', ep:24, from:117, to:null}];
 const v=Date.now().toString(36), mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const J=u=>fetch(u+(u.includes('?')?'&':'?')+'v='+v).then(r=>r.json());
 let ART=null; const EPS={};
@@ -85,7 +113,7 @@ async function plan(V){
 }
 // posters and lengths
 const grid=document.getElementById('grid');
-grid.innerHTML=VIDEOS.map(V=>`<article class="v"><button class="poster" data-id="${V.id}" aria-label="Play ${V.title}">${V.tag?`<span class="tag">${V.tag}</span>`:''}</button><div class="meta"><strong>${V.title}</strong><em>${V.sub}</em><div class="f" id="f-${V.id}">&nbsp;</div></div></article>`).join('');
+grid.innerHTML=VIDEOS.map(V=>`<article class="v" style="--ac:${V.ac||'#e3b55a'}"><button class="poster" data-id="${V.id}" aria-label="Play ${V.title}">${V.tag?`<span class="tag">${V.tag}</span>`:''}</button><div class="meta"><span class="act">${V.act||''}</span><strong>${V.title}</strong><em>${V.sub}</em><div class="f" id="f-${V.id}">&nbsp;</div></div></article>`).join('');
 (async()=>{for(const V of VIDEOS){const b=grid.querySelector(`[data-id="${V.id}"]`);
   try{ if(V.link){b.style.backgroundImage=`url('https://amenti-media.ingram-ian.workers.dev/m/${W}/site/art/${V.poster}')`;document.getElementById('f-'+V.id).textContent='opens its sheet, with pictures';continue}
     const P=await plan(V); const p=V.poster||still((P.pics.find(x=>x.f.endsWith('.jpg'))||P.pics[0]).f);

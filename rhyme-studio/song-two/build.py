@@ -8,6 +8,7 @@ TK={'z1':3,'z3':10,'z4':14,'y1':D[:-1]+'3/03',      # y1: sampler song-two-3 tak
     's1':D[:-1]+'7/03','m1':D[:-1]+'8/03',      # Ian, 31 Dec 01:26: 'standing at the church | of San Zeno'; the verse ends 'if ye will be mine'
     'u1':D[:-1]+'13/16','v1':D[:-1]+'13/02','v7':D[:-1]+'13/07','v9':D[:-1]+'13/09','v10':D[:-1]+'13/10','v11':D[:-1]+'13/11',      # sampler song-two-13
     'd7':D[:-1]+'14/07','n4':D[:-1]+'16/04',      # 'Dominus' said the church way, to rhyme with goose (song-two-14)
+    'e4':D[:-1]+'17/04',      # Juliet's last words (sampler song-two-17)
     'q2':D[:-1]+'12/02',      # Ian, 31 Dec 03:07: 'I will meet thee at Zeno. Does the moon also fall?' (sampler song-two-12)
     'j2':D[:-1]+'11/04',      # Ian, 31 Dec 02:12: 'My only love, ye know' (sampler song-two-11)
     'h1':D[:-1]+'5/01','h2':D[:-1]+'5/11',      # his second verse: sampler song-two-5
@@ -60,7 +61,9 @@ L=[('J-1','z1', .20,None, 16.,'Romeo, Romeo, wherefore art thou Romeo?'),
    ('R-30','n4',5.76,None, 247.,'and study war no more.'),
    ('R-31','v9',12.24,14.50,252.,"Here's much to do with hate."),
    ('R-32','v7',15.90,17.52,256.,'Good day, gentlemen.'),
-   ('R-33','v10',14.38,None,260.,'My Juliet waits.')]
+   ('R-33','v10',14.38,None,260.,'My Juliet waits.'),
+# Juliet has the last words, alone (31 Dec 20:16)
+   ('J-12','e4',5.50,None,296.,'Here still I wait.')]
 def take(k):
     y,_=librosa.load((TK[k]+'.wav' if isinstance(TK[k],str) else '%s/%02d.wav'%(D,TK[k])),sr=SR); y=sg.sosfilt(sg.butter(2,110,'hp',fs=SR,output='sos'),y.astype(float)); y=sg.sosfilt(sg.butter(2,7500,'lp',fs=SR,output='sos'),y)
     a=np.abs(y)>np.abs(y).max()*.05; return y*10**(-16.5/20)/np.sqrt(np.mean(y[a]**2))
@@ -93,6 +96,7 @@ S['clips']=clips; S['clips']=merge(S,{'cuts':{'J-1':{'1':1.2538,'3':2.825},'J-3'
 # the opening (storm.py): two bars of rain and thunder, then the 12-string alone for four and over the band for four; the song comes SH beats later
 SH=24
 for c in S['clips']: c['beat']=round(c['beat']+SH,3)
+next(c for c in S['clips'] if c['id']=='J-12')['g']=1.5      # her last words a little nearer the rest of her verse
 o=[]
 for q in json.load(open('/home/claude/studio/storm/storm.json')):
     z=sf.read('/home/claude/studio/storm/%s.wav'%q['id'])[0]; o.append(dict(id=q['id'],who='S',beat=q['beat'],at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
@@ -104,5 +108,10 @@ S['roles']['C']=['Choir',3]
 for q in json.load(open('/home/claude/studio/choir/choir.json')):
     z=sf.read('/home/claude/studio/choir/%s.wav'%q['id'])[0]; s_='strings' in q['id']; ws=q['word'].split(); lb=dict(A1=6,A2=6,A3=7,O1=14,O2=8).get(q['id'][2:],0)
     o.append(dict(id=q['id'],who='S' if s_ else 'C',beat=222 if q['id']=='c-A1' else 236+q['beat'],g=-2 if q['id'] in ('c-A2','c-A3') else 0,at=round(len(v)/SR,4),len=q['len'],anchor=q['anchor'],words=[[q['word'],0.]] if s_ else [[w,round(i*lb/len(ws),2)] for i,w in enumerate(ws)])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
+# the drums' pickup into 'O lux beatissima', and one far church bell to end, both from the shared tray
+ty,_=librosa.load(OUT+'/tray.mp3',sr=SR,mono=False); ty=ty.T.astype(float); tj={q['k']:q for q in json.load(open(OUT+'/tray.json'))}
+for id,k,b,w,hz,g in (('s-pickup','drum-pickup',288.,'drum pickup',7000,.6),('s-bell','bell',326.,'church bell, far off',2600,.95)):
+    q=tj[k]; z=ty[int(q['at']*SR):int((q['at']+q['len'])*SR)]; z=sg.sosfilt(sg.butter(2,hz,'lp',fs=SR,output='sos'),z,axis=0)*g; f=int(.2*SR); z[-f:]*=np.linspace(1,0,f)[:,None]
+    o.append(dict(id=id,who='S',beat=b,at=round(len(v)/SR,4),len=round(len(z)/SR,3),anchor=q['anchor'],words=[[w,0.]])); v=np.concatenate([v,z,np.zeros((int(.35*SR),2))])
 S['clips']=o+S['clips']; sf.write(OUT+'/voices.wav',v,SR)
-S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14+['Am','C','Dm','F','Am','F','C','Dm','Am','F','C','E','Am','F','G','Am','F','F','Dm','C','Dm','Am','Am','Am']; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'12-string again',''],[55,'Latin choir',''],[58,'Romeo: the truce',''],[72,'O lux beatissima',''],[79,'End','']]; [S.pop(k,None) for k in ('pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)
+S['voiced']=True; S['chords']=['NC']*2+['Am','Dm','Am','E']*14+['Am','C','Dm','F','Am','F','C','Dm','Am','F','C','E','Am','F','G','Am','F','F','Dm','C','Dm','Am','Am','Am']+['Am']*4; S['rests']={'drums':[[69,72],[79,86]],'guitar':[[71,72],[80,86]]}; S['hits']=[79]; S['bandFrom']=6; S['ease']=[6,9]; S['drumsFrom']=8; S['sections']=[[0,'Rain and thunder',''],[2,'12-string solo',''],[10,'Juliet',''],[22,'Guitar solo',''],[26,'Romeo',''],[38,'Second solo',''],[42,'Romeo: Hark',''],[50,'12-string again',''],[55,'Latin choir',''],[58,'Romeo: the truce',''],[72,'O lux beatissima',''],[79,'Juliet, alone','']]; [S.pop(k,None) for k in ('pics','picbase')]; S['room']=1; S['roomset']='little'; S['rev']=time.strftime('%Y%m%d%H%M%S'); json.dump(S,open(OUT+'/song.json','w'),ensure_ascii=False)

@@ -1,1 +1,94 @@
-{"off":{"fx-blade-1":true,"fx-blade-2":true,"fx-blade-4":true}}
+{
+ "chords": {},
+ "copies": {
+  "copy-mycq3p87": {
+   "anchor": 1.3,
+   "at": 221.8802,
+   "beat": 230,
+   "g": 0,
+   "len": 10.183,
+   "of": "fx-thunder-2",
+   "src": "voices",
+   "who": "S",
+   "words": [
+    [
+     "thunder",
+     0
+    ]
+   ]
+  },
+  "copy-mycq7wnl": {
+   "anchor": 0.923,
+   "at": 175.1991,
+   "beat": 282.275,
+   "g": 0,
+   "len": 4.742,
+   "of": "you-264",
+   "src": "voices",
+   "who": "H",
+   "words": [
+    [
+     "A",
+     -0.275
+    ],
+    [
+     "plague",
+     -0.032
+    ],
+    [
+     "on",
+     1.117
+    ],
+    [
+     "me",
+     1.431
+    ],
+    [
+     "and",
+     2.51
+    ],
+    [
+     "a",
+     2.789
+    ],
+    [
+     "plague",
+     3.102
+    ],
+    [
+     "on",
+     4.146
+    ],
+    [
+     "you!",
+     4.912
+    ]
+   ]
+  }
+ },
+ "cuts": {},
+ "meta": {},
+ "notes": {},
+ "off": {
+  "fx-blade-1": true,
+  "fx-blade-2": true,
+  "fx-blade-4": true
+ },
+ "pos": {
+  "copy-mycq3p87": 219.5,
+  "copy-mycq7wnl": 282.032,
+  "fx-draw-6": 221.5,
+  "fx-thunder-2": 224.5,
+  "name-240": 240
+ },
+ "rev": "20261228220916",
+ "secs": {},
+ "vol": {
+  "copy-mycq3p87": 3,
+  "fx-blade-r2": 6,
+  "fx-thunder-2": 3,
+  "hey-256": 3,
+  "hey-260": 3
+ },
+ "words": {}
+}

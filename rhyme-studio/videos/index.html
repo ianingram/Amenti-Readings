@@ -15,9 +15,25 @@
 *{box-sizing:border-box}html{background:var(--bg)}body{margin:0;color:var(--ink);font:21px/1.45 var(--serif);
  background:radial-gradient(1200px 600px at 50% 0,rgba(158,59,46,.16),transparent 70%),var(--bg)}
 a{color:var(--gold)}
-.hero{position:relative;min-height:min(74vh,660px);display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;
- background:url('https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/verona-3-sunrise.jpg') center 40%/cover no-repeat}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,9,7,.15),rgba(11,9,7,.05) 35%,rgba(11,9,7,.75) 78%,var(--bg))}
+.hero{position:relative;min-height:min(74vh,660px);display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;background:#000}
+.slide{position:absolute;inset:0;background:center 40%/cover no-repeat;transform:translateX(100%);transition:transform 1.5s cubic-bezier(.65,0,.25,1);will-change:transform}
+.slide.on{transform:none}.slide:first-child{transform:none}
+.slide .ph{position:absolute;inset:0;background:inherit;animation:drift 14s ease-out forwards}@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(11,9,7,.25),rgba(11,9,7,0) 35%,rgba(11,9,7,.78) 80%,var(--bg))}
+.slide .cap{position:absolute;left:0;right:0;bottom:54px;z-index:1;padding:0 24px;opacity:0;transform:translateY(12px);transition:opacity 1s .9s,transform 1s .9s}
+.slide.on .cap,.slide:first-child .cap{opacity:1;transform:none}
+.slide .cap .eyebrow{margin-bottom:14px}
+.slide .cap strong{display:block;font:500 clamp(40px,6.4vw,78px)/1 var(--roman);letter-spacing:.08em;text-shadow:0 2px 30px rgba(0,0,0,.7)}
+.slide .cap strong span{color:var(--gold)}
+.slide .cap em{display:block;font:italic clamp(20px,2.3vw,27px)/1.3 var(--serif);margin-top:12px;color:var(--ink);opacity:.9}
+.slide.last::after{background:linear-gradient(rgba(11,9,7,.15),rgba(11,9,7,.05) 35%,rgba(11,9,7,.75) 78%,var(--bg))}
+.hero .in{opacity:0;transform:translateY(14px);transition:opacity 1.4s 1s,transform 1.4s 1s;z-index:1}
+.hero.done .in{opacity:1;transform:none}
+.dots{position:absolute;top:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:2}
+.dots i{width:7px;height:7px;border-radius:50%;border:1px solid var(--gold);opacity:.7}.dots i.on{background:var(--gold);opacity:1}
+.replay{position:absolute;right:24px;bottom:22px;z-index:2;font:500 11px/1 var(--roman);letter-spacing:.26em;text-transform:uppercase;color:var(--soft);background:none;border:0;cursor:pointer;opacity:0;transition:opacity 1s 2s}
+.hero.done .replay{opacity:.8}.replay:hover{color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.slide,.slide .cap,.hero .in{transition:none}.slide .ph{animation:none}}
 .hero .in{position:relative;padding:0 24px 46px;max-width:980px}
 .eyebrow{font:500 15px/1 var(--roman);letter-spacing:.42em;color:var(--dawn);text-transform:uppercase;margin:0 0 18px}
 h1{font:500 clamp(46px,8vw,98px)/1 var(--roman);letter-spacing:.06em;margin:0;text-shadow:0 2px 30px rgba(0,0,0,.6)}
@@ -64,7 +80,7 @@ footer .fin{font:500 14px/1 var(--roman);letter-spacing:.4em;color:var(--gold);m
 .bar input{flex:1;accent-color:var(--gold)}
 .load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--soft);font:500 16px/1 var(--roman);letter-spacing:.3em;text-transform:uppercase}
 </style></head><body>
-<header class="hero"><nav class="top"><a href="../">← The Rhyme Studio</a><a href="https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/">The Play →</a></nav><div class="in"><p class="eyebrow">Amenti Studios · the band R&amp;J</p><h1>Romeo <span class="amp">&amp;</span> Juliet</h1><p class="sub">The Videos — songs from fair Verona</p><p class="quote">“For never was a story of more woe<br>Than this of Juliet and her Romeo.”<b>Act V · Scene III</b></p></div></header><div class="orn"><svg viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v36M19 2v36M7 8h12M7 16h12M7 24h12M7 32h12"/></svg></div>
+<header class="hero" id="hero"><div class="slide" style="background-image:url('https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/ep04-band-play-a-1.jpg')"><div class="ph"></div><div class="cap"><p class="eyebrow">Featuring</p><strong>THE BAND <span>R&amp;J</span></strong><em>masked, at the Capulet feast</em></div></div><div class="slide" style="background-image:url('https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/ep24-fc-band-2.jpg')"><div class="ph"></div><div class="cap"><p class="eyebrow">Featuring</p><strong>THE BAND <span>R&amp;J</span></strong><em>lute, harp and drum for fair Verona</em></div></div><div class="slide" style="background-image:url('https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/ep24-fc-stage-0.jpg')"><div class="ph"></div><div class="cap"><p class="eyebrow">Live in the Arena di Verona</p><strong>THE BAND <span>R&amp;J</span></strong><em>the curtain call</em></div></div><div class="slide last" style="background-image:url('https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/verona-3-sunrise.jpg');background-position:center 40%"><div class="ph"></div></div><div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div><button class="replay" id="replay">▸ Play the opening again</button><nav class="top"><a href="../">← The Rhyme Studio</a><a href="https://ianingram.github.io/Amenti-Studios/romeo-and-juliet/">The Play →</a></nav><div class="in"><p class="eyebrow">Amenti Studios · the band R&amp;J</p><h1>Romeo <span class="amp">&amp;</span> Juliet</h1><p class="sub">The Videos — songs from fair Verona</p><p class="quote">“For never was a story of more woe<br>Than this of Juliet and her Romeo.”<b>Act V · Scene III</b></p></div></header><div class="orn"><svg viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v36M19 2v36M7 8h12M7 16h12M7 24h12M7 32h12"/></svg></div>
 <main><div class="grid" id="grid"></div></main>
 <div class="orn"><svg viewBox="0 0 26 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 2v36M19 2v36M7 8h12M7 16h12M7 24h12M7 32h12"/></svg></div><footer><p class="fin">IN FAIR VERONA, WHERE WE LAY OUR SCENE</p>Each video plays from the play itself: the scene’s recording with its pictures and moving clips as they are placed today, so it changes when the play changes.</footer>
 <div id="stage"><div class="load" id="load">Loading…</div><audio id="au" preload="auto"></audio>
@@ -145,5 +161,13 @@ document.getElementById('pp').onclick=()=>{if(au.paused){if(au.currentTime>=P.t1
 seek.oninput=()=>{au.currentTime=P.t0+(P.t1-P.t0)*seek.value/1000;cur=-1};
 document.getElementById('x').onclick=close;document.addEventListener('keydown',e=>{if(!st.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '){e.preventDefault();document.getElementById('pp').click()}});
 st.addEventListener('mousemove',wake);st.addEventListener('touchstart',wake,{passive:true});
+
+// the opening: three pictures of the band R&J slide in one after another and come to rest on Verona with the title
+(function(){const h=document.getElementById('hero'),S=[...h.querySelectorAll('.slide')],D=[...document.querySelectorAll('#dots i')];let T=[];
+ const go=()=>{T.forEach(clearTimeout);T=[];h.classList.remove('done');S.forEach((x,k)=>{x.classList.toggle('on',k===0);if(k){x.style.transition='none';x.style.transform='';x.offsetWidth;x.style.transition=''}});D.forEach((d,k)=>d.classList.toggle('on',k===0));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){S.forEach(x=>x.classList.add('on'));D.forEach((d,k)=>d.classList.toggle('on',k===3));h.classList.add('done');return}
+  S.slice(1).forEach((x,k)=>T.push(setTimeout(()=>{x.classList.add('on');D.forEach((d,j)=>d.classList.toggle('on',j===k+1));if(k===S.length-2)h.classList.add('done')},3600*(k+1))))};
+ let n=0;const imgs=S.map(x=>x.style.backgroundImage.slice(5,-2));imgs.forEach(u=>{const i=new Image();i.onload=i.onerror=()=>{if(++n===imgs.length)go()};i.src=u});setTimeout(()=>{if(n<imgs.length){n=99;go()}},5000);
+ document.getElementById('replay').onclick=go;})();
 </script>
 </body></html>

@@ -35,7 +35,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .cd{cursor:pointer}.cd:focus-visible{outline:3px solid var(--r)}.cdsel{text-decoration:underline}#bpm{width:84px}#sec{width:170px}[hidden]{display:none!important}
 .bk #title{pointer-events:none}.bk .ph,.bk .cd{cursor:pointer}#bk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--bg)}#bk a:focus-visible{outline:3px solid var(--r)}
 #watch{border-color:var(--t);color:var(--t);font-weight:700}
-#film{position:fixed;inset:0;z-index:9;background:#050506;color:#f6efe2;display:flex;flex-direction:column}#film figure{position:relative;flex:1;min-height:0;margin:0;overflow:hidden}#film img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+#film{position:fixed;inset:0;z-index:9;background:#050506;color:#f6efe2;display:flex;flex-direction:column}#film figure{position:relative;flex:1;min-height:0;margin:0;overflow:hidden}#film img,#film video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
 #fnote{position:absolute;left:16px;top:16px;background:#f6efe2;color:#17151a;padding:6px 14px;border-radius:8px;font-size:18px}
 #line{min-height:2.6em;margin:0;padding:8px 20px;text-align:center;font-size:clamp(22px,3.2vw,38px);line-height:1.25;display:flex;align-items:center;justify-content:center;text-wrap:balance}#line.f1{color:#ffb0b8}#line.f2{color:#b6d0ff}#line.f3{color:#e8c8f7}
 #film nav{display:flex;gap:8px;justify-content:center;padding:0 12px max(12px,env(safe-area-inset-bottom,0px))}#film button{background:#17151a;color:#f6efe2;border-color:#8d867d}
@@ -48,7 +48,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 <p class="how" id="how"></p></header>
 <main id="book"></main><div id="head"></div>
 <section id="lnsec" aria-labelledby="lnh"><h2 id="lnh">Lyrics and notes</h2><p class="lnhow">Write lyrics, new lines, ideas and notes for Claude here. They save by themselves.</p><textarea id="lnotes" rows="14" spellcheck="true" aria-label="Lyrics and notes"></textarea><p id="lnstat" aria-live="polite"></p></section>
-<div id="film" hidden role="dialog" aria-modal="true" aria-label="The song with its pictures"><figure><img alt=""><img alt=""><figcaption id="fnote" hidden></figcaption></figure><p id="line"></p><nav><button id="fplay">Stop</button><button id="ftop">From the top</button><button id="fclose">Close</button></nav></div>
+<div id="film" hidden role="dialog" aria-modal="true" aria-label="The song with its pictures"><figure><figcaption id="fnote" hidden></figcaption></figure><p id="line"></p><nav><button id="fplay">Stop</button><button id="ftop">From the top</button><button id="fclose">Close</button></nav></div>
 <div id="dock" role="region" aria-label="Playback and placement"><ul id="list" hidden></ul><div id="tray" hidden></div>
 <div id="bk" hidden></div><div>
 <button id="play" disabled>Loading</button><button id="top" disabled>From the top</button><button id="watch" disabled hidden>Watch with pictures</button><button id="hear" disabled>Hear this phrase</button>
@@ -216,18 +216,26 @@ $('play').onclick=toggle;$('top').onclick=()=>{last=-1;scrollTo(0,0);start(0)};$
 $('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$('mute').textContent=mute?'Bring voices back':'Band only';if(playing)resched()};
 $('fx').onclick=()=>{nofx=!nofx;$('fx').setAttribute('aria-pressed',nofx);$('fx').textContent=nofx?'Effects on':'Effects off';if(playing)resched()};
 /* the song with its pictures: S.pics = [[beat, file, note of a picture still to come]], large, with the words under them (Ian, 31 Dec 2026) */
-let filmN=-2,filmI=0;const PB=()=>(BOOK&&S.picbase)||'',pics=()=>S.pics||[];
+let filmN=-2;const PB=()=>(BOOK&&S.picbase)||'',pics=()=>S.pics||[];
 /* fades run on the song's clock: the new picture comes up over the old one, which stays whole underneath (no dip to black); the first rises out of black, and from S.fadeOut everything goes down to black */
 let filmAt=null,filmUp=1;const ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
-function film(b){if($('film').hidden)return;const im=$('film').querySelectorAll('img');let n=-1;pics().forEach((p,i)=>{if(p[0]<=b+.02)n=i});
-  if(n!==filmN&&n>=0){const first=filmN<0;filmN=n;filmAt=null;filmUp=first?2.6:.9;const nt=!BOOK&&pics()[n][2]||'';$('fnote').textContent=nt;$('fnote').hidden=!nt;const a=im[filmI^=1],z=im[filmI^1];a.style.opacity=0;a.style.zIndex=2;z.style.zIndex=1;const go=()=>{if(filmN===n)filmAt=-1};a.src=PB()+pics()[n][1]+'.jpg';a.decode?a.decode().then(go,go):go()}
-  if(filmAt===-1)filmAt=b;if(filmAt!==null&&filmN>=0){const k=ez((b-filmAt)*BT/filmUp);im[filmI].style.opacity=k;if(k===1)im[filmI^1].style.opacity=0}
+/* a picture named *.mp4 moves (Romeo's solos, 1 Jan 2027): it starts when its turn comes and holds its last frame; its painting (same name, .jpg) stands in if it can't play. Each is fetched whole, since Safari won't stream from every server */
+let lay=[];const vids={},isV=f=>/\.mp4$/.test(f),still=f=>f.replace(/\.mp4$/,'')+'.jpg';
+function vid(i){const f=pics()[i][1];if(vids[i])return vids[i];const v=vids[i]=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.preload='auto';v.poster=PB()+still(f);
+  v.onerror=()=>{if(/^blob:/.test(v.src)){v.src=PB()+f;if(v.go)v.play().catch(()=>{})}};fetch(PB()+f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(x=>{v.src=URL.createObjectURL(new Blob([x],{type:'video/mp4'}))}).catch(()=>{v.src=PB()+f}).then(()=>{if(v.go)v.play().catch(()=>{})});return v}
+const vidStop=()=>{for(const i in vids){vids[i].go=0;vids[i].pause()}};
+function film(b){if($('film').hidden)return;let n=-1;pics().forEach((p,i)=>{if(p[0]<=b+.02)n=i});
+  if(n!==filmN&&n>=0){const first=filmN<0,f=pics()[n][1];filmN=n;filmAt=null;filmUp=first?2.6:.9;const nt=!BOOK&&pics()[n][2]||'';$('fnote').textContent=nt;$('fnote').hidden=!nt;
+    while(lay.length>1)lay.shift().remove();const go=()=>{if(filmN===n)filmAt=-1};let a;
+    if(isV(f)){a=vid(n);try{a.currentTime=0}catch(e){}a.go=1;if(a.src)a.play().catch(()=>{})}else{a=new Image();a.alt='';a.src=PB()+f+'.jpg'}
+    a.style.opacity=0;a.style.zIndex=2;if(lay[0])lay[0].style.zIndex=1;$('film').querySelector('figure').prepend(a);lay.push(a);a.decode?a.decode().then(go,go):go()}
+  if(filmAt===-1)filmAt=b;if(filmAt!==null&&filmN>=0&&lay.length){const k=ez((b-filmAt)*BT/filmUp);lay[lay.length-1].style.opacity=k;if(k===1)while(lay.length>1){const o=lay.shift();if(o.pause){o.go=0;o.pause()}o.remove()}}
   const o=1-ez((b-(S.fadeOut??bars()*4-9))*BT/4.5);$('film').querySelector('figure').style.opacity=o;$('line').style.opacity=o;
   let c=null;for(const q of S.clips)if(!isFx(q)&&!D.off[q.id]){const s=beatOf(q),e=s+q.words[q.words.length-1][1]+2.5;if(b>=s-.15&&b<e&&(!c||s>beatOf(c)))c=q}const l=$('line'),x=c?c.words.map(w=>w[0]).join(' '):'';if(l.textContent!==x){l.textContent=x;l.className=c?'f'+S.roles[c.who][1]:''}}
-function filmBlack(){filmN=-2;filmAt=null;for(const i of $('film').querySelectorAll('img'))i.style.opacity=0;$('film').querySelector('figure').style.opacity=1;$('line').style.opacity=1;$('line').textContent=''}
-function openFilm(){document.documentElement.style.overflow='hidden';const u=playing?0:1;$('film').hidden=false;filmBlack();for(const p of pics())new Image().src=PB()+p[1]+'.jpg';if(u){start(0)}$('fplay').focus()}
-const closeFilm=()=>{$('film').hidden=true;document.documentElement.style.overflow='';stop();$('watch').focus()};
-$('watch').onclick=openFilm;$('fclose').onclick=closeFilm;$('ftop').onclick=()=>{filmBlack();start(0)};$('fplay').onclick=()=>{if(playing)stop();else{filmBlack();start(0)}};
+function filmBlack(){filmN=-2;filmAt=null;vidStop();for(const i of lay)i.remove();lay=[];$('film').querySelector('figure').style.opacity=1;$('line').style.opacity=1;$('line').textContent=''}
+function openFilm(){document.documentElement.style.overflow='hidden';const u=playing?0:1;$('film').hidden=false;filmBlack();pics().forEach((p,i)=>{new Image().src=PB()+still(p[1]);if(isV(p[1]))vid(i)});if(u){start(0)}$('fplay').focus()}
+const closeFilm=()=>{vidStop();$('film').hidden=true;document.documentElement.style.overflow='';stop();$('watch').focus()};
+$('watch').onclick=openFilm;$('fclose').onclick=closeFilm;$('ftop').onclick=()=>{filmBlack();start(0)};$('fplay').onclick=()=>{if(playing){stop();vidStop()}else{filmBlack();start(0)}};
 addEventListener('keydown',e=>{if($('film').hidden)return;if(e.key==='Escape')closeFilm();if(!e.target.closest||!e.target.closest('#film'))e.stopPropagation()},true);
 /* saving */
 let timer,busy=false,again=false;

@@ -41,3 +41,4 @@ On the Media Door under `rhyme-studio/masters/` (https://amenti-media.ingram-ian
 | `star-crossed-lover-song-m1.flac` | Star-Crossed Lover (I.5) | 26.3 MB |
 | `star-crossed-lover-voices-m1.mp3` | Star-Crossed Lover (I.5) | 3.1 MB |
 | `in-the-garden-instrumental-m1.flac` | In the Garden, instrumental (the album, 5:58) | 52.8 MB |
+| `meet-me-at-zeno-instrumental-m1.flac` | Meet Me at Zeno, instrumental (the album, 7:43) | 82.6 MB |

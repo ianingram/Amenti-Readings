@@ -41,7 +41,7 @@ spots = {}
 for p_ in sorted(S['pics'], key=lambda p: p[0]):
     beat, name = p_[0], p_[1]
     t = T(beat); host = [c for c in cues if c['t'] <= t + 1e-6]; host = host[-1] if host else cues[0]
-    spots.setdefault(host['n'], []).append((t, name + '.jpg'))
+    spots.setdefault(host['n'], []).append((t, name if name.endswith('.mp4') else name + '.jpg'))
 ep_spots = []
 for n, items in sorted(spots.items()):
     s0 = items[0][0]; imgs = [f for _, f in items]
@@ -75,7 +75,9 @@ def fetch(f):
     out_ = os.path.join(thumbs, os.path.basename(src.get(f, f)) + '.%d.jpg' % TW)
     if not (os.path.exists(out_) and os.path.getsize(out_)):
         try:
-            data = open(src[f], 'rb').read() if f in src else GET(BASE + f).read()
+            if f.endswith('.mp4'):   # a clip shows the still it was made from
+                data = GET(BASE + re.sub(r'b?\.mp4$', '.jpg', f)).read()
+            else: data = open(src[f], 'rb').read() if f in src else GET(BASE + f).read()
             Image.open(io.BytesIO(data)).convert('RGB').resize((TW, TH)).save(out_, quality=80)
         except Exception as e: print('miss', f, e); return f, None
     return f, out_

@@ -2337,6 +2337,11 @@
   ]
  ],
  "picbase": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/",
- "fadeOut": 348,
- "home": "../"
+ "fadeOut": 356,
+ "home": "../",
+ "fadeEnd": [
+  350,
+  374
+ ],
+ "fadeSecs": 9
 }

@@ -2,7 +2,7 @@
 # All are spares from Romeo and Juliet on the Media Door, unused in the play, except the two marked *.
 A,B,C,D,E,F,G='ep06-','ep07-','ep08-','ep10-','ep12-','ep14-','ep24-'
 H1,H2,H3='To come: Romeo at San Zeno at dawn','To come: the swords on the porch of San Zeno','To come: the choir inside San Zeno'
-PICS=[[0,E+'r-free-a-1'],[4,E+'r-storm-3'],[8,E+'f-clouds-2'],[16,B+'holds-lightning-2'],[24,B+'holds2-free-0'],[32,B+'holds-juliet-reach-0'],
+PICS=[[0,E+'r-free-a-1'],[6,E+'r-storm-3'],[11,E+'f-clouds-2'],[17,B+'holds-lightning-2'],[24,B+'holds2-free-0'],[32,B+'holds-juliet-reach-0'],
 [40,B+'jul-free-3'],[48,B+'jul-candle-0'],[55.5,F+'a-friary-1'],[60,B+'jul-chin-0'],[64,B+'jul-startled-1'],[68,B+'jul-blush-3'],[72,B+'jul-startled-2'],[76,B+'jul-free-0'],[80,B+'jul-sigh-2'],[84,B+'jul-sigh-0'],
 [88,B+'holds-juliet-turns-3'],[92,B+'holds-rosebud-0'],[96,A+'leap-top-2'],[100,A+'over-wall-1'],
 [104,A+'d-romeo-hid-2'],[107,A+'d-romeo-hid-0'],[112,A+'d2-conjure-3'],[119,B+'almost-morning-1'],[123.5,G+'vra-sanzeno-1'],[128,A+'leap-hands-0'],[132,C+'h-dawn-1'],[136,B+'holds-falconer-0'],[140,A+'leap-top-1'],[144,B+'holds-falconer-2'],[148,A+'lane-1'],

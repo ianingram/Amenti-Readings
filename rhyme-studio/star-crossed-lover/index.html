@@ -35,7 +35,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 .cd{cursor:pointer}.cd:focus-visible{outline:3px solid var(--r)}.cdsel{text-decoration:underline}#bpm{width:84px}#sec{width:170px}[hidden]{display:none!important}
 .bk #title{pointer-events:none}.bk .ph,.bk .cd{cursor:pointer}#bk a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;color:var(--ink);text-decoration:none;background:var(--bg)}#bk a:focus-visible{outline:3px solid var(--r)}
 #watch{border-color:var(--t);color:var(--t);font-weight:700}
-#film{position:fixed;inset:0;z-index:9;background:#050506;color:#f6efe2;display:flex;flex-direction:column}#film figure{position:relative;flex:1;min-height:0;margin:0;overflow:hidden}#film img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}#film img.on{opacity:1}
+#film{position:fixed;inset:0;z-index:9;background:#050506;color:#f6efe2;display:flex;flex-direction:column}#film figure{position:relative;flex:1;min-height:0;margin:0;overflow:hidden}#film img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
 #fnote{position:absolute;left:16px;top:16px;background:#f6efe2;color:#17151a;padding:6px 14px;border-radius:8px;font-size:18px}
 #line{min-height:2.6em;margin:0;padding:8px 20px;text-align:center;font-size:clamp(22px,3.2vw,38px);line-height:1.25;display:flex;align-items:center;justify-content:center;text-wrap:balance}#line.f1{color:#ffb0b8}#line.f2{color:#b6d0ff}#line.f3{color:#e8c8f7}
 #film nav{display:flex;gap:8px;justify-content:center;padding:0 12px max(12px,env(safe-area-inset-bottom,0px))}#film button{background:#17151a;color:#f6efe2;border-color:#8d867d}
@@ -209,7 +209,7 @@ function stop(){if(!playing)return;kill(bsrc);kill(srcs);playing=null;$('play').
 let last=-1;
 function tick(){if(!playing)return;const t=playing.from+Math.max(0,ctx.currentTime-playing.t0);if(t>=playing.to){stop();return}
   film(t/BT);const b=t/BT,i=Math.min(nsys-1,Math.floor(b/(per*4))),r=book.children[i].getBoundingClientRect(),h=$('head').style;h.display='block';h.left=(r.left+scrollX+L+(b-i*per*4)*ppb)+'px';h.top=(r.top+scrollY+54)+'px';h.height='96px';
-  if(i!==last&&!drag&&!arm){last=i;if(r.top<40||r.bottom>innerHeight-$('dock').offsetHeight-20)scrollTo({top:scrollY+r.top-90,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}cancelAnimationFrame(tick.r);tick.r=requestAnimationFrame(tick)}
+  if(i!==last&&!drag&&!arm&&$('film').hidden){last=i;if(r.top<40||r.bottom>innerHeight-$('dock').offsetHeight-20)scrollTo({top:scrollY+r.top-90,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}cancelAnimationFrame(tick.r);tick.r=requestAnimationFrame(tick)}
 function toggle(){if($('play').disabled)return;if(playing){stop();return}const c=by[sel];start(selBar!==null?selBar*4*BT:c?Math.max(0,Math.floor((beatOf(c)+c.words[0][1])/4)*4-4)*BT:0)}
 function hear(){const c=by[sel];if(!c||$('play').disabled)return;const b=beatOf(c),z=b+c.words[c.words.length-1][1];start(Math.max(0,(Math.floor((b+c.words[0][1])/4)-1)*4)*BT,(Math.floor(z/4)+1)*4*BT+1.2)}
 $('play').onclick=toggle;$('top').onclick=()=>{last=-1;scrollTo(0,0);start(0)};$('hear').onclick=hear;
@@ -217,11 +217,17 @@ $('mute').onclick=()=>{mute=!mute;$('mute').setAttribute('aria-pressed',mute);$(
 $('fx').onclick=()=>{nofx=!nofx;$('fx').setAttribute('aria-pressed',nofx);$('fx').textContent=nofx?'Effects on':'Effects off';if(playing)resched()};
 /* the song with its pictures: S.pics = [[beat, file, note of a picture still to come]], large, with the words under them (Ian, 31 Dec 2026) */
 let filmN=-2,filmI=0;const PB=()=>(BOOK&&S.picbase)||'',pics=()=>S.pics||[];
-function film(b){if($('film').hidden)return;let n=-1;pics().forEach((p,i)=>{if(p[0]<=b+.02)n=i});if(n!==filmN&&n>=0){filmN=n;const nt=!BOOK&&pics()[n][2]||'';$('fnote').textContent=nt;$('fnote').hidden=!nt;const im=$('film').querySelectorAll('img'),a=im[filmI^=1],z=im[filmI^1],u=PB()+pics()[n][1]+'.jpg';const go=()=>{if(filmN!==n)return;a.classList.add('on');z.classList.remove('on')};a.src=u;a.decode?a.decode().then(go,go):go()}
+/* fades run on the song's clock: the new picture comes up over the old one, which stays whole underneath (no dip to black); the first rises out of black, and from S.fadeOut everything goes down to black */
+let filmAt=null,filmUp=1;const ez=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function film(b){if($('film').hidden)return;const im=$('film').querySelectorAll('img');let n=-1;pics().forEach((p,i)=>{if(p[0]<=b+.02)n=i});
+  if(n!==filmN&&n>=0){const first=filmN<0;filmN=n;filmAt=null;filmUp=first?2.6:.9;const nt=!BOOK&&pics()[n][2]||'';$('fnote').textContent=nt;$('fnote').hidden=!nt;const a=im[filmI^=1],z=im[filmI^1];a.style.opacity=0;a.style.zIndex=2;z.style.zIndex=1;const go=()=>{if(filmN===n)filmAt=-1};a.src=PB()+pics()[n][1]+'.jpg';a.decode?a.decode().then(go,go):go()}
+  if(filmAt===-1)filmAt=b;if(filmAt!==null&&filmN>=0){const k=ez((b-filmAt)*BT/filmUp);im[filmI].style.opacity=k;if(k===1)im[filmI^1].style.opacity=0}
+  const o=1-ez((b-(S.fadeOut??bars()*4-9))*BT/4.5);$('film').querySelector('figure').style.opacity=o;$('line').style.opacity=o;
   let c=null;for(const q of S.clips)if(!isFx(q)&&!D.off[q.id]){const s=beatOf(q),e=s+q.words[q.words.length-1][1]+2.5;if(b>=s-.15&&b<e&&(!c||s>beatOf(c)))c=q}const l=$('line'),x=c?c.words.map(w=>w[0]).join(' '):'';if(l.textContent!==x){l.textContent=x;l.className=c?'f'+S.roles[c.who][1]:''}}
-function openFilm(){const u=playing?0:1;$('film').hidden=false;filmN=-2;for(const p of pics())new Image().src=PB()+p[1]+'.jpg';if(u){start(0)}$('fplay').focus()}
-const closeFilm=()=>{$('film').hidden=true;stop();$('watch').focus()};
-$('watch').onclick=openFilm;$('fclose').onclick=closeFilm;$('ftop').onclick=()=>start(0);$('fplay').onclick=()=>playing?stop():start(0);
+function filmBlack(){filmN=-2;filmAt=null;for(const i of $('film').querySelectorAll('img'))i.style.opacity=0;$('film').querySelector('figure').style.opacity=1;$('line').style.opacity=1;$('line').textContent=''}
+function openFilm(){document.documentElement.style.overflow='hidden';const u=playing?0:1;$('film').hidden=false;filmBlack();for(const p of pics())new Image().src=PB()+p[1]+'.jpg';if(u){start(0)}$('fplay').focus()}
+const closeFilm=()=>{$('film').hidden=true;document.documentElement.style.overflow='';stop();$('watch').focus()};
+$('watch').onclick=openFilm;$('fclose').onclick=closeFilm;$('ftop').onclick=()=>{filmBlack();start(0)};$('fplay').onclick=()=>{if(playing)stop();else{filmBlack();start(0)}};
 addEventListener('keydown',e=>{if($('film').hidden)return;if(e.key==='Escape')closeFilm();if(!e.target.closest||!e.target.closest('#film'))e.stopPropagation()},true);
 /* saving */
 let timer,busy=false,again=false;

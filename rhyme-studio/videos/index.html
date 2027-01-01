@@ -96,7 +96,8 @@ const VIDEOS=[
  {id:'garden', act:'Act II · Scene II', ac:'#d08a86', title:'In the Garden', sub:"Juliet's song from her balcony", ep:7, from:2, to:3, poster:'ep07-gdn-harp-0.jpg'},
  {id:'zeno', act:'Act II', ac:'#d08a86', title:'Meet Me at Zeno', sub:'before the wedding', link:'../song-two/', poster:'zeno-romeoc-3.jpg'},
  {id:'hinds', act:'Act III · Scene I', ac:'#c0503f', title:'Prince of Cats', sub:'Tybalt against Romeo', song:'heartless-hinds', mp3:'https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/heartless-hinds/heartless-hinds-v25-video.mp3', loop:{at:16,add:16}, poster:'ep12-dlx-locked-2.jpg'},
- {id:'finale', act:'Act V', ac:'#a08cc0', title:'The Finale', sub:'the parade and curtain call', ep:24, from:117, to:null}];
+ {id:'finale', act:'Act V', ac:'#a08cc0', title:'The Finale', sub:'the parade and curtain call', ep:24, from:117, to:null},
+ {id:'itg-inst', act:'The Album · Instrumental', ac:'#c9a24a', title:'In the Garden', sub:'the R&J Band in San Zeno and the gardens of Verona', song:'instrumentals/in-the-garden', mp3:'https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/in-the-garden-instrumental-v3.mp3', poster:'itg-band-harp-1.jpg'}];
 const v=Date.now().toString(36), mm=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
 const J=u=>fetch(u+(u.includes('?')?'&':'?')+'v='+v).then(r=>r.json());
 let ART=null; const EPS={};

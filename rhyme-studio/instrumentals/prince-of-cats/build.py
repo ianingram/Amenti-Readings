@@ -139,11 +139,16 @@ mark("Romeo's theme: cello", t)
 band(40, 12, t); fx(40, 12, t); kit(12, t, 0.9); lead('vcm', VC, 'romeo', CH[40:52], t, -12, 0.1); lead('vn', VN, 'romeo', CH[44:52], t + 4 * BAR, 12, -0.15, 0.45)
 t += 12 * BAR
 mark('the duel: the drum corps, the blades, violin and flute trading runs', t)
-band(4, 16, t, 0.8); DR.cadence(CORPS, t, BPM, 15, dyn=lambda b: 0.7 + 0.02 * b, roll_end=True); kit(16, t, 0.7, fills=False, palmas=False)
+DUEL = (t, t + 16 * BAR)                           # Ian: "the duel should hit louder and harder"
+band(4, 16, t, 0.8); DR.cadence(CORPS, t, BPM, 15, dyn=lambda b: 0.88 + 0.008 * b, roll_end=True); kit(16, t, 1.15, fills=False, palmas=False)
+CRASH = [DR.load(f) for f in sorted(glob.glob(f'{V}/Percussion/cymbal-crash1*.wav'))] or [DR.load(f) for f in sorted(glob.glob(f'{V}/Percussion/susCymb1-hit*.wav'))]
+for b in (0, 4, 8, 12, 15.5): KIT.hit(t + b * BAR, DR.norm(CRASH[int(b) % len(CRASH)]) * 0.55, 'tam')
+for b in range(0, 16, 2): CORPS.hit(t + b * BAR, DR.tenor(2, 1.0), 'ten'); CORPS.hit(t + b * BAR, DR.bass(1.0), 'bd')
 for b in range(16):
     lead('vn' if b % 2 == 0 else 'fl', VN if b % 2 == 0 else FL, 'duel', [CH[4 + b]], t + b * BAR, 0 if b % 2 == 0 else 12, -0.2 if b % 2 == 0 else 0.25, 0.85)
-    if b % 2 == 1:                                  # a clash on the downbeat of every other bar
-        c = ['fx-blade-1', 'fx-blade-3', 'fx-blade-5', 'fx-blade-7', 'fx-blade-r1', 'fx-blade-r2'][b // 2 % 6]; place('blade', clipaudio(c), t + b * BAR, 0.3 * (-1) ** b)
+    c = ['fx-blade-1', 'fx-blade-3', 'fx-blade-5', 'fx-blade-7', 'fx-blade-r1', 'fx-blade-r2', 'fx-blade-2', 'fx-blade-4'][b % 8]   # a clash every bar
+    place('blade', clipaudio(c), t + b * BAR, 0.3 * (-1) ** b, 1.25)
+    if b % 4 == 3: place('blade', clipaudio(['fx-blade-6', 'fx-blade-r3'][b // 4 % 2]), t + b * BAR + 2.5 * B, -0.3 * (-1) ** b, 1.15)
 place('blade', clipaudio('fx-draw-2'), t - 0.8, 0.2)
 t += 16 * BAR
 mark('the rain: the drums stop, the storm breaks, the violin alone', t)
@@ -184,6 +189,8 @@ for k, x in mix.items():
     out[:len(w)] += w[:len(out)]
 out = out[:int(T_END * SR)]; fo = int(6 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
 out *= 10 ** (-17.0 / 20) / np.sqrt(np.mean(out ** 2))
+env = np.ones(len(out)); a, b = int(DUEL[0] * SR), int(DUEL[1] * SR); r = int(0.4 * SR); env[a:b] = 10 ** (4 / 20); env[a - r:a] = np.linspace(1, 10 ** (4 / 20), r); env[b:b + r] = np.linspace(10 ** (4 / 20), 1, r)
+out *= env[:, None]                                   # the duel sits 4 dB above the rest
 OUT = sys.argv[1]
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'alimiter=limit=0.86:level=disabled', '-ar', '44100',
                 *(['-c:a', 'flac'] if OUT.endswith('.flac') else ['-c:a', 'libmp3lame', '-b:a', '192k']), OUT], input=out.astype(np.float32).tobytes(), check=True)

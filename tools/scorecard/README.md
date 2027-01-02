@@ -11,3 +11,5 @@ Measures every production from its files and builds one page with a tab per book
 
 Targets for 10 are in measure.py. Scenes marked `recorded` in sound.json count as fully sounded and scored.
 Placard, colour and grouping for each book are in prep.py (CFG).
+
+The Album and Hardcopy tables are written by hand in page.html (album: the Rhyme Studio songs, masters, instrumentals, videos; hardcopy: the print editions). Update them there before a rebuild.

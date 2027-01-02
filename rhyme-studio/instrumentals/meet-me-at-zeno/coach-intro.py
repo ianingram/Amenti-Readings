@@ -37,7 +37,7 @@ out = rain.copy(); i = S(9.0); out[i:i + len(thun)] += thun[:L - i]
 hooves = np.concatenate([dec(f'{BSB}/0610.mp3'), dec(f'{BSB}/0611.mp3'), dec(f'{BSB}/0610.mp3')])
 wheel = dec(f'{BSB}/1316.mp3'); wheel = np.concatenate([wheel, wheel])
 hooves = hp(hooves, 90) / (float(np.sqrt(np.mean(hooves ** 2))) + 1e-9); wheel = hp(wheel, 60) / (float(np.sqrt(np.mean(wheel ** 2))) + 1e-9)
-RUNS = [(0.0, 7.2, [1.0, .45]), (10.2, 15.8, [.45, .4]), (18.6, IN, [.4, .95])]   # to Romeo's door, to the inn, off to San Zeno
+RUNS = [(0.0, 3.2, [.8, .45]), (5.8, 8.4, [.45, .4]), (13.2, IN, [.4, .95])]      # v7b (Ian's board order): to the inn, to Romeo's door, off to San Zeno
 coach = np.zeros((L, 2), np.float32); hp_ = 0
 for a, b, (d0, d1) in RUNS:
     n = S(b - a); h = hooves[hp_:hp_ + n] * .9 + wheel[hp_:hp_ + n] * .5; hp_ += n
@@ -46,7 +46,7 @@ for a, b, (d0, d1) in RUNS:
     far = street(lp(h, 1500), .55, 7); near = street(lp(h, 5000), .35, 8)
     y = (far * d[:, None] + near * (1 - d[:, None])) * (10 ** (-14 * d / 20) * env)[:, None]
     coach[S(a):S(a) + n] += y
-for t, f, g in ((7.6, '0285', .6), (16.3, '1541', .35), (24.5, '0285', .4)):                         # a snort at Romeo's door, a soft whinny at the inn
+for t, f, g in ((3.6, '1541', .35), (8.8, '0285', .6), (24.5, '0285', .4)):                         # a soft whinny at the inn, a snort at Romeo's door
     y = street(lp(dec(f'{BSB}/{f}.mp3'), 4000), .4, 9); y /= float(np.sqrt(np.mean(y ** 2))) + 1e-9
     coach[S(t):S(t) + len(y)] += y[:L - S(t)] * g * .5
 coach *= rref * 10 ** (3 / 20)                                                   # the coach just above the rain, never close
@@ -87,7 +87,7 @@ jn = [n for n in tune if n[3] == 'J' and 22.9 <= n[0] < 27.2]
 for t0, t1, m, w in jn:                                                           # her "Romeo, Romeo, wherefore art thou Romeo", on the flute
     mm = m + 12
     while mm < 62: mm += 12
-    y = note(FL, mm, max(.25, t1 - t0) * 1.15, .08, .5); t = 15.9 + (t0 - jn[0][0]) * 1.15; j = min(L, S(t) + len(y))
+    y = note(FL, mm, max(.25, t1 - t0) * 1.15, .08, .5); t = 1.4 + (t0 - jn[0][0]) * 1.15; j = min(L, S(t) + len(y))
     if S(t) < L: mus[S(t):j] += y[:j - S(t)] * .8
 mus = street(lp(mus, 5000), .45, 13)
 out += mus * rref * 10 ** (-3 / 20)

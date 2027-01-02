@@ -8,6 +8,7 @@
 #     the voice's wobble;
 #   · the song runs to bar 79; then Juliet's verse and the guitar solo come round once more (bars 10–26: violin with the
 #     flute doubling an octave up), and the song's own ending follows (Juliet alone, the flourish, the bell, the boys' choir);
+#   · v3b: each note set on a tone of the chord under it; the cello samples' octave corrected
 #   · the lead sits clearly above the band (about 2 dB over where the voices sat), in a small church room.
 #   usage: build3.py stems_dir out.wav     (stems_dir holds band.flac, effects.flac, voices.flac)
 import sys, json, glob, re, numpy as np, soundfile as sf, librosa, scipy.signal as sg
@@ -54,6 +55,14 @@ for w in 'JR':
         loc = np.median([notes[j][2] for j in idx[max(0, kk - 8):kk + 9]])
         while notes[i][2] - loc > 6: notes[i][2] -= 12
         while loc - notes[i][2] > 6: notes[i][2] += 12
+# harmony: every note onto a tone of the chord under it (the song's own chord chart), so the lead never rubs the band
+# (v3b, Ian: "the violins seem off" — the scale-snapped notes of the half-spoken lines clashed with the chords)
+TONES = {'Am': (9, 0, 4), 'Dm': (2, 5, 9), 'E': (4, 8, 11), 'C': (0, 4, 7), 'F': (5, 9, 0), 'G': (7, 11, 2), 'E7': (4, 8, 11, 2)}
+CHS = S['chords']
+for n in notes:
+    ch = CHS[min(len(CHS) - 1, int(n[0] / BAR))]
+    if ch not in TONES: continue
+    m = n[2]; n[2] = min((m + d for d in range(-6, 7) if (m + d) % 12 in TONES[ch]), key=lambda c: (abs(c - m), c))
 # very short blips join the note before them
 nn = []
 for n in notes:
@@ -75,7 +84,9 @@ V = '/tmp/vsco'; NOTE = re.compile(r'_([A-G]#?b?)(-?\d)')
 def bank(p): return [f for f in sorted(glob.glob(p)) if NOTE.search(f.split('/')[-1])]
 VN = [f for f in bank(f'{V}/Strings/Solo Violin/Arco Vib/*.wav') if f.endswith('_p.wav')] or bank(f'{V}/Strings/Solo Violin/Arco Vib/*.wav')
 VC = bank(f'{V}/Strings/Cello Section/susvib/*.wav'); FL = bank(f'{V}/Woodwinds/Flute/susvib/*.wav')
-def nm(f): m = NOTE.search(f.split('/')[-1]); return librosa.note_to_midi(m.group(1) + m.group(2))
+def nm(f):
+    m = NOTE.search(f.split('/')[-1]); k = librosa.note_to_midi(m.group(1) + m.group(2))
+    return k + 12 if '/Cello Section/' in f else k                              # VSCO's cello section files sound an octave above their names (measured)
 def load(f):
     x, sr = sf.read(f, dtype='float32', always_2d=True); x = x[:, :2] if x.shape[1] > 1 else np.repeat(x, 2, 1)
     if sr != SR: x = librosa.resample(x.T, orig_sr=sr, target_sr=SR).T

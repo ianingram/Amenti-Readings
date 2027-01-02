@@ -3,6 +3,10 @@
 Ian, 2 Jan 2027: "the video site has its own page, so that should be added to the hard copy book." This joins the QR pages
 already planned for the R&J print edition (the 3D tour of Verona, the fencing academy, the fake book music pages, the band).
 
+**Decided (Ian, 2 Jan 2027):** everything stays in ONE book (the 310-page landscape hardback, palm to palm front, Shakespeare back).
+Add this videos page in the back section beside the band page. Do NOT add sheet music for the instrumentals.
+The songbook sheet titled "Heartless Hinds" is now called "Prince of Cats" (Ian's rename). Rebuild the cover only if Lulu's size changes with the new page count.
+
 **QR code:** `qr-rj-band-videos.png` (1350 × 1350 px, 600 dpi = 2.25 in square; error correction M; checked: it decodes to
 the address below). On the Media Door: https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/album/qr-rj-band-videos.png
 

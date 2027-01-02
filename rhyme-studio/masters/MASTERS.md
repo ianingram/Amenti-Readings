@@ -45,3 +45,4 @@ On the Media Door under `rhyme-studio/masters/` (https://amenti-media.ingram-ian
 | `prince-of-cats-instrumental-m1.flac` | Prince of Cats, instrumental (the album, 5:40) | 70.5 MB |
 | `prince-of-cats-instrumental-m2.flac` | Prince of Cats, instrumental, long version v3 (the album, 7:53; replaces m1) | 92.9 MB |
 | `star-crossed-lover-instrumental-m1.flac` | Star-Crossed Lover, instrumental (the album, 7:35) | 81.4 MB |
+| `i-dreamt-a-dream-instrumental-m1.flac` | I Dreamt a Dream, instrumental (the album, 8:00) | 88.5 MB |

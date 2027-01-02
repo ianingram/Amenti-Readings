@@ -50,3 +50,4 @@ On the Media Door under `rhyme-studio/masters/` (https://amenti-media.ingram-ian
 | `meet-me-at-zeno-mix-v2.flac` | Meet Me at Zeno, the finished mix (the one in the play) | 36.9 MB |
 | `san-zeno-suite-v6.mp3` | The San Zeno score suite, v6 with the outtakes and the lunch break (6:12). mp3 as mixed: no lossless original exists (v6 was built from the v5 mp3) | 8.9 MB |
 | `fortunes-fool-instrumental-m1.flac` | Fortune's Fool, instrumental (the album, 5:56: the drum corps, the steel, the rocket volleys) | 66 MB |
+| `meet-me-at-zeno-instrumental-m2.flac` | Meet Me at Zeno, instrumental v5 (2 Jan 2027, 4:58): the song bar for bar from its stems, violin and cello leads, the guitar duet (Romeo's 12-string, Juliet's 6-string); replaces m1 | 53.2 MB |

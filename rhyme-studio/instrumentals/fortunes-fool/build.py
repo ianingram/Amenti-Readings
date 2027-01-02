@@ -37,7 +37,7 @@ def ring(y, key):
 HS = sgn.butter(2, 2500, 'high', fs=SR, output='sos')
 def clash(t, k, key='Dm', g=1.0):
     y = blade(CLASH[k % len(CLASH)], key); y = y + 1.2 * sgn.sosfilt(HS, y, axis=0)        # brighter: the high edge of the strike
-    r = ring(y, key); r *= 0.8 * np.abs(y).max() / max(np.abs(r).max(), 1e-9)
+    r = ring(y, key) * 0.0                                               # no added ring
     z = r.copy(); z[:len(y)] += y
     place('blade', z, t, g, 0.35 * (-1) ** k)
 CLASH = ['fx-blade-1', 'fx-blade-3', 'fx-blade-5', 'fx-blade-7', 'fx-blade-r1', 'fx-blade-r2', 'fx-blade-2', 'fx-blade-4', 'fx-blade-6', 'fx-blade-r3']
@@ -57,6 +57,35 @@ def volley(t_burst, k):
     place('rocket', y, t_burst - bt, 1.0, 0.0)
     for j, dt in enumerate((1.1, 1.9)):
         z = BURST[(k + j) % 3].copy(); z[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]; place('rocket', z, t_burst + dt, 0.55 - 0.15 * j, 0.5 * (-1) ** (j + k))
+
+# ---- the steel instrument (Ian, 1 Jan 2027: "these two sounds are good, they have no tinkerbell... lengthen or shorten
+#      them, compress them, add reverb, move closer or farther away, chop it up with a tiny silent gap or loop... spread the
+#      sound around and turn it into an instrument"). Only the two real draws: Freesound CC0 "Sword Drawing 1" (paulfabb,
+#      rj-sword-draw-b) and "Sword from sheath" (Aleks41, rj-sword-draw-a).
+DRAW = [dec('/home/claude/rj-sword-draw-a-v1.mp3'), dec('/home/claude/rj-sword-draw-b-v1.mp3')]
+def trim(y, db=-50):
+    e = np.abs(y).max(1); nz = np.where(e > np.abs(y).max() * 10 ** (db / 20))[0]; return y[nz[0]: nz[-1] + 1]
+DRAW = [trim(d) for d in DRAW]
+SC = {}
+def stretch(i, rate):
+    k = (i, rate)
+    if k not in SC: SC[k] = librosa.effects.time_stretch(DRAW[i].T.copy(), rate=rate).T
+    return SC[k]
+def fades(y, a=0.005, b=0.06):
+    y = y.copy(); fa, fb = int(a * SR), min(len(y) // 2, int(b * SR)); y[:fa] *= np.linspace(0, 1, fa)[:, None]; y[-fb:] *= np.linspace(1, 0, fb)[:, None]; return y
+def shing(i, rate=1.0): return fades(stretch(i, rate))                        # a draw, longer (rate<1) or quicker (>1)
+def swell(i, rate=0.8): return fades(stretch(i, rate)[::-1], 0.3, 0.01)        # a draw backwards, rising into the beat
+def stutter(i, grain=0.055, gap=0.018, rate=1.0):                              # chopped, a tiny silence between the pieces
+    y = stretch(i, rate); out = []; g, h = int(grain * SR), int(gap * SR)
+    for a in range(0, len(y) - g, g): out += [fades(y[a:a + g], 0.002, 0.008), np.zeros((h, 2))]
+    return np.concatenate(out)
+def shimmer(i, n=6, rate=0.7):                                                 # the bright middle of the draw, looped
+    y = stretch(i, rate); a, b = int(0.15 * len(y)), int(0.45 * len(y)); seg = fades(y[a:b], 0.02, 0.02)
+    return fades(np.concatenate([seg * (0.85 ** j) for j in range(n)]), 0.15, 0.4)
+mixs = {'near': np.zeros((int(420 * SR), 2)), 'far': np.zeros((int(420 * SR), 2))}
+def steel(y, t, pan, g=1.0, where='near'):
+    i = int(max(0, t) * SR); j = min(len(mixs[where]), i + len(y)); l, r = np.sqrt(0.5 * (1 - pan)), np.sqrt(0.5 * (1 + pan))
+    mixs[where][i:j, 0] += y[:j - i, 0] * l * g; mixs[where][i:j, 1] += y[:j - i, 1] * r * g
 TOTAL = 400; L = int(TOTAL * SR)
 mix = {k: np.zeros((L, 2)) for k in ('strings', 'blade', 'rocket')}
 CORPS = DR.Line(TOTAL)
@@ -138,13 +167,45 @@ for k in range(3): CORPS.hit(t + k * 2 * BAR, DR.bass(0.6 - 0.15 * k), 'bd')
 T_END = t + 6 * BAR + 3.8
 for k, (a, n) in enumerate(((0, 'thunder and timpani'), (0, 'the drum corps feature:'), (0, 'thunder again'), (0, 'the drum corps feature again'), (0, 'the last gallop'), (0, 'the dark strings to the end'))):
     volley(next(t0 for t0, m in SEC if m.startswith(n)), k)
+
+def sec(n): return next(t0 for t0, m in SEC if m.startswith(n))
+# the dark strings: slow draws far off, left and right, a shimmer under the quiet stretch
+for k, b in enumerate((6, 10, 14, 18)): steel(shing(k % 2, 0.55), sec('the dark strings: C minor') + b * BAR, (-0.7, 0.7)[k % 2], 0.6, 'far')
+for k, b in enumerate((2, 6, 10, 14)): steel(shing(k % 2, 0.5), sec('the dark strings again') + b * BAR, (0.6, -0.6)[k % 2], 0.6, 'far')
+q = sec('the dark strings, quiet'); steel(shimmer(1, 8, 0.6), q + 4 * BAR, -0.5, 0.5, 'far'); steel(shimmer(0, 8, 0.6), q + 10 * BAR, 0.5, 0.5, 'far')
+# into every gallop and feature: a draw backwards, swelling into the downbeat
+for n in ('thunder and timpani', 'the drum corps feature:', 'thunder again', 'the drum corps feature again', 'the last gallop'):
+    t0 = sec(n); y = swell(0 if 'feature' in n else 1, 0.75); steel(y, t0 - len(y) / SR, 0.0, 1.0)
+# the gallops: quick zings on the offbeats, swinging left and right; a stutter every fourth bar
+for n, bars in (('thunder and timpani', range(2, 17)), ('thunder again', range(2, 17)), ('the last gallop', range(0, 16))):
+    t0 = sec(n)
+    for b in bars:
+        steel(shing(b % 2, 1.7), t0 + b * BAR + 1.5 * BEAT, (-0.8, 0.8)[b % 2], 0.55)
+        if b % 4 == 3: steel(stutter((b // 4) % 2, rate=1.2), t0 + b * BAR + 2 * BEAT, (0.5, -0.5)[(b // 4) % 2], 0.7)
+# the climbs: a full draw every two bars, nearer each time, then quick ones on every beat of the last bar
+for n in ('the climb: the strings build', 'the climb again'):
+    t0 = sec(n)
+    for k, b in enumerate(range(0, 14, 2)): steel(shing(k % 2, 1.0), t0 + b * BAR, (-0.6, 0.6)[k % 2], 0.45 + 0.08 * k, 'far' if k < 3 else 'near')
+    for j in range(4): steel(shing(j % 2, 2.0), t0 + 14 * BAR + j * BEAT, (-0.8, -0.3, 0.3, 0.8)[j], 0.7)
+# the corps features: the snares answered by stuttered steel; the trades: a draw on each side's last beat
+for n in ('the drum corps feature:', 'the drum corps feature again'):
+    t0 = sec(n)
+    for b in range(8, 16, 2): steel(stutter(b % 2, 0.04, 0.02, 1.3), t0 + b * BAR + 3 * BEAT, (-0.6, 0.6)[(b // 2) % 2], 0.6)
+for n in ('Capulet and Paris trading', 'the corps trading again'):
+    t0 = sec(n)
+    for b in range(8): steel(shing(b % 2, 1.5), t0 + b * BAR + 3 * BEAT, (-0.7, 0.7)[b % 2], 0.5)
+# the end: one slow draw, far off, fading with the strings
+steel(shing(1, 0.45), sec('the dark strings to the end') + 2 * BAR, 0.0, 0.6, 'far')
 # mix
 act = lambda x: np.sqrt(np.mean(x[np.abs(x).max(1) > 1e-4] ** 2))
 strings = mix['strings'] / act(mix['strings']) * 10 ** (-19 / 20)
 corps = CORPS.out[:L] / act(CORPS.out[:L]) * 10 ** (-20 / 20)
 rockets = mix['rocket'] / max(act(mix['rocket']), 1e-9) * 10 ** (-19 / 20)
-blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-6 / 20)
-out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(blades, wet=0.75, dry=0.85)[:L] + inside(rockets, wet=0.25, dry=0.9)[:L]
+blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-13 / 20)
+act2 = lambda x: np.sqrt(np.mean(x[np.abs(x).max(1) > 1e-4] ** 2))
+near = mixs['near'][:L] / act2(mixs['near']) * 10 ** (-16 / 20)
+far = sgn.sosfilt(sgn.butter(2, 5500, 'low', fs=SR, output='sos'), mixs['far'][:L], axis=0); far = far / act2(far) * 10 ** (-22 / 20)
+out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(near, wet=0.35, dry=0.9)[:L] + inside(far, wet=0.95, dry=0.35)[:L] + inside(blades, wet=0.45, dry=0.85)[:L] + inside(rockets, wet=0.25, dry=0.9)[:L]
 out = out[:int(T_END * SR)]; fo = int(3 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
 out *= 10 ** (-15.5 / 20) / np.sqrt(np.mean(out ** 2))
 env = np.ones(len(out)); r = int(0.3 * SR)

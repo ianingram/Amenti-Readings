@@ -440,7 +440,10 @@
        without a number falls back to the even spread below. The last picture still holds to the scene's end. */
     if (sc.durs && typeof sc.durs[cur.k] === 'number') {
       if (clock - cur.since >= sc.durs[cur.k]) {
-        cur.k += 1; cur.since = clock;
+        /* 1 Jan 2027: the next picture counts from when this one was due to end, not from the tick that noticed it —
+           a tenth of a second late each, seventy timed pictures ended ten seconds behind the song (II.5, Zeno) */
+        var late = clock - cur.since - sc.durs[cur.k];
+        cur.since = late < 1 ? cur.since + sc.durs[cur.k] : clock; cur.k += 1;
         /* 31 Dec: a timed picture with a move ("push") moves over its own seconds on screen */
         var dk = (typeof sc.durs[cur.k] === 'number') ? sc.durs[cur.k] + FADE : holdOf(sh, list, sc);
         loopVid = !!sc.loop; glowNow = (art && art.glows) || null; showImage(url(work, art, sc.images[cur.k]), !!sc.cuts, undefined, moveOf(sc, cur.k), dk);

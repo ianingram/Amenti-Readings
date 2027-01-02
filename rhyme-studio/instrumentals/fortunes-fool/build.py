@@ -199,11 +199,11 @@ steel(shing(1, 0.45), sec('the dark strings to the end') + 2 * BAR, 0.0, 0.6, 'f
 # mix
 act = lambda x: np.sqrt(np.mean(x[np.abs(x).max(1) > 1e-4] ** 2))
 strings = mix['strings'] / act(mix['strings']) * 10 ** (-19 / 20)
-corps = CORPS.out[:L] / act(CORPS.out[:L]) * 10 ** (-20 / 20)
+corps = CORPS.out[:L] / act(CORPS.out[:L]) * 10 ** (-16.5 / 20)   # Ian: the drums fell below the swords
 rockets = mix['rocket'] / max(act(mix['rocket']), 1e-9) * 10 ** (-19 / 20)
-blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-13 / 20)
+blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-15 / 20)
 act2 = lambda x: np.sqrt(np.mean(x[np.abs(x).max(1) > 1e-4] ** 2))
-near = mixs['near'][:L] / act2(mixs['near']) * 10 ** (-16 / 20)
+near = mixs['near'][:L] / act2(mixs['near']) * 10 ** (-19.5 / 20)
 far = sgn.sosfilt(sgn.butter(2, 5500, 'low', fs=SR, output='sos'), mixs['far'][:L], axis=0); far = far / act2(far) * 10 ** (-22 / 20)
 out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(near, wet=0.35, dry=0.9)[:L] + inside(far, wet=0.95, dry=0.35)[:L] + inside(blades, wet=0.45, dry=0.85)[:L] + inside(rockets, wet=0.25, dry=0.9)[:L]
 out = out[:int(T_END * SR)]; fo = int(3 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]

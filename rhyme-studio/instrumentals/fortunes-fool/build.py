@@ -24,7 +24,22 @@ def blade(cid, key='Dm'):
     cands = [n for n in range(int(m) - 3, int(m) + 4) if n % 12 in TONES[key]]; tgt = min(cands, key=lambda n: abs(n - m)); sh = float(np.clip(tgt - m, -2, 2))
     if abs(sh) > 0.05: y = librosa.resample(y.T, orig_sr=SR * 2 ** (sh / 12), target_sr=SR).T
     return y
-def clash(t, k, key='Dm', g=1.0): place('blade', blade(CLASH[k % len(CLASH)], key), t, g, 0.35 * (-1) ** k)
+import scipy.signal as sgn
+NOTEHZ = {'Dm': (1174.7, 1396.9, 1760.0, 2349.3, 2793.8, 3520.0), 'Cm': (1046.5, 1244.5, 1568.0, 2093.0, 2489.0, 3136.0)}
+def ring(y, key):
+    """the clash's own steel made to ring on the chord: its energy through narrow resonators at the chord's notes
+    (Ian: "the clash of steel and the ringing and reverb... the high ringing sound we need, most of the track is low")"""
+    out = np.zeros((len(y) + int(2.2 * SR), 2)); x = np.vstack([y, np.zeros((int(2.2 * SR), 2))])
+    for j, f in enumerate(NOTEHZ[key]):
+        b, a = sgn.iirpeak(f, Q=180 + 40 * j, fs=SR); r = sgn.lfilter(b, a, x, axis=0)
+        r *= np.exp(-np.arange(len(r)) / SR / (1.4 - 0.12 * j))[:, None]; out += r * (0.9 if j < 3 else 0.6)
+    return out
+HS = sgn.butter(2, 2500, 'high', fs=SR, output='sos')
+def clash(t, k, key='Dm', g=1.0):
+    y = blade(CLASH[k % len(CLASH)], key); y = y + 1.2 * sgn.sosfilt(HS, y, axis=0)        # brighter: the high edge of the strike
+    r = ring(y, key); r *= 0.8 * np.abs(y).max() / max(np.abs(r).max(), 1e-9)
+    z = r.copy(); z[:len(y)] += y
+    place('blade', z, t, g, 0.35 * (-1) ** k)
 CLASH = ['fx-blade-1', 'fx-blade-3', 'fx-blade-5', 'fx-blade-7', 'fx-blade-r1', 'fx-blade-r2', 'fx-blade-2', 'fx-blade-4', 'fx-blade-6', 'fx-blade-r3']
 CRASH = [DR.load(f) for f in sorted(glob.glob('/tmp/vsco/Percussion/cymbal-crash1_ff*.wav'))]
 
@@ -128,8 +143,8 @@ act = lambda x: np.sqrt(np.mean(x[np.abs(x).max(1) > 1e-4] ** 2))
 strings = mix['strings'] / act(mix['strings']) * 10 ** (-19 / 20)
 corps = CORPS.out[:L] / act(CORPS.out[:L]) * 10 ** (-20 / 20)
 rockets = mix['rocket'] / max(act(mix['rocket']), 1e-9) * 10 ** (-19 / 20)
-blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-21 / 20)
-out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(blades, wet=0.5, dry=0.8)[:L] + inside(rockets, wet=0.25, dry=0.9)[:L]
+blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-6 / 20)
+out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(blades, wet=0.75, dry=0.85)[:L] + inside(rockets, wet=0.25, dry=0.9)[:L]
 out = out[:int(T_END * SR)]; fo = int(3 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
 out *= 10 ** (-15.5 / 20) / np.sqrt(np.mean(out ** 2))
 env = np.ones(len(out)); r = int(0.3 * SR)

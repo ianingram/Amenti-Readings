@@ -1,0 +1,74 @@
+{
+ "scene": "II.4",
+ "note": "Ian 2 Jan 2027: fill with score; present the snare drums. The Capulet corps (Fortune's Fool instrumental, its corps-only sections) under the talk of Tybalt's letter and Mercutio's 'More than Prince of Cats\u2026 keeps time, distance and proportion'; the light flute under Romeo's wit and the Nurse's teasing; the Star-Crossed Lover instrumental under the wedding plan.",
+ "layers": [
+  {
+   "src": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/fortunes-fool-instrumental-v7.mp3",
+   "src_t": 36.4,
+   "at": 19.5,
+   "until": 34.6,
+   "fin": 0.6,
+   "fout": 2.5,
+   "db": -12,
+   "duck": 5,
+   "lp": 7000,
+   "wet": 0.3,
+   "pan": -0.1
+  },
+  {
+   "src": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/fortunes-fool-instrumental-v7.mp3",
+   "src_t": 152.7,
+   "at": 57.3,
+   "until": 86.5,
+   "fin": 0.4,
+   "fout": 1.5,
+   "db": -9,
+   "duck": 4,
+   "lp": 8000,
+   "wet": 0.28
+  },
+  {
+   "src": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/fortunes-fool-instrumental-v7.mp3",
+   "src_t": 283.6,
+   "at": 86.0,
+   "until": 118.5,
+   "fin": 1.0,
+   "fout": 5,
+   "db": -13,
+   "duck": 5,
+   "lp": 7000,
+   "wet": 0.3,
+   "pan": 0.1
+  },
+  {
+   "src": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/flute_drift.mp3",
+   "src_t": 0,
+   "at": 124.0,
+   "until": 314.0,
+   "fin": 4,
+   "fout": 4,
+   "db": -17,
+   "duck": 5
+  },
+  {
+   "src": "https://amenti-media.ingram-ian.workers.dev/m/sounds/score/pastoral_sour.mp3",
+   "src_t": 0,
+   "at": 314.0,
+   "until": 548.0,
+   "fin": 3,
+   "fout": 5,
+   "db": -18,
+   "duck": 5
+  },
+  {
+   "src": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/star-crossed-lover-instrumental-v1.mp3",
+   "src_t": 0,
+   "at": 547.0,
+   "until": 716.0,
+   "fin": 5,
+   "fout": 6,
+   "db": -17,
+   "duck": 5
+  }
+ ]
+}

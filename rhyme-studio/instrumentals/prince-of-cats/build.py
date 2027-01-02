@@ -6,6 +6,13 @@
 # blade strikes on their beats, the thunder, the rain, the church bells. No crowd chants, no words.
 # Drums (drums.py, VSCO 2 CE, CC0): a driving kit (bass drum, snare, tambourine, claves as palmas), Tybalt's tenors in
 # the fills, the drum corps for the duel; none in the rain.
+# v3 (Ian, 1 Jan 2027: "we need to push it to 7.5 min… we can take various elements of our other score and make a 7-10 min
+# score… Free"): four passages from our own music join it, each at its own tempo and in its own key (nothing re-pitched):
+#   the crowd gathers  = Roar of the Crowd, the band, bars 10-17 (D minor, 92; ends on A, which leads home to A minor)
+#   the gallop         = Fortune's Fool, bars 21-51 (the III.1 duel strings, D minor, 132), with Tybalt's theme and the corps
+#   the lovers         = Star-Crossed Lover, the intro and the dance (A minor, 120), with the cello
+#   the guitar solo    = Star-Crossed Lover, bars 80-87 (A minor, 120)
+# sources on the Door: rhyme-studio/masters/{roar-of-the-crowd,fortunes-fool,star-crossed-lover}-band-m1.mp3, in /tmp/zi/src
 # usage: build.py out.mp3|out.flac
 import sys, json, glob, re, subprocess, numpy as np, librosa, soundfile as sf
 sys.path.insert(0, '/home/claude/Amenti-Readings/rhyme-studio/san-zeno-suite')
@@ -51,8 +58,8 @@ def note(bl, m, dur, rel=0.25, att=0.03, vel=1.0):
     return y * vel
 BAND = dec('/tmp/zi/pc-band.mp3'); VOX = dec('/tmp/zi/pc-voices.mp3')
 def clipaudio(cid): c = CLIP[cid]; return VOX[int(c['at'] * SR): int((c['at'] + c['len']) * SR)].copy()
-TOTAL = 420; L = int(TOTAL * SR)
-mix = {k: np.zeros((L, 2)) for k in ('band', 'vn', 'fl', 'vcm', 'kit', 'corps', 'blade', 'rain', 'thunder', 'bell')}
+TOTAL = 580; L = int(TOTAL * SR)
+mix = {k: np.zeros((L, 2)) for k in ('band', 'vn', 'fl', 'vcm', 'kit', 'corps', 'blade', 'rain', 'thunder', 'bell', 'roar', 'fool', 'star', 'solo')}
 def place(track, y, t, pan=0.0, g=1.0):
     i = int(max(0, t) * SR); j = min(L, i + len(y)); l, r = np.sqrt(0.5 * (1 - pan)), np.sqrt(0.5 * (1 + pan))
     mix[track][i:j, 0] += y[:j - i, 0] * l * g; mix[track][i:j, 1] += y[:j - i, 1] * r * g
@@ -69,6 +76,13 @@ def fx(b0, n, t0, kinds=('blade', 'draw')):
         if c['who'] != 'S' or not any(k in c['id'] for k in kinds): continue
         if b0 * 4 <= c['beat'] < (b0 + n) * 4:
             place('blade', clipaudio(c['id']), t0 + (c['beat'] - b0 * 4) * B - c.get('anchor', 0), 0.25 * np.sin(c['beat']), 1.0)
+# ---- the other scores: whole bars of a band track, at its own tempo
+SRC = {'roar': ('roar-of-the-crowd', 92), 'fool': ('fortunes-fool', 132.07), 'star': ('star-crossed-lover', 120), 'solo': ('star-crossed-lover', 120)}
+SRCA = {}
+def other(track, b0, n, t0, g=1.0, fi=0.03, fo=0.25):
+    f, bpm = SRC[track]; bar = 240 / bpm
+    if f not in SRCA: SRCA[f] = dec(f'/tmp/zi/src/{f}-band-m1.mp3')
+    place(track, fade(SRCA[f][int(b0 * bar * SR): int(((b0 + n) * bar + fo) * SR)], fi, fo), t0, 0, g); return n * bar
 # ---- the lead, written per chord: (beat, midi, beats)
 A4 = 69
 MOT = {
@@ -96,7 +110,8 @@ def run(chord, up=True, start=None):
         d = k if k < 8 else 15 - k; j = i + (d if up else -d)
         j = max(0, min(len(SCALE) - 1, j)); out.append((k * .25, SCALE[j], .25))
     return out
-def lead(track, bl, style, chords, t0, shift=0, pan=0.0, g=1.0, last=None):
+def lead(track, bl, style, chords, t0, shift=0, pan=0.0, g=1.0, last=None, bpm=None):
+    B = 60 / (bpm or BPM); BAR = 4 * B
     for b, c in enumerate(chords):
         if style == 'duel': ns = run(c, up=(b % 2 == 0))
         else:
@@ -138,6 +153,8 @@ band(36, 4, t); kit(4, t, 0.8, fills=False); t += 4 * BAR
 mark("Romeo's theme: cello", t)
 band(40, 12, t); fx(40, 12, t); kit(12, t, 0.9); lead('vcm', VC, 'romeo', CH[40:52], t, -12, 0.1); lead('vn', VN, 'romeo', CH[44:52], t + 4 * BAR, 12, -0.15, 0.45)
 t += 12 * BAR
+mark('the crowd gathers: Roar of the Crowd, the band', t)
+t += other('roar', 10, 8, t)
 mark('the duel: the drum corps, the blades, violin and flute trading runs', t)
 DUEL = (t, t + 16 * BAR)                           # Ian: "the duel should hit louder and harder"
 band(4, 16, t, 0.8); DR.cadence(CORPS, t, BPM, 15, dyn=lambda b: 0.88 + 0.008 * b, roll_end=True); kit(16, t, 1.15, fills=False, palmas=False)
@@ -151,9 +168,22 @@ for b in range(16):
     if b % 4 == 3: place('blade', clipaudio(['fx-blade-6', 'fx-blade-r3'][b // 4 % 2]), t + b * BAR + 2.5 * B, -0.3 * (-1) ** b, 1.15)
 place('blade', clipaudio('fx-draw-2'), t - 0.8, 0.2)
 t += 16 * BAR
+mark("the gallop: Fortune's Fool, the duel strings, faster", t)
+FB = 132.07; FBAR = 240 / FB; t1 = t + 16 * FBAR
+other('fool', 21, 31, t, fo=0.5)
+lead('vn', VN, 'tybalt', ['Am'] * 8, t + 8 * FBAR, 5, -0.15, 0.85, bpm=FB)            # Tybalt's theme, a fourth up in D minor
+DR.cadence(CORPS, t1, FB, 15, dyn=lambda b: 0.6 + 0.025 * b, roll_end=True)
+lead('vn', VN, 'hook', ['Am'] * 15, t1, 5, -0.2, 0.8, bpm=FB); lead('fl', FL, 'hook', ['Am'] * 15, t1, 17, 0.25, 0.55, bpm=FB)
+for k, b in enumerate((0, 4, 8, 10, 12, 13, 14)):
+    place('blade', clipaudio(['fx-blade-1', 'fx-blade-5', 'fx-blade-r1', 'fx-blade-3', 'fx-blade-r2', 'fx-blade-7', 'fx-blade-4'][k]), t1 + b * FBAR, 0.3 * (-1) ** k, 1.1)
+t += 31 * FBAR; DUEL = (DUEL[0], t); KIT.hit(t, DR.norm(CRASH[0]) * 0.6, 'tam')
 mark('the rain: the drums stop, the storm breaks, the violin alone', t)
 band(52, 8, t); thunder('fx-thunder-1', t - 0.5, 1.0); place('rain', fade(clipaudio('fx-rain-1'), 3, 4), t + 1.0, 0, 1.0)
 lead('vn', VN, 'romeo', CH[52:60], t, 12, -0.05, 0.95); thunder('fx-thunder-2', t + 6 * BAR, 0.7); t += 8 * BAR
+mark('the lovers remembered: Star-Crossed Lover, lute and flute, then the dance', t)
+SBAR = 2.0
+other('star', 0, 12, t, g=3.2, fi=0.6, fo=0.12); lead('vcm', VC, 'romeo', ['Am'], t + 11 * SBAR, -12, 0.1, 0.8, bpm=120)
+t += 12 * SBAR; t += other('star', 44, 8, t, g=0.85, fo=0.12)
 mark("the break again: the song's guitar and flute", t)
 band(36, 4, t); kit(4, t, 0.7, fills=False); t += 4 * BAR
 mark("Tybalt's theme again: flute, then violin", t)
@@ -167,6 +197,8 @@ mark('the corps alone: Capulet and Paris trading, the blades', t)
 DR.trade(CORPS, t, BPM, 8)
 for k, c in enumerate(['fx-blade-2', 'fx-blade-4', 'fx-blade-6', 'fx-blade-r3']): place('blade', clipaudio(c), t + (2 * k + 1.5) * BAR, 0.3 * (-1) ** k)
 t += 8 * BAR
+mark('the guitar solo: Star-Crossed Lover', t)
+t += other('solo', 80, 8, t, fo=0.3)
 mark('the last hook and the tag: everyone', t)
 band(60, 11, t); kit(11, t, 1.2); DR.cadence(CORPS, t, BPM, 11, dyn=lambda b: 0.75, roll_end=True)
 lead('vn', VN, 'hook', CH[60:68], t, 0, -0.15); lead('fl', FL, 'hook', CH[60:68], t, 12, 0.2, 0.75)
@@ -180,8 +212,8 @@ lead('vn', VN, 'romeo', ['Am', 'Dm', 'E', 'Am'], t + 2 * BAR, 12, -0.05, 0.8, la
 T_END = t + 28
 # ================= the mix =================
 mix['kit'] += KIT.out[:L]; mix['corps'] += CORPS.out[:L]
-lev = {'band': -20, 'vn': -21, 'fl': -23, 'vcm': -22, 'kit': -24, 'corps': -23, 'blade': -23, 'rain': -30, 'thunder': -25, 'bell': -25}   # levels while playing
-wet = {'band': 0.15, 'vn': 0.3, 'fl': 0.3, 'vcm': 0.3, 'kit': 0.2, 'corps': 0.3, 'blade': 0.25, 'rain': 0.0, 'thunder': 0.0, 'bell': 0.6}
+lev = {'band': -20, 'vn': -21, 'fl': -23, 'vcm': -22, 'kit': -24, 'corps': -23, 'blade': -23, 'rain': -30, 'thunder': -25, 'bell': -25, 'roar': -16.5, 'fool': -19.5, 'star': -19, 'solo': -16.5}   # levels while playing
+wet = {'band': 0.15, 'vn': 0.3, 'fl': 0.3, 'vcm': 0.3, 'kit': 0.2, 'corps': 0.3, 'blade': 0.25, 'rain': 0.0, 'thunder': 0.0, 'bell': 0.6, 'roar': 0.18, 'fool': 0.18, 'star': 0.2, 'solo': 0.15}
 out = np.zeros((L + 8 * SR, 2))
 for k, x in mix.items():
     if not np.any(x): continue

@@ -76,7 +76,7 @@ def fetch(f):
     if not (os.path.exists(out_) and os.path.getsize(out_)):
         try:
             if f.endswith('.mp4'):   # a clip shows the still it was made from
-                data = GET(BASE + re.sub(r'b?\.mp4$', '.jpg', f)).read()
+                data = GET(BASE + re.sub(r'(-v|-loop|-pan|-more|-sweep|-close|-[lcmb])?\.mp4$', '.jpg', f)).read()
             else: data = open(src[f], 'rb').read() if f in src else GET(BASE + f).read()
             Image.open(io.BytesIO(data)).convert('RGB').resize((TW, TH)).save(out_, quality=80)
         except Exception as e: print('miss', f, e); return f, None

@@ -3,7 +3,8 @@
 # (rhyme-studio/masters/fortunes-fool-song-m1.flac: the III.1 duel strings, C minor lifting to D minor, 132 bpm, its low
 # drum pulse, thunder and timpani), cut on its bars and laid out longer, with the R&J drum corps (drums.py: Capulet and
 # Paris on snares, Tybalt's tenors, Lady Montague's bass drum) marching through it and taking three sections alone,
-# crash cymbals (VSCO 2 CE) and real recorded sword clashes from Prince of Cats in the second gallop.
+# crash cymbals (VSCO 2 CE) and real recorded sword clashes from Prince of Cats through the gallops, climbs and trades
+# (Ian: "some clashing of swords, with reverb matching the notes"): each clash's ring nudged onto a chord note, in the strings' hall.
 # usage: build.py out.mp3|out.flac
 import sys, glob, json, subprocess, numpy as np
 sys.path.insert(0, '/home/claude/Amenti-Readings/rhyme-studio/san-zeno-suite')
@@ -13,7 +14,18 @@ BPM = 132.0; BEAT = 60 / BPM; BAR = 4 * BEAT
 M = dec('/tmp/ff.flac')
 PCS = {c['id']: c for c in json.load(open('/home/claude/Amenti-Readings/rhyme-studio/heartless-hinds/song.json'))['clips']}
 PCV = dec('/tmp/zi/pc-voices.mp3')
-def blade(cid): c = PCS[cid]; return PCV[int(c['at'] * SR): int((c['at'] + c['len']) * SR)].copy()
+import librosa
+TONES = {'Cm': (0, 3, 7), 'Dm': (2, 5, 9)}
+def blade(cid, key='Dm'):
+    """a real sword clash, its ring nudged (at most 2 semitones) onto a note of the chord under it"""
+    c = PCS[cid]; y = PCV[int(c['at'] * SR): int((c['at'] + c['len']) * SR)].copy()
+    seg = y[int(0.03 * SR): int(0.6 * SR)].mean(1); sp = np.abs(np.fft.rfft(seg * np.hanning(len(seg)))); fr = np.fft.rfftfreq(len(seg), 1 / SR)
+    band = (fr > 900) & (fr < 6000); f0 = fr[band][np.argmax(sp[band])]; m = librosa.hz_to_midi(f0)
+    cands = [n for n in range(int(m) - 3, int(m) + 4) if n % 12 in TONES[key]]; tgt = min(cands, key=lambda n: abs(n - m)); sh = float(np.clip(tgt - m, -2, 2))
+    if abs(sh) > 0.05: y = librosa.resample(y.T, orig_sr=SR * 2 ** (sh / 12), target_sr=SR).T
+    return y
+def clash(t, k, key='Dm', g=1.0): place('blade', blade(CLASH[k % len(CLASH)], key), t, g, 0.35 * (-1) ** k)
+CLASH = ['fx-blade-1', 'fx-blade-3', 'fx-blade-5', 'fx-blade-7', 'fx-blade-r1', 'fx-blade-r2', 'fx-blade-2', 'fx-blade-4', 'fx-blade-6', 'fx-blade-r3']
 CRASH = [DR.load(f) for f in sorted(glob.glob('/tmp/vsco/Percussion/cymbal-crash1_ff*.wav'))]
 TOTAL = 400; L = int(TOTAL * SR)
 mix = {k: np.zeros((L, 2)) for k in ('strings', 'blade')}
@@ -52,11 +64,17 @@ DR.cadence(CORPS, t, BPM, 8, dyn=lambda b: 0.75 + 0.02 * b, roll_end=True); cras
 mark('the dark strings again, the corps marching under them', t)
 master(4, 16, t); DR.cadence(CORPS, t, BPM, 16, dyn=lambda b: 0.5 + 0.01 * b, roll_end=True); t += 16 * BAR
 mark('thunder and timpani; the gallop, a whole step up', t)
-master(20, 17, t); DR.cadence(CORPS, t + BAR, BPM, 16, dyn=lambda b: 0.75 + 0.01 * b, roll_end=True); crash(t + BAR, 0.6); t += 17 * BAR
+master(20, 17, t); DR.cadence(CORPS, t + BAR, BPM, 16, dyn=lambda b: 0.75 + 0.01 * b, roll_end=True); crash(t + BAR, 0.6)
+for k, b in enumerate((1, 5, 9, 11, 13, 15, 16)): clash(t + b * BAR, k, 'Dm', 0.9)
+t += 17 * BAR
 mark('Capulet and Paris trading', t)
-DR.trade(CORPS, t, BPM, 8); crash(t + 8 * BAR - 0.02, 0.5); SOLO.append((t, t + 8 * BAR)); t += 8 * BAR
+DR.trade(CORPS, t, BPM, 8); crash(t + 8 * BAR - 0.02, 0.5); SOLO.append((t, t + 8 * BAR))
+for k, b in enumerate(range(1, 8, 2)): clash(t + b * BAR + 3.5 * BEAT, k + 2, 'Dm', 0.8)
+t += 8 * BAR
 mark('the climb: the strings build, the corps rising', t)
-master(37, 15, t); DR.cadence(CORPS, t, BPM, 15, dyn=lambda b: 0.55 + 0.03 * b, roll_end=True); t += 15 * BAR
+master(37, 15, t); DR.cadence(CORPS, t, BPM, 15, dyn=lambda b: 0.55 + 0.03 * b, roll_end=True)
+for k, b in enumerate((1, 3, 5, 7, 9, 11, 12, 13, 14)): clash(t + b * BAR, k + 4, 'Dm', 0.75 + 0.03 * k)
+t += 15 * BAR
 mark('the drum corps feature: Capulet alone, the tenors and the bass drum, then everyone', t)
 feature(t); t += 16 * BAR
 mark('the dark strings, quiet: only rim taps', t)
@@ -67,7 +85,7 @@ t += 16 * BAR
 mark('thunder again; the gallop with swords', t)
 master(20, 17, t); DR.cadence(CORPS, t + BAR, BPM, 16, dyn=lambda b: 0.85 + 0.008 * b, roll_end=True); crash(t + BAR, 0.7)
 cl = ['fx-blade-1', 'fx-blade-3', 'fx-blade-5', 'fx-blade-7', 'fx-blade-r1', 'fx-blade-r2', 'fx-blade-2', 'fx-blade-4']
-for k, b in enumerate(range(2, 17, 2)): place('blade', blade(cl[k % len(cl)]), t + b * BAR, 1.0, 0.3 * (-1) ** k)
+for k, b in enumerate(range(2, 17, 2)): clash(t + b * BAR, k, 'Dm', 1.0)
 t += 17 * BAR
 mark('the corps trading again, the tenors answering', t)
 DR.trade(CORPS, t, BPM, 8); SOLO.append((t, t + 8 * BAR))
@@ -75,12 +93,14 @@ for b in range(1, 8, 2):
     for k in range(6): CORPS.hit(t + b * BAR + 2 * BEAT + k * BEAT / 3, DR.tenor(k // 2, 0.85), 'ten')
 t += 8 * BAR
 mark('the climb again, everything', t)
-master(37, 15, t); DR.cadence(CORPS, t, BPM, 15, dyn=lambda b: 0.8 + 0.013 * b, roll_end=True); crash(t, 0.6); crash(t + 8 * BAR, 0.6); t += 15 * BAR
+master(37, 15, t); DR.cadence(CORPS, t, BPM, 15, dyn=lambda b: 0.8 + 0.013 * b, roll_end=True); crash(t, 0.6); crash(t + 8 * BAR, 0.6)
+for k, b in enumerate((1, 3, 5, 7, 9, 10, 11, 12, 13, 14)): clash(t + b * BAR, k + 1, 'Dm', 0.85 + 0.02 * k)
+t += 15 * BAR
 mark('the drum corps feature again', t)
 feature(t); t += 16 * BAR
 mark('the last gallop: all in', t)
 master(21, 16, t); DR.cadence(CORPS, t, BPM, 16, dyn=lambda b: 1.0, roll_end=True); crash(t, 0.8); crash(t + 8 * BAR, 0.7); crash(t + 16 * BAR, 0.8)
-for k, b in enumerate((4, 8, 12, 15)): place('blade', blade(cl[(k + 3) % len(cl)]), t + b * BAR, 0.9, -0.3 * (-1) ** k)
+for k, b in enumerate((2, 4, 6, 8, 10, 12, 14, 15)): clash(t + b * BAR, k + 3, 'Dm', 0.95)
 t += 16 * BAR
 mark('the dark strings to the end', t)
 master(52, 6, t, fo=0.5, tail=3.0)
@@ -90,8 +110,8 @@ T_END = t + 6 * BAR + 3.8
 act = lambda x: np.sqrt(np.mean(x[np.abs(x).max(1) > 1e-4] ** 2))
 strings = mix['strings'] / act(mix['strings']) * 10 ** (-19 / 20)
 corps = CORPS.out[:L] / act(CORPS.out[:L]) * 10 ** (-20 / 20)
-blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-22 / 20)
-out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(blades, wet=0.2, dry=0.9)[:L]
+blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-21 / 20)
+out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(blades, wet=0.5, dry=0.8)[:L]
 out = out[:int(T_END * SR)]; fo = int(3 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
 out *= 10 ** (-15.5 / 20) / np.sqrt(np.mean(out ** 2))
 env = np.ones(len(out)); r = int(0.3 * SR)

@@ -27,8 +27,23 @@ def blade(cid, key='Dm'):
 def clash(t, k, key='Dm', g=1.0): place('blade', blade(CLASH[k % len(CLASH)], key), t, g, 0.35 * (-1) ** k)
 CLASH = ['fx-blade-1', 'fx-blade-3', 'fx-blade-5', 'fx-blade-7', 'fx-blade-r1', 'fx-blade-r2', 'fx-blade-2', 'fx-blade-4', 'fx-blade-6', 'fx-blade-r3']
 CRASH = [DR.load(f) for f in sorted(glob.glob('/tmp/vsco/Percussion/cymbal-crash1_ff*.wav'))]
+
+# the rocket volleys of Act I (Ian: "add the rocket volleys from act 1"): the Prince's guard's two October volleys as they are
+# in scene-ep01-v1 (a launch boom, the falling whistle, the burst), and shell bursts from BigSoundBank 0831 (CC0) held under
+# 1.2 kHz, the thump without the crackle, as Ian asked for in I.1
+V1 = dec('/tmp/rk/v1.mp3'); FW = dec('/tmp/rk/fw0831.mp3')
+VOLLEY = [(335.55, 339.05, 3.05), (339.1, 342.3, 2.5)]          # (from, to, where the burst falls)
+import scipy.signal as sg
+LP = sg.butter(4, 1200, 'low', fs=SR, output='sos')
+BURST = [sg.sosfilt(LP, FW[int(a * SR): int((a + 1.6) * SR)], axis=0) for a in (41.15, 43.5, 44.65)]
+def volley(t_burst, k):
+    a, b, bt = VOLLEY[k % 2]; y = V1[int(a * SR): int(b * SR)].copy(); f = int(0.08 * SR)
+    y[:f] *= np.linspace(0, 1, f)[:, None]; y[-f:] *= np.linspace(1, 0, f)[:, None]
+    place('rocket', y, t_burst - bt, 1.0, 0.0)
+    for j, dt in enumerate((1.1, 1.9)):
+        z = BURST[(k + j) % 3].copy(); z[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]; place('rocket', z, t_burst + dt, 0.55 - 0.15 * j, 0.5 * (-1) ** (j + k))
 TOTAL = 400; L = int(TOTAL * SR)
-mix = {k: np.zeros((L, 2)) for k in ('strings', 'blade')}
+mix = {k: np.zeros((L, 2)) for k in ('strings', 'blade', 'rocket')}
 CORPS = DR.Line(TOTAL)
 SEC = []
 SOLO = []                                            # corps-only stretches, lifted in the mix so the corps shines
@@ -106,12 +121,15 @@ mark('the dark strings to the end', t)
 master(52, 6, t, fo=0.5, tail=3.0)
 for k in range(3): CORPS.hit(t + k * 2 * BAR, DR.bass(0.6 - 0.15 * k), 'bd')
 T_END = t + 6 * BAR + 3.8
+for k, (a, n) in enumerate(((0, 'thunder and timpani'), (0, 'the drum corps feature:'), (0, 'thunder again'), (0, 'the drum corps feature again'), (0, 'the last gallop'), (0, 'the dark strings to the end'))):
+    volley(next(t0 for t0, m in SEC if m.startswith(n)), k)
 # mix
 act = lambda x: np.sqrt(np.mean(x[np.abs(x).max(1) > 1e-4] ** 2))
 strings = mix['strings'] / act(mix['strings']) * 10 ** (-19 / 20)
 corps = CORPS.out[:L] / act(CORPS.out[:L]) * 10 ** (-20 / 20)
+rockets = mix['rocket'] / max(act(mix['rocket']), 1e-9) * 10 ** (-19 / 20)
 blades = mix['blade'] / max(act(mix['blade']), 1e-9) * 10 ** (-21 / 20)
-out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(blades, wet=0.5, dry=0.8)[:L]
+out = strings + inside(corps, wet=0.3, dry=0.85)[:L] + inside(blades, wet=0.5, dry=0.8)[:L] + inside(rockets, wet=0.25, dry=0.9)[:L]
 out = out[:int(T_END * SR)]; fo = int(3 * SR); out[-fo:] *= np.linspace(1, 0, fo)[:, None]
 out *= 10 ** (-15.5 / 20) / np.sqrt(np.mean(out ** 2))
 env = np.ones(len(out)); r = int(0.3 * SR)

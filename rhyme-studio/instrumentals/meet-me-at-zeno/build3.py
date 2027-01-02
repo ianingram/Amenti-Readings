@@ -1,0 +1,128 @@
+# Meet Me at Zeno — instrumental v3 (Ian, 2 Jan 2027: "it wanders and has no real center… I don't recognize it as Meet Me
+#   at Zeno"). Rebuilt as the song itself, bar for bar, from its own lossless stems (masters/meet-me-at-zeno-band-v1 and
+#   -effects-v1: the chords, the rain and thunder, Romeo's 12-string and guitar solos, the Latin choir, the strings, the drum
+#   pickup, the bell, the boys' choir), with only the voices taken out and their tune given to one clear lead each:
+#   solo violin for Juliet, cello for Romeo (VSCO 2 CE, CC0), placed on the singers' own timing.
+#   · the tune is read from the dry voices stem: pitch smoothed, cut into notes at each sung syllable, each note held at the
+#     middle of its pitch, folded into its phrase's octave and snapped to A minor, so the lead plays a steady line and not
+#     the voice's wobble;
+#   · the song runs to bar 79; then Juliet's verse and the guitar solo come round once more (bars 10–26: violin with the
+#     flute doubling an octave up), and the song's own ending follows (Juliet alone, the flourish, the bell, the boys' choir);
+#   · the lead sits clearly above the band (about 2 dB over where the voices sat), in a small church room.
+#   usage: build3.py stems_dir out.wav     (stems_dir holds band.flac, effects.flac, voices.flac)
+import sys, json, glob, re, numpy as np, soundfile as sf, librosa, scipy.signal as sg
+D, OUT = sys.argv[1:3]; SR = 44100
+S = json.load(open('/home/claude/Amenti-Readings/rhyme-studio/song-two/song.json')); B = 60 / float(S['bpm']); BAR = 4 * B
+band, _ = sf.read(f'{D}/band.flac', dtype='float32'); eff, _ = sf.read(f'{D}/effects.flac', dtype='float32')
+vox, _ = sf.read(f'{D}/voices.flac', dtype='float32'); bed = (band + eff) * 1.19; N = len(bed)
+# ---- 1 · the tune, from the dry voices
+sr2 = 22050; v = librosa.resample(vox.mean(1), orig_sr=SR, target_sr=sr2); hop = 256
+f0, vf, _ = librosa.pyin(v, fmin=70, fmax=900, sr=sr2, frame_length=1024, hop_length=hop)
+tf = librosa.frames_to_time(np.arange(len(f0)), sr=sr2, hop_length=hop)
+mid = np.where(vf, librosa.hz_to_midi(np.nan_to_num(f0, nan=1.0)), np.nan)
+sm = mid.copy()
+for i in range(len(mid)):
+    w = mid[max(0, i - 3):i + 4]; w = w[~np.isnan(w)]
+    if not np.isnan(mid[i]) and len(w) >= 3: sm[i] = np.median(w)
+on = librosa.onset.onset_detect(y=v, sr=sr2, hop_length=hop, units='time', backtrack=True, delta=.05)
+SCALE = {9, 11, 0, 2, 4, 5, 7, 8}
+def snap(m):
+    r = int(round(m)); c = [r + d for d in range(-2, 3) if (r + d) % 12 in SCALE]; return min(c, key=lambda x: abs(x - m))
+who = []
+for c in S['clips']:
+    if c['who'] in 'JR' and c.get('len') and c['id'] != 'J-12':
+        t0 = c['beat'] * B - c.get('anchor', 0); who.append((t0, t0 + c['len'] + .05, c['who']))
+def whose(t):
+    for a, b_, w in who:
+        if a - .05 <= t <= b_: return w
+    return None
+# segments between onsets (and voicing starts), each one note
+starts = sorted(set([round(x, 3) for x in on] + [round(tf[i], 3) for i in range(1, len(vf)) if vf[i] and not vf[i - 1]]))
+notes = []
+for k, s0 in enumerate(starts):
+    s1 = starts[k + 1] if k + 1 < len(starts) else tf[-1]
+    idx = np.where((tf >= s0) & (tf < s1) & ~np.isnan(sm))[0]
+    if len(idx) * hop / sr2 < .07: continue
+    a, b_ = idx[0], idx[-1]; core = idx[(idx >= a + (b_ - a) * .2) & (idx <= a + (b_ - a) * .8)]
+    m = float(np.median(sm[core if len(core) else idx])); w = whose(tf[a])
+    if w is None: continue
+    notes.append([float(tf[a]), float(tf[b_] + hop / sr2), snap(m), w])
+# octaves: the tracker jumps octaves on half-spoken syllables; fold each note into the octave of its neighbours
+for w in 'JR':
+    idx = [i for i, n in enumerate(notes) if n[3] == w]
+    for kk, i in enumerate(idx):
+        loc = np.median([notes[j][2] for j in idx[max(0, kk - 8):kk + 9]])
+        while notes[i][2] - loc > 6: notes[i][2] -= 12
+        while loc - notes[i][2] > 6: notes[i][2] += 12
+# very short blips join the note before them
+nn = []
+for n in notes:
+    if nn and n[1] - n[0] < .1 and nn[-1][3] == n[3] and n[0] - nn[-1][1] < .05: nn[-1][1] = n[1]
+    else: nn.append(n)
+notes = nn
+# tidy: merge tiny same-pitch repeats, legato inside a phrase
+out = []
+for n in notes:
+    if out and out[-1][3] == n[3] and out[-1][2] == n[2] and n[0] - out[-1][1] < .06: out[-1][1] = n[1]
+    else: out.append(n)
+for i, n in enumerate(out):
+    if i + 1 < len(out) and out[i + 1][3] == n[3] and out[i + 1][0] - n[1] < .28: n[1] = out[i + 1][0] + .03
+for w in 'JR':
+    ms = [n[2] for n in out if n[3] == w]; print(w, len(ms), 'notes, median', np.median(ms), 'range', min(ms), max(ms))
+json.dump(out, open('/tmp/mz/tune.json', 'w'))
+# ---- 2 · instruments (VSCO 2 CE)
+V = '/tmp/vsco'; NOTE = re.compile(r'_([A-G]#?b?)(-?\d)')
+def bank(p): return [f for f in sorted(glob.glob(p)) if NOTE.search(f.split('/')[-1])]
+VN = [f for f in bank(f'{V}/Strings/Solo Violin/Arco Vib/*.wav') if f.endswith('_p.wav')] or bank(f'{V}/Strings/Solo Violin/Arco Vib/*.wav')
+VC = bank(f'{V}/Strings/Cello Section/susvib/*.wav'); FL = bank(f'{V}/Woodwinds/Flute/susvib/*.wav')
+def nm(f): m = NOTE.search(f.split('/')[-1]); return librosa.note_to_midi(m.group(1) + m.group(2))
+def load(f):
+    x, sr = sf.read(f, dtype='float32', always_2d=True); x = x[:, :2] if x.shape[1] > 1 else np.repeat(x, 2, 1)
+    if sr != SR: x = librosa.resample(x.T, orig_sr=sr, target_sr=SR).T
+    i = int(np.argmax(np.abs(x).max(1) > .02 * np.abs(x).max())); return x[max(0, i - 60):]
+SC = {}
+def note(bl, m, dur, att=.05, rel=.3):
+    if (id(bl), m) not in SC:
+        f = min(bl, key=lambda g: abs(nm(g) - m)); x = load(f); sh = m - nm(f)
+        if sh: x = librosa.resample(x.T, orig_sr=SR * 2 ** (sh / 12), target_sr=SR).T
+        SC[(id(bl), m)] = x / (np.sqrt(np.mean(x[:int(.8 * SR)] ** 2)) + 1e-9)
+    x = SC[(id(bl), m)]; n = min(len(x), int((dur + rel) * SR)); y = x[:n].copy()
+    a = int(att * SR); y[:a] *= np.linspace(0, 1, a)[:, None]; r = min(n, int(rel * SR)); y[-r:] *= np.linspace(1, 0, r)[:, None] ** 1.5
+    return y
+rng = np.random.default_rng(8)
+def lead(buf, ns, bl, lo, pan, g=1.0, shift=0, tmap=lambda t: t):
+    for t0, t1, m, w in ns:
+        mm = m + shift
+        while mm < lo: mm += 12
+        y = note(bl, mm, max(.12, t1 - t0)) * g * (1 + rng.normal(0, .04)); i = int(tmap(t0) * SR); j = min(len(buf), i + len(y))
+        if i < 0 or i >= len(buf): continue
+        buf[i:j, 0] += y[:j - i, 0] * np.sqrt((1 - pan) / 2); buf[i:j, 1] += y[:j - i, 1] * np.sqrt((1 + pan) / 2)
+# ---- 3 · the form: the song to bar 79, Juliet's verse and the guitar solo again (bars 10-26), the song's ending
+cut1 = int(79 * BAR * SR); r0, r1 = int(10 * BAR * SR), int(26 * BAR * SR); RL = r1 - r0
+TOT = N + RL + SR * 2
+bedx = np.zeros((TOT, 2), np.float32); xf = int(.03 * SR)
+bedx[:cut1] = bed[:cut1]; bedx[cut1:cut1 + RL] = bed[r0:r1]; bedx[cut1 + RL:cut1 + RL + N - cut1] = bed[cut1:]
+for p in (cut1, cut1 + RL):                                                     # short crossfades at the bar-line joins
+    bedx[p - xf:p + xf] *= np.concatenate([np.linspace(1, .7, xf), np.linspace(.7, 1, xf)])[:, None]
+VN_lo, VC_lo = 55, 43
+ld = np.zeros_like(bedx)
+main = [n for n in out if n[0] < 79 * BAR]; tail = [n for n in out if n[0] >= 79 * BAR]
+lead(ld, [n for n in main if n[3] == 'J'], VN, VN_lo, -.12, 1.0, 12 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 0)
+lead(ld, [n for n in main if n[3] == 'R'], VC, VC_lo, .12, 1.05)
+rep = [n for n in out if 10 * BAR - .3 <= n[0] < 26 * BAR]
+sh = lambda t: t - 10 * BAR + 79 * BAR
+lead(ld, [n for n in rep if n[3] == 'J'], VN, VN_lo, -.12, 1.0, 12 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 0, sh)
+lead(ld, [n for n in rep if n[3] == 'J'], FL, 62, .2, .45, 24 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 12, sh)
+lead(ld, [n for n in tail], VN, VN_lo, -.12, 1.0, 12 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 0, lambda t: t + RL / SR)
+# room: a small church, the lead a few paces away
+n_ = int(1.6 * SR); ir = (rng.standard_normal(n_) * np.exp(-np.arange(n_) / (n_ / 6))).astype(np.float32); ir /= np.sqrt((ir ** 2).sum())
+ld = sg.sosfilt(sg.butter(2, 110, 'high', fs=SR, output='sos'), ld, axis=0)
+ldw = np.stack([ld[:, c] * .8 + sg.oaconvolve(ld[:, c], ir)[:len(ld)] * .28 for c in (0, 1)], 1)
+vref = float(np.sqrt(np.mean((vox * 1.19)[int(20 * SR):int(180 * SR)] ** 2)))
+act = ldw[np.abs(ldw).max(1) > 1e-4]; lr = float(np.sqrt(np.mean(act ** 2)))
+ldw *= vref / lr * 10 ** (2 / 20)
+mix = bedx + ldw
+pk = float(np.abs(mix).max()); mix *= min(1.0, .93 / pk)
+end = np.where(np.abs(mix).max(1) > 1e-4)[0][-1] + int(.5 * SR); mix = mix[:end]
+print('length %.1f s, peak %.3f' % (len(mix) / SR, pk))
+sf.write(OUT, mix, SR, subtype='FLOAT')

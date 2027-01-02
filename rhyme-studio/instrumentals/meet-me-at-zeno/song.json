@@ -1,468 +1,2012 @@
 {
- "title": "Meet Me at Zeno · instrumental",
+ "title": "Meet Me at Zeno (instrumental)",
  "bpm": 60,
  "picbase": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/",
- "fadeOut": 463,
- "mp3": "meet-me-at-zeno-instrumental-v2.mp3",
- "clips": [],
- "roles": {},
+ "fadeOut": 298,
+ "mp3": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/meet-me-at-zeno-instrumental-v5.mp3",
+ "clips": [
+  {
+   "id": "J-1",
+   "who": "J",
+   "beat": 23.077,
+   "words": [
+    [
+     "Romeo,",
+     0.0
+    ]
+   ],
+   "len": 1.2538
+  },
+  {
+   "id": "J-1-again",
+   "who": "J",
+   "beat": 182.308,
+   "words": [
+    [
+     "Romeo,",
+     0.0
+    ]
+   ],
+   "len": 1.2538
+  },
+  {
+   "id": "J-1~1",
+   "who": "J",
+   "beat": 24.421,
+   "words": [
+    [
+     "Romeo,",
+     0.0
+    ],
+    [
+     "wherefore",
+     1.25
+    ]
+   ],
+   "len": 1.5712
+  },
+  {
+   "id": "J-1~1-again",
+   "who": "J",
+   "beat": 183.651,
+   "words": [
+    [
+     "Romeo,",
+     0.0
+    ],
+    [
+     "wherefore",
+     1.25
+    ]
+   ],
+   "len": 1.5712
+  },
+  {
+   "id": "J-1~3",
+   "who": "J",
+   "beat": 25.944,
+   "words": [
+    [
+     "art",
+     0.0
+    ],
+    [
+     "thou",
+     0.521
+    ],
+    [
+     "Romeo?",
+     1.459
+    ]
+   ],
+   "len": 1.826
+  },
+  {
+   "id": "J-1~3-again",
+   "who": "J",
+   "beat": 185.174,
+   "words": [
+    [
+     "art",
+     0.0
+    ],
+    [
+     "thou",
+     0.521
+    ],
+    [
+     "Romeo?",
+     1.459
+    ]
+   ],
+   "len": 1.826
+  },
+  {
+   "id": "J-2a",
+   "who": "J",
+   "beat": 27.692,
+   "words": [
+    [
+     "Forswear",
+     0.0
+    ]
+   ],
+   "len": 0.715
+  },
+  {
+   "id": "J-2a-again",
+   "who": "J",
+   "beat": 186.923,
+   "words": [
+    [
+     "Forswear",
+     0.0
+    ]
+   ],
+   "len": 0.715
+  },
+  {
+   "id": "J-2b",
+   "who": "J",
+   "beat": 28.237,
+   "words": [
+    [
+     "your",
+     0.0
+    ],
+    [
+     "promise",
+     0.521
+    ],
+    [
+     "to",
+     1.39
+    ],
+    [
+     "your",
+     1.633
+    ],
+    [
+     "cousin",
+     2.119
+    ],
+    [
+     "Mercutio,",
+     2.813
+    ]
+   ],
+   "len": 2.625
+  },
+  {
+   "id": "J-2b-again",
+   "who": "J",
+   "beat": 187.468,
+   "words": [
+    [
+     "your",
+     0.0
+    ],
+    [
+     "promise",
+     0.521
+    ],
+    [
+     "to",
+     1.39
+    ],
+    [
+     "your",
+     1.633
+    ],
+    [
+     "cousin",
+     2.119
+    ],
+    [
+     "Mercutio,",
+     2.813
+    ]
+   ],
+   "len": 2.625
+  },
+  {
+   "id": "J-3",
+   "who": "J",
+   "beat": 31.154,
+   "words": [
+    [
+     "and",
+     0.0
+    ]
+   ],
+   "len": 0.164
+  },
+  {
+   "id": "J-3-again",
+   "who": "J",
+   "beat": 190.385,
+   "words": [
+    [
+     "and",
+     0.0
+    ]
+   ],
+   "len": 0.164
+  },
+  {
+   "id": "J-3~1",
+   "who": "J",
+   "beat": 31.442,
+   "words": [
+    [
+     "meet",
+     0.0
+    ],
+    [
+     "me",
+     0.49
+    ],
+    [
+     "at",
+     0.911
+    ],
+    [
+     "dawn,",
+     1.226
+    ]
+   ],
+   "len": 1.476
+  },
+  {
+   "id": "J-3~1-again",
+   "who": "J",
+   "beat": 190.673,
+   "words": [
+    [
+     "meet",
+     0.0
+    ],
+    [
+     "me",
+     0.49
+    ],
+    [
+     "at",
+     0.911
+    ],
+    [
+     "dawn,",
+     1.226
+    ]
+   ],
+   "len": 1.476
+  },
+  {
+   "id": "J-4",
+   "who": "J",
+   "beat": 32.308,
+   "words": [
+    [
+     "the",
+     0.0
+    ],
+    [
+     "church",
+     0.404
+    ],
+    [
+     "of",
+     1.24
+    ],
+    [
+     "San",
+     1.518
+    ],
+    [
+     "Zeno.",
+     2.145
+    ]
+   ],
+   "len": 2.151
+  },
+  {
+   "id": "J-4-again",
+   "who": "J",
+   "beat": 191.538,
+   "words": [
+    [
+     "the",
+     0.0
+    ],
+    [
+     "church",
+     0.404
+    ],
+    [
+     "of",
+     1.24
+    ],
+    [
+     "San",
+     1.518
+    ],
+    [
+     "Zeno.",
+     2.145
+    ]
+   ],
+   "len": 2.151
+  },
+  {
+   "id": "J-5",
+   "who": "J",
+   "beat": 34.615,
+   "words": [
+    [
+     "My",
+     0.0
+    ],
+    [
+     "only",
+     1.138
+    ],
+    [
+     "love,",
+     2.046
+    ]
+   ],
+   "len": 1.6961
+  },
+  {
+   "id": "J-5-again",
+   "who": "J",
+   "beat": 193.846,
+   "words": [
+    [
+     "My",
+     0.0
+    ],
+    [
+     "only",
+     1.138
+    ],
+    [
+     "love,",
+     2.046
+    ]
+   ],
+   "len": 1.6961
+  },
+  {
+   "id": "J-5~3",
+   "who": "J",
+   "beat": 36.164,
+   "words": [
+    [
+     "ye",
+     0.0
+    ],
+    [
+     "know",
+     0.315
+    ]
+   ],
+   "len": 0.7039
+  },
+  {
+   "id": "J-5~3-again",
+   "who": "J",
+   "beat": 195.395,
+   "words": [
+    [
+     "ye",
+     0.0
+    ],
+    [
+     "know",
+     0.315
+    ]
+   ],
+   "len": 0.7039
+  },
+  {
+   "id": "J-6",
+   "who": "J",
+   "beat": 36.923,
+   "words": [
+    [
+     "sprang",
+     0.0
+    ],
+    [
+     "from",
+     1.341
+    ],
+    [
+     "my",
+     1.689
+    ],
+    [
+     "only",
+     2.419
+    ],
+    [
+     "hate.",
+     3.15
+    ]
+   ],
+   "len": 2.63
+  },
+  {
+   "id": "J-6-again",
+   "who": "J",
+   "beat": 196.154,
+   "words": [
+    [
+     "sprang",
+     0.0
+    ],
+    [
+     "from",
+     1.341
+    ],
+    [
+     "my",
+     1.689
+    ],
+    [
+     "only",
+     2.419
+    ],
+    [
+     "hate.",
+     3.15
+    ]
+   ],
+   "len": 2.63
+  },
+  {
+   "id": "J-7",
+   "who": "J",
+   "beat": 39.231,
+   "words": [
+    [
+     "Here",
+     0.0
+    ],
+    [
+     "still",
+     0.718
+    ]
+   ],
+   "len": 1.0609
+  },
+  {
+   "id": "J-7-again",
+   "who": "J",
+   "beat": 198.462,
+   "words": [
+    [
+     "Here",
+     0.0
+    ],
+    [
+     "still",
+     0.718
+    ]
+   ],
+   "len": 1.0609
+  },
+  {
+   "id": "J-7~2",
+   "who": "J",
+   "beat": 40.096,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "wait",
+     0.384
+    ]
+   ],
+   "len": 0.8911
+  },
+  {
+   "id": "J-7~2-again",
+   "who": "J",
+   "beat": 199.327,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "wait",
+     0.384
+    ]
+   ],
+   "len": 0.8911
+  },
+  {
+   "id": "J-8",
+   "who": "J",
+   "beat": 41.538,
+   "words": [
+    [
+     "while",
+     0.0
+    ],
+    [
+     "the",
+     0.317
+    ],
+    [
+     "hour",
+     0.806
+    ],
+    [
+     "groweth",
+     1.714
+    ],
+    [
+     "late,",
+     2.762
+    ]
+   ],
+   "len": 2.159
+  },
+  {
+   "id": "J-8-again",
+   "who": "J",
+   "beat": 200.769,
+   "words": [
+    [
+     "while",
+     0.0
+    ],
+    [
+     "the",
+     0.317
+    ],
+    [
+     "hour",
+     0.806
+    ],
+    [
+     "groweth",
+     1.714
+    ],
+    [
+     "late,",
+     2.762
+    ]
+   ],
+   "len": 2.159
+  },
+  {
+   "id": "J-9",
+   "who": "J",
+   "beat": 43.846,
+   "words": [
+    [
+     "and",
+     0.0
+    ],
+    [
+     "the",
+     0.266
+    ],
+    [
+     "moon",
+     0.545
+    ],
+    [
+     "mounts",
+     1.524
+    ],
+    [
+     "the",
+     2.223
+    ],
+    [
+     "sky,",
+     2.502
+    ]
+   ],
+   "len": 2.14
+  },
+  {
+   "id": "J-9-again",
+   "who": "J",
+   "beat": 203.077,
+   "words": [
+    [
+     "and",
+     0.0
+    ],
+    [
+     "the",
+     0.266
+    ],
+    [
+     "moon",
+     0.545
+    ],
+    [
+     "mounts",
+     1.524
+    ],
+    [
+     "the",
+     2.223
+    ],
+    [
+     "sky,",
+     2.502
+    ]
+   ],
+   "len": 2.14
+  },
+  {
+   "id": "J-10",
+   "who": "J",
+   "beat": 46.154,
+   "words": [
+    [
+     "wherefore",
+     0.0
+    ],
+    [
+     "or",
+     1.768
+    ],
+    [
+     "therefore",
+     2.188
+    ]
+   ],
+   "len": 2.2
+  },
+  {
+   "id": "J-10-again",
+   "who": "J",
+   "beat": 205.385,
+   "words": [
+    [
+     "wherefore",
+     0.0
+    ],
+    [
+     "or",
+     1.768
+    ],
+    [
+     "therefore",
+     2.188
+    ]
+   ],
+   "len": 2.2
+  },
+  {
+   "id": "J-11",
+   "who": "J",
+   "beat": 48.462,
+   "words": [
+    [
+     "to",
+     0.0
+    ],
+    [
+     "thee",
+     0.299
+    ],
+    [
+     "I",
+     1.414
+    ],
+    [
+     "would",
+     1.657
+    ],
+    [
+     "fly.",
+     2.145
+    ]
+   ],
+   "len": 1.911
+  },
+  {
+   "id": "J-11-again",
+   "who": "J",
+   "beat": 207.692,
+   "words": [
+    [
+     "to",
+     0.0
+    ],
+    [
+     "thee",
+     0.299
+    ],
+    [
+     "I",
+     1.414
+    ],
+    [
+     "would",
+     1.657
+    ],
+    [
+     "fly.",
+     2.145
+    ]
+   ],
+   "len": 1.911
+  },
+  {
+   "id": "R-1",
+   "who": "R",
+   "beat": 60.0,
+   "words": [
+    [
+     "Juliet,",
+     0.0
+    ],
+    [
+     "Juliet,",
+     2.292
+    ]
+   ],
+   "len": 2.14
+  },
+  {
+   "id": "R-2",
+   "who": "R",
+   "beat": 61.731,
+   "words": [
+    [
+     "the",
+     0.0
+    ],
+    [
+     "world",
+     0.874
+    ],
+    [
+     "calls",
+     1.885
+    ],
+    [
+     "me",
+     2.652
+    ],
+    [
+     "Romeo,",
+     3.419
+    ]
+   ],
+   "len": 2.95
+  },
+  {
+   "id": "R-3",
+   "who": "R",
+   "beat": 64.615,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "swore",
+     0.423
+    ],
+    [
+     "I",
+     1.33
+    ],
+    [
+     "would",
+     1.47
+    ],
+    [
+     "stand",
+     1.923
+    ],
+    [
+     "by",
+     2.761
+    ],
+    [
+     "my",
+     3.075
+    ],
+    [
+     "cousin,",
+     3.494
+    ]
+   ],
+   "len": 2.64
+  },
+  {
+   "id": "R-3b",
+   "who": "R",
+   "beat": 67.038,
+   "words": [
+    [
+     "good",
+     0.0
+    ],
+    [
+     "Mercutio,",
+     0.977
+    ]
+   ],
+   "len": 1.777
+  },
+  {
+   "id": "R-4",
+   "who": "R",
+   "beat": 68.654,
+   "words": [
+    [
+     "but",
+     0.0
+    ],
+    [
+     "at",
+     0.406
+    ],
+    [
+     "dawn",
+     0.756
+    ],
+    [
+     "I'll",
+     1.874
+    ],
+    [
+     "be",
+     2.189
+    ],
+    [
+     "first,",
+     2.608
+    ]
+   ],
+   "len": 2.12
+  },
+  {
+   "id": "R-5b",
+   "who": "R",
+   "beat": 71.25,
+   "words": [
+    [
+     "standing",
+     0.0
+    ],
+    [
+     "forth",
+     1.134
+    ],
+    [
+     "at",
+     1.831
+    ],
+    [
+     "the",
+     2.005
+    ],
+    [
+     "church",
+     2.249
+    ]
+   ],
+   "len": 1.971
+  },
+  {
+   "id": "R-6",
+   "who": "R",
+   "beat": 73.846,
+   "words": [
+    [
+     "Call",
+     0.0
+    ],
+    [
+     "me",
+     0.598
+    ],
+    [
+     "thy",
+     0.912
+    ],
+    [
+     "love,",
+     1.366
+    ],
+    [
+     "and",
+     2.553
+    ],
+    [
+     "ye",
+     2.798
+    ],
+    [
+     "know",
+     3.147
+    ]
+   ],
+   "len": 2.3
+  },
+  {
+   "id": "R-7",
+   "who": "R",
+   "beat": 76.154,
+   "words": [
+    [
+     "I",
+     0.0
+    ],
+    [
+     "will",
+     0.18
+    ],
+    [
+     "meet",
+     0.6
+    ],
+    [
+     "thee",
+     1.125
+    ],
+    [
+     "at",
+     1.545
+    ],
+    [
+     "Zeno.",
+     1.86
+    ]
+   ],
+   "len": 1.8
+  },
+  {
+   "id": "R-8",
+   "who": "R",
+   "beat": 78.462,
+   "words": [
+    [
+     "Does",
+     0.0
+    ],
+    [
+     "the",
+     0.559
+    ],
+    [
+     "moon",
+     0.803
+    ],
+    [
+     "also",
+     1.778
+    ],
+    [
+     "fall?",
+     2.683
+    ]
+   ],
+   "len": 2.108
+  },
+  {
+   "id": "R-9",
+   "who": "R",
+   "beat": 80.769,
+   "words": [
+    [
+     "So",
+     0.0
+    ],
+    [
+     "let",
+     0.598
+    ],
+    [
+     "the",
+     1.122
+    ],
+    [
+     "moon",
+     1.471
+    ],
+    [
+     "climb,",
+     2.275
+    ]
+   ],
+   "len": 2.032
+  },
+  {
+   "id": "R-10",
+   "who": "R",
+   "beat": 82.959,
+   "words": [
+    [
+     "let",
+     0.0
+    ],
+    [
+     "her",
+     0.541
+    ],
+    [
+     "have",
+     1.063
+    ],
+    [
+     "the",
+     1.654
+    ],
+    [
+     "whole",
+     2.071
+    ],
+    [
+     "sky,",
+     2.837
+    ]
+   ],
+   "len": 2.55
+  },
+  {
+   "id": "R-11",
+   "who": "R",
+   "beat": 85.385,
+   "words": [
+    [
+     "if",
+     0.0
+    ],
+    [
+     "ye",
+     0.439
+    ],
+    [
+     "will",
+     0.962
+    ],
+    [
+     "be",
+     1.415
+    ],
+    [
+     "mine.",
+     1.659
+    ]
+   ],
+   "len": 1.671
+  },
+  {
+   "id": "R-14",
+   "who": "R",
+   "beat": 96.923,
+   "words": [
+    [
+     "Hark!",
+     0.0
+    ]
+   ],
+   "len": 0.77
+  },
+  {
+   "id": "R-15",
+   "who": "R",
+   "beat": 98.077,
+   "words": [
+    [
+     "Beyond",
+     0.0
+    ],
+    [
+     "what",
+     1.028
+    ],
+    [
+     "yonder",
+     1.654
+    ],
+    [
+     "window",
+     2.454
+    ],
+    [
+     "breaks,",
+     3.149
+    ]
+   ],
+   "len": 2.579
+  },
+  {
+   "id": "R-16",
+   "who": "R",
+   "beat": 101.538,
+   "words": [
+    [
+     "I'm",
+     0.0
+    ],
+    [
+     "crying",
+     0.496
+    ],
+    [
+     "out",
+     1.336
+    ],
+    [
+     "to",
+     1.616
+    ],
+    [
+     "heaven,",
+     1.896
+    ]
+   ],
+   "len": 1.66
+  },
+  {
+   "id": "R-17",
+   "who": "R",
+   "beat": 103.138,
+   "words": [
+    [
+     "and",
+     0.0
+    ],
+    [
+     "raising",
+     0.525
+    ],
+    [
+     "all",
+     1.569
+    ],
+    [
+     "of",
+     1.848
+    ],
+    [
+     "the",
+     2.022
+    ],
+    [
+     "stakes.",
+     2.231
+    ]
+   ],
+   "len": 2.011
+  },
+  {
+   "id": "R-18",
+   "who": "R",
+   "beat": 106.154,
+   "words": [
+    [
+     "Die,",
+     0.0
+    ],
+    [
+     "envious",
+     1.385
+    ],
+    [
+     "moon,",
+     2.294
+    ]
+   ],
+   "len": 2.008
+  },
+  {
+   "id": "R-19",
+   "who": "R",
+   "beat": 108.462,
+   "words": [
+    [
+     "Juliet",
+     0.0
+    ],
+    [
+     "is",
+     1.523
+    ],
+    [
+     "the",
+     2.082
+    ],
+    [
+     "sun.",
+     2.501
+    ]
+   ],
+   "len": 2.224
+  },
+  {
+   "id": "R-20",
+   "who": "R",
+   "beat": 110.769,
+   "words": [
+    [
+     "Love",
+     0.0
+    ],
+    [
+     "giveth",
+     0.839
+    ],
+    [
+     "me",
+     1.57
+    ],
+    [
+     "wings,",
+     1.883
+    ]
+   ],
+   "len": 1.83
+  },
+  {
+   "id": "R-21",
+   "who": "R",
+   "beat": 112.549,
+   "words": [
+    [
+     "and",
+     0.0
+    ],
+    [
+     "poureth",
+     0.472
+    ],
+    [
+     "my",
+     1.378
+    ],
+    [
+     "chorus",
+     1.796
+    ],
+    [
+     "on.",
+     2.632
+    ]
+   ],
+   "len": 2.025
+  },
+  {
+   "id": "R-22",
+   "who": "R",
+   "beat": 133.846,
+   "words": [
+    [
+     "Greetings,",
+     0.0
+    ],
+    [
+     "cousin",
+     1.473
+    ],
+    [
+     "Tybalt,",
+     2.173
+    ]
+   ],
+   "len": 1.92
+  },
+  {
+   "id": "R-23",
+   "who": "R",
+   "beat": 136.154,
+   "words": [
+    [
+     "we",
+     0.0
+    ],
+    [
+     "can",
+     0.321
+    ],
+    [
+     "make",
+     0.636
+    ],
+    [
+     "a",
+     1.092
+    ],
+    [
+     "truce.",
+     1.267
+    ]
+   ],
+   "len": 1.479
+  },
+  {
+   "id": "R-24",
+   "who": "R",
+   "beat": 138.462,
+   "words": [
+    [
+     "My",
+     0.0
+    ],
+    [
+     "heart",
+     0.46
+    ],
+    [
+     "hath",
+     1.16
+    ],
+    [
+     "wings,",
+     1.685
+    ]
+   ],
+   "len": 1.68
+  },
+  {
+   "id": "R-25",
+   "who": "R",
+   "beat": 140.192,
+   "words": [
+    [
+     "and",
+     0.0
+    ],
+    [
+     "if",
+     0.321
+    ],
+    [
+     "I",
+     0.602
+    ],
+    [
+     "let",
+     0.847
+    ],
+    [
+     "it",
+     1.232
+    ],
+    [
+     "loose,",
+     1.477
+    ]
+   ],
+   "len": 1.5
+  },
+  {
+   "id": "R-26",
+   "who": "R",
+   "beat": 143.077,
+   "words": [
+    [
+     "we",
+     0.0
+    ],
+    [
+     "can",
+     0.314
+    ],
+    [
+     "fly",
+     0.696
+    ],
+    [
+     "into",
+     1.53
+    ],
+    [
+     "the",
+     2.086
+    ],
+    [
+     "sky,",
+     2.295
+    ],
+    [
+     "and",
+     3.963
+    ],
+    [
+     "you",
+     4.241
+    ],
+    [
+     "can",
+     4.866
+    ],
+    [
+     "call",
+     5.353
+    ],
+    [
+     "me",
+     5.874
+    ],
+    [
+     "goose.",
+     6.152
+    ]
+   ],
+   "len": 4.191
+  },
+  {
+   "id": "R-27",
+   "who": "R",
+   "beat": 147.981,
+   "words": [
+    [
+     "Spiritus",
+     0.0
+    ],
+    [
+     "Sanctus",
+     1.602
+    ],
+    [
+     "Dominus,",
+     3.167
+    ]
+   ],
+   "len": 2.791
+  },
+  {
+   "id": "R-28",
+   "who": "R",
+   "beat": 150.577,
+   "words": [
+    [
+     "meet",
+     0.0
+    ],
+    [
+     "me",
+     0.666
+    ],
+    [
+     "at",
+     1.12
+    ],
+    [
+     "the",
+     1.434
+    ],
+    [
+     "church",
+     1.853
+    ],
+    [
+     "of",
+     2.655
+    ],
+    [
+     "San",
+     2.934
+    ],
+    [
+     "Zeno.",
+     3.458
+    ]
+   ],
+   "len": 2.707
+  },
+  {
+   "id": "R-29",
+   "who": "R",
+   "beat": 153.462,
+   "words": [
+    [
+     "Put",
+     0.0
+    ],
+    [
+     "up",
+     0.423
+    ],
+    [
+     "thy",
+     0.772
+    ],
+    [
+     "sword",
+     1.225
+    ],
+    [
+     "upon",
+     1.993
+    ],
+    [
+     "the",
+     2.656
+    ],
+    [
+     "portico,",
+     2.9
+    ]
+   ],
+   "len": 2.68
+  },
+  {
+   "id": "R-30",
+   "who": "R",
+   "beat": 156.346,
+   "words": [
+    [
+     "and",
+     0.0
+    ],
+    [
+     "study",
+     0.368
+    ],
+    [
+     "war",
+     1.204
+    ],
+    [
+     "no",
+     2.005
+    ],
+    [
+     "more.",
+     2.423
+    ]
+   ],
+   "len": 2.051
+  },
+  {
+   "id": "R-31",
+   "who": "R",
+   "beat": 159.122,
+   "words": [
+    [
+     "Here",
+     0.0
+    ],
+    [
+     "is",
+     0.72
+    ],
+    [
+     "much",
+     1.104
+    ],
+    [
+     "to",
+     1.628
+    ],
+    [
+     "do",
+     1.943
+    ],
+    [
+     "with",
+     2.362
+    ],
+    [
+     "hate.",
+     2.816
+    ]
+   ],
+   "len": 2.26
+  },
+  {
+   "id": "R-32",
+   "who": "R",
+   "beat": 161.538,
+   "words": [
+    [
+     "Good",
+     0.0
+    ],
+    [
+     "day,",
+     0.618
+    ],
+    [
+     "gentlemen.",
+     1.214
+    ]
+   ],
+   "len": 1.62
+  },
+  {
+   "id": "R-33",
+   "who": "R",
+   "beat": 163.846,
+   "words": [
+    [
+     "My",
+     0.0
+    ],
+    [
+     "Juliet",
+     0.439
+    ],
+    [
+     "waits.",
+     1.519
+    ]
+   ],
+   "len": 1.711
+  },
+  {
+   "id": "R-27b",
+   "who": "R",
+   "beat": 147.057,
+   "words": [
+    [
+     "Spiritus",
+     0.0
+    ],
+    [
+     "Sanctus",
+     1.602
+    ],
+    [
+     "Dominus,",
+     3.167
+    ]
+   ],
+   "len": 2.791
+  }
+ ],
+ "roles": {
+  "J": [
+   "Violin",
+   "Juliet’s line"
+  ],
+  "R": [
+   "Cello",
+   "Romeo’s line"
+  ]
+ },
  "pics": [
   [
    0.0,
+   "mz-steps-rain-1"
+  ],
+  [
+   3.85,
+   "mz-steps-rain-3"
+  ],
+  [
+   7.69,
+   "mz-steps-porch-1"
+  ],
+  [
+   11.54,
+   "mz-steps-romeo-2"
+  ],
+  [
+   15.39,
+   "mz-steps-porch-2"
+  ],
+  [
+   19.23,
+   "mz-steps-juliet-0"
+  ],
+  [
+   23.08,
+   "itg-band-violin-0"
+  ],
+  [
+   27.04,
+   "itg-folio-juliet-0"
+  ],
+  [
+   30.99,
+   "itg-band-harp-1"
+  ],
+  [
+   34.95,
    "mz-reading-juliet-1"
   ],
   [
-   9.23,
-   "mz-reading-shakespeare-1"
+   38.9,
+   "itg-band-violin-2"
   ],
   [
-   18.46,
-   "mz-reading-shakespeare-5"
+   42.86,
+   "itg-band-harp-3"
   ],
   [
-   27.69,
-   "mz-reading-table-1"
+   46.81,
+   "itg-folio-juliet-2"
   ],
   [
-   36.92,
-   "sz-snare-3"
+   50.77,
+   "sz-romeo-0"
   ],
   [
-   46.15,
-   "sz-snare-0"
+   55.39,
+   "sz-romeo-2"
   ],
   [
-   55.38,
-   "sz-ring-3"
+   60.0,
+   "itg-band-cello-0"
   ],
   [
-   64.62,
-   "sz-ring-1"
-  ],
-  [
-   73.85,
-   "sz-ring-0"
-  ],
-  [
-   83.08,
-   "sz-corps-3"
-  ],
-  [
-   92.31,
-   "sz-nave-2"
-  ],
-  [
-   101.54,
-   "ep07-holds-juliet-reach-0"
-  ],
-  [
-   105.0,
-   "ep07-holds-juliet-rail-1"
-  ],
-  [
-   108.46,
-   "zeno-solo-romeob-2"
-  ],
-  [
-   111.92,
-   "zeno-solo-romeoc-4"
-  ],
-  [
-   115.39,
-   "zeno-solo-hands-1.mp4"
-  ],
-  [
-   120.58,
-   "zeno-solo-hands-1b.mp4"
-  ],
-  [
-   122.04,
-   "mz-reading-shakespeare-6"
-  ],
-  [
-   124.62,
-   "ep07-holds2-free-0"
-  ],
-  [
-   132.69,
-   "ep07-good-night-1"
-  ],
-  [
-   137.16,
-   "ep07-cheek-hand-1"
-  ],
-  [
-   141.92,
-   "zeno-free-3"
-  ],
-  [
-   143.08,
-   "ep07-jul-startled-2"
-  ],
-  [
-   147.69,
-   "ep07-jul-sigh-2"
-  ],
-  [
-   148.85,
-   "ep07-jul-blush-0"
-  ],
-  [
-   150.0,
-   "ep07-jul-sigh-0"
-  ],
-  [
-   152.31,
-   "ep07-holds-juliet-turns-3"
-  ],
-  [
-   154.62,
-   "ep07-holds-rosebud-0"
-  ],
-  [
-   156.92,
-   "ep06-leap-top-2"
-  ],
-  [
-   159.23,
-   "ep06-over-wall-1"
-  ],
-  [
-   161.54,
-   "ep06-d-romeo-hid-0"
-  ],
-  [
-   166.16,
-   "ep06-d2-conjure-3"
-  ],
-  [
-   170.19,
-   "ep07-almost-morning-1"
-  ],
-  [
-   172.79,
-   "ep24-vra-sanzeno-1"
-  ],
-  [
-   175.39,
-   "ep06-leap-hands-0"
-  ],
-  [
-   177.69,
-   "ep08-h-dawn-1"
-  ],
-  [
-   180.0,
-   "ep07-holds-falconer-0"
-  ],
-  [
-   182.31,
-   "ep06-leap-top-1"
-  ],
-  [
-   184.62,
-   "ep07-holds-falconer-2"
-  ],
-  [
-   186.92,
-   "ep07-holds-juliet-rail-3"
-  ],
-  [
-   189.23,
-   "zeno-solo-romeoa-1.mp4"
-  ],
-  [
-   193.85,
-   "zeno-solo-romeoa-3.mp4"
-  ],
-  [
-   198.46,
-   "ep06-leap-jump-3"
-  ],
-  [
-   200.77,
-   "ep07-gdn-door-1"
-  ],
-  [
-   203.08,
-   "ep14-a-romeo-out-0"
-  ],
-  [
-   205.39,
-   "ep14-a-romeo-out-3"
-  ],
-  [
-   207.69,
-   "ep07-lightning-1"
-  ],
-  [
-   210.0,
-   "ep08-h-dawn-0"
-  ],
-  [
-   212.31,
-   "ep08-h-dawn-3"
-  ],
-  [
-   214.09,
-   "zeno-choir-0"
-  ],
-  [
-   215.51,
-   "zeno-choir-1"
-  ],
-  [
-   216.94,
-   "mz-reading-table-0"
-  ],
-  [
-   226.14,
-   "sz-nave-1"
-  ],
-  [
-   235.44,
-   "mz-reading-juliet-0"
-  ],
-  [
-   244.64,
-   "mz-reading-shakespeare-0"
-  ],
-  [
-   253.94,
-   "mz-reading-juliet-2"
-  ],
-  [
-   263.14,
+   63.96,
    "mz-reading-romeo-1"
   ],
   [
-   272.34,
+   67.91,
+   "itg-band-cello-1"
+  ],
+  [
+   71.87,
+   "itg-folio-friar-1"
+  ],
+  [
+   75.82,
+   "itg-band-cello-2"
+  ],
+  [
+   79.78,
+   "mz-reading-romeo-3"
+  ],
+  [
+   83.73,
+   "itg-band-cello-3"
+  ],
+  [
+   87.69,
+   "itg-band-strings-1"
+  ],
+  [
+   92.31,
+   "itg-band-strings-3"
+  ],
+  [
+   96.92,
+   "mz-reading-shakespeare-1"
+  ],
+  [
+   100.61,
+   "itg-band-flute-0"
+  ],
+  [
+   104.3,
    "mz-reading-shakespeare-3"
   ],
   [
-   281.64,
-   "mz-reading-romeo-2"
+   108.0,
+   "itg-band-flute-2"
   ],
   [
-   290.84,
-   "mz-reading-shoulder-0"
+   111.69,
+   "sz-ring-1"
   ],
   [
-   300.04,
-   "mz-reading-table-3"
+   115.38,
+   "sz-free-0"
   ],
   [
-   309.34,
+   119.29,
+   "sz-corps-0"
+  ],
+  [
+   123.19,
+   "sz-snare-0"
+  ],
+  [
+   127.1,
    "sz-corps-1"
   ],
   [
-   318.54,
+   131.0,
    "sz-snare-2"
   ],
   [
-   327.69,
-   "zeno-solo-romeoc-1.mp4"
+   134.91,
+   "sz-corps-3"
   ],
   [
-   332.6,
-   "zeno-solo-romeoc-3.mp4"
+   138.81,
+   "sz-ring-0"
   ],
   [
-   337.5,
-   "ep08-h-sunrise-2"
+   142.72,
+   "mz-reading-table-1"
   ],
   [
-   339.81,
-   "ep12-c-romeo-enters-0"
+   146.62,
+   "itg-band-table-1"
   ],
   [
-   342.12,
-   "ep10-w-bell-2"
+   150.53,
+   "mz-reading-shoulder-1"
   ],
   [
-   344.42,
-   "ep12-b-tybalt-enters-1"
+   154.43,
+   "itg-folio-table-1"
   ],
   [
-   346.16,
-   "ep12-c-tybalt-turns-3"
+   158.34,
+   "sz-ring-2"
   ],
   [
-   352.76,
-   "zeno-romeoc-0"
+   162.24,
+   "sz-nave-1"
   ],
   [
-   359.37,
-   "zeno-romeob-1"
+   166.15,
+   "sz-free-2"
   ],
   [
-   361.13,
-   "zeno-romeoa-0"
+   170.19,
+   "itg-band-nave-2"
   ],
   [
-   362.89,
-   "ep12-b-tybalt-enters-2"
+   174.23,
+   "sz-free-3"
   ],
   [
-   365.77,
-   "zeno-swords-1"
+   178.27,
+   "itg-folio-free-1"
   ],
   [
-   368.66,
-   "ep12-c-free-0"
+   182.31,
+   "itg-band-violin-1"
   ],
   [
-   371.54,
-   "ep12-c-tybalt-turns-1"
+   186.41,
+   "itg-band-flute-1"
   ],
   [
-   373.85,
-   "zeno-romeoc-3"
+   190.51,
+   "itg-band-harp-0"
   ],
   [
-   376.16,
-   "ep10-w-gate-0"
+   194.62,
+   "itg-folio-juliet-1"
   ],
   [
-   378.46,
-   "ep08-h-blessing-3"
+   198.72,
+   "mz-reading-juliet-2"
   ],
   [
-   383.07,
-   "zeno-nave-2"
+   202.82,
+   "itg-band-strings-0"
   ],
   [
-   387.69,
-   "ep08-h-dawn-free-1"
+   206.92,
+   "itg-band-table-2"
   ],
   [
-   390.0,
-   "ep08-h-arrives-2"
+   211.03,
+   "mz-reading-shakespeare-5"
   ],
   [
-   392.31,
-   "ep10-w-bell-1"
+   215.13,
+   "itg-folio-open-1"
   ],
   [
-   394.62,
-   "ep10-w-pacing-2"
+   219.23,
+   "mz-steps-porch-3"
   ],
   [
-   396.93,
-   "ep10-w-pacing-0"
+   226.15,
+   "mz-steps-romeo-1"
   ],
   [
-   400.16,
-   "ep16-a-nightingale-0"
+   233.08,
+   "mz-steps-juliet-2"
   ],
   [
-   403.39,
-   "ep10-n-garden-free-2"
+   235.38,
+   "mz-steps-juliet-3"
   ],
   [
-   406.62,
-   "ep08-h-garden-free-0"
+   237.69,
+   "mz-steps-hands-0"
   ],
   [
-   409.85,
-   "ep24-fe-bells-0"
+   244.61,
+   "mz-steps-romeo-3"
   ],
   [
-   413.54,
-   "mz-reading-juliet-3"
+   251.54,
+   "mz-steps-juliet-1"
   ],
   [
-   425.04,
-   "ep13-b-stars-2-ship.mp4"
+   256.15,
+   "mz-steps-hands-2"
   ],
   [
-   437.04,
-   "mz-reading-table-2"
+   260.77,
+   "mz-steps-after-3"
   ],
   [
-   449.54,
-   "mz-reading-shoulder-3"
+   265.38,
+   "mz-steps-hands-3"
+  ],
+  [
+   270.0,
+   "mz-steps-after-1"
+  ],
+  [
+   274.61,
+   "mz-steps-after-2"
+  ],
+  [
+   280.46,
+   "mz-steps-rain-2"
+  ],
+  [
+   286.31,
+   "mz-steps-far-2"
+  ],
+  [
+   292.15,
+   "mz-steps-far-1"
   ]
  ],
  "sections": [
   [
    0.0,
-   "prelude: the company gathers at San Zeno",
+   "Rain and thunder",
    ""
   ],
   [
-   25.375,
-   "rain, thunder and the 12-string solo",
+   1.154,
+   "12-string solo",
    ""
   ],
   [
-   31.15,
-   "Juliet's verse: violin",
+   5.769,
+   "Juliet (violin)",
    ""
   ],
   [
-   38.075,
-   "Romeo's guitar solo",
+   12.692,
+   "Guitar solo",
    ""
   ],
   [
-   40.375,
-   "Romeo's verse: cello",
+   15.0,
+   "Romeo (cello)",
    ""
   ],
   [
-   47.3,
-   "the second guitar solo",
+   21.923,
+   "Second solo",
    ""
   ],
   [
-   49.625,
-   "Hark: flute",
+   24.231,
+   "Romeo (cello): Hark",
    ""
   ],
   [
-   54.225,
-   "harp and organ interlude",
+   28.846,
+   "12-string again",
    ""
   ],
   [
-   58.85,
-   "Juliet's verse: flute and violin",
+   31.731,
+   "Latin choir",
    ""
   ],
   [
-   65.775,
-   "Romeo's verse: violin",
+   33.462,
+   "Romeo (cello): the truce",
    ""
   ],
   [
-   72.7,
-   "Hark: violin and flute",
-   ""
-  ],
-  [
-   77.3,
-   "the drum corps break",
-   ""
-  ],
-  [
-   81.925,
-   "the 12-string, the Latin choir and the truce",
-   ""
-  ],
-  [
-   94.625,
+   41.538,
    "O lux beatissima",
    ""
   ],
   [
-   98.65,
-   "Juliet alone: violin",
+   45.577,
+   "Juliet's verse again: violin and flute",
    ""
   ],
   [
-   106.275,
-   "the 12-string flourish, the bell, the boys' choir far off",
+   54.807,
+   "Guitar duet: Romeo's 12-string, Juliet's 6-string",
+   ""
+  ],
+  [
+   68.654,
+   "Juliet (violin), alone",
    ""
   ]
  ]

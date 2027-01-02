@@ -44,3 +44,4 @@ On the Media Door under `rhyme-studio/masters/` (https://amenti-media.ingram-ian
 | `meet-me-at-zeno-instrumental-m1.flac` | Meet Me at Zeno, instrumental (the album, 7:43) | 82.6 MB |
 | `prince-of-cats-instrumental-m1.flac` | Prince of Cats, instrumental (the album, 5:40) | 70.5 MB |
 | `prince-of-cats-instrumental-m2.flac` | Prince of Cats, instrumental, long version v3 (the album, 7:53; replaces m1) | 92.9 MB |
+| `star-crossed-lover-instrumental-m1.flac` | Star-Crossed Lover, instrumental (the album, 7:35) | 81.4 MB |

@@ -69,7 +69,7 @@ footer .copy{font:500 11px/1.6 var(--roman);letter-spacing:.26em;text-transform:
 footer .fin{font:500 14px/1 var(--roman);letter-spacing:.4em;color:var(--gold);margin:0 0 14px}
 /* the screening */
 #stage{position:fixed;inset:0;background:#000;display:none;z-index:10}#stage.on{display:block}
-#stage .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 2.6s ease}
+#stage .pic{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 2.6s ease;background:transparent}
 #stage .pic.on{opacity:1}
 #stage .pic.push{animation:push var(--d,10s) ease-in-out forwards}@keyframes push{from{transform:scale(1.02)}to{transform:scale(1.16)}}
 .bar{position:absolute;left:0;right:0;bottom:0;padding:14px 22px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));display:flex;gap:16px;align-items:center;color:#fff;opacity:1;transition:opacity .6s}
@@ -147,19 +147,28 @@ grid.innerHTML=VIDEOS.map(V=>`<article class="v" style="--ac:${V.ac||'#e3b55a'}"
 // the screening
 const st=document.getElementById('stage'), au=document.getElementById('au'), seek=document.getElementById('seek'), tm=document.getElementById('tm');
 let P=null, cur=-1, layers=[], idle=null, raf=null;
-function show(i){if(i===cur||i<0)return;cur=i;const p=P.pics[i], u=P.base+p.f, vid=p.f.endsWith('.mp4');
-  const el=document.createElement(vid?'video':'img');el.className='pic';if(vid){el.muted=true;el.playsInline=true;el.src=u}else el.src=u;
-  if(p.move==='push'){el.classList.add('push');el.style.setProperty('--d',(p.len+2.6)+'s')}
-  st.insertBefore(el,st.querySelector('.bar'));requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
-  if(vid){const go=()=>{el.currentTime=Math.max(0,(au.currentTime-P.t0)-p.t);if(!au.paused)el.play().catch(()=>{})};el.readyState>0?go():el.addEventListener('loadedmetadata',go,{once:true})}
-  const old=layers.slice();layers.push(el);setTimeout(()=>{old.forEach(o=>{if(o!==el){o.remove()}});layers=[el]},2800);
-  const nx=P.pics[i+1];if(nx&&!nx.f.endsWith('.mp4')){const im=new Image();im.src=P.base+nx.f}}
+// 2 Jan 2027 (Ian: white screens and freezing while watching): pictures and clips are fetched ahead (the next two), and each
+// one fades in only once it is ready, over the picture before it, which stays until then; a slow one is waited for up to 8 s
+const cache=new Map();
+function prep(i){const p=P&&P.pics[i];if(!p||cache.has(i))return;const u=P.base+p.f,vid=p.f.endsWith('.mp4');let el,ready;
+  if(vid){el=document.createElement('video');el.muted=true;el.playsInline=true;el.setAttribute('playsinline','');el.preload='auto';el.src=u;
+    ready=new Promise(r=>{el.addEventListener('loadeddata',r,{once:true});el.addEventListener('error',r,{once:true})});el.load()}
+  else{el=new Image();el.decoding='async';el.src=u;ready=(el.decode?el.decode():new Promise(r=>{el.onload=r})).catch(()=>{})}
+  el.className='pic';cache.set(i,{el,ready})}
+function show(i){if(i===cur||i<0)return;cur=i;prep(i);prep(i+1);prep(i+2);
+  for(const k of [...cache.keys()])if(k<i||k>i+2)cache.delete(k);
+  const p=P.pics[i],c=cache.get(i);cache.delete(i);const el=c.el,vid=p.f.endsWith('.mp4');
+  Promise.race([c.ready,new Promise(r=>setTimeout(r,8000))]).then(()=>{if(cur!==i)return;
+    if(p.move==='push'){el.classList.add('push');el.style.setProperty('--d',(p.len+2.6)+'s')}
+    st.insertBefore(el,st.querySelector('.bar'));requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
+    if(vid){el.currentTime=Math.max(0,(au.currentTime-P.t0)-p.t);if(!au.paused)el.play().catch(()=>{})}
+    const old=layers.slice();layers.push(el);setTimeout(()=>{old.forEach(o=>{if(o!==el){if(o.tagName==='VIDEO'){o.pause();o.removeAttribute('src');o.load()}o.remove()}});layers=layers.filter(l=>!old.includes(l))},2800)})}
 function tick(){const r=au.currentTime-P.t0;let i=-1;for(let k=0;k<P.pics.length;k++){if(P.pics[k].t<=r+0.05)i=k;else break}
   show(i);seek.value=Math.round(1000*r/(P.t1-P.t0));tm.textContent=mm(Math.max(0,r))+' / '+mm(P.t1-P.t0);
   if(au.currentTime>=P.t1-0.05){au.pause();setPP('Play again')}
   raf=requestAnimationFrame(tick)}
 async function open(V){st.classList.add('on');document.getElementById('load').style.display='flex';document.getElementById('ttl').textContent=V.title;
-  P=await plan(V);cur=-1;layers.forEach(l=>l.remove());layers=[];au.src=P.audio;
+  P=await plan(V);cur=-1;cache.clear();layers.forEach(l=>l.remove());layers=[];au.src=P.audio;
   await new Promise(r=>{au.onloadedmetadata=r;au.onerror=r});au.currentTime=P.t0;document.getElementById('load').style.display='none';
   try{await au.play()}catch(e){}setPP('Pause');cancelAnimationFrame(raf);tick();wake()}
 function close(){au.pause();cancelAnimationFrame(raf);st.classList.remove('on');layers.forEach(l=>l.remove());layers=[];if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
@@ -167,7 +176,7 @@ function wake(){st.classList.remove('idle');clearTimeout(idle);idle=setTimeout((
 grid.addEventListener('click',e=>{const b=e.target.closest('.poster');if(!b)return;const V=VIDEOS.find(x=>x.id===b.dataset.id);if(V.link){location.href=V.link;return}
   if(st.requestFullscreen)st.requestFullscreen().catch(()=>{});open(V)});
 document.getElementById('pp').onclick=()=>{if(au.paused){if(au.currentTime>=P.t1-0.1){au.currentTime=P.t0;cur=-1}au.play();setPP('Pause');layers.forEach(l=>l.tagName==='VIDEO'&&l.play().catch(()=>{}))}else{au.pause();setPP('Play');layers.forEach(l=>l.tagName==='VIDEO'&&l.pause())}};
-seek.oninput=()=>{au.currentTime=P.t0+(P.t1-P.t0)*seek.value/1000;cur=-1};
+seek.oninput=()=>{au.currentTime=P.t0+(P.t1-P.t0)*seek.value/1000;cur=-1;cache.clear()};
 document.getElementById('x').onclick=close;document.addEventListener('keydown',e=>{if(!st.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key===' '){e.preventDefault();document.getElementById('pp').click()}});
 st.addEventListener('mousemove',wake);st.addEventListener('touchstart',wake,{passive:true});
 

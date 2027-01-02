@@ -165,8 +165,11 @@ mark('the dark strings to the end', t)
 master(52, 6, t, fo=0.5, tail=3.0)
 for k in range(3): CORPS.hit(t + k * 2 * BAR, DR.bass(0.6 - 0.15 * k), 'bd')
 T_END = t + 6 * BAR + 3.8
-for k, (a, n) in enumerate(((0, 'thunder and timpani'), (0, 'the drum corps feature:'), (0, 'thunder again'), (0, 'the drum corps feature again'), (0, 'the last gallop'), (0, 'the dark strings to the end'))):
-    volley(next(t0 for t0, m in SEC if m.startswith(n)), k)
+# the volleys go up during Capulet's snare solos (Ian: "the best time for rocket volley is during the snare solo"):
+# two in each solo, the bursts on its second bar and on the roll into the tenors
+for n in ('the drum corps feature:', 'the drum corps feature again'):
+    t0 = next(t for t, m in SEC if m.startswith(n))
+    volley(t0 + 1 * BAR + 0.02, 0); volley(t0 + 4 * BAR - 0.02, 1)
 
 def sec(n): return next(t0 for t0, m in SEC if m.startswith(n))
 # the dark strings: slow draws far off, left and right, a shimmer under the quiet stretch

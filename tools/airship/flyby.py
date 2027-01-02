@@ -1,8 +1,10 @@
 # The Amenti airship flyby: her silhouette from moon-racer/plans/airship-drum-side-view.png, painted into a night picture. Free.
 import numpy as np, subprocess, sys
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+import glob
+FONT=(glob.glob('/usr/share/fonts/**/LiberationSerif-Bold.ttf',recursive=True)+glob.glob('/usr/share/fonts/**/DejaVuSerif-Bold.ttf',recursive=True))[0]
 SS=8
-def sprite(length):
+def sprite(length,name='AMENTI STUDIOS'):
     """RGBA sprite, bow to the right; drawn from the plan's own outline"""
     k=length*SS/1568; X=lambda x:(x-172)*k+20*SS; Y=lambda y:(y-160)*k+20*SS
     W,H=int(1568*k)+40*SS,int(540*k)+40*SS
@@ -27,6 +29,12 @@ def sprite(length):
     im=Image.fromarray(np.dstack([np.clip(col,0,255),a*255]).astype('uint8'),'RGBA'); d=ImageDraw.Draw(im)
     for x,y,w,b in ((742,572,16,.9),(800,572,30,1),(905,572,20,.75),(990,572,34,1),(1092,572,14,.6),(1150,574,20,.85),(838,609,22,.7),(960,609,16,.9),(1048,609,26,.65)):
         d.rounded_rectangle([X(x-w),Y(y-6),X(x+w),Y(y+6)],radius=3*SS*k,fill=(int(236*b),int(164*b),int(78*b),255))
+    if name:                                                                # her name in gold along the envelope, lit from below
+        f=ImageFont.truetype(FONT,int(106*k)); gap=12*k; ws=[d.textlength(c,font=f) for c in name]; tw=sum(ws)+gap*(len(name)-1); x=X(850)-tw/2
+        t=Image.new('L',(W,H),0); td=ImageDraw.Draw(t)
+        for c,cw in zip(name,ws): td.text((x,Y(392)),c,font=f,fill=255,anchor='lm'); x+=cw+gap
+        halo=t.filter(ImageFilter.GaussianBlur(14*k)); hl=Image.new('RGBA',(W,H),(190,120,40,255)); hl.putalpha(Image.fromarray((np.asarray(halo)*.35*(a>0)).astype('uint8')))
+        im.alpha_composite(hl); g=Image.new('RGBA',(W,H),(226,178,92,255)); g.putalpha(t.point(lambda v:int(v*.95))); im.alpha_composite(g)
     return im.resize((W//SS,H//SS),Image.LANCZOS)
 def paint(frame,sp,x,y,op=.9,tex=None):
     """composite with the painting's own grain showing through; x,y float = centre"""
@@ -47,4 +55,4 @@ def clip(src,out,length,x0,vx,y0,vy,op=.96):
         if len(b)<w*h*3: break
         t=n/24; o.stdin.write(paint(np.frombuffer(b,np.uint8).reshape(h,w,3).copy(),sp,x0+vx*t,y0+vy*t+.8*np.sin(t*.9),op).tobytes()); n+=1
     o.stdin.close(); o.wait(); print(n,'frames')
-if __name__=='__main__': clip('est.mp4','ship.mp4',165,58,23,154,-3.2)
+if __name__=='__main__': clip('est.mp4','ship2.mp4',320,80,31,124,-2.2)

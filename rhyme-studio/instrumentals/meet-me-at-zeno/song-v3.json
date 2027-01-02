@@ -2,8 +2,8 @@
  "title": "Meet Me at Zeno (instrumental)",
  "bpm": 60,
  "picbase": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/",
- "fadeOut": 243,
- "mp3": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/meet-me-at-zeno-instrumental-v4.mp3",
+ "fadeOut": 298,
+ "mp3": "https://amenti-media.ingram-ian.workers.dev/m/rhyme-studio/instrumentals/meet-me-at-zeno-instrumental-v5.mp3",
  "clips": [
   {
    "id": "J-1",
@@ -1711,11 +1711,11 @@
   ],
   [
    50.77,
-   "sz-romeo-1"
+   "itg-band-nave-0"
   ],
   [
    55.39,
-   "sz-romeo-3"
+   "sz-corps-2"
   ],
   [
    60.0,
@@ -1879,26 +1879,74 @@
   ],
   [
    219.23,
+   "sz-romeo-1"
+  ],
+  [
+   223.85,
+   "mz-reading-juliet-0"
+  ],
+  [
+   228.46,
+   "itg-band-strings-2"
+  ],
+  [
+   233.08,
+   "sz-romeo-3"
+  ],
+  [
+   237.69,
+   "mz-reading-juliet-3"
+  ],
+  [
+   242.31,
+   "itg-folio-open-0"
+  ],
+  [
+   246.92,
+   "sz-folio-0"
+  ],
+  [
+   251.54,
+   "mz-reading-romeo-0"
+  ],
+  [
+   256.15,
+   "mz-reading-shoulder-2"
+  ],
+  [
+   260.77,
+   "itg-band-nave-3"
+  ],
+  [
+   265.38,
+   "mz-reading-romeo-2"
+  ],
+  [
+   270.0,
+   "itg-folio-stack-1"
+  ],
+  [
+   274.61,
    "itg-folio-juliet-3"
   ],
   [
-   223.19,
+   278.57,
    "itg-band-harp-2"
   ],
   [
-   227.15,
+   282.53,
    "sz-folio-1"
   ],
   [
-   231.12,
+   286.5,
    "itg-folio-open-3"
   ],
   [
-   235.08,
+   290.46,
    "sz-ring-3"
   ],
   [
-   239.04,
+   294.42,
    "sz-nave-3"
   ]
  ],
@@ -1964,7 +2012,12 @@
    ""
   ],
   [
-   54.808,
+   54.807,
+   "Guitar duet: Romeo's 12-string, Juliet's 6-string",
+   ""
+  ],
+  [
+   68.654,
    "Juliet (violin), alone",
    ""
   ]

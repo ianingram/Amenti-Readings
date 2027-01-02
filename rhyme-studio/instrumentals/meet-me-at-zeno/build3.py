@@ -9,6 +9,7 @@
 #   · the song runs to bar 79; then Juliet's verse and the guitar solo come round once more (bars 10–26: violin with the
 #     flute doubling an octave up), and the song's own ending follows (Juliet alone, the flourish, the bell, the boys' choir);
 #   · v3b: each note set on a tone of the chord under it; the cello samples' octave corrected
+#   · v5: a guitar duet before the ending, Romeo's 12-string (his own solos from the song) and Juliet's 6-string
 #   · the lead sits clearly above the band (about 2 dB over where the voices sat), in a small church room.
 #   usage: build3.py stems_dir out.wav     (stems_dir holds band.flac, effects.flac, voices.flac)
 import sys, json, glob, re, numpy as np, soundfile as sf, librosa, scipy.signal as sg
@@ -108,23 +109,79 @@ def lead(buf, ns, bl, lo, pan, g=1.0, shift=0, tmap=lambda t: t):
         y = note(bl, mm, max(.12, t1 - t0)) * g * (1 + rng.normal(0, .04)); i = int(tmap(t0) * SR); j = min(len(buf), i + len(y))
         if i < 0 or i >= len(buf): continue
         buf[i:j, 0] += y[:j - i, 0] * np.sqrt((1 - pan) / 2); buf[i:j, 1] += y[:j - i, 1] * np.sqrt((1 + pan) / 2)
-# ---- 3 · the form: the song to bar 79, Juliet's verse and the guitar solo again (bars 10-26), the song's ending
+# ---- 3 · the form: the song to bar 79, Juliet's verse and the guitar solo again (bars 10-26), then (v5, Ian: "lengthen this
+# with a guitar duet at the end by Romeo and Juliet… since Romeo has the 12-string we can give Juliet the 6") 24 bars of
+# the two guitars over the band's chords alone, then the song's ending
 cut1 = int(79 * BAR * SR); r0, r1 = int(10 * BAR * SR), int(26 * BAR * SR); RL = r1 - r0
-TOT = N + RL + SR * 2
+d0 = int(26 * BAR * SR); DB = 24; DL = int(DB * BAR * SR)                        # the duet's bed: band stem bars 26-50 (Am Dm Am E)
+TOT = N + RL + DL + SR * 2
 bedx = np.zeros((TOT, 2), np.float32); xf = int(.03 * SR)
-bedx[:cut1] = bed[:cut1]; bedx[cut1:cut1 + RL] = bed[r0:r1]; bedx[cut1 + RL:cut1 + RL + N - cut1] = bed[cut1:]
-for p in (cut1, cut1 + RL):                                                     # short crossfades at the bar-line joins
-    bedx[p - xf:p + xf] *= np.concatenate([np.linspace(1, .7, xf), np.linspace(.7, 1, xf)])[:, None]
+bedx[:cut1] = bed[:cut1]; bedx[cut1:cut1 + RL] = bed[r0:r1]
+dstart = cut1 + RL
+dbed = band[d0:d0 + DL] * 1.19 * 10 ** (-2 / 20)
+dbed[:int(.8 * SR)] *= np.linspace(0, 1, int(.8 * SR))[:, None] ** .5
+bedx[dstart:dstart + DL] = dbed
+bedx[dstart + DL:dstart + DL + N - cut1] = bed[cut1:]
+for p_ in (cut1, dstart, dstart + DL):                                           # short crossfades at the bar-line joins
+    bedx[p_ - xf:p_ + xf] *= np.concatenate([np.linspace(1, .7, xf), np.linspace(.7, 1, xf)])[:, None]
 VN_lo, VC_lo = 55, 43
 ld = np.zeros_like(bedx)
+Jsh = 12 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 0
 main = [n for n in out if n[0] < 79 * BAR]; tail = [n for n in out if n[0] >= 79 * BAR]
-lead(ld, [n for n in main if n[3] == 'J'], VN, VN_lo, -.12, 1.0, 12 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 0)
+lead(ld, [n for n in main if n[3] == 'J'], VN, VN_lo, -.12, 1.0, Jsh)
 lead(ld, [n for n in main if n[3] == 'R'], VC, VC_lo, .12, 1.05)
 rep = [n for n in out if 10 * BAR - .3 <= n[0] < 26 * BAR]
 sh = lambda t: t - 10 * BAR + 79 * BAR
-lead(ld, [n for n in rep if n[3] == 'J'], VN, VN_lo, -.12, 1.0, 12 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 0, sh)
-lead(ld, [n for n in rep if n[3] == 'J'], FL, 62, .2, .45, 24 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 12, sh)
-lead(ld, [n for n in tail], VN, VN_lo, -.12, 1.0, 12 if np.median([n[2] for n in out if n[3] == 'J']) < 60 else 0, lambda t: t + RL / SR)
+lead(ld, [n for n in rep if n[3] == 'J'], VN, VN_lo, -.12, 1.0, Jsh, sh)
+lead(ld, [n for n in rep if n[3] == 'J'], FL, 62, .2, .45, Jsh + 12, sh)
+lead(ld, [n for n in tail], VN, VN_lo, -.12, 1.0, Jsh, lambda t: t + (RL + DL) / SR)
+# ---- 4 · the duet. Romeo: his own 12-string solos from the song, exactly as recorded, each on a bar of the chord cycle it
+# was played on. Juliet: the 6-string (FreePats Spanish classical guitar, CC0, as III.1's flamenco), answering with the
+# tune of her own lines, then picking the chords under his long 12-string solo and singing her last line on the strings.
+import subprocess, importlib.util
+VX = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', '/tmp/zi/voices-86477b8d.mp3', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'],
+                                  capture_output=True, check=True).stdout, np.float32).reshape(-1, 2).copy()
+CL = {c['id']: c for c in S['clips']}
+def clip(cid): c = CL[cid]; return VX[int(c['at'] * SR):int((c['at'] + c['len']) * SR)].copy(), c.get('anchor', 0)
+gt = np.zeros_like(bedx)                                                         # Romeo's 12-string (left of centre)
+# how loud his solos sat in the song: effects stem vs the clip, over solo-a
+sa, _ = clip('solo-a'); t_sa = CL['solo-a']['beat'] * B
+ref_e = float(np.sqrt(np.mean(eff[int(t_sa * SR):int((t_sa + 5) * SR)] ** 2))); ref_c = float(np.sqrt(np.mean(sa[:int(5 * SR)] ** 2)))
+gR = 1.19 * ref_e / (ref_c + 1e-9) * 10 ** (2 / 20)
+def put(buf, y, t, g, pan):
+    i = int(t * SR); j = min(len(buf), i + len(y))
+    buf[i:j, 0] += y[:j - i, 0] * g * np.sqrt((1 - pan) / 2); buf[i:j, 1] += y[:j - i, 1] * g * np.sqrt((1 + pan) / 2)
+D0 = dstart / SR; bt = lambda d: D0 + d * BAR
+for cid, d in (('solo-a', 0), ('solo-b', 2), ('solo-c', 8), ('solo-d', 10)):
+    y, an = clip(cid); put(gt, y, bt(d) - an, gR, -.3)
+y, an = clip('s-12string'); n_keep = int((8 * BAR + .4) * SR); y = y[:n_keep]; y[-int(.6 * SR):] *= np.linspace(1, 0, int(.6 * SR))[:, None]
+put(gt, y, bt(16) - an, gR, -.3)
+spec = importlib.util.spec_from_file_location('fl', '/home/claude/Amenti-Readings/romeo-and-juliet/sound/ep12-flamenco.py')
+fl = importlib.util.module_from_spec(spec); spec.loader.exec_module(fl); fl.load('/tmp/fpg/SpanishClassicalGuitar-SFZ-20190618/samples')
+fl.SR = SR
+six = np.zeros(TOT, np.float32)                                                  # Juliet's 6-string (right of centre)
+def jphrase(src0, src1, d, gain=1.0):                                            # her sung tune between two song times, on the strings
+    ns = [n for n in out if n[3] == 'J' and src0 <= n[0] < src1]
+    if not ns: return
+    for t0_, t1_, m, w in ns:
+        mm = m + Jsh
+        while mm > 79: mm -= 12
+        fl.put(six, fl.note(int(mm), .8 * gain, dur=min(1.6, max(.2, t1_ - t0_ + .15))) * .5, bt(d) + (t0_ - ns[0][0]))
+jphrase(22.9, 30.0, 6)                                                           # "Romeo, Romeo, wherefore art thou Romeo? Forswear…"
+jphrase(39.0, 44.0, 14)                                                          # "Here still I wait, while the hour groweth late"
+ARP = {'Am': [45, 52, 57, 60, 64, 60, 57, 52], 'Dm': [50, 57, 62, 65, 69, 65, 62, 57], 'E': [40, 47, 52, 56, 59, 56, 52, 47]}
+CYC = ['Am', 'Dm', 'Am', 'E']
+for d in range(16, 24):                                                          # picking the chords under his long solo
+    ch = CYC[d % 4]
+    for k, m in enumerate(ARP[ch]): fl.put(six, fl.note(m, .55 if k else .7, dur=BAR / 4) * .45, bt(d) + k * BAR / 8)
+jphrase(44.0, 50.8, 20, .9)                                                      # "and the moon mounts the sky… to thee I would fly", over it
+fl.rasg(six, bt(24) - .13, 'Am', .4)                                             # one strum together into the ending
+six = fl.room(six, .2, 1.5)
+sr6 = float(np.sqrt(np.mean(six[six != 0][:int(20 * SR)] ** 2))) + 1e-9; srR = float(np.sqrt(np.mean(gt[gt.any(1)] ** 2))) + 1e-9
+six *= srR / sr6 * 10 ** (-1 / 20)
+gt += np.stack([six * np.sqrt(.5 * (1 - .3)), six * np.sqrt(.5 * (1 + .3))], 1)
+bedx += gt
+print('duet %.1f–%.1f s' % (D0, D0 + DB * BAR))
 # room: a small church, the lead a few paces away
 n_ = int(1.6 * SR); ir = (rng.standard_normal(n_) * np.exp(-np.arange(n_) / (n_ / 6))).astype(np.float32); ir /= np.sqrt((ir ** 2).sum())
 ld = sg.sosfilt(sg.butter(2, 110, 'high', fs=SR, output='sos'), ld, axis=0)
@@ -133,7 +190,8 @@ vref = float(np.sqrt(np.mean((vox * 1.19)[int(20 * SR):int(180 * SR)] ** 2)))
 act = ldw[np.abs(ldw).max(1) > 1e-4]; lr = float(np.sqrt(np.mean(act ** 2)))
 ldw *= vref / lr * 10 ** (2 / 20)
 mix = bedx + ldw
-pk = float(np.abs(mix).max()); mix *= min(1.0, .93 / pk)
+pk = float(np.abs(mix).max())
+ov = np.abs(mix) > .88; mix[ov] = np.sign(mix[ov]) * (.88 + np.tanh((np.abs(mix[ov]) - .88) / .12) * .1)   # round off the few hot peaks only
 end = np.where(np.abs(mix).max(1) > 1e-4)[0][-1] + int(.5 * SR); mix = mix[:end]
 print('length %.1f s, peak %.3f' % (len(mix) / SR, pk))
 sf.write(OUT, mix, SR, subtype='FLOAT')

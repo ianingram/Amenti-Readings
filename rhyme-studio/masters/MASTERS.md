@@ -46,3 +46,5 @@ On the Media Door under `rhyme-studio/masters/` (https://amenti-media.ingram-ian
 | `prince-of-cats-instrumental-m2.flac` | Prince of Cats, instrumental, long version v3 (the album, 7:53; replaces m1) | 92.9 MB |
 | `star-crossed-lover-instrumental-m1.flac` | Star-Crossed Lover, instrumental (the album, 7:35) | 81.4 MB |
 | `i-dreamt-a-dream-instrumental-m1.flac` | I Dreamt a Dream, instrumental (the album, 8:00) | 88.5 MB |
+| `finale-play-m1.flac` | The Finale, as heard in the play (V.3), cut from scene-ep24-v2 at 1451.7 s to the end | 42.4 MB |
+| `meet-me-at-zeno-mix-v2.flac` | Meet Me at Zeno, the finished mix (the one in the play) | 36.9 MB |

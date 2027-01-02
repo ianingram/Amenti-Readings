@@ -1,0 +1,398 @@
+{
+ "title": "San Zeno · the score suite",
+ "bpm": 60,
+ "picbase": "https://amenti-media.ingram-ian.workers.dev/m/romeo-and-juliet/site/art/",
+ "fadeOut": 372,
+ "mp3": "san-zeno-suite-v6.mp3",
+ "clips": [
+  {
+   "id": "o01",
+   "who": "Romeo",
+   "beat": 261.47,
+   "words": [
+    [
+     "No, no, no!",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o02",
+   "who": "Capulet",
+   "beat": 263.01,
+   "words": [
+    [
+     "Did you hear that roll? Forty years, and these hands still have it!",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o03",
+   "who": "Paris",
+   "beat": 268.34,
+   "words": [
+    [
+     "You came in a bar early, my lord.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o04",
+   "who": "Capulet",
+   "beat": 270.86,
+   "words": [
+    [
+     "I came in when the music needed me, boy.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o05",
+   "who": "Tybalt",
+   "beat": 273.87,
+   "words": [
+    [
+     "The tenors carried you both.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o06",
+   "who": "Mercutio",
+   "beat": 276.29,
+   "words": [
+    [
+     "The tenors carried the echo, Tybalt. This church does half your work.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o07",
+   "who": "Friar Lawrence",
+   "beat": 281.56,
+   "words": [
+    [
+     "I think we need some more flute here.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o08",
+   "who": "Mercutio",
+   "beat": 284.04,
+   "words": [
+    [
+     "You would think that, Friar.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o09",
+   "who": "Romeo",
+   "beat": 286.72,
+   "words": [
+    [
+     "Once more from the doors? The opening should build slower.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o10",
+   "who": "Lady Montague",
+   "beat": 290.68,
+   "words": [
+    [
+     "Then let the bass drum lead him in.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o11",
+   "who": "Juliet",
+   "beat": 294.0,
+   "words": [
+    [
+     "And keep the harp soft. The stone does the rest.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o12",
+   "who": "Nurse",
+   "beat": 298.66,
+   "words": [
+    [
+     "What are we having for lunch?",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o13",
+   "who": "Mercutio",
+   "beat": 300.68,
+   "words": [
+    [
+     "We should get In-N-Out burgers.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o14",
+   "who": "Tybalt",
+   "beat": 302.9,
+   "words": [
+    [
+     "Animal style.",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "o15",
+   "who": "Benvolio",
+   "beat": 304.81,
+   "words": [
+    [
+     "Once more, then lunch.",
+     0
+    ]
+   ]
+  }
+ ],
+ "pics": [
+  [
+   0.0,
+   "sz-nave-0"
+  ],
+  [
+   6.5,
+   "sz-corps-0"
+  ],
+  [
+   13.0,
+   "sz-snare-1"
+  ],
+  [
+   19.5,
+   "sz-corps-2"
+  ],
+  [
+   26.0,
+   "sz-free-0"
+  ],
+  [
+   34.0,
+   "zeno-nave-2"
+  ],
+  [
+   42.0,
+   "itg-band-nave-0"
+  ],
+  [
+   50.0,
+   "zeno-choir-0"
+  ],
+  [
+   58.0,
+   "zeno-choir-1"
+  ],
+  [
+   66.0,
+   "sz-free-2"
+  ],
+  [
+   74.0,
+   "sz-romeo-0"
+  ],
+  [
+   83.75,
+   "itg-band-harp-1"
+  ],
+  [
+   93.5,
+   "sz-ring-0"
+  ],
+  [
+   103.25,
+   "sz-romeo-2"
+  ],
+  [
+   113.0,
+   "itg-band-harp-2"
+  ],
+  [
+   122.75,
+   "sz-ring-2"
+  ],
+  [
+   132.5,
+   "ep01-est-rooftops-1"
+  ],
+  [
+   143.25,
+   "ep01-piazza-morning-1"
+  ],
+  [
+   154.0,
+   "sz-folio-0"
+  ],
+  [
+   164.6,
+   "itg-folio-stack-1"
+  ],
+  [
+   175.2,
+   "sz-snare-0"
+  ],
+  [
+   183.47,
+   "sz-corps-1"
+  ],
+  [
+   191.73,
+   "sz-snare-3"
+  ],
+  [
+   200.0,
+   "sz-ring-1"
+  ],
+  [
+   208.0,
+   "sz-nave-3"
+  ],
+  [
+   216.0,
+   "sz-corps-3"
+  ],
+  [
+   224.0,
+   "itg-band-table-2"
+  ],
+  [
+   234.67,
+   "itg-band-violin-1"
+  ],
+  [
+   245.33,
+   "itg-band-cello-2"
+  ],
+  [
+   256.0,
+   "mz-reading-table-1"
+  ],
+  [
+   266.0,
+   "mz-reading-shakespeare-2"
+  ],
+  [
+   276.0,
+   "itg-folio-mercutio-0"
+  ],
+  [
+   286.0,
+   "itg-band-flute-2"
+  ],
+  [
+   296.0,
+   "mz-reading-shoulder-1"
+  ],
+  [
+   306,
+   "sz-lunch-garden-1"
+  ],
+  [
+   315,
+   "sz-lunch-table-2"
+  ],
+  [
+   324,
+   "sz-lunch-toast-2"
+  ],
+  [
+   333,
+   "sz-lunch-tybalt-2"
+  ],
+  [
+   342,
+   "sz-lunch-nurse-3"
+  ],
+  [
+   351,
+   "sz-lunch-juliet-2"
+  ],
+  [
+   360,
+   "sz-lunch-romeo-1"
+  ]
+ ],
+ "roles": {},
+ "sections": [
+  [
+   0.0,
+   "The drum corps cadence",
+   ""
+  ],
+  [
+   6.5,
+   "The organ alone, far in the nave",
+   ""
+  ],
+  [
+   12.5,
+   "The Prologue chorus",
+   ""
+  ],
+  [
+   18.5,
+   "The lovers' theme, twice",
+   ""
+  ],
+  [
+   33.125,
+   "The west doors open: Verona wakes",
+   ""
+  ],
+  [
+   38.5,
+   "The chorus returns",
+   ""
+  ],
+  [
+   43.8,
+   "The drum corps break",
+   ""
+  ],
+  [
+   50.0,
+   "The finale: full organ, chorus and snare rolls",
+   ""
+  ],
+  [
+   56.0,
+   "The band at dawn",
+   ""
+  ],
+  [
+   64.0,
+   "Outtakes: a false start, the band talking",
+   ""
+  ],
+  [
+   76.5,
+   "Lunch in the cloister garden",
+   ""
+  ]
+ ]
+}
